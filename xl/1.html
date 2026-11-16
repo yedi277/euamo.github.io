@@ -156,6 +156,14 @@
   footer{text-align:center;color:var(--ter);font-size:12px;margin-top:18px;padding:0 16px}
   .note{font-size:11px;color:var(--warn);margin-top:4px}
   .hidden{display:none}
+
+.demo{display:flex;gap:10px;margin:8px 0 6px}
+.demo figure{margin:0;flex:1;min-width:0}
+.demo img{width:100%;border-radius:10px;border:1px solid var(--border);background:var(--bg);cursor:zoom-in;display:block}
+.demo figcaption{font-size:11px;color:var(--sec);margin-top:4px;text-align:center}
+.inline-demo{display:inline-flex;align-items:center;gap:5px;font-size:11px;color:var(--sec);margin-left:6px;vertical-align:middle}
+.inline-demo img{width:40px;height:40px;object-fit:cover;border-radius:6px;border:1px solid var(--border);cursor:zoom-in}
+@media (max-width:360px){.demo{flex-direction:column}}
 </style>
 </head>
 <body>
@@ -167,8 +175,10 @@
 
 <div class="wrap">
 
+  <div class="warm" style="background:#fef2f2;border:1px solid #fecaca;margin:10px 0 12px">
+    <b>馆内器械清单（只有这些）：</b>史密斯机、蝴蝶机、高位下拉训练器、龙门架（绳索）、哑铃、跑步机。本页所有动作都已按这份清单重排——没有的器械一个都不留：没有自由杠铃 → 卧推/深蹲/划船/硬拉全部改史密斯机；没有引体架 → 引体改高位下拉；没有腿举机、腿弯举机、提踵机 → 腿部靠史密斯箱式深蹲、史密斯早安式、臀桥、史密斯提踵；有氧只有跑步机 → 骑行/爬坡机改成跑步机大坡度快走。<br><br><b>本周特殊安排（右手小臂外侧酸痛）：</b>酸痛在右手小臂上方外侧靠肘处（腕伸肌/肱桡肌一带），是<b>握太多</b>攒出来的过用性劳损，不是拉伤。本周所有动作优先<b>不靠握力</b>：史密斯机的杠是挂在轨道上的、推拉都不需要你平衡，龙门架用绳索或软握把，器械握把能松就松。判断标准：<b>不痛才算过</b>，酸痛超过 3 分（10分制）立刻停。每日做右手前臂拉伸，见下方<b>右手前臂康复</b>。本周<b>不加练</b>：进度条到目标组数就收。</div>
   <!-- ⑤ 一周 -->
-  <div class="sec"><h2>一周运动方案</h2><span class="tag">力量4 + 有氧2 + 休息1</span></div>
+  <div class="sec"><h2>一周运动方案</h2><span class="tag">力量4 + 有氧2 + 休息1 · 按馆内器械重排</span></div>
 
   <div class="daynav" id="daynav">
     <button class="dbtn on" data-d="d1">周一<small>推</small></button>
@@ -181,78 +191,79 @@
   </div>
 
   <div class="daycard" id="d1">
-    <h3>周一 · 推（胸/肩/三头）</h3><div class="kind">力量日</div>
-    <div class="warm"><b>热身 8~10分钟：</b>快走/椭圆5分钟 → 肩绕环+弹力带外旋各15 → 卧推空杆 2组，每组 15 次（激活胸肩三头）</div>
-    <div class="warm" style="background:#f0fdf4"><b>组间休息原则：</b>大肌群复合动作（卧推/引体/划船/硬拉）休 90~120秒；孤立动作（弯举/侧平举/提踵）休 45~60秒。每组留 2~3 次余量（RPE 7~8），别每组都练到力竭。</div>
+    <h3>周一 · 推（胸/肩/三头）</h3><div class="kind">力量日 · 史密斯 + 蝴蝶机 + 龙门架</div>
+    <div class="warm"><b>热身 8~10分钟：</b>跑步机快走5分钟 → 肩绕环+弹力带外旋各15 → 史密斯机空杆卧推 2组，每组 15 次（激活胸肩三头，同时试一下握距）</div>
+    <div class="warm" style="background:#f0fdf4"><b>组间休息原则：</b>大肌群复合动作（卧推/下拉/划船/深蹲）休 90~120秒；孤立动作（弯举/侧平举/提踵）休 45~60秒。每组留 2~3 次余量（RPE 7~8），别每组都练到力竭。</div>
 
-    <div class="ex" data-gif="videos/0025-EIeI8Vf.gif" data-jpg="images/0025-EIeI8Vf.jpg" data-cap="杠铃/哑铃卧推" data-cue="杠落胸下沿，肩收紧不耸，杠过胸前推起。">
+        <div class="ex" data-gif="videos/0748-trqKQv2.gif" data-jpg="images/0748-trqKQv2.jpg" data-cap="史密斯机卧推" data-cue="横杆调到胸高；两边挂钩对称；肘内收约45°，别外张；下放轻触胸就推。">
       <div class="ord">1</div>
-      <img class="thumb" src="images/0025-EIeI8Vf.jpg" alt="" loading="lazy">
-      <div class="info"><div class="name">杠铃/哑铃卧推</div><div class="set">4组，每组 8~10 次</div><div class="rest">组间休 90~120秒</div></div><div class="sets" data-n="0" title="点一下 记1组"><b class="cnt">0</b><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="play">▶</div>
+      <img class="thumb" src="images/0748-trqKQv2.jpg" alt="" loading="lazy">
+      <div class="info"><div class="name">史密斯机卧推<small>轨迹固定 · 不用管平衡</small></div><div class="set">4组，每组 8~10 次</div><div class="rest">组间休 90~120秒</div></div><div class="sets" data-n="0" title="点一下 记1组"><b class="cnt">0</b><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="play">▶</div>
     </div>
-    <div class="ex" data-gif="videos/0405-znQUdHY.gif" data-jpg="images/0405-znQUdHY.jpg" data-cap="哑铃坐姿肩推" data-cue="核心收紧不塌腰，推到顶不锁死肘。">
+        <div class="ex" data-gif="videos/0765-xUwnBMT.gif" data-jpg="images/0765-xUwnBMT.jpg" data-cap="史密斯机坐姿肩推" data-cue="座椅调到把手在肩高；腰别拱起借力，肋骨下沉；推到顶不锁死肘。">
       <div class="ord">2</div>
-      <img class="thumb" src="images/0405-znQUdHY.jpg" alt="" loading="lazy">
-      <div class="info"><div class="name">哑铃坐姿肩推</div><div class="set">4组，每组 10 次</div><div class="rest">组间休 90秒</div></div><div class="sets" data-n="0" title="点一下 记1组"><b class="cnt">0</b><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="play">▶</div>
+      <img class="thumb" src="images/0765-xUwnBMT.jpg" alt="" loading="lazy">
+      <div class="info"><div class="name">史密斯机肩推<small>坐姿 · 省握力</small></div><div class="set">4组，每组 10 次</div><div class="rest">组间休 90秒</div></div><div class="sets" data-n="0" title="点一下 记1组"><b class="cnt">0</b><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="play">▶</div>
     </div>
-    <div class="ex" data-gif="videos/0308-yz9nUhF.gif" data-jpg="images/0308-yz9nUhF.jpg" data-cap="龙门架夹胸（哑铃飞鸟示意）" data-cue="肘微屈固定，靠胸收不靠手甩。">
+        <div class="ex" data-gif="videos/0596-v3xmPAR.gif" data-jpg="images/0596-v3xmPAR.jpg" data-cap="蝴蝶机夹胸" data-cue="座椅调到把手与胸同高；肘角固定靠胸收，不靠手推；打开到不过肩线。">
       <div class="ord">3</div>
-      <img class="thumb" src="images/0308-yz9nUhF.jpg" alt="" loading="lazy">
-      <div class="info"><div class="name">龙门架夹胸</div><div class="set">3组，每组 12 次</div><div class="rest">组间休 60秒</div></div><div class="sets" data-n="0" title="点一下 记1组"><b class="cnt">0</b><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="play">▶</div>
+      <img class="thumb" src="images/0596-v3xmPAR.jpg" alt="" loading="lazy">
+      <div class="info"><div class="name">蝴蝶机夹胸<small>胸肌孤立 · 肘角固定</small></div><div class="set">3组，每组 12 次</div><div class="rest">组间休 60秒</div></div><div class="sets" data-n="0" title="点一下 记1组"><b class="cnt">0</b><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="play">▶</div>
     </div>
-    <div class="ex" data-gif="videos/0334-DsgkuIt.gif" data-jpg="images/0334-DsgkuIt.jpg" data-cap="哑铃侧平举" data-cue="小臂略内旋，肩发力不耸肩。">
+        <div class="ex" data-gif="videos/0178-goJ6ezq.gif" data-jpg="images/0178-goJ6ezq.jpg" data-cap="龙门架侧平举" data-cue="重量要轻，抬的是肘不是手；到肩高就够；别耸肩、别甩身体。">
       <div class="ord">4</div>
-      <img class="thumb" src="images/0334-DsgkuIt.jpg" alt="" loading="lazy">
-      <div class="info"><div class="name">哑铃侧平举</div><div class="set">3组，每组 15 次</div><div class="rest">组间休 45~60秒</div></div><div class="sets" data-n="0" title="点一下 记1组"><b class="cnt">0</b><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="play">▶</div>
+      <img class="thumb" src="images/0178-goJ6ezq.jpg" alt="" loading="lazy">
+      <div class="info"><div class="name">龙门架侧平举<small>低位滑轮 · 单侧做</small></div><div class="set">3组，每组 15 次</div><div class="rest">组间休 45~60秒</div></div><div class="sets" data-n="0" title="点一下 记1组"><b class="cnt">0</b><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="play">▶</div>
     </div>
-    <div class="ex" data-gif="videos/0333-W6PxUkg.gif" data-jpg="images/0333-W6PxUkg.jpg" data-cap="哑铃俯身臂屈伸" data-cue="大臂贴身不动，只动小臂向后。">
+        <div class="ex" data-gif="videos/0200-dU605di.gif" data-jpg="images/0200-dU605di.jpg" data-cap="绳索下压（三头）" data-cue="肘夹紧体侧不动，只靠肘伸直往下压；末端把手往两边分，挤一下三头。">
       <div class="ord">5</div>
-      <img class="thumb" src="images/0333-W6PxUkg.jpg" alt="" loading="lazy">
-      <div class="info"><div class="name">哑铃俯身臂屈伸</div><div class="set">3组，每组 12 次</div><div class="rest">组间休 45~60秒</div></div><div class="sets" data-n="0" title="点一下 记1组"><b class="cnt">0</b><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="play">▶</div>
+      <img class="thumb" src="images/0200-dU605di.jpg" alt="" loading="lazy">
+      <div class="info"><div class="name">龙门架绳索下压<small>三头 · 最护腕</small></div><div class="set">3组，每组 12 次</div><div class="rest">组间休 45~60秒</div></div><div class="sets" data-n="0" title="点一下 记1组"><b class="cnt">0</b><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="play">▶</div>
     </div>
   </div>
 
   <div class="daycard hidden" id="d2">
-    <h3>周二 · 有氧 + 足踝强化</h3><div class="kind">有氧日</div>
+    <h3>周二 · 有氧 + 足踝强化</h3><div class="kind">有氧日 · 跑步机</div>
     <ul class="tips">
-      <li>爬坡15° 或 骑行，40~50分钟，中低强度</li>
+      <li>跑步机 <b>坡度 8~12%</b>、速度 4.5~5.5 km/h，走 40~50 分钟（不跑，只爬坡快走）</li>
       <li>强度：能边练边短句说话、微喘但不憋气（心率约 110~135，或 RPE 5~6）</li>
-      <li>足踝强化：抓毛巾20 + 提踵20 + 弹力带足外翻15</li>
+      <li>足踝强化：抓毛巾10 + 提踵20 + 弹力带足外翻15（抓毛巾本周减半）</li>
     </ul>
-    <div class="restbar"><b>开始前：</b>先慢走/慢骑 5分钟热身；结束后拉伸小腿+股四头 各2组，每组 30 秒。做完不酸不喘=太轻，下周加5分钟。</div>
+    <div class="restbar"><b>开始前：</b>先平地慢走 5分钟热身，再逐步加坡；结束后把坡降到0、慢走3分钟冷却，再拉伸小腿+股四头 各2组，每组 30 秒。做完不酸不喘=太轻，下周加5分钟。</div>
+    <div class="warm" style="background:#fef2f2;border:1px solid #fecaca"><b>本周手部调整：</b>跑步机<b>不扶扶手</b>（扶手一抓小臂就绷着），需要稳就降速度；足踝的「抓毛巾」本周<b>减到 10 次</b>（手指抓握会牵扯小臂），提踵照常、弹力带外翻照常。</div>
   </div>
 
   <div class="daycard hidden" id="d3">
-    <h3>周三 · 拉（背/二头）<span style="color:var(--warn);font-size:12px">★ 主项引体</span></h3>
-    <div class="kind">力量日 · 你的强项</div>
-    <div class="warm"><b>热身 8~10分钟：</b>快走/椭圆5分钟 → 肩胛下沉激活 10 次 → 高位下拉轻重量 2组，每组 15 次 → 悬垂30秒（激活背）</div>
-    <div class="warm" style="background:#f0fdf4"><b>组间休息原则：</b>大肌群复合动作（卧推/引体/划船/硬拉）休 90~120秒；孤立动作（弯举/侧平举/提踵）休 45~60秒。每组留 2~3 次余量（RPE 7~8），别每组都练到力竭。</div>
+    <h3>周三 · 拉（背/二头）<span style="color:var(--warn);font-size:12px">★ 下拉替代引体</span></h3>
+    <div class="kind">力量日 · 高位下拉机 + 龙门架，右手省着用</div>
+    <div class="warm"><b>热身 8~10分钟：</b>跑步机快走5分钟 → 肩胛下沉激活 10 次 → 高位下拉轻重量 2组，每组 15 次（先把背叫醒）</div>
+    <div class="warm" style="background:#f0fdf4"><b>组间休息原则：</b>大肌群复合动作（卧推/下拉/划船/深蹲）休 90~120秒；孤立动作（弯举/侧平举/提踵）休 45~60秒。每组留 2~3 次余量（RPE 7~8），别每组都练到力竭。</div>
 
-    <div class="ex" data-gif="videos/0652-lBDjFxJ.gif" data-jpg="images/0652-lBDjFxJ.jpg" data-cap="引体向上（7→冲10）" data-cue="肩胛下沉再拉，胸口找杠不过度后仰。">
+        <div class="ex" data-gif="videos/2330-LEprlgG.gif" data-jpg="images/2330-LEprlgG.jpg" data-cap="高位下拉（全幅度）" data-cue="坐稳、膝盖卡住护垫；身体微后倾挺胸；拉向上胸别拉颈后；回程慢放到手臂伸直。">
       <div class="ord">1</div>
-      <img class="thumb" src="images/0652-lBDjFxJ.jpg" alt="" loading="lazy">
-      <div class="info"><div class="name">引体向上</div><div class="name"><small>7→冲10</small></div><div class="set">4组，每组做到力竭</div><div class="rest">组间休 120秒</div></div><div class="sets" data-n="0" title="点一下 记1组"><b class="cnt">0</b><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="play">▶</div>
-    </div>
-    <div class="ex" data-gif="videos/0027-eZyBC3j.gif" data-jpg="images/0027-eZyBC3j.jpg" data-cap="杠铃/哑铃划船" data-cue="背挺直不圆肩，拉到腹不甩身。">
-      <div class="ord">2</div>
-      <img class="thumb" src="images/0027-eZyBC3j.jpg" alt="" loading="lazy">
-      <div class="info"><div class="name">杠铃/哑铃划船</div><div class="set">4组，每组 10 次</div><div class="rest">组间休 90~120秒</div></div><div class="sets" data-n="0" title="点一下 记1组"><b class="cnt">0</b><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="play">▶</div>
-    </div>
-    <div class="ex" data-gif="videos/2330-LEprlgG.gif" data-jpg="images/2330-LEprlgG.jpg" data-cap="龙门架高位下拉" data-cue="挺胸沉肩，拉到锁骨不过后仰。">
-      <div class="ord">3</div>
       <img class="thumb" src="images/2330-LEprlgG.jpg" alt="" loading="lazy">
-      <div class="info"><div class="name">龙门架高位下拉</div><div class="set">4组，每组 12 次</div><div class="rest">组间休 90秒</div></div><div class="sets" data-n="0" title="点一下 记1组"><b class="cnt">0</b><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="play">▶</div>
+      <div class="info"><div class="name">高位下拉<small>替代引体 · 全幅度</small></div><div class="set">4组，每组 10 次</div><div class="rest">组间休 120秒</div></div><div class="sets" data-n="0" title="点一下 记1组"><b class="cnt">0</b><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="play">▶</div>
     </div>
-    <div class="ex" data-type="video" data-key="facepull" data-video="https://player.bilibili.com/player.html?bvid=BV1o8411676B&amp;page=1&amp;high_quality=1&amp;danmaku=0&amp;autoplay=0" data-cap="面拉 Face Pull · 视频示范" data-cue="绳索调至面部高度，肘领先拉向额头，末端外旋成W形夹后束。">
+        <div class="ex" data-gif="videos/0180-hvV79Si.gif" data-jpg="images/0180-hvV79Si.jpg" data-cap="龙门架坐姿划船（低位）" data-cue="背挺直略前倾；先把肩胛往后收，再用手肘往身后拉；别后仰甩腰。">
+      <div class="ord">2</div>
+      <img class="thumb" src="images/0180-hvV79Si.jpg" alt="" loading="lazy">
+      <div class="info"><div class="name">龙门架坐姿划船<small>低位滑轮 · 掌心朝下</small></div><div class="set">4组，每组 12 次</div><div class="rest">组间休 90秒</div></div><div class="sets" data-n="0" title="点一下 记1组"><b class="cnt">0</b><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="play">▶</div>
+    </div>
+        <div class="ex" data-gif="videos/0238-x69MAlq.gif" data-jpg="images/0238-x69MAlq.jpg" data-cap="龙门架直臂下压" data-cue="手臂全程伸直不弯；用背阔肌把杆压到大腿；重量轻，练控制不练重。">
+      <div class="ord">3</div>
+      <img class="thumb" src="images/0238-x69MAlq.jpg" alt="" loading="lazy">
+      <div class="info"><div class="name">龙门架直臂下压<small>背阔肌孤立 · 手臂不弯</small></div><div class="set">3组，每组 12 次</div><div class="rest">组间休 60秒</div></div><div class="sets" data-n="0" title="点一下 记1组"><b class="cnt">0</b><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="play">▶</div>
+    </div>
+    <div class="ex" data-gif="videos/0233-ZfyAGhK.gif" data-jpg="images/0233-ZfyAGhK.jpg" data-cap="面拉（图示为绳索站姿后束划船，轨迹一致）" data-cue="绳索调至面部高度；肘领先、往脸拉；末端双手外旋成W形夹后束。图示是同一轨迹的力量版，把绳索往眼睛方向拉就是面拉。">
       <div class="ord">4</div>
-      <div class="thumb vthumb">▶</div>
-      <div class="info"><div class="name">面拉 Face Pull</div><div class="name"><small>视频示范</small></div><div class="set">3组，每组 15 次</div><div class="rest">组间休 45~60秒</div></div><div class="sets" data-n="0" title="点一下 记1组"><b class="cnt">0</b><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="play">▶</div>
+      <img class="thumb" src="images/0233-ZfyAGhK.jpg" alt="" loading="lazy">
+      <div class="info"><div class="name">面拉 Face Pull<small>龙门架绳索 · 后束/肩袖</small></div><div class="set">3组，每组 15 次</div><div class="rest">组间休 45~60秒</div></div><div class="sets" data-n="0" title="点一下 记1组"><b class="cnt">0</b><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="play">▶</div>
     </div>
-    <p class="note">※ 面拉示范视频以 Bilibili 为准；若无法播放，备用：<a href="https://mbd.baidu.com/newspage/data/dtlandingsuper?nid=dt_3980484426927996484" target="_blank" rel="noopener">Baidu 视频链接</a></p>
-    <div class="ex" data-gif="videos/0294-NbVPDMW.gif" data-jpg="images/0294-NbVPDMW.jpg" data-cap="哑铃弯举" data-cue="大臂贴身，只屈肘不晃身。">
+    <p class="note">※ 面拉 = 把绳索拉到<b>面部高度</b>并外旋收尾；本地库里最接近的是「绳索站姿后束划船」（图示动作），轨迹相同、只差拉的高度与末端外旋。拉到额头、手在耳侧成 W 形，就是标准面拉。</p>
+        <div class="ex" data-gif="videos/0165-HPlPoQA.gif" data-jpg="images/0165-HPlPoQA.jpg" data-cap="龙门架绳索锤式弯举" data-cue="掌心相对（中立握）；大臂贴紧体侧不动；只屈肘，别抬肘、别甩。小臂一酸就减重量或跳过。">
       <div class="ord">5</div>
-      <img class="thumb" src="images/0294-NbVPDMW.jpg" alt="" loading="lazy">
-      <div class="info"><div class="name">哑铃弯举</div><div class="set">3组，每组 12 次</div><div class="rest">组间休 45~60秒</div></div><div class="sets" data-n="0" title="点一下 记1组"><b class="cnt">0</b><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="play">▶</div>
+      <img class="thumb" src="images/0165-HPlPoQA.jpg" alt="" loading="lazy">
+      <div class="info"><div class="name">龙门架绳索锤式弯举<small>中立握 · 对腕伸肌最友好</small></div><div class="set">3组，每组 12 次</div><div class="rest">组间休 45~60秒</div></div><div class="sets" data-n="0" title="点一下 记1组"><b class="cnt">0</b><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="play">▶</div>
     </div>
   </div>
 
@@ -263,47 +274,47 @@
 
   <div class="daycard hidden" id="d5">
     <h3>周五 · 腿（重点补课）<span style="color:var(--warn);font-size:12px">★ 康复优先</span></h3>
-    <div class="kind leg">力量日 · 补腿</div>
-    <div class="warm"><b>热身 8~10分钟：</b>骑行/快走8分钟 → 髋绕环 → 徒手臀桥 2组，每组 15 次 → 靠墙静蹲 1组 30 秒（先热开膝盖，痛就减）</div>
-    <div class="warm" style="background:#f0fdf4"><b>组间休息原则：</b>大肌群复合动作（卧推/引体/划船/硬拉）休 90~120秒；孤立动作（弯举/侧平举/提踵）休 45~60秒。每组留 2~3 次余量（RPE 7~8），别每组都练到力竭。</div>
+    <div class="kind leg">力量日 · 史密斯 + 自重</div>
+    <div class="warm"><b>热身 8~10分钟：</b>跑步机平坡快走8分钟 → 髋绕环 → 徒手臀桥 2组，每组 15 次 → 靠墙静蹲 1组 30 秒（先热开膝盖，痛就减）</div>
+    <div class="warm" style="background:#f0fdf4"><b>组间休息原则：</b>大肌群复合动作（卧推/下拉/划船/深蹲）休 90~120秒；孤立动作（弯举/侧平举/提踵）休 45~60秒。每组留 2~3 次余量（RPE 7~8），别每组都练到力竭。</div>
 
-    <div class="ex">
+    <div class="ex" data-gif="videos/0624-sVQCCeG.gif" data-jpg="images/0624-sVQCCeG.jpg" data-cap="靠墙静蹲（图示为靠墙行进坐，同一姿势）" data-cue="背贴墙滑到屈膝约105°停住不动；脚后跟发力、膝朝脚尖、背不塌。图上抬腿是进阶版，你先把静止蹲做稳。">
       <div class="ord">1</div>
-      <div class="thumb nodemo-thumb">文</div>
-      <div class="info"><div class="name">靠墙静蹲<small>康复主项 · 库里无示范</small></div><div class="set">3组，每组 45 秒</div><div class="rest">组间休 60~90秒</div></div><div class="sets" data-n="0" title="点一下 记1组"><b class="cnt">0</b><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="play nodemo-play" title="无示范，按文字做">文</div>
+      <img class="thumb" src="images/0624-sVQCCeG.jpg" alt="" loading="lazy">
+      <div class="info"><div class="name">靠墙静蹲<small>康复主项 · 背贴墙静止</small></div><div class="set">3组，每组 45 秒</div><div class="rest">组间休 60~90秒</div></div><div class="sets" data-n="0" title="点一下 记1组"><b class="cnt">0</b><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="play">▶</div>
     </div>
-    <div class="warm" style="background:#fffbeb"><b>做法：</b>脚后跟发力，膝朝脚尖、背贴墙不塌；蹲到屈膝约105°即可，别刻意往130°推。酸就停、痛就撤；当日膝痛 &gt;3分（10分制）或次日加重就减量/停。</div>
-    <div class="ex" data-gif="videos/0431-aXtJhlg.gif" data-jpg="images/0431-aXtJhlg.jpg" data-cap="哑铃登台阶（慢下快上）" data-cue="整个脚掌踩实台阶，靠前腿发力起身；下放数 3 秒，别用后腿蹬地。">
+    <div class="warm" style="background:#fffbeb"><b>做法：</b>背贴墙，脚往前迈半步，慢慢滑下去，屈膝约105°停住不动。脚后跟发力、膝朝脚尖、背不塌；<b>静止不动才是你要的</b>，图示的交替抬腿是进阶，现在别做。酸就停、痛就撤；当日膝痛 &gt;3分（10分制）或次日加重就减量/停。</div>
+        <div class="ex" data-gif="videos/0750-Gu2rNJd.gif" data-jpg="images/0750-Gu2rNJd.jpg" data-cap="史密斯机箱式深蹲" data-cue="身后放凳子，臀轻触凳面就起——深度由凳子定死，比自由深蹲安全；膝朝脚尖，脚跟发力。膝痛>3分就加高凳面或减重。">
       <div class="ord">2</div>
-      <img class="thumb" src="images/0431-aXtJhlg.jpg" alt="" loading="lazy">
-      <div class="info"><div class="name">哑铃登台阶<small>离心控制 · 杠铃固定改哑铃</small></div><div class="name"><small>慢下快上</small></div><div class="set">3组，每组 10 次</div><div class="rest">组间休 90秒</div></div><div class="sets" data-n="0" title="点一下 记1组"><b class="cnt">0</b><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="play">▶</div>
+      <img class="thumb" src="images/0750-Gu2rNJd.jpg" alt="" loading="lazy">
+      <div class="info"><div class="name">史密斯机箱式深蹲<small>坐凳子限位 · 深度可控</small></div><div class="set">4组，每组 10 次</div><div class="rest">组间休 90~120秒</div></div><div class="sets" data-n="0" title="点一下 记1组"><b class="cnt">0</b><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="play">▶</div>
     </div>
-    <div class="ex" data-gif="videos/1459-rR0LJzx.gif" data-jpg="images/1459-rR0LJzx.jpg" data-cap="哑铃罗马尼亚硬拉（髋铰链）" data-cue="哑铃贴腿下滑，髋后推，背平直；有拉伸感即起，别弓背追幅度。">
+        <div class="ex" data-gif="videos/0749-1bQkKZK.gif" data-jpg="images/0749-1bQkKZK.jpg" data-cap="史密斯机屈膝早安式" data-cue="杠在背上，手只扶不拉；髋往后折、背挺直；下到躯干接近平行就起；膝微屈固定别乱晃。">
       <div class="ord">3</div>
-      <img class="thumb" src="images/1459-rR0LJzx.jpg" alt="" loading="lazy">
-      <div class="info"><div class="name">哑铃罗马尼亚硬拉<small>杠铃固定轨迹 · 改哑铃</small></div><div class="set">4组，每组 12 次</div><div class="rest">组间休 90~120秒</div></div><div class="sets" data-n="0" title="点一下 记1组"><b class="cnt">0</b><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="play">▶</div>
+      <img class="thumb" src="images/0749-1bQkKZK.jpg" alt="" loading="lazy">
+      <div class="info"><div class="name">史密斯机屈膝早安式<small>腘绳肌/臀 · 不用握力</small></div><div class="set">4组，每组 12 次</div><div class="rest">组间休 90秒</div></div><div class="sets" data-n="0" title="点一下 记1组"><b class="cnt">0</b><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="play">▶</div>
     </div>
-    <div class="ex" data-gif="videos/3013-u0cNiij.gif" data-jpg="images/3013-u0cNiij.jpg" data-cap="臀桥" data-cue="顶髋夹臀，肩-髋-膝一线。">
+        <div class="ex" data-gif="videos/3013-u0cNiij.gif" data-jpg="images/3013-u0cNiij.jpg" data-cap="臀桥" data-cue="顶髋夹臀，肩-髋-膝成一线；顶端停1秒；下放别落地，保持张力。">
       <div class="ord">4</div>
       <img class="thumb" src="images/3013-u0cNiij.jpg" alt="" loading="lazy">
-      <div class="info"><div class="name">臀桥</div><div class="set">4组，每组 12 次</div><div class="rest">组间休 60~90秒</div></div><div class="sets" data-n="0" title="点一下 记1组"><b class="cnt">0</b><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="play">▶</div>
+      <div class="info"><div class="name">臀桥<small>自重 · 顶髋夹臀</small></div><div class="set">4组，每组 12 次</div><div class="rest">组间休 60~90秒</div></div><div class="sets" data-n="0" title="点一下 记1组"><b class="cnt">0</b><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="play">▶</div>
     </div>
-    <div class="ex" data-gif="videos/0409-1kB3Wmk.gif" data-jpg="images/0409-1kB3Wmk.jpg" data-cap="哑铃单腿提踵（每侧）" data-cue="前脚掌踩台阶，脚跟沉到底再顶到最高；慢下 2 秒，不弹不晃。">
+        <div class="ex" data-gif="videos/0773-6MaEjVA.gif" data-jpg="images/0773-6MaEjVA.jpg" data-cap="史密斯机站姿提踵" data-cue="杠在肩上，手只扶不承重；脚跟沉到最低再顶到最高；下放2秒，别弹。">
       <div class="ord">5</div>
-      <img class="thumb" src="images/0409-1kB3Wmk.jpg" alt="" loading="lazy">
-      <div class="info"><div class="name">哑铃单腿提踵<small>扶墙 · 每侧单独做</small></div><div class="set">4组，每组每侧 15 次</div><div class="rest">组间休 45秒</div></div><div class="sets" data-n="0" title="点一下 记1组"><b class="cnt">0</b><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="play">▶</div>
+      <img class="thumb" src="images/0773-6MaEjVA.jpg" alt="" loading="lazy">
+      <div class="info"><div class="name">史密斯机站姿提踵<small>杠在肩上 · 免握力</small></div><div class="set">4组，每组 15 次</div><div class="rest">组间休 45秒</div></div><div class="sets" data-n="0" title="点一下 记1组"><b class="cnt">0</b><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="play">▶</div>
     </div>
-    <div class="ex-note"><div class="ic">⚠</div><div class="tx"><b>无动作示范：</b>库里没有标准深蹲示范，按文字做——膝朝脚尖、臀后坐、背挺直，在无痛幅度内做半程（3组，每组 10 次）。</div></div>
   </div>
 
   <div class="daycard hidden" id="d6">
-    <h3>周六 · 有氧 + 足踝强化</h3><div class="kind">有氧日</div>
+    <h3>周六 · 有氧 + 足踝强化</h3><div class="kind">有氧日 · 跑步机</div>
     <ul class="tips">
-      <li>骑行 或 爬坡15°，50~60分钟（你的强项，别丢）</li>
-      <li>强度：中低强度，能说话不喘到说不出（心率约 110~135，或 RPE 5~6）；想冲就最后10分钟提一点</li>
-      <li>足踝强化：抓毛巾20 + 提踵20 + 弹力带足外翻15</li>
+      <li>跑步机 <b>坡度 8~12%</b>、速度 4.5~5.5 km/h，走 50~60 分钟（你的强项，别丢）</li>
+      <li>强度：中低强度，能说话不喘到说不出（心率约 110~135，或 RPE 5~6）；想冲就最后 10 分钟把坡度加 2 档</li>
+      <li>足踝强化：抓毛巾10 + 提踵20 + 弹力带足外翻15</li>
     </ul>
-    <div class="restbar"><b>开始前：</b>慢骑/慢走 5分钟热身；结束后小腿+股四头+髋前侧各拉 2组，每组 30 秒。</div>
+    <div class="restbar"><b>开始前：</b>平地慢走 5分钟热身再加坡；结束后降坡慢走3分钟冷却；拉伸小腿+股四头+髋前侧各 2组，每组 30 秒。</div>
+    <div class="warm" style="background:#fef2f2;border:1px solid #fecaca"><b>本周手部调整：</b>同周二——跑步机不扶扶手；「抓毛巾」减到 10 次。若周六手还酸，这一天改成<b>平地快走 40 分钟</b>（坡度调0，最省小臂）。</div>
   </div>
 
   <div class="daycard hidden" id="d7">
@@ -318,7 +329,10 @@
   <div class="card">
     <h3><span class="dot"></span>靠墙静蹲</h3>
     <div class="sub">4组，每组 40~60 秒，组间休息 60~90 秒</div>
-    <div class="ex-note"><div class="ic">⚠</div><div class="tx"><b>无动作示范：</b>库里没有「靠墙静蹲」精确示范，按文字做——脚后跟发力，膝朝脚尖、背贴墙不塌；酸就停、痛就撤。</div></div>
+    <div class="demo">
+      <figure><img src="videos/0624-sVQCCeG.gif" alt="靠墙静蹲姿势" loading="lazy" onclick="bigImg(this.src)"><figcaption>背贴墙下滑到屈膝约105°，静止不动</figcaption></figure>
+    </div>
+    <div class="ex-note" style="background:#f0fdf4;border-color:#bbf7d0"><div class="ic">✓</div><div class="tx"><b>图示说明：</b>图上是「靠墙行进坐」（交替抬腿）——<b>你只做静止蹲、别抬腿</b>，背贴墙滑到屈膝约105°停住不动就行。脚后跟发力、膝朝脚尖、背不塌；酸就停、痛就撤。</div></div>
     <ul class="tips">
       <li>角度停在「大腿酸」的位置（约105°→往90°渐进）</li>
       <li><b>脚后跟发力</b>（正确，保持）</li>
@@ -329,21 +343,42 @@
   <div class="card">
     <h3><span class="dot"></span>缓慢下蹲（离心）</h3>
     <div class="sub">3组，每组 10 次（每次 4~5 秒慢慢蹲下，1 秒起来；无痛幅度内）</div>
-    <div class="ex-note"><div class="ic">⚠</div><div class="tx"><b>无动作示范：</b>按文字做——4~5秒慢下、1秒快起；膝朝脚尖、臀往后坐、背挺直（无痛幅度内）。</div></div>
+    <div class="demo">
+      <figure><img src="videos/3119-75Bgtjy.gif" alt="下蹲姿势" loading="lazy" onclick="bigImg(this.src)"><figcaption>姿势参照（离心：慢下 4~5 秒）</figcaption></figure>
+    </div>
+    <div class="ex-note" style="background:#f0fdf4;border-color:#bbf7d0"><div class="ic">✓</div><div class="tx"><b>节奏是重点：</b>照图上姿势，<b>4~5 秒慢慢蹲下</b>、1 秒起来；膝朝脚尖、臀往后坐、背挺直，只蹲到无痛幅度（一般半程就够）。自重就行，别加重量。</div></div>
   </div>
 
   <div class="card">
     <h3><span class="dot"></span>股四头肌拉伸</h3>
     <div class="sub">站姿抓脚踝往后拉 · 3组，每组 30 秒</div>
-    <p class="note">※ 动作库无此拉伸示范，按文字操作：单脚站立，对侧手抓脚踝拉向臀部，膝朝下不外翻，髋不前倾。</p>
+    <div class="demo">
+      <figure><img src="videos/1564-tFGKm99.gif" alt="站姿股四头肌拉伸" loading="lazy" onclick="bigImg(this.src)"><figcaption>① 站姿扶物（推荐，最省膝盖）</figcaption></figure>
+      <figure><img src="videos/0613-BWnJR72.gif" alt="侧卧股四头肌拉伸" loading="lazy" onclick="bigImg(this.src)"><figcaption>② 侧卧版（躺着更稳）</figcaption></figure>
+    </div>
+    <p class="note">※ 单脚站立，同侧手抓脚踝拉向臀部，膝朝下不外翻、髋不前倾；拉到轻微牵扯就停 30 秒。站着晃就抓个墙或椅子，或直接用 ② 躺着做。</p>
   </div>
 
   <div class="card">
-    <h3><span class="dot"></span>扁平足修复（已在做，保留）</h3>
+    <h3><span class="dot"></span>右手前臂康复（本周新增）</h3>
+    <div class="sub">每日 2~3 次｜腕伸肌拉伸 + 离心腕伸 + 握力降载</div>
+    <div class="ex-note"><div class="ic">⚠</div><div class="tx"><b>位置判断：</b>你酸的是小臂上方外侧、靠近肘的位置，这一带是<b>腕伸肌群</b>（桡侧腕长短伸肌/肱桡肌），典型的“握太多、腕一直绷着”的过用性酸痛，不是肌肉拉伤。着凉只是让它更明显，根子是上周引体、划船、弯举这些<b>靠握力</b>的动作累积。</div></div>
+    <ul class="tips">
+      <li><b>① 腕伸肌拉伸（每天 3 次）</b>：右手臂前伸、掌心朝下，左手扣住右手手背往下压，感觉小臂外侧被拉开，保持 30 秒 × 3 组。拉到轻微牵扯就够，<b>不要痛</b>。<span class="inline-demo"><img src="videos/0721-UtmIqcI.gif" alt="腕伸肌拉伸" loading="lazy" onclick="bigImg(this.src)">点图看示范</span></li>
+      <li><b>② 离心腕伸（隔天，2组×15次）</b>：前臂搭在腿上、掌心朝下握一个 1~2kg 哑铃（或 500ml 水瓶），只用手腕把重量<b>慢慢放下 3~4 秒</b>，再用左手帮忙抬回。放下慢、抬起不管——这是修复肌腱最有效的方式。</li>
+      <li><b>③ 握力降载（本周核心）</b>：不拎重物、不拧毛巾、不打游戏手柄、少用鼠标硬握。器械握把<b>能松就松</b>，能用助力带就用。</li>
+      <li><b>④ 热敷 vs 冰敷</b>：现在已过 48 小时、是酸不是肿，用<b>热敷</b> 10~15 分钟促进循环；运动后再热敷一次。</li>
+      <li class="warn"><b>停练信号：</b>握拳/拧毛巾时肘外侧刺痛、或酸痛从 3 分往上走、或出现夜间痛 → 停下所有拉类动作，考虑肱骨外上髁炎（网球肘），需要就诊。</li>
+    </ul>
+    <p class="note">※ <b>腕伸肌拉伸</b>已配图（见 ① 右侧小图，点开看大图）：对侧手扣住手背往下压、掌心朝下，小臂外侧有牵扯感就对了。<b>离心腕伸</b>库里没有对应条目，按 ② 的文字做即可。</p>
+  </div>
+
+  <div class="card">
+    <h3><span class="dot"></span>扁平足修复</h3>
     <div class="sub">抓毛巾、提踵、弹力带足外翻；配足弓支撑鞋垫</div>
   </div>
 
-  <footer>动作示范取自本地训练库（1324个动作）· 面拉为视频示范 · 仅含 周计划/康复 · 科学 · 可持续 · 不反弹</footer>
+  <footer>动作示范取自本地训练库（1324个动作）· 面拉/静蹲/拉伸均有本地图示 · 仅含 周计划/康复 · 科学 · 可持续 · 不反弹</footer>
 </div>
 
 <!-- lightbox -->
@@ -376,23 +411,26 @@
   const lb=document.getElementById('lb'),
         lbCap=document.getElementById('lb-cap'),lbCue=document.getElementById('lb-cue');
   const FULL = {
-    '0025':'平躺在长凳上，双脚平放地面，背部贴紧凳面。双手正握杠铃，握距略宽于肩。将杠铃从架上推起，在胸部正上方伸直手臂持稳。缓慢将杠铃下放到胸部，肘部内收贴近身体。杠铃轻触胸部时停顿一下。手臂伸直将杠铃推回起始位置。重复至目标次数。',
-    '0405':'坐在凳上，双手各持一只哑铃放在大腿上。将哑铃举到肩高，掌心朝前。将哑铃向上推举直到手臂在头顶完全伸直。在顶端停顿一下，再缓慢将哑铃降回肩高。重复至目标次数。',
-    '0308':'平躺在长凳上，双手各持一只哑铃，掌心相对。双臂伸直在胸部正上方，肘部微屈。保持肘部微屈，将双臂向两侧画大弧线下放，直到胸部有拉伸感。停顿一下，再反向将哑铃收回起始位置。重复至目标次数。',
-    '0334':'双脚与肩同宽站立，双手各持一只哑铃，掌心朝向身体。保持背部挺直、核心收紧。将双臂向两侧平举至与地面平行，肘部保持微屈。在顶端停顿一下，再缓慢将手臂降回起始位置。重复至目标次数。',
-    '0333':'双脚与肩同宽站立，双手各持一只哑铃。膝盖微屈，髋部前倾，保持背部挺直。将大臂夹紧身体两侧，肘部弯曲成90度。将手臂向后伸直，在顶端挤压三头肌。停顿一下，再缓慢将哑铃降回起始位置。重复至目标次数。',
-    '0652':'双手正握单杠，掌心朝前（远离身体），手臂完全伸直悬垂。收紧核心，肩胛骨向后收紧。弯曲肘部将身体向上拉向单杠，胸部靠近杠。在顶端停顿，再缓慢将身体降回起始位置。重复至目标次数。',
-    '0027':'双脚与肩同宽站立，膝盖微屈。髋部前倾，保持背部挺直、挺胸。正握杠铃，握距略宽于肩。肩胛骨后缩、背部发力，将杠铃拉向中下胸部。在顶端停顿一下，再缓慢将杠铃降回起始位置。重复至目标次数。',
     '2330':'坐在高位下拉机上，膝盖卡在护垫下。正握横杆，握距略宽于肩。身体微微后倾、挺胸，下背保持自然微拱。将横杆下拉至上胸，同时收紧肩胛骨。在底端停顿一下，再缓慢将横杆放回起始位置。重复至目标次数。',
-    '0294':'直立，双手各持一只哑铃，掌心朝前、手臂完全伸直。保持大臂固定不动，呼气并弯举重量，收缩二头肌。继续上举直到二头肌完全收缩、哑铃到达肩高。在收缩位置短暂停顿并挤压二头肌。吸气并缓慢将哑铃降回起始位置。重复至目标次数。',
-    '0114':'面对凳子或台阶站立，杠铃置于上背部。一只脚踩上凳子/台阶，确保全脚掌接触表面。脚后跟发力踩稳，向上踏上凳子/台阶，髋和膝完全伸直。在顶端短暂停顿，再降回起始位置。换另一条腿重复。左右交替至目标次数。',
-    '0085':'双脚与肩同宽站立，脚尖朝前。正握杠铃，握距略宽于肩。髋部前屈，保持背部挺直、膝盖微屈。将杠铃沿身体下放靠近身体，向地面方向。下放时感受腘绳肌的拉伸。一旦感受到腘绳肌拉伸，向前顶髋站直。在顶端挤压臀部。将杠铃降回起始位置并重复。',
-    '1459':'双手各持一只哑铃，双脚与肩同宽站立，正握。保持背部挺直、核心收紧，屈髋向后坐，膝盖微屈，让哑铃贴着大腿前侧往下滑。下放到腘绳肌有明显拉伸感（约小腿中段）即停，别为了幅度而弓背。脚跟发力、臀部收紧，把髋推回站直。顶端夹紧臀部 1 秒，再控制下放。要点：靠屈髋而不是弯腰，哑铃全程贴腿；重量选能标准做满 12 次的。',
-    '0409':'站在台阶或杠铃片边缘，前脚掌踩住、脚跟悬空。单手拿一只哑铃，另一只手扶墙或扶手保持平衡。脚跟尽量下沉到最低（感受小腿被拉开），再用前脚掌发力把身体顶到最高，顶端停 1 秒。缓慢下放 2 秒，不要弹震。一侧做完目标次数再换另一侧。要点：膝盖微屈但不锁死，脚踝不外翻；站不稳就先扶稳，别急着加重。',
-    '0431':'双手各持一只哑铃垂于体侧，站在一个约膝高的稳固台阶或跳箱前。把一只脚整个脚掌踩实在台面上，重心移到前腿，靠前腿的臀部和股四头把身体顶起来站到台上。站起时后腿只做辅助、不要蹬地借力。然后用 3 秒缓慢有控制地把身体降回地面，前脚先落地再收后脚。一侧做完目标次数再换另一侧。要点：台阶别超过膝盖高度，膝盖方向跟脚尖一致、不内扣；下放阶段是重点，慢到能数出 1-2-3。',
+    '0596':'调整座椅，背部贴靠垫，双手正握把手、肘部微屈固定。呼气把两侧把手向胸前合拢，末端停一下夹紧胸部；吸气缓慢打开回到起始位，感受胸部被拉开。要点：肘角全程固定，靠胸发力而不是靠手推；打开时不要超过肩线。',
+    '0200':'高位滑轮挂绳索把手，面朝器械站立，双脚与肩同宽、膝盖微屈。双手掌心相对握绳两端，肘部贴紧体侧、上臂全程不动。呼气靠伸直肘把绳索往下压，直到手臂接近伸直，停一下；吸气缓慢回位。要点：这是本周最省腕力的三头动作——手腕保持中立不塌不翘；重量宁可轻，别用身体前倾压下去。',
+    '0721':'双脚与肩同宽站立，双臂前伸。把右手向侧面伸直、与地面平行、掌心朝下；用左手抓住右手，轻轻往身体方向拉，感受右侧前臂外侧被拉开。保持 15~30 秒后放松，换另一侧。要点：拉到有轻微牵扯感就够，不要痛；手腕保持自然不要折；本周右手前臂酸痛请每日做 2~3 次。',
+    '0748':'把史密斯机横杆调到胸部高度，两边挂钩对称。平躺在卧推凳上，双脚踩实地面。正握横杆，握距略宽于肩。推开挂钩举起横杆，肘部内收约45度，缓慢下放到胸部。轻触胸部停顿一下，再推回起始位置、手臂完全伸直。重复至目标次数。史密斯机轨迹固定，不需要你用核心去平衡，所以更适合现在右小臂使不上劲的状态。',
+    '0765':'调整座椅高度，让把手停在肩高。坐上器械，背贴靠垫、双脚平放地面。正握把手推离支架，手臂完全伸直。缓慢下放到肩高，肘部保持微屈。再向上推举至手臂完全伸直。顶端停顿一下，再缓慢降回肩高。重复至目标次数。注意腰别拱起借力。',
+    '0178':'站在龙门架侧面，用低位滑轮的单手把。双脚与肩同宽，正握把手，手臂伸直，核心收紧。把手臂向侧面抬起，直到与地面平行。顶端停顿一下，再缓慢降回起始位置。重复至目标次数，然后换边。重量要轻：抬的是肘不是手，全程不耸肩、不甩身体。',
+    '0180':'坐在龙门架低位滑轮前，双脚踩住踏板，膝盖微屈。正握把手，掌心朝下。背部挺直，身体略前倾，肘部保持微屈。把把手拉向身体，肩胛骨向后收紧。顶端停顿一下，再缓慢送回起始位置。重复至目标次数。先收肩胛再用手肘拉，别用二头把重量拽过来。',
+    '0238':'把直杆接到龙门架的高位滑轮。面朝器械站立，双脚与肩同宽。正握直杆，手臂伸直、掌心朝下。用背阔肌发力，把杆向下压到接近大腿，全程手臂不弯曲。底端停顿一下，再缓慢送回起始位置。重复至目标次数。重量轻，练的是背阔肌的伸展与收缩控制。',
+    '0165':'直立站立，双脚与肩同宽，膝盖微屈。双手握龙门架绳索两端，掌心相对（中立握），手臂完全伸直。大臂固定贴紧体侧不动，屈肘把绳索向上弯举，二头肌收紧，拉到肩高。顶端挤压一下，再缓慢降回起始位置。重复至目标次数。中立握对腕伸肌最友好；若小臂外侧有酸感，减重量或直接跳过这条。',
+    '0750':'把史密斯机横杆调到肩高，在身后放一张凳子或跳箱。背对凳子站在横杆下，横杆落在斜方肌上部，双脚与肩同宽、脚尖略外八。宽握横杆，解锁后站直。屈髋屈膝下蹲，臀部向后坐，直到轻触凳面即停——凳子就是你的限位，深度被定死，不会蹲过头。停顿一下，脚后跟发力站起。重复至目标次数。当日膝痛超过3分就加高凳面或减重量，痛就撤。',
+    '0749':'站在史密斯机下，横杆落在上背斜方肌，双脚与肩同宽、脚尖朝前。膝盖微屈并固定住，髋部向后折，背部保持挺直。躯干下放到接近与地面平行，感觉大腿后侧被拉长。臀部与腘绳肌发力把躯干拉回起始位置。重复至目标次数。杠在背上、手只扶不拉，对握力零负担，适合现在的小臂。',
+    '0773':'把史密斯机横杆调到「站直时肩膀刚好顶住」的高度。站到横杆下，双脚与肩同宽、脚尖朝前，双手扶杆只做稳定、不承重。小腿发力，缓慢把脚跟抬离地面，顶到脚尖最高点。停顿一下，再缓慢把脚跟降回地面、降到最低的拉伸位。重复至目标次数。下放用2秒，别弹。',
     '3013':'仰卧，膝盖弯曲、双脚平放地面。双臂放在身体两侧，掌心朝下。收紧臀部和核心，将髋部抬离地面，直到身体从膝到肩成一条直线。在顶端停顿并挤压臀部。缓慢将髋部降回起始位置。重复至目标次数。',
-    '1372':'双脚与肩同宽站立，杠铃横置于上背部。仅用脚尖将脚跟尽量抬高离地。在顶端停顿一下，再缓慢将脚跟降回起始位置。重复至目标次数。',
-    'facepull':'面拉（Face Pull）完整动作要领：①将龙门架绳索调至面部高度（或略高于眼睛）；②装上绳索把手，双手分握绳两端，掌心相对（中立握）；③向后退一步拉出张力，双脚与肩同宽或前后弓步站，核心收紧、躯干几乎直立；④以肘部领先，将绳索拉向面部/额头，肘部保持高且外展（约肩高或略高）；⑤拉到末端时双手向外旋，前臂向上、手在耳侧，呈W形，挤压后束与中下斜方肌；⑥顶端停顿1秒，再缓慢（2至3秒）有控制地放回。要点：重量要轻、次数要高（3组，每组 12~15 次）；肩不耸起、躯干不后仰借力；肘部始终高且宽；拉到面部而非胸口（否则变成划船）。'
+  
+    '0624':'靠墙静蹲（图示为「靠墙行进坐」，同一姿势）：①背贴墙站立，双脚与肩同宽，脚往前迈出半步；②背沿墙缓慢下滑，直到屈膝约105°（大腿接近水平但别硬撑到90°以下），膝盖在脚踝正上方、膝朝脚尖不外翻；③脚后跟发力踩实，背贴墙不塌、腰不悬空，双手可自然下垂或放大腿上；④保持静止不动40~60秒，正常呼吸别憋气；⑤结束后沿墙缓慢站起。图上交替抬腿是进阶版（march sit），你现在只要静止蹲，别抬腿。要点：酸可以、膝盖上方痛就停；每次3组，组间休60~90秒。',
+    '0233':'面拉（图示为「绳索站姿后束划船」，轨迹一致，只是拉的高度不同）：①绳索把手挂到龙门架高位滑轮，调到面部或略高于眼睛的高度；②双手分握绳两端，掌心相对（中立握），拇指向后；③向后退一步拉出张力，双脚与肩同宽或前后弓步，核心收紧、躯干几乎直立；④以肘部领先、肘高且外展，把绳索拉向面部/额头（图示是往胸口拉，你拉高到脸），不要沉肘变成划船；⑤末端双手向外旋、前臂向上、手在耳侧成 W 形，挤压后束与中下斜方肌；⑥顶端停 1 秒，再缓慢 2~3 秒放回。要点：重量要轻、次数要高（3组，每组 15 次）；不耸肩、不后仰借力；拉到面部而不是胸口。本周右手小臂酸，绳索虚握别攥死。',
+    '3119':'自重深蹲（缓慢下蹲的姿势参照）：①双脚与肩同宽站立，脚尖略外八；②屈髋屈膝，臀部向后向下坐，像坐椅子一样；③膝朝脚尖方向、不内扣，脚掌三点（大脚趾根、小脚趾根、脚跟）踩实；④背保持挺直、胸口朝前，别弓背塌腰；⑤蹲到无痛幅度就起。离心版：4~5秒慢慢蹲下、1秒起来。',
+    '1564':'站姿股四头肌拉伸（扶物版）：①站直，双脚与肩同宽，一手扶墙或椅子保持平衡；②屈起一侧膝盖，同侧手抓住脚踝或脚背，把脚拉向臀部；③膝盖朝下、不外翻，髋部不前倾、不塌腰；④感觉大腿前侧有牵扯感就保持20~30秒；⑤缓慢松开，换另一侧。要点：拉到轻微牵扯就够，不要痛；站不稳就用另一只手扶墙，或改做侧卧版。',
+    '0613':'侧卧股四头肌拉伸（躺着更稳）：①侧躺，双腿伸直，头枕在下侧手臂上；②弯曲上面那条腿，用同侧手抓住脚踝或脚背；③轻轻把脚拉向臀部，直到大腿前侧有拉伸感，同时髋部别往后翻；④保持20~30秒，缓慢松开，换另一侧。要点：膝盖朝下不外翻；腰别塌；感到牵扯就停，不要痛。',
   };
   function openLb(el){
     const media=document.getElementById('lb-media');
@@ -407,6 +445,15 @@
     if(!key && el.dataset.gif){ key=el.dataset.gif.split('/')[1].split('-')[0]; }
     document.getElementById('lb-full').textContent=(FULL[key]||'').replace(/([。；])/g,'$1\n');
     lb.classList.add('open');
+  }
+
+  function bigImg(src){
+    const media=document.getElementById('lb-media');
+    media.innerHTML='<img src="'+src+'" alt="">';
+    document.getElementById('lb-cap').textContent='';
+    document.getElementById('lb-cue').textContent='';
+    document.getElementById('lb-full').textContent='';
+    document.getElementById('lb').classList.add('open');
   }
   function closeLb(){ lb.classList.remove('open'); document.getElementById('lb-media').innerHTML=''; }
   document.querySelectorAll('.ex').forEach(ex=>{
