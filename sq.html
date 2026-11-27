@@ -2,74 +2,78 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#1a1a2e">
 <title>书签管理后台</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='75' font-size='75'%3E%F0%9F%93%9A%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="js/admin.css">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='75' font-size='75'>📚</text></svg>">
 </head>
 <body>
-<div class="container">
-  <div class="header">
-    <h1>📚 书签管理后台</h1>
+<main class="container">
+  <header class="header">
+    <h1><span aria-hidden="true">📚</span> 书签管理后台</h1>
     <div class="header-actions">
-      <button class="btn btn-primary" onclick="showAddModal()">+ 添加书签</button>
-      <button class="btn btn-success" onclick="showAddCatModal()">+ 新建分类</button>
-      <button class="btn btn-secondary" onclick="showImportModal()">导入书签</button>
-      <button class="btn btn-secondary" onclick="exportData()">导出数据</button>
-      <button class="btn btn-secondary" onclick="exportHTML()">导出HTML</button>
-      <button class="btn btn-danger" onclick="clearAllData()">清空数据</button>
+      <button type="button" class="btn btn-primary" onclick="showAddModal()">+ 添加书签</button>
+      <button type="button" class="btn btn-success" onclick="showAddCatModal()">+ 新建分类</button>
+      <button type="button" class="btn btn-secondary" onclick="showImportModal()">导入书签</button>
+      <button type="button" class="btn btn-secondary" onclick="exportData()">导出数据</button>
+      <button type="button" class="btn btn-secondary" onclick="exportHTML()">导出HTML</button>
+      <button type="button" class="btn btn-danger" onclick="clearAllData()">清空数据</button>
     </div>
-  </div>
+  </header>
 
   <div class="tabs" id="categoryTabs"></div>
-  <div class="bookmark-list" id="bookmarkList"></div>
-</div>
+  <section class="bookmark-list" id="bookmarkList" aria-label="书签列表"></section>
+</main>
 
 <!-- 添加/编辑书签弹窗 -->
-<div class="modal" id="bookmarkModal">
+<div class="modal" id="bookmarkModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
   <div class="modal-content">
     <div class="modal-header">
       <h2 id="modalTitle">添加书签</h2>
-      <button class="modal-close" onclick="closeModal()">&times;</button>
+      <button type="button" class="modal-close" onclick="closeModal()" aria-label="关闭弹窗">&times;</button>
     </div>
-    <form id="bookmarkForm" onsubmit="saveBookmark(event)">
-      <input type="hidden" id="editIndex">
+    <form id="bookmarkForm" onsubmit="saveBookmark(event)" aria-labelledby="modalTitle">
+      <input type="hidden" id="editIndex" name="editIndex">
       <div class="form-group">
-        <label>分类</label>
-        <select id="bookmarkCat" required></select>
+        <label for="bookmarkCat">分类</label>
+        <select id="bookmarkCat" name="category" required></select>
       </div>
       <div class="form-group">
-        <label>网站名称</label>
-        <input type="text" id="bookmarkName" required placeholder="例如：百度">
+        <label for="bookmarkName">网站名称</label>
+        <input type="text" id="bookmarkName" name="name" required placeholder="例如：百度" enterkeyhint="next">
       </div>
       <div class="form-group">
-        <label>网站地址</label>
-        <input type="url" id="bookmarkUrl" required placeholder="https://www.baidu.com">
+        <label for="bookmarkUrl">网站地址</label>
+        <input type="url" id="bookmarkUrl" name="url" required placeholder="https://www.baidu.com" inputmode="url" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="done">
       </div>
       <div class="form-group">
-        <label>图标 (emoji)</label>
-        <input type="text" id="bookmarkIcon" placeholder="例如：🔍" maxlength="2">
+        <label for="bookmarkIcon">图标 (emoji)</label>
+        <input type="text" id="bookmarkIcon" name="icon" placeholder="例如：🔍" maxlength="2" autocomplete="off">
       </div>
-      <button type="submit" class="btn btn-primary btn-full">保存</button>
+      <button type="submit" class="btn btn-primary btn-full">保存书签</button>
     </form>
   </div>
 </div>
 
 <!-- 新建分类弹窗 -->
-<div class="modal" id="catModal">
+<div class="modal" id="catModal" role="dialog" aria-modal="true" aria-labelledby="catModalTitle">
   <div class="modal-content">
     <div class="modal-header">
-      <h2>新建分类</h2>
-      <button class="modal-close" onclick="closeCatModal()">&times;</button>
+      <h2 id="catModalTitle">新建分类</h2>
+      <button type="button" class="modal-close" onclick="closeCatModal()" aria-label="关闭弹窗">&times;</button>
     </div>
-    <form id="catForm" onsubmit="saveCategory(event)">
+    <form id="catForm" onsubmit="saveCategory(event)" aria-labelledby="catModalTitle">
       <div class="form-group">
-        <label>分类名称</label>
-        <input type="text" id="catName" required placeholder="例如：工具">
+        <label for="catName">分类名称</label>
+        <input type="text" id="catName" name="name" required placeholder="例如：工具" enterkeyhint="next">
       </div>
       <div class="form-group">
-        <label>分类图标 (emoji)</label>
-        <input type="text" id="catIcon" placeholder="例如：🔧" maxlength="2">
+        <label for="catIcon">分类图标 (emoji)</label>
+        <input type="text" id="catIcon" name="icon" placeholder="例如：🔧" maxlength="2" autocomplete="off">
       </div>
       <button type="submit" class="btn btn-success btn-full">创建分类</button>
     </form>
@@ -77,66 +81,66 @@
 </div>
 
 <!-- 导入书签弹窗 -->
-<div class="modal" id="importModal">
+<div class="modal" id="importModal" role="dialog" aria-modal="true" aria-labelledby="importModalTitle">
   <div class="modal-content wide">
     <div class="modal-header">
-      <h2>导入浏览器书签</h2>
-      <button class="modal-close" onclick="closeImportModal()">&times;</button>
+      <h2 id="importModalTitle">导入浏览器书签</h2>
+      <button type="button" class="modal-close" onclick="closeImportModal()" aria-label="关闭弹窗">&times;</button>
     </div>
     <p class="import-desc">
       支持导入 Chrome/Edge/Firefox 等浏览器导出的 HTML 书签文件。<br>
       <strong>步骤：</strong>浏览器书签管理 → 导出书签 → 选择文件导入
     </p>
-    <div class="import-zone" id="importZone" onclick="document.getElementById('importFile').click()">
-      <div class="import-icon">📂</div>
+    <div class="import-zone" id="importZone" role="button" tabindex="0" aria-label="选择或拖放书签 HTML 文件" onclick="document.getElementById('importFile').click()">
+      <div class="import-icon" aria-hidden="true">📂</div>
       <div class="import-text">点击选择书签文件或拖放文件到此处</div>
       <div class="import-hint">支持 .html 格式</div>
     </div>
-    <input type="file" id="importFile" accept=".html,.htm" class="hidden" onchange="handleFileSelect(event)">
-    <div id="importPreview" class="hidden">
+    <input type="file" id="importFile" name="bookmarkFile" accept=".html,.htm,text/html" class="hidden" onchange="handleFileSelect(event)">
+    <div id="importPreview" class="hidden" role="region" aria-label="导入预览">
       <div class="preview-header">
         <span>📋 解析结果</span>
         <span id="importStats"></span>
       </div>
       <div class="preview-content" id="previewContent"></div>
       <div class="form-group mt15">
-        <label>导入到分类</label>
-        <select id="importCategory">
+        <label for="importCategory">导入到分类</label>
+        <select id="importCategory" name="importCategory">
           <option value="new">新建分类（按原文件夹名）</option>
           <option value="existing">导入到现有分类</option>
         </select>
       </div>
       <div id="existingCatSelect" class="hidden form-group">
-        <label>选择目标分类</label>
-        <select id="targetCategory"></select>
+        <label for="targetCategory">选择目标分类</label>
+        <select id="targetCategory" name="targetCategory"></select>
       </div>
       <div class="form-group">
         <label>
-          <input type="checkbox" id="skipDuplicate" checked> 跳过已存在的网站（按URL判断）
+          <input type="checkbox" id="skipDuplicate" name="skipDuplicate" checked> 跳过已存在的网站（按URL判断）
         </label>
       </div>
       <div class="import-actions">
-        <button class="btn btn-primary" onclick="confirmImport()">确认导入</button>
-        <button class="btn btn-secondary" onclick="closeImportModal()">取消</button>
+        <button type="button" class="btn btn-primary" onclick="confirmImport()">确认导入</button>
+        <button type="button" class="btn btn-secondary" onclick="closeImportModal()">取消</button>
       </div>
     </div>
   </div>
 </div>
 
 <!-- 导出弹窗 -->
-<div class="modal" id="exportModal">
+<div class="modal" id="exportModal" role="dialog" aria-modal="true" aria-labelledby="exportModalTitle">
   <div class="modal-content">
     <div class="modal-header">
-      <h2>导出数据</h2>
-      <button class="modal-close" onclick="closeExportModal()">&times;</button>
+      <h2 id="exportModalTitle">导出数据</h2>
+      <button type="button" class="modal-close" onclick="closeExportModal()" aria-label="关闭弹窗">&times;</button>
     </div>
     <p class="export-hint">复制以下数据替换 .js 中的 bookmarks 数组：</p>
     <div class="export-area">
-      <pre id="exportContent"></pre>
+      <pre id="exportContent" tabindex="0" role="region" aria-label="导出内容"></pre>
     </div>
-    <button class="btn btn-primary export-btn" onclick="copyExport()">复制到剪贴板</button>
-    <button class="btn btn-success export-btn" onclick="downloadBookmarksJS()">下载 bookmarks.js</button>
-    <button class="btn btn-warning export-btn" onclick="downloadOptimizedPackage()">下载优化包（图标拆分）</button>
+    <button type="button" class="btn btn-primary export-btn" onclick="copyExport()">复制到剪贴板</button>
+    <button type="button" class="btn btn-success export-btn" onclick="downloadBookmarksJS()">下载 bookmarks.js</button>
+    <button type="button" class="btn btn-warning export-btn" onclick="downloadOptimizedPackage()">下载优化包（图标拆分）</button>
     <p class="export-hint" style="margin-top:10px;">
       「下载优化包」会把内联 base64 图标拆成 <code>js/icons/*.png</code> 并打包成 zip（含瘦身后的 bookmarks.js），<br>
       解压到站根目录覆盖即可，后续重生成无需再手动抽取。emoji / http 图标保持原样。
@@ -144,6 +148,14 @@
   </div>
 </div>
 
-<script src="js/admin.js"></script>
+<script defer src="js/admin.js"></script>
+<script>
+  // 导入区域依赖原有 div 样式，补上键盘激活（Enter / Space）
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Enter' && event.key !== ' ') return;
+    const el = event.target.closest?.('[role="button"][tabindex="0"]');
+    if (el) { event.preventDefault(); el.click(); }
+  });
+</script>
 </body>
 </html>
