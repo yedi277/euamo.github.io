@@ -1,15 +1,60 @@
 <!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml">
-    <head lang="en">
-        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
-        <title>mmPlayer 在线音乐播放器</title>
-        <link href="./js/css.css" tppabs="http://ereee.cc/js/css.css" rel="stylesheet" type="text/css"/>
-        <script type="text/javascript" src="js/js.js" tppabs="http://ereee.cc/js/js.js"></script>
-    </head>
-    <body scrolling='no';>
-        <div class="max"; style="position:absolute; left:0px; top:0px; z-index:9;">
-			<a href="http://ereee.cc" target="iFrame1">🔙💨</a></br>
-            <iframe name="iFrame1"; class="con"; src="https://netease-music.fe-mm.com/#/music/playlist"; frameborder="0";></iframe>
-        </div>
-    </body>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>mmPlayer 在线音乐播放器</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background: #fff;
+        }
+
+        .max {
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 9;
+        }
+
+        .con {
+            width: 100%;
+            height: 100%;
+            border: none;
+            display: block;
+        }
+
+        .back-link {
+            position: fixed;
+            left: 8px;
+            top: 8px;
+            z-index: 99;
+            font-size: 18px;
+            text-decoration: none;
+            background: rgba(255, 255, 255, 0.85);
+            border-radius: 50%;
+            width: 36px;
+            height: 36px;
+            line-height: 36px;
+            text-align: center;
+            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+            opacity: 0.6;
+            transition: opacity 0.2s;
+        }
+
+        .back-link:hover { opacity: 1; }
+    </style>
+</head>
+<body>
+    <div class="max">
+        <a class="back-link" href="./index.html" title="返回主页">🔙</a>
+        <iframe name="iFrame1" class="con" src="https://netease-music.fe-mm.com/#/music/playlist"></iframe>
+    </div>
+</body>
 </html>
