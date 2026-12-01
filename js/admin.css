@@ -57,6 +57,19 @@ body {
 .tab:hover .tab-delete-btn { opacity: 1; color: #dc3545; }
 .tab-delete-btn:hover { color: #ff6b6b; transform: scale(1.2); }
 
+/* 分类拖拽排序 */
+.tab[draggable="true"] { cursor: grab; }
+.tab[draggable="true"]:active { cursor: grabbing; }
+.tab.dragging { opacity: 0.4; }
+.tab.drop-before { box-shadow: -3px 0 0 0 #4f8cff; }
+.tab.drop-after { box-shadow: 3px 0 0 0 #4f8cff; }
+.tab-grip {
+  font-size: 11px; letter-spacing: -2px; color: #9aa4b2;
+  opacity: 0.45; margin-right: 2px; user-select: none;
+}
+.tab:hover .tab-grip { opacity: 0.9; }
+.tab.active .tab-grip { color: rgba(255,255,255,0.85); }
+
 /* 书签列表 */
 .bookmark-list { display: grid; gap: 12px; }
 .bookmark-item {

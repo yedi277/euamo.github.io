@@ -21,12 +21,12 @@ function saveData() {
 // 渲染分类标签
 function renderTabs() {
   const total = bookmarks.reduce((s, b) => s + b.items.length, 0);
-  let html = `<div class="tab ${currentCat === 'all' ? 'active' : ''}" data-cat="all">全部<span class="count">${total}</span></div>`;
+  let html = `<div class="tab tab-all ${currentCat === 'all' ? 'active' : ''}" data-cat="all">全部<span class="count">${total}</span></div>`;
 
   bookmarks.forEach((b, i) => {
-    html += `<div class="tab ${currentCat === b.cat ? 'active' : ''}" data-cat="${b.cat}">
-      <span>${b.icon} ${b.cat}<span class="count">${b.items.length}</span></span>
-      <button class="tab-delete-btn" data-del-cat="${i}">×</button>
+    html += `<div class="tab ${currentCat === b.cat ? 'active' : ''}" data-cat="${b.cat}" data-idx="${i}" draggable="true" title="拖动可调整文件夹顺序">
+      <span class="tab-grip" aria-hidden="true">⋮⋮</span><span>${b.icon} ${b.cat}<span class="count">${b.items.length}</span></span>
+      <button class="tab-delete-btn" data-del-cat="${i}" title="删除该文件夹">×</button>
     </div>`;
   });
 
@@ -106,6 +106,88 @@ function initDrag() {
       saveData(); renderList();
     });
   });
+}
+
+/* ---------------- 分类文件夹拖拽排序 ----------------
+   用事件委托绑在 #categoryTabs 上，renderTabs() 重建 DOM 后依然有效。
+   落点判定：指针在目标标签左半边=插到它前面，右半边=插到它后面。
+   「全部」是聚合视图、不可拖，但可以把它当"最前面"的落点。
+----------------------------------------------------- */
+let draggedTabIdx = null;
+let tabDragBound = false;
+
+function tabInsertIndex(tab, clientX) {
+  if (!tab) return bookmarks.length;
+  if (tab.classList.contains('tab-all')) return 0;
+  const idx = +tab.dataset.idx;
+  const rect = tab.getBoundingClientRect();
+  return (clientX - rect.left) > rect.width / 2 ? idx + 1 : idx;
+}
+
+function markTabDrop(tab, at) {
+  document.querySelectorAll('#categoryTabs .tab').forEach(t => t.classList.remove('drop-before', 'drop-after'));
+  if (!tab) return;
+  const base = tab.classList.contains('tab-all') ? 0 : +tab.dataset.idx;
+  tab.classList.add(at <= base ? 'drop-before' : 'drop-after');
+}
+
+function clearTabDragState() {
+  document.querySelectorAll('#categoryTabs .tab').forEach(t =>
+    t.classList.remove('dragging', 'drop-before', 'drop-after'));
+}
+
+function moveCategory(from, insertAt) {
+  if (!(from >= 0) || from >= bookmarks.length) return;
+  let target = insertAt;
+  if (from < target) target--;          // 先移除，后面的索引会左移一格
+  if (target === from) return;          // 位置没变，不必重排
+  if (target < 0) target = 0;
+  const [moved] = bookmarks.splice(from, 1);
+  bookmarks.splice(target, 0, moved);
+  saveData();
+  renderTabs();
+  renderList();
+}
+
+function initTabDrag() {
+  const bar = document.getElementById('categoryTabs');
+  if (!bar || tabDragBound) return;
+  tabDragBound = true;
+
+  bar.addEventListener('dragstart', e => {
+    const tab = e.target.closest('.tab[data-idx]');
+    if (!tab) return;
+    draggedTabIdx = +tab.dataset.idx;
+    e.dataTransfer.effectAllowed = 'move';
+    try { e.dataTransfer.setData('text/plain', tab.dataset.cat); } catch (_) {}
+    tab.classList.add('dragging');
+  });
+
+  bar.addEventListener('dragover', e => {
+    if (draggedTabIdx === null) return;
+    const tab = e.target.closest('.tab');
+    if (!tab) return;
+    e.preventDefault();
+    e.dataTransfer.dropEffect = 'move';
+    markTabDrop(tab, tabInsertIndex(tab, e.clientX));
+  });
+
+  bar.addEventListener('dragleave', e => {
+    if (!bar.contains(e.relatedTarget)) clearTabDragState();
+  });
+
+  bar.addEventListener('drop', e => {
+    if (draggedTabIdx === null) return;
+    const tab = e.target.closest('.tab');
+    if (!tab) return;
+    e.preventDefault();
+    const from = draggedTabIdx;
+    draggedTabIdx = null;
+    clearTabDragState();
+    moveCategory(from, tabInsertIndex(tab, e.clientX));
+  });
+
+  bar.addEventListener('dragend', () => { draggedTabIdx = null; clearTabDragState(); });
 }
 
 // 添加/编辑书签弹窗
@@ -215,14 +297,103 @@ function copyExport() {
     .then(() => alert('已复制到剪贴板！'));
 }
 
-function downloadBookmarksJS() {
-  triggerDownload(`const bookmarks = ${JSON.stringify(bookmarks, null, 2)};`, 'bookmarks.js', 'text/javascript;charset=utf-8');
+/* ----------------------------------------------------------------
+   图标「路径 <-> base64」互转
+   bookmarks.js 里的站内图标写作 js/icons/xxx.png（按页面 URL 解析）。
+   两种导出各走一边：
+     · 单文件 bookmarks.js → 路径全部内联成 base64（自带图，放哪都能用）
+     · 优化包 zip         → 图拆成文件，路径型图标也一并打进 js/icons/
+   两边产物都直接对应站点 js/bookmarks.js 的位置，互不依赖。
+---------------------------------------------------------------- */
+
+const ICON_PATH_RE = /^js\/icons\/[A-Za-z0-9._\-]+\.png$/i;
+
+function bytesToBase64(bytes) {
+  let s = '';
+  const CH = 0x8000;
+  for (let i = 0; i < bytes.length; i += CH) {
+    s += String.fromCharCode.apply(null, bytes.subarray(i, i + CH));
+  }
+  return btoa(s);
+}
+
+async function fetchIconBytes(path) {
+  const res = await fetch(path, { cache: 'force-cache' });
+  if (!res.ok) throw new Error(path + ' → HTTP ' + res.status);
+  const buf = new Uint8Array(await res.arrayBuffer());
+  if (buf.length < 20) throw new Error(path + ' → 文件异常');
+  return buf;
+}
+
+// 遍历所有图标位：分类 icon 与书签 it[2]
+function eachIcon(data, fn) {
+  data.forEach(cat => {
+    if (typeof cat.icon === 'string') fn(() => cat.icon, v => { cat.icon = v; });
+    (cat.items || []).forEach(it => {
+      if (typeof it[2] === 'string') fn(() => it[2], v => { it[2] = v; });
+    });
+  });
+}
+
+// 把所有 js/icons/xxx.png 换成内联 base64；读不到的保留原路径
+async function inlineIconPaths(data) {
+  const paths = new Set();
+  eachIcon(data, get => {
+    const v = get();
+    if (ICON_PATH_RE.test(v)) paths.add(v);
+  });
+  if (!paths.size) return { total: 0, ok: 0, fail: 0 };
+
+  const map = new Map();
+  let ok = 0, fail = 0;
+  await Promise.all([...paths].map(async p => {
+    try {
+      map.set(p, 'data:image/png;base64,' + bytesToBase64(await fetchIconBytes(p)));
+      ok++;
+    } catch (e) {
+      console.warn('[导出] 图标读取失败，保留路径：', p, e);
+      fail++;
+    }
+  }));
+
+  eachIcon(data, (get, set) => {
+    const v = get();
+    if (map.has(v)) set(map.get(v));
+  });
+  return { total: paths.size, ok, fail };
+}
+
+// 「下载 bookmarks.js」：自包含单文件（图标内联），可直接顶替站点 js/bookmarks.js
+async function downloadBookmarksJS() {
+  const data = JSON.parse(JSON.stringify(bookmarks));
+  let r = { total: 0, ok: 0, fail: 0 };
+  try {
+    r = await inlineIconPaths(data);
+  } catch (e) {
+    r.fail = -1;
+  }
+  triggerDownload(`const bookmarks = ${JSON.stringify(data, null, 2)};`, 'bookmarks.js', 'text/javascript;charset=utf-8');
+
+  // 静默下载：不弹窗。内联结果只写控制台，需要时自己看
+  if (r.fail > 0 || r.fail < 0) {
+    console.warn(`[导出] 单文件 bookmarks.js 已下载，但 ${r.fail > 0 ? r.fail : r.total} 个图标未能内联，仍保留 js/icons/ 路径`);
+  } else if (r.total) {
+    console.info(`[导出] 单文件 bookmarks.js 已下载，${r.ok}/${r.total} 个图标已内联为 base64`);
+  }
 }
 
 /* ----------------------------------------------------------------
-   优化导出：把内联 base64 图标拆分到 js/icons/，bookmarks.js 改为路径引用，
-   并打包成 zip（含 bookmarks.js + js/icons/*.png），解压到站根即可。
-   浏览器无法直接写本地目录，故采用下载 zip 的方式。
+   优化导出：内联 base64 图标拆到 js/icons/，与 js/bookmarks.js 同级，
+   打包成 zip：js/ + js/bookmarks.js + js/icons/*.png，
+   解压到站点根目录即可直接生效（得到的就是 js/ 这一个文件夹）。
+   图标路径写作 js/icons/xxx.png——因为路径是按「页面 URL」解析的，
+   页面在根目录时正好命中站根的 js/icons/。
+
+   两种导出产物互相顶替都能跑：
+     · 单文件 bookmarks.js —— 图标内联 base64，不依赖 js/icons/
+     · 优化包（本函数）    —— 图标独立成 js/icons/，体积小
+   数据里本来就是 js/icons/ 路径的，会在这里被读成文件补进 zip，
+   所以解压到「没有旧 js/icons」的干净环境也不会丢图。
 ---------------------------------------------------------------- */
 
 // 轻量字符串哈希（用于图标去重命名，无外部依赖）
@@ -315,15 +486,27 @@ function buildZip(files) {
   return new Blob([out], { type: 'application/zip' });
 }
 
-function downloadOptimizedPackage() {
+async function downloadOptimizedPackage() {
   // 深拷贝，避免污染内存中的书签数据
   const data = JSON.parse(JSON.stringify(bookmarks));
-  const iconMap = {};       // base64 原文 -> 路径
+  const iconMap = {};       // base64 原文 或 站内路径 -> 路径
   const iconFiles = [];     // {name, bytes}
+  const needFetch = [];     // 数据里已是 js/icons/xxx.png 的，也要把图打进包
   const enc = new TextEncoder();
 
   function takeIcon(icon) {
-    if (typeof icon !== 'string' || !icon.startsWith('data:image')) return icon;
+    if (typeof icon !== 'string') return icon;
+
+    // 已经是站内路径：保留文件名，但确保文件进包（否则换个环境/清空后就丢图）
+    if (ICON_PATH_RE.test(icon)) {
+      if (!iconMap[icon]) {
+        iconMap[icon] = icon;
+        needFetch.push(icon);
+      }
+      return icon;
+    }
+
+    if (!icon.startsWith('data:image')) return icon;
     const comma = icon.indexOf(',');
     if (!/;base64/i.test(icon.slice(0, comma))) return icon;
     const b64 = icon.slice(comma + 1);
@@ -341,18 +524,28 @@ function downloadOptimizedPackage() {
     cat.items.forEach(it => { if (it[2]) it[2] = takeIcon(it[2]); });
   });
 
+  // 把路径型图标读进包里；读不到的跳过（站上原有的文件仍在，不影响）
+  let pathOk = 0, pathFail = 0;
+  await Promise.all(needFetch.map(async p => {
+    try {
+      iconFiles.push({ name: p, bytes: await fetchIconBytes(p) });
+      pathOk++;
+    } catch (e) {
+      console.warn('[导出] 图标读取失败，未打包：', p, e);
+      pathFail++;
+    }
+  }));
+
   const jsContent = `const bookmarks = ${JSON.stringify(data, null, 2)};`;
-  const files = [{ name: 'bookmarks.js', bytes: enc.encode(jsContent) }].concat(iconFiles);
+  const files = [
+    { name: 'js/', bytes: new Uint8Array(0) },
+    { name: 'js/icons/', bytes: new Uint8Array(0) },
+    { name: 'js/bookmarks.js', bytes: enc.encode(jsContent) }
+  ].concat(iconFiles);
   const zipBlob = buildZip(files);
   triggerDownload(zipBlob, 'bookmarks-optimized.zip', 'application/zip');
-  setTimeout(() => alert(
-    `已生成优化包 bookmarks-optimized.zip：\n\n` +
-    `• bookmarks.js（内联图标已替换为 js/icons/ 路径引用）\n` +
-    `• ${iconFiles.length} 个去重图标文件（js/icons/）\n\n` +
-    `使用方法：把 zip 解压到站点的根目录，覆盖 bookmarks.js 与 js/icons/ 即可。\n` +
-    `emoji / http 图标不受影响，保持原样。\n` +
-    `（旧 js/icons 中不再被引用的文件可手动删除以节省空间）`
-  ), 300);
+  // 静默下载：不再弹用法提示；万一有图标读取失败，只写到控制台，不打断操作
+  if (pathFail) console.warn('[导出] ' + pathFail + ' 个路径图标读取失败，未进包（站点原有文件不受影响）');
 }
 
 function exportHTML() {
@@ -617,4 +810,4 @@ importZone.addEventListener('drop', e => {
 });
 
 // 初始化
-loadData(); renderTabs(); renderList();
+loadData(); renderTabs(); renderList(); initTabDrag();

@@ -142,8 +142,9 @@
     <button type="button" class="btn btn-success export-btn" onclick="downloadBookmarksJS()">下载 bookmarks.js</button>
     <button type="button" class="btn btn-warning export-btn" onclick="downloadOptimizedPackage()">下载优化包（图标拆分）</button>
     <p class="export-hint" style="margin-top:10px;">
-      「下载优化包」会把内联 base64 图标拆成 <code>js/icons/*.png</code> 并打包成 zip（含瘦身后的 bookmarks.js），<br>
-      解压到站根目录覆盖即可，后续重生成无需再手动抽取。emoji / http 图标保持原样。
+      <b>单文件 bookmarks.js</b>：图标全部内联成 base64，文件自带图，直接顶替站点的 <code>js/bookmarks.js</code> 就能显示（不依赖 <code>js/icons/</code>，代价是体积大）。<br>
+      <b>优化包</b>：图标拆成 <code>js/icons/*.png</code>，与瘦身后的 <code>js/bookmarks.js</code> 同在 <code>js/</code> 文件夹；解压到站点根目录（和 index.html 同级）即可。<br>
+      两种产物互相顶替都能用，区别只有体积和是否需要 <code>js/icons/</code>。
     </p>
   </div>
 </div>
