@@ -3,20 +3,25 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-<title>健身方案 · 带示范</title>
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ff4f00">
+<title>减脂塑形方案 · 带动作示范</title>
 <style>
   *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
   :root{
     --bg:#f6f6f7; --surface:#fff; --border:#e8e8ea; --border2:#d4d4d8;
     --accent:#ff4f00; --accent-bg:rgba(255,79,0,.08);
     --blue:#2563eb; --green:#16a34a; --warn:#d97706; --text:#111; --sec:#71717a; --ter:#a1a1aa;
+    --warm-tx:#7c4a03; --warm-tx2:#92400e;
+    --restbg:#eff6ff; --resttx:#1e40af; --resttx2:#1e3a8a;
+    --topbar:rgba(255,255,255,.92);
     --radius:12px;
   }
   html{-webkit-text-size-adjust:100%}
   body{font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif;
     background:var(--bg);color:var(--text);font-size:15px;line-height:1.55;
     -webkit-font-smoothing:antialiased;padding-bottom:36px}
-  .topbar{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);
+  .topbar{position:sticky;top:0;z-index:20;background:var(--topbar);
     backdrop-filter:saturate(180%) blur(12px);border-bottom:1px solid var(--border);
     padding:14px 16px 12px;text-align:center}
   .topbar h1{font-size:17px;font-weight:800;letter-spacing:-.02em}
@@ -24,23 +29,16 @@
   .topbar p{font-size:12px;color:var(--sec);margin-top:2px}
   .wrap{max-width:720px;margin:0 auto;padding:0 14px}
 
-  .quick{margin:14px 0;background:var(--surface);border:1px solid var(--border);
-    border-radius:var(--radius);overflow:hidden}
-  .quick-h{font-size:12px;font-weight:700;color:var(--sec);padding:10px 14px 6px;
-    text-transform:uppercase;letter-spacing:.05em}
-  .quick-scroll{display:flex;gap:8px;overflow-x:auto;padding:4px 14px 12px;
-    scrollbar-width:none;-webkit-overflow-scrolling:touch}
-  .quick-scroll::-webkit-scrollbar{display:none}
-  .qchip{flex:0 0 auto;background:var(--bg);border:1px solid var(--border2);
-    border-radius:10px;padding:8px 10px;min-width:120px}
-  .qchip .d{font-size:12px;font-weight:800;color:var(--accent);margin-bottom:3px}
-  .qchip .a{font-size:11px;color:var(--text);line-height:1.4}
-
-  .sec{margin:22px 0 6px;display:flex;align-items:center;gap:8px}
+  .sec{margin:22px 0 6px;display:flex;align-items:center;gap:8px;cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent}
   .sec .n{width:26px;height:26px;border-radius:50%;background:var(--accent);
     color:#fff;font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
   .sec h2{font-size:17px;font-weight:800}
   .sec .tag{font-size:11px;color:var(--sec);font-weight:500}
+  .sec .arw{margin-left:auto;flex:0 0 auto;width:22px;height:22px;border-radius:50%;background:var(--bg);
+    border:1px solid var(--border);display:flex;align-items:center;justify-content:center;
+    font-size:11px;color:var(--sec);transition:transform .2s}
+  .sec.folded .arw{transform:rotate(-90deg)}
+  .sec:active{opacity:.7}
 
   .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
     padding:14px 16px;margin-bottom:12px}
@@ -49,34 +47,59 @@
   .dot{width:8px;height:8px;border-radius:50%;background:var(--accent);flex:0 0 auto}
 
   .rule{background:rgba(217,119,6,.10);border-left:3px solid var(--warn);
-    border-radius:0 8px 8px 0;padding:10px 12px;font-size:14px;color:#7c4a03;margin:0 0 12px}
-  .rule b{color:#92400e}
+    border-radius:0 8px 8px 0;padding:10px 12px;font-size:14px;color:var(--warm-tx);margin:0 0 12px}
+  .rule b{color:var(--warm-tx2)}
   ul.tips{margin:6px 0 2px;padding-left:0;list-style:none}
   ul.tips li{position:relative;padding-left:18px;margin:6px 0;font-size:14px}
   ul.tips li::before{content:"";position:absolute;left:4px;top:9px;width:6px;height:6px;
     border-radius:50%;background:var(--accent)}
   ul.tips li.warn::before{background:var(--warn)}
 
-  /* exercise row with demo */
   .ex{display:flex;align-items:center;gap:12px;padding:9px 0;border-bottom:1px dashed var(--border)}
   .ex:last-child{border-bottom:none}
   .ex .thumb{width:64px;height:64px;border-radius:10px;object-fit:cover;background:var(--bg);
     border:1px solid var(--border);flex:0 0 auto;cursor:pointer}
-  .ex .thumb.vthumb{display:flex;align-items:center;justify-content:center;background:var(--accent);
-    color:#fff;font-size:20px;font-weight:700;border-color:var(--accent)}
   .ex .info{flex:1;min-width:0}
   .ex .name{font-size:14px;font-weight:600}
   .ex .name small{display:block;font-weight:400;color:var(--sec);font-size:12px}
-  .ex .rep{font-size:13px;color:var(--accent);font-weight:700;white-space:nowrap}
+  .ex .set{font-size:13px;color:var(--accent);font-weight:700;margin-top:2px;line-height:1.35}
+  .ex .rest{font-size:11px;color:var(--sec);font-weight:500;margin-top:2px;line-height:1.3}
+  .ex .ord{flex:0 0 auto;width:21px;height:21px;border-radius:50%;background:var(--accent);color:#fff;
+    font-size:11.5px;font-weight:800;display:flex;align-items:center;justify-content:center}
+  .warm{margin:0 0 10px;padding:8px 10px;border-radius:10px;background:var(--accent-bg);
+    font-size:12.5px;color:var(--warm-tx);line-height:1.62}
+  .warm b{color:var(--warm-tx2)}
+  .restbar{margin:10px 0 2px;padding:8px 10px;border-radius:10px;background:var(--restbg);
+    font-size:12.5px;color:var(--resttx);line-height:1.62}
+  .restbar b{color:var(--resttx2)}
+  @media (max-width:430px){
+    body{padding:12px 10px 10px}
+    .wrap{padding:0 8px}
+    .card,.daycard{padding:12px 12px}
+    .ex{gap:8px;padding:8px 0}
+    .ex .ord{width:18px;height:18px;font-size:10.5px}
+    .ex .thumb{width:48px;height:48px}
+    .ex .play{width:27px;height:27px;font-size:12px}
+    .ex .name{font-size:13.5px}
+    .ex .name small{font-size:11px}
+    .ex .set{font-size:12px}
+    .warm,.restbar{padding:7px 9px;font-size:12px}
+    .ex-note{padding:9px 10px}
+  }
+  @media (max-width:360px){
+    .ex .thumb{width:46px;height:46px}
+    .ex .set{font-size:12px}
+    .ex .rest{font-size:10px}
+  }
+  html,body{overflow-x:hidden}
   .ex .play{flex:0 0 auto;width:34px;height:34px;border-radius:50%;background:var(--accent-bg);
     color:var(--accent);display:flex;align-items:center;justify-content:center;font-size:13px;
     font-weight:700;cursor:pointer;border:1px solid rgba(255,79,0,.2)}
-  .ex .nodemo{font-size:11px;color:var(--ter);white-space:nowrap}
   .ex-note{display:flex;align-items:flex-start;gap:8px;padding:10px 12px;
     background:rgba(217,119,6,.08);border:1px dashed var(--warn);border-radius:10px;margin:4px 0 8px}
   .ex-note .ic{flex:0 0 auto;font-size:15px;line-height:1.4}
-  .ex-note .tx{font-size:13px;color:#7c4a03;line-height:1.55}
-  .ex-note .tx b{color:#92400e}
+  .ex-note .tx{font-size:13px;color:var(--warm-tx);line-height:1.55}
+  .ex-note .tx b{color:var(--warm-tx2)}
 
   .daynav{display:flex;gap:6px;overflow-x:auto;padding:4px 0 10px;scrollbar-width:none;
     -webkit-overflow-scrolling:touch;position:sticky;top:58px;z-index:10;background:var(--bg);padding-top:6px}
@@ -92,14 +115,36 @@
   .kind.rest{color:var(--sec)} .kind.leg{color:var(--green)}
   .rest-note{font-size:14px;color:var(--sec);padding:4px 0}
 
-  .must{background:linear-gradient(180deg,#fff,#fff8f3);border:1px solid #ffd9c2;
-    border-radius:var(--radius);padding:14px 16px;margin-bottom:12px}
-  .must h3{font-size:15px;font-weight:800;color:var(--accent);margin-bottom:8px}
-  .must .grp{margin-bottom:10px} .must .grp:last-child{margin-bottom:0}
-  .must .grp-t{font-size:13px;font-weight:700;margin-bottom:4px}
-  .must ul{margin:0;padding-left:18px} .must li{font-size:13px;margin:3px 0}
-
-  /* lightbox */
+  .sets{flex:0 0 auto;display:flex;align-items:flex-end;gap:4px;height:32px;cursor:pointer;
+    -webkit-tap-highlight-color:transparent;padding:0 0 0 2px;margin:0 0 0 4px;user-select:none}
+  .sets b{font-size:13px;font-weight:800;color:var(--sec);font-variant-numeric:tabular-nums;
+    min-width:12px;text-align:right;line-height:1;padding:0 4px 3px 0;transition:none}
+  .sets b.hot{color:var(--accent)}
+  .sets b.done{color:var(--green)}
+  .sets i{display:block;width:7px;height:13px;border-radius:3.5px;background:var(--border2);transition:none}
+  .sets i:nth-of-type(3),.sets i:nth-of-type(4){height:20px}
+  .sets i:nth-of-type(5),.sets i:nth-of-type(6){height:27px}
+  .sets i.on{background:var(--accent)}
+  .sets.full i.on{background:var(--green)}
+  .sets i.extra{background:var(--blue)}
+  .sets:active i.on{background:#c2410c}
+  .sets:active{opacity:.85}
+  .ex .thumb{cursor:pointer;-webkit-tap-highlight-color:transparent;display:block}
+  .ex .ord{cursor:pointer;-webkit-tap-highlight-color:transparent}
+  /* 缩略图角标：不熟悉动作时看图就能对上号 */
+  .thumb-wrap{position:relative;flex:0 0 auto;display:block;line-height:0;
+    border-radius:10px;overflow:hidden;-webkit-tap-highlight-color:transparent}
+  .thumb-tag{position:absolute;left:0;right:0;bottom:0;pointer-events:none;
+    background:linear-gradient(to top,rgba(0,0,0,.86),rgba(0,0,0,.55) 60%,transparent);
+    color:#fff;font-size:11px;font-weight:800;line-height:1.25;text-align:center;
+    padding:9px 2px 3px;text-shadow:0 1px 2px rgba(0,0,0,.75)}
+  @media (max-width:430px){ .thumb-tag{font-size:9.5px;padding:7px 1px 2px} }
+  /* 弹层大图上叠加动作名 */
+  #lb-media .lb-imgwrap{position:relative;display:inline-block;line-height:0;max-width:100%}
+  #lb-media .lb-onimg{position:absolute;left:0;right:0;bottom:0;pointer-events:none;
+    background:linear-gradient(to top,rgba(0,0,0,.78),transparent);
+    color:#fff;font-size:14px;font-weight:700;line-height:1.45;text-align:center;
+    padding:26px 12px 10px;text-shadow:0 1px 3px rgba(0,0,0,.9)}
   .lb{position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:100;display:none;
     flex-direction:column;align-items:center;justify-content:flex-start;overflow-y:auto;
     padding:64px 16px 28px;padding-top:calc(64px + env(safe-area-inset-top))}
@@ -117,70 +162,185 @@
   .lb .keys.full{margin-top:12px;background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.14)}
   .lb .keys.full .keys-h{color:#9fd8ff}
   #lb-full{white-space:pre-line;line-height:1.85}
-  .note a{color:#2563eb;font-weight:600}
+  .note a{color:var(--blue);font-weight:600}
   .lb .close{position:absolute;top:16px;right:18px;color:#fff;font-size:26px;line-height:1;
     width:40px;height:40px;display:flex;align-items:center;justify-content:center}
   footer{text-align:center;color:var(--ter);font-size:12px;margin-top:18px;padding:0 16px}
   .note{font-size:11px;color:var(--warn);margin-top:4px}
   .hidden{display:none}
+
+  /* 组间休息倒计时：点一次计数后自动开始 */
+  .visually-hidden:where(:not(:focus-within,:active)){position:absolute!important;clip-path:inset(50%)!important;
+    overflow:hidden!important;width:1px!important;height:1px!important;margin:-1px!important;
+    padding:0!important;border:0!important;white-space:nowrap!important}
+  .rest-inline{color:var(--blue);font-weight:700;font-variant-numeric:tabular-nums}
+  .rest-inline.done{color:var(--green)}
+  .rest-float{position:fixed;left:50%;bottom:calc(12px + env(safe-area-inset-bottom));
+    transform:translateX(-50%);z-index:30;width:min(420px,calc(100% - 24px));
+    background:var(--surface);border:1px solid var(--border2);border-radius:14px;
+    box-shadow:0 10px 30px rgba(0,0,0,.16);padding:10px 14px 12px;text-align:center}
+  .rest-float[hidden]{display:none}
+  .rest-float__top{display:flex;align-items:center;justify-content:center;position:relative;min-height:24px}
+  .rest-float__label{font-size:12px;color:var(--sec);font-weight:600;max-width:calc(100% - 40px);
+    overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .rest-float__label b{color:var(--text)}
+  .rest-float__close{position:absolute;right:0;top:0;width:30px;height:30px;border:0;border-radius:50%;
+    background:var(--bg);color:var(--sec);font-size:18px;line-height:1;cursor:pointer}
+  .rest-float__time{font-size:40px;font-weight:800;letter-spacing:-.02em;color:var(--accent);
+    font-variant-numeric:tabular-nums;line-height:1.15;margin:2px 0}
+  .rest-float__hint{font-size:11.5px;color:var(--sec)}
+  .rest-float__track{height:4px;border-radius:2px;background:var(--bg);overflow:hidden;margin-top:9px}
+  .rest-float__fill{height:100%;width:0;background:var(--accent);transition:width .2s linear}
+  .rest-float.done{border-color:#bbf7d0}
+  .rest-float.done .rest-float__time{color:var(--green)}
+  .rest-float.done .rest-float__fill{background:var(--green)}
+  @media (prefers-reduced-motion:reduce){.rest-float__fill{transition:none}}
+
+  /* 拉伸小类折叠：点标题展开/收起，与大类手风琴一致 */
+  .stfold>h3{cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent}
+  .stfold>h3:active{opacity:.7}
+  .stfold>h3 .arw{margin-left:auto;flex:0 0 auto;width:22px;height:22px;border-radius:50%;
+    background:var(--bg);border:1px solid var(--border);display:flex;align-items:center;
+    justify-content:center;font-size:11px;color:var(--sec);transition:transform .2s}
+  .stfold.folded>h3 .arw{transform:rotate(-90deg)}
+  .stfold.folded .stfold-body{display:none}
+  /* 拉伸：一动作一卡，图在上、要点在下，点图看大图 */
+  .stgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:8px 0 4px}
+  @media(min-width:560px){.stgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+  .stcard{background:var(--bg);border:1px solid var(--border);border-radius:10px;overflow:hidden;
+    cursor:pointer;-webkit-tap-highlight-color:transparent;display:flex;flex-direction:column;min-width:0}
+  .stcard:active{opacity:.82}
+  .stcard .pic{position:relative;width:100%;aspect-ratio:4/3;background:var(--surface);overflow:hidden}
+  .stcard .pic img{width:100%;height:100%;object-fit:cover;display:block}
+  .stcard .pic .n{position:absolute;top:5px;left:5px;min-width:19px;height:19px;padding:0 5px;
+    border-radius:10px;background:rgba(0,0,0,.7);color:#fff;font-size:11px;font-weight:800;
+    display:flex;align-items:center;justify-content:center}
+  .stcard .pic .play{position:absolute;right:5px;bottom:5px;background:rgba(0,0,0,.66);color:#fff;
+    border-radius:10px;font-size:9.5px;font-weight:700;padding:2px 6px}
+  .stcard .bd{padding:7px 9px 9px;flex:1}
+  .stcard .bd b{display:block;font-size:12.5px;font-weight:700;line-height:1.3}
+  .stcard .bd .p{font-size:11px;color:var(--sec);line-height:1.45;margin-top:2px}
+  .stcard .bd .f{display:inline-block;margin-top:5px;font-size:10.5px;font-weight:700;color:var(--blue);
+    background:rgba(37,99,235,.10);border-radius:6px;padding:1px 6px}
+  .stcard .bd .f.warn{color:var(--warn);background:rgba(217,119,6,.12)}
+  .demo{display:flex;gap:10px;margin:8px 0 6px}
+  .demo figure{margin:0;flex:1;min-width:0}
+  .demo img{width:100%;border-radius:10px;border:1px solid var(--border);background:var(--bg);cursor:zoom-in;display:block}
+  .demo figcaption{font-size:11px;color:var(--sec);margin-top:4px;text-align:center}
+  .inline-demo{display:inline-flex;align-items:center;gap:5px;font-size:11px;color:var(--sec);margin-left:6px;vertical-align:middle}
+  .inline-demo img{width:40px;height:40px;object-fit:cover;border-radius:6px;border:1px solid var(--border);cursor:zoom-in}
+  @media (max-width:360px){.demo{flex-direction:column}}
+
+  .tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:6px 0 2px}
+  table.tb{width:100%;border-collapse:collapse;font-size:13px;min-width:440px}
+  table.tb th,table.tb td{border:1px solid var(--border);padding:7px 9px;text-align:left;vertical-align:top;line-height:1.5}
+  table.tb th{background:var(--bg);color:var(--sec);font-weight:700;white-space:nowrap}
+  table.tb td b{color:var(--accent)}
+  .big3{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+    padding:12px 14px;margin-bottom:12px}
+  .big3 .row{display:flex;gap:10px;align-items:flex-start;padding:6px 0;border-bottom:1px dashed var(--border);font-size:14px}
+  .big3 .row:last-child{border-bottom:none}
+  .big3 .row .k{flex:0 0 52px;font-weight:700;color:var(--accent)}
+  .big3 .row .v{flex:1;min-width:0}
+  .mini-h{font-size:13px;font-weight:700;color:var(--sec);margin:12px 0 4px}
+
+  /* 语义提示色：浅色/深色各一套，替换原内联背景 */
+  .tone-ok{background:#f0fdf4;border-color:#bbf7d0}
+  .tone-warn2{background:#fffbeb;border-color:#fde68a}
+  .tone-danger{background:#fef2f2;border-color:#fecaca}
+  .brd{border:1px solid}
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#17171a; --surface:#222226; --border:#34343a; --border2:#4b4b54;
+      --accent-bg:rgba(255,79,0,.16);
+      --text:#ececee; --sec:#a6a6b0; --ter:#71717c;
+      --warm-tx:#fcd34d; --warm-tx2:#fbbf24;
+      --restbg:#1e2a44; --resttx:#93b4ff; --resttx2:#cdd9ff;
+      --topbar:rgba(20,20,24,.92);
+    }
+    .tone-ok{background:#122517;border-color:#1e4d2e}
+    .tone-warn2{background:#2a2410;border-color:#57481a}
+    .tone-danger{background:#2e1515;border-color:#5c2424}
+    .rest-float{box-shadow:0 10px 30px rgba(0,0,0,.5)}
+    .stcard .pic{background:#1b1b1f}
+    .thumb-tag{background:linear-gradient(to top,rgba(0,0,0,.9),rgba(0,0,0,.6) 60%,transparent)}
+  }
+  /* 「今天」按钮标记与键盘焦点 */
+  .dbtn{position:relative}
+  .dbtn.today{border-color:var(--accent);color:var(--accent)}
+  .dbtn.today.on{color:#fff}
+  .dbtn .today-badge{position:absolute;top:-5px;right:-5px;width:15px;height:15px;border-radius:50%;
+    background:var(--accent);color:#fff;font-size:9px;font-weight:800;line-height:15px;text-align:center}
+  .dbtn:focus-visible,.stcard:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 </style>
 </head>
 <body>
 
 <div class="topbar">
-  <h1>健身方案 · <b>带动作示范</b></h1>
-  <p>点 ▶ 看动画，照着做不练错 · 含康复 / 周计划 / 每日必做</p>
+  <h1>减脂塑形方案 · <b>带动作示范</b></h1>
+  <p>体脂 20.8% → 13~15% · 6~8 个月 · 点 ▶ 看动画 · 点一下计数即开始组间休息倒计时</p>
 </div>
 
 <div class="wrap">
 
-  <div class="quick">
-    <div class="quick-h">本周训练速查</div>
-    <div class="quick-scroll">
-      <div class="qchip"><div class="d">周一 · 推</div><div class="a">卧推 肩推 夹胸 侧平举 臂屈伸</div></div>
-      <div class="qchip"><div class="d">周二 · 有氧</div><div class="a">爬坡/骑行40-50分 + 足踝</div></div>
-      <div class="qchip"><div class="d">周三 · 拉</div><div class="a">引体 划船 下拉 面拉 弯举</div></div>
-      <div class="qchip"><div class="d">周四 · 休息</div><div class="a">慢走20分 + 只做康复</div></div>
-      <div class="qchip"><div class="d">周五 · 腿</div><div class="a">静蹲 台阶 罗马硬拉 提踵 深蹲</div></div>
-      <div class="qchip"><div class="d">周六 · 有氧</div><div class="a">骑行/爬坡50-60分 + 足踝</div></div>
-      <div class="qchip"><div class="d">周日 · 休息</div><div class="a">慢走30分 或 休息</div></div>
-    </div>
+  <!-- ① 总览 -->
+  <div class="sec"><span class="n">1</span><h2>方案总览</h2><span class="tag">目标 · 依据 · 约束</span></div>
+
+  <div class="big3">
+    <div class="row"><div class="k">目标</div><div class="v">减脂（体脂 20.8% → 13~15%，约减 6 kg 纯脂肪）+ 练出腹肌 + 加宽肩；周期 6~8 个月，求稳不反弹</div></div>
+    <div class="row"><div class="k">结构</div><div class="v">推 / 拉 / 腿三分化，一周 <b>4 练 + 2 有氧 + 2 休</b></div></div>
+    <div class="row"><div class="k">核心</div><div class="v">2100 kcal / 蛋白 140 g 保肌 + 力量保肌 + 有氧别断</div></div>
   </div>
 
-  <!-- ④ 康复 -->
-  <div class="sec"><div class="n">4</div><h2>康复方案</h2><span class="tag">核心 · 每天做</span></div>
-  <div class="rule"><b>铁律：酸可以，痛不行（0-3分内），痛就撤，别硬撑。</b></div>
-
   <div class="card">
-    <h3><span class="dot"></span>靠墙静蹲</h3>
-    <div class="sub">40~60秒 × 4组，组间休息60~90秒</div>
-    <div class="ex-note"><div class="ic">⚠</div><div class="tx"><b>无动作示范：</b>库里没有「靠墙静蹲」精确示范，按文字做——脚后跟发力，膝朝脚尖、背贴墙不塌；酸就停、痛就撤。</div></div>
+    <h3>方案设计依据</h3>
+    <div class="tbl-wrap"><table class="tb">
+      <tr><th>输入</th><th>你的情况</th><th>对方案的影响</th></tr>
+      <tr><td>目标</td><td>减脂 6 kg，6~8 个月</td><td>温和赤字，每周降 0.4~0.7 kg，不极速</td></tr>
+      <tr><td>可训练天数</td><td>4 力量 + 2 有氧</td><td>推拉腿三分化（周一推 / 周三拉 / 周五腿）</td></tr>
+      <tr><td>器械条件</td><td>大器械 6 样 + 小器械 5 样</td><td>大器械：史密斯 / 蝴蝶机 / 高位下拉 / 龙门架 / 哑铃 / 跑步机；小器械：臂力棒 / 拉力绳 / 弹力带 / 瑜伽垫 / 泡沫轴</td></tr>
+      <tr><td>膝盖（长期）</td><td>髌骨上缘股四头肌腱劳损</td><td>深蹲限无痛幅度 + 康复三件套；避跳、下坡、暴走</td></tr>
+      <tr><td>双手（临时）</td><td>腕伸肌过用性酸痛（右好转、左代偿）</td><td>撤引体 / 重握划船 / 弯举 / 硬拉 / 重哑铃类；轻哑铃侧平举可用（虚握、酸就停）；改下拉 + 龙门架虚握，两侧都降载</td></tr>
+      <tr><td>足踝（长期）</td><td>扁平足 + 拇外翻</td><td>有氧日做足踝强化</td></tr>
+      <tr><td>训练年限</td><td>背耐力好，腿几乎零基础</td><td>腿日保守起步，背日强度给够</td></tr>
+    </table></div>
+  </div>
+
+  <div class="warm tone-danger brd">
+    <b>馆内器械清单：</b>大器械——史密斯机、蝴蝶机、高位下拉训练器、龙门架（绳索）、哑铃、跑步机；小器械——<b>臂力棒、拉力绳、弹力带、瑜伽垫、泡沫轴</b>。本页所有动作都已按这份清单重排——没有自由杠铃 → 卧推/深蹲/肩推全走史密斯机；没有引体架 → 引体改高位下拉；没有腿举机、腿弯举机 → 腿日靠箱式深蹲、臀推、靠墙静蹲、离心下蹲；有氧只有跑步机 → 改大坡度快走。<br><br>
+    <b>小器械用法：</b>✅ <b>弹力带</b>——肩袖外旋、足外翻、面拉都用它，之前的「抵墙」降级动作全部升级为弹力带版；✅ <b>瑜伽垫</b>——靠墙静蹲 / 臀桥 / 拉伸时垫着做，更稳更舒服；✅ <b>泡沫轴</b>——练后放松小腿、股四头、上背，各滚 1~2 分钟；✅ <b>拉力绳</b>——可做面拉 / 划船的补充，掌心相对虚握；❌ <b>臂力棒本周禁用</b>——双手对握向内弯，握力与腕伸负荷极重，是网球肘典型诱因，等双手连续 3~5 天绿灯、酸痛彻底消失后再考虑。<br><br>
+    <b>伤病两条硬约束：</b>① <b>膝盖</b>——髌腱劳损，痛 0~3 分可练，>3 分或次日加重立刻减量；深蹲只蹲到无痛幅度、不硬冲深度。② <b>双侧腕伸肌</b>——双手本周都不靠握力（右手好转、左手代偿性酸痛），器械握把能松就松、虚握，判断标准<b>不痛才算过</b>；每日做<b>双侧</b>腕伸康复（见第 6 节）。<br><br>
+    <b>本周不加练</b>：进度条到目标组数就收，别好上加好。
+  </div>
+
+  <div class="card tone-warn2">
+    <h3><span class="dot" style="background:var(--warn)"></span>器械被占用？当天顺序可以调</h3>
+    <div class="sub">序号是推荐顺序，不是死规定——健身房器械满了就灵活换，但守住下面几条</div>
     <ul class="tips">
-      <li>角度停在「大腿酸」的位置（约105°→往90°渐进）</li>
-      <li><b>脚后跟发力</b>（正确，保持）</li>
-      <li class="warn">停止信号：酸=停，膝盖上方痛=立刻停</li>
+      <li><b>可以换：</b>器械被占就跳过那个动作先做后面能做的，等空出来再回来补；同一器械的动作尽量连着做完再换，省得来回跑。</li>
+      <li><b>热身放最前：</b>不管怎么换，热身 8~10 分钟必须在第一个力量动作之前。</li>
+      <li><b>复合优先：</b>卧推 / 肩推 / 下拉 / 划船 / 箱式深蹲这类大动作尽量排在孤立动作（侧平举 / 下压 / 面拉 / 提踵）前面，趁体力好先把重的做掉。</li>
+      <li><b>康复可插队：</b>靠墙静蹲、离心下蹲、股四头拉伸放到腿日任何位置都行；当天膝盖发紧就先做静蹲激活，再做深蹲。</li>
+      <li class="warn"><b>别乱的：</b>大重量复合别拖到最后做（力竭时风险高）；膝痛 &gt;3 分时深蹲幅度立刻减半或改纯康复，别因为器械空了就硬上。</li>
     </ul>
   </div>
 
-  <div class="card">
-    <h3><span class="dot"></span>缓慢下蹲（离心）</h3>
-    <div class="sub">4~5秒慢慢蹲下（无痛幅度），1秒起来</div>
-    <div class="ex-note"><div class="ic">⚠</div><div class="tx"><b>无动作示范：</b>按文字做——4~5秒慢下、1秒快起；膝朝脚尖、臀往后坐、背挺直（无痛幅度内）。</div></div>
-  </div>
+  <!-- ② 一周 -->
+  <div class="sec"><span class="n">2</span><h2>运动方案</h2><span class="tag">本周回归减载 · 容量 ~65% · 下周恢复</span></div>
 
-  <div class="card">
-    <h3><span class="dot"></span>股四头肌拉伸</h3>
-    <div class="sub">站姿抓脚踝往后拉 · 30秒 × 3组</div>
-    <p class="note">※ 动作库无此拉伸示范，按文字操作：单脚站立，对侧手抓脚踝拉向臀部，膝朝下不外翻，髋不前倾。</p>
+  <div class="card tone-warn2">
+    <h3><span class="dot" style="background:var(--warn)"></span>本周（11.30~12.6）= 回归减载周</h3>
+    <div class="sub">这三天没怎么练，累的主因不是训练——是天气转冷、被子薄了夜里着凉 + 熬夜。身体正忙着回暖和补觉，此时硬练很容易真感冒，所以本周先降量、把底子养回来。</div>
+    <ul class="tips">
+      <li><b>先解决累的根：</b>换厚被子 / 加毯子，睡前热水澡或泡脚 10 分钟暖脚；本周目标是连续 3 天在 23:30 前睡着，睡够 7.5 小时。</li>
+      <li><b>怎么减：</b>每个动作组数砍 1~2 组（总量约 65%），重量维持上周水平不降；RPE 全部压到 6~7，每组留 3~4 次余量。</li>
+      <li><b>着凉红线：</b>如果开始鼻塞、嗓子疼、发冷加重 → 力量日改慢走 30 分钟，别硬练；发烧就直接休息。</li>
+      <li><b>周一已超量（11.30）：</b>骑行 <b>65.63 km</b>（3h58m，均心率 132、最高 189，消耗 1669 kcal）+ 轻量推日，双练总量远超减载意图 → <b>周二改成完全休息或慢走 20 分钟</b>，本周别再补有氧。</li>
+      <li><b>练后保暖：</b>出了汗尽快擦干换衣服，别穿着湿衣服吹馆里的冷风；练完 30 分钟内离开健身房。</li>
+      <li><b>饮食看运动量：</b>常规日 2100 kcal 照旧；像今天这种 4 小时骑行 + 力量双练，当日加到 <b>2600~2900 kcal</b>（见第 4 节「骑行日加量」），别硬守 2100。</li>
+      <li><b>下周预告：</b>睡够了、着凉感消失 → 下周（12.7 起）恢复完整容量（卧推/深蹲回 4 组），重量往上加一档；到时说一声就改回来。</li>
+    </ul>
   </div>
-
-  <div class="card">
-    <h3><span class="dot"></span>扁平足修复（已在做，保留）</h3>
-    <div class="sub">抓毛巾、提踵、弹力带足外翻；配足弓支撑鞋垫</div>
-  </div>
-
-  <!-- ⑤ 一周 -->
-  <div class="sec"><div class="n">5</div><h2>一周运动方案</h2><span class="tag">力量4 + 有氧2 + 休息1</span></div>
 
   <div class="daynav" id="daynav">
     <button class="dbtn on" data-d="d1">周一<small>推</small></button>
@@ -193,121 +353,337 @@
   </div>
 
   <div class="daycard" id="d1">
-    <h3>周一 · 推（胸/肩/三头）</h3><div class="kind">力量日</div>
+    <h3>周一 · 推（胸 / 肩 / 三头）<span style="color:var(--warn);font-size:12px">★ 已完成 · 11.30</span></h3><div class="kind">力量日 · 史密斯 + 蝴蝶机 + 龙门架 · 容量 ~65%</div>
+    <div class="warm tone-ok"><b>11.30 实际完成：</b>骑行 65.63 km（3 小时 58 分、均速 16.58 km/h、均心率 132、最高 189、爬升 334 m、消耗 1669 kcal）+ 本页轻量推日。<b>双练已超量</b>，周二按休息执行。</div>
+    <div class="warm"><b>热身 8~10 分钟：</b>跑步机快走 5 分钟 → 肩绕环 + <b>弹力带外旋</b>各 15 次 → 史密斯空杆卧推 2 组，每组 15 次（激活胸肩三头，顺带试握距）</div>
 
-    <div class="ex" data-gif="videos/0025-EIeI8Vf.gif" data-jpg="images/0025-EIeI8Vf.jpg" data-cap="杠铃/哑铃卧推" data-cue="杠落胸下沿，肩收紧不耸，杠过胸前推起。">
-      <img class="thumb" src="images/0025-EIeI8Vf.jpg" alt="" loading="lazy">
-      <div class="info"><div class="name">杠铃/哑铃卧推</div></div><div class="rep">4×8~10</div><div class="play">▶</div>
+    <div class="ex" data-gif="videos/0748-trqKQv2.gif" data-cap="史密斯机平板卧推" data-cue="横杆调到胸高；两边挂钩对称；掌心与掌根承托、虚握不攥死；肘内收约45°，下放轻触胸就推。">
+      <div class="ord">1</div><img class="thumb" src="images/0748-trqKQv2.jpg" alt="" data-tag="卧推" loading="lazy">
+      <div class="info"><div class="name">史密斯平板卧推<small>轨迹固定 · 不用管平衡</small></div><div class="set">3组，每组 8~10 次</div><div class="rest">组间休 90~120秒 · RPE 6~7</div></div><div class="sets" data-n="0" title="点一下 记1组"><b class="cnt">0</b><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="play">▶</div>
     </div>
-    <div class="ex" data-gif="videos/0405-znQUdHY.gif" data-jpg="images/0405-znQUdHY.jpg" data-cap="哑铃坐姿肩推" data-cue="核心收紧不塌腰，推到顶不锁死肘。">
-      <img class="thumb" src="images/0405-znQUdHY.jpg" alt="" loading="lazy">
-      <div class="info"><div class="name">哑铃坐姿肩推</div></div><div class="rep">4×10</div><div class="play">▶</div>
+    <div class="ex" data-gif="videos/0765-xUwnBMT.gif" data-cap="史密斯机坐姿肩推" data-cue="座椅调到把手在肩高；掌心承托虚握；腰别拱起借力，肋骨下沉；推到顶不锁死肘。">
+      <div class="ord">2</div><img class="thumb" src="images/0765-xUwnBMT.jpg" alt="" data-tag="肩推" loading="lazy">
+      <div class="info"><div class="name">史密斯坐姿肩推<small>坐姿 · 省握力</small></div><div class="set">2组，每组 8~10 次</div><div class="rest">组间休 90秒 · RPE 6~7</div></div><div class="sets" data-n="0" title="点一下 记1组"><b class="cnt">0</b><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="play">▶</div>
     </div>
-    <div class="ex" data-gif="videos/0308-yz9nUhF.gif" data-jpg="images/0308-yz9nUhF.jpg" data-cap="龙门架夹胸（哑铃飞鸟示意）" data-cue="肘微屈固定，靠胸收不靠手甩。">
-      <img class="thumb" src="images/0308-yz9nUhF.jpg" alt="" loading="lazy">
-      <div class="info"><div class="name">龙门架夹胸</div></div><div class="rep">3×12</div><div class="play">▶</div>
+    <div class="ex" data-gif="videos/0596-v3xmPAR.gif" data-cap="蝴蝶机夹胸" data-cue="座椅调到把手与胸同高；肘角固定靠胸收，不靠手推；打开到不过肩线。">
+      <div class="ord">3</div><img class="thumb" src="images/0596-v3xmPAR.jpg" alt="" data-tag="夹胸" loading="lazy">
+      <div class="info"><div class="name">蝴蝶机夹胸<small>胸肌孤立 · 肘角固定</small></div><div class="set">2组，每组 12~15 次</div><div class="rest">组间休 60秒 · RPE 6~7</div></div><div class="sets" data-n="0" title="点一下 记1组"><b class="cnt">0</b><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="play">▶</div>
     </div>
-    <div class="ex" data-gif="videos/0334-DsgkuIt.gif" data-jpg="images/0334-DsgkuIt.jpg" data-cap="哑铃侧平举" data-cue="小臂略内旋，肩发力不耸肩。">
-      <img class="thumb" src="images/0334-DsgkuIt.jpg" alt="" loading="lazy">
-      <div class="info"><div class="name">哑铃侧平举</div></div><div class="rep">3×15</div><div class="play">▶</div>
+    <div class="ex" data-gif="videos/0334-DsgkuIt.gif" data-cap="哑铃侧平举（轻重量）" data-cue="先试最轻的哑铃（约 2~4 kg），掌心朝身体、虚握不攥死；坐姿靠背更稳，肘微屈固定，抬到肩高就停；顶端停 1 秒、慢放 2 秒；不耸肩、不甩身体。小臂一酸就停，改徒手或 500 ml 水瓶。">
+      <div class="ord">4</div><img class="thumb" src="images/0334-DsgkuIt.jpg" alt="" data-tag="侧平举" loading="lazy">
+      <div class="info"><div class="name">哑铃侧平举<small>轻重量 · 虚握 · 换掉小龙门架</small></div><div class="set">3组，每组 12~15 次</div><div class="rest">组间休 45~60秒 · RPE 7</div></div><div class="sets" data-n="0" title="点一下 记1组"><b class="cnt">0</b><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="play">▶</div>
     </div>
-    <div class="ex" data-gif="videos/0333-W6PxUkg.gif" data-jpg="images/0333-W6PxUkg.jpg" data-cap="哑铃俯身臂屈伸" data-cue="大臂贴身不动，只动小臂向后。">
-      <img class="thumb" src="images/0333-W6PxUkg.jpg" alt="" loading="lazy">
-      <div class="info"><div class="name">哑铃俯身臂屈伸</div></div><div class="rep">3×12</div><div class="play">▶</div>
+    <p class="note">※ 原「龙门架低位绳索侧平举」已换成哑铃侧平举：你的龙门架偏小、最小配重仍拉不动；哑铃重量更好控制，虚握也更省小臂。</p>
+    <div class="ex" data-gif="videos/0200-dU605di.gif" data-cap="龙门架绳索下压（三头）" data-cue="肘夹紧体侧不动，只靠肘伸直往下压；末端把手往两边分，挤一下三头；手腕保持中立。">
+      <div class="ord">5</div><img class="thumb" src="images/0200-dU605di.jpg" alt="" data-tag="下压" loading="lazy">
+      <div class="info"><div class="name">龙门架下压（三头）<small>绳索 · 最护腕</small></div><div class="set">2组，每组 12~15 次</div><div class="rest">组间休 45~60秒 · RPE 7</div></div><div class="sets" data-n="0" title="点一下 记1组"><b class="cnt">0</b><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="play">▶</div>
     </div>
+    <div class="ex" data-gif="videos/0276-iny3m5y.gif" data-cap="死虫式" data-cue="仰卧，手臂和腿都举到与地面垂直；腰背贴地、不要拱起。对侧手脚同时缓慢放下到接近地面但不碰，停一下再收回换边；全程慢、别憋气。">
+      <div class="ord">6</div><img class="thumb" src="images/0276-iny3m5y.jpg" alt="" data-tag="死虫" loading="lazy">
+      <div class="info"><div class="name">死虫式<small>腹肌 · 不靠握力 · 腰不拱</small></div><div class="set">2组，每组 10 次/侧</div><div class="rest">组间休 30秒</div></div><div class="sets" data-n="0" title="点一下 记1组"><b class="cnt">0</b><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="play">▶</div>
+    </div>
+    <div class="warm tone-ok"><b>组间休息原则：</b>大肌群复合动作（卧推 / 肩推）休 90~120 秒；孤立动作（夹胸 / 侧平举 / 下压）休 45~60 秒；腹肌收尾休 30 秒。回归周每组留 3~4 次余量（RPE 6~7），感觉轻松是正常的，别加练。</div>
   </div>
 
   <div class="daycard hidden" id="d2">
-    <h3>周二 · 有氧 + 足踝强化</h3><div class="kind">有氧日</div>
+    <h3>周二 · 有氧 + 足踝强化<span style="color:var(--warn);font-size:12px">★ 本周改为休息</span></h3><div class="kind">有氧日 · 跑步机</div>
+    <div class="warm tone-danger brd"><b>本周二（12.1）改法：</b>昨天 65 km 骑行 + 力量双练，且你还在着凉、欠睡眠 —— 今天<b>完全休息</b>，最多慢走 20 分钟，<b>不爬坡、不骑车</b>。足踝强化也停一天。若嗓子疼 / 发冷加重，连慢走都省掉。</div>
     <ul class="tips">
-      <li>爬坡15° 或 骑行，40~50分钟，中低强度</li>
-      <li>足踝强化：抓毛巾20 + 提踵20 + 弹力带足外翻15</li>
+      <li>跑步机 <b>坡度 6~10%</b>、速度 4.5~5.5 km/h，走 <b>30~40 分钟</b>（不跑，只爬坡快走；回归周比常规少 20 分钟）</li>
+      <li>强度：边走能轻松聊天、几乎不喘（心率约 105~125，或 RPE 4~5）</li>
+      <li>足踝强化：抓毛巾 3组每组 15 次 + 提踵 3组每组 15 次 + 足外翻 3组每组 15 次（弹力带）</li>
     </ul>
+    <div class="restbar"><b>开始前：</b>平地慢走 5 分钟热身，再逐步加坡；结束后把坡降到 0、慢走 3 分钟冷却，再拉伸小腿 + 股四头 各 2 组，每组 30 秒。做完不酸不喘 = 太轻，下周加 5 分钟。</div>
+    <div class="warm tone-danger brd"><b>本周手部调整：</b>跑步机<b>不扶扶手</b>（扶手一抓小臂就绷着），需要稳就降速度；足踝的「抓毛巾」本周<b>减到 10 次</b>（手指抓握会牵扯小臂），提踵与外翻照常。</div>
   </div>
 
   <div class="daycard hidden" id="d3">
-    <h3>周三 · 拉（背/二头）<span style="color:var(--warn);font-size:12px">★ 主项引体</span></h3>
-    <div class="kind">力量日 · 你的强项</div>
+    <h3>周三 · 拉（背 / 后束）<span style="color:var(--warn);font-size:12px">★ 下拉替代引体 · 回归周轻量</span></h3>
+    <div class="kind">力量日 · 高位下拉机 + 龙门架，双手省着用</div>
+    <div class="warm"><b>热身 8~10 分钟：</b>跑步机快走 5 分钟 → 肩胛下沉激活 10 次 → 高位下拉轻重量 2 组，每组 15 次（先把背叫醒）</div>
 
-    <div class="ex" data-gif="videos/0652-lBDjFxJ.gif" data-jpg="images/0652-lBDjFxJ.jpg" data-cap="引体向上（7→冲10）" data-cue="肩胛下沉再拉，胸口找杠不过度后仰。">
-      <img class="thumb" src="images/0652-lBDjFxJ.jpg" alt="" loading="lazy">
-      <div class="info"><div class="name">引体向上</div><div class="name"><small>7→冲10</small></div></div><div class="rep">4×尽力</div><div class="play">▶</div>
+    <div class="ex" data-gif="videos/0818-rkg41Fb.gif" data-cap="高位下拉（双把手平行握 · 中立握）" data-cue="坐在高位下拉机上，膝盖卡住护垫；双手分握两个平行把手，掌心相对，最省腕；身体微后倾挺胸，拉向上胸别拉颈后；回程慢放到手臂伸直。">
+      <div class="ord">1</div><img class="thumb" src="images/0818-rkg41Fb.jpg" alt="" data-tag="下拉" loading="lazy">
+      <div class="info"><div class="name">高位下拉（中立对握）<small>双把手平行握 · 坐姿机 · 替代引体</small></div><div class="set">3组，每组 10~12 次</div><div class="rest">组间休 90~120秒 · RPE 7~8</div></div><div class="sets" data-n="0" title="点一下 记1组"><b class="cnt">0</b><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="play">▶</div>
     </div>
-    <div class="ex" data-gif="videos/0027-eZyBC3j.gif" data-jpg="images/0027-eZyBC3j.jpg" data-cap="杠铃/哑铃划船" data-cue="背挺直不圆肩，拉到腹不甩身。">
-      <img class="thumb" src="images/0027-eZyBC3j.jpg" alt="" loading="lazy">
-      <div class="info"><div class="name">杠铃/哑铃划船</div></div><div class="rep">4×10</div><div class="play">▶</div>
+    <div class="ex" data-gif="videos/0180-hvV79Si.gif" data-cap="龙门架坐姿划船（低位）" data-cue="背挺直略前倾；先虚握把肩胛往后收，再用手肘往身后拉；别后仰甩腰。">
+      <div class="ord">2</div><img class="thumb" src="images/0180-hvV79Si.jpg" alt="" data-tag="划船" loading="lazy">
+      <div class="info"><div class="name">龙门架坐姿划船<small>低位滑轮 · 虚握</small></div><div class="set">2组，每组 10~12 次</div><div class="rest">组间休 90秒 · RPE 7</div></div><div class="sets" data-n="0" title="点一下 记1组"><b class="cnt">0</b><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="play">▶</div>
     </div>
-    <div class="ex" data-gif="videos/2330-LEprlgG.gif" data-jpg="videos/2330-LEprlgG.gif" data-cap="龙门架高位下拉" data-cue="挺胸沉肩，拉到锁骨不过后仰。">
-      <img class="thumb" src="videos/2330-LEprlgG.gif" alt="" loading="lazy">
-      <div class="info"><div class="name">龙门架高位下拉</div></div><div class="rep">4×12</div><div class="play">▶</div>
+    <div class="ex" data-gif="videos/2616-4c9BhzB.gif" data-cap="高位下拉（V 形杆窄握 · 中立握）" data-cue="换成 V 形杆窄握（掌心相对），更集中背阔下沿；同样坐在高位下拉机上、膝卡护垫，拉向上胸；腕伸肌不舒服就减重量。">
+      <div class="ord">3</div><img class="thumb" src="images/2616-4c9BhzB.jpg" alt="" data-tag="下拉" loading="lazy">
+      <div class="info"><div class="name">高位下拉（窄握/V 把）<small>背阔辅助 · 换握法不换轨迹</small></div><div class="set">2组，每组 10~12 次</div><div class="rest">组间休 90秒 · RPE 7</div></div><div class="sets" data-n="0" title="点一下 记1组"><b class="cnt">0</b><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="play">▶</div>
     </div>
-    <div class="ex" data-type="video" data-key="facepull" data-video="https://player.bilibili.com/player.html?bvid=BV1o8411676B&amp;page=1&amp;high_quality=1&amp;danmaku=0&amp;autoplay=0" data-cap="面拉 Face Pull · 视频示范" data-cue="绳索调至面部高度，肘领先拉向额头，末端外旋成W形夹后束。">
-      <div class="thumb vthumb">▶</div>
-      <div class="info"><div class="name">面拉 Face Pull</div><div class="name"><small>视频示范 · 3×15</small></div></div><div class="rep">3×15</div><div class="play">▶</div>
+    <p class="note">※ ①②的图已换成真正的坐姿高位下拉机（有座椅 + 膝垫），不是龙门架；双把手和 V 把都是中立握，腕伸肌更省。</p>
+    <div class="ex" data-gif="videos/0233-ZfyAGhK.gif" data-cap="面拉（图示为绳索站姿后束划船，轨迹一致）" data-cue="绳索调至面部高度；用绳、虚握；肘领先、往脸拉；末端双手外旋成 W 形夹后束。">
+      <div class="ord">4</div><img class="thumb" src="images/0233-ZfyAGhK.jpg" alt="" data-tag="面拉" loading="lazy">
+      <div class="info"><div class="name">面拉 Face Pull<small>龙门架绳索 · 后束/肩袖</small></div><div class="set">2组，每组 15 次</div><div class="rest">组间休 45~60秒 · RPE 7</div></div><div class="sets" data-n="0" title="点一下 记1组"><b class="cnt">0</b><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="play">▶</div>
     </div>
-    <p class="note">※ 面拉示范视频以 Bilibili 为准；若无法播放，备用：<a href="https://mbd.baidu.com/newspage/data/dtlandingsuper?nid=dt_3980484426927996484" target="_blank" rel="noopener">Baidu 视频链接</a></p>
-    <div class="ex" data-gif="videos/0294-NbVPDMW.gif" data-jpg="images/0294-NbVPDMW.jpg" data-cap="哑铃弯举" data-cue="大臂贴身，只屈肘不晃身。">
-      <img class="thumb" src="images/0294-NbVPDMW.jpg" alt="" loading="lazy">
-      <div class="info"><div class="name">哑铃弯举</div></div><div class="rep">3×12</div><div class="play">▶</div>
+    <div class="ex" data-gif="videos/0872-nCU1Ekp.gif" data-cap="反向卷腹" data-cue="仰卧，双手放身体两侧或轻扶耳侧，不抱头拽脖子；双腿并拢抬起、屈膝约90°，用下腹把骨盆卷离地面，尾骨往上卷；顶端停1秒，缓慢放下但脚不落地。">
+      <div class="ord">5</div><img class="thumb" src="images/0872-nCU1Ekp.jpg" alt="" data-tag="卷腹" loading="lazy">
+      <div class="info"><div class="name">反向卷腹<small>下腹 · 不靠握力 · 别拽脖子</small></div><div class="set">2组，每组 12 次</div><div class="rest">组间休 30秒</div></div><div class="sets" data-n="0" title="点一下 记1组"><b class="cnt">0</b><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="play">▶</div>
     </div>
+    <div class="warm tone-ok"><b>组间休息原则：</b>大肌群复合动作（下拉 / 划船）休 90~120 秒；孤立动作（面拉）休 45~60 秒；腹肌收尾休 30 秒。回归周每组留 3~4 次余量（RPE 6~7）；背部强度下周再给够。</div>
+    <p class="note">※ 面拉 = 把绳索拉到<b>面部高度</b>并外旋收尾；本地库里最接近的是「绳索站姿后束划船」，轨迹相同，拉到额头、手在耳侧成 W 形就是标准面拉。</p>
+    <div class="ex-note"><div class="ic">⚠</div><div class="tx"><b>二头本周暂停：</b>弯举属重握力动作，本周不排；二头靠 ①② 顺带刺激。等<b>双手</b>前臂都酸痛消失，再逐步加回「龙门架绳索锤式弯举」（3组，每组 12 次，中立握）。</div></div>
   </div>
 
   <div class="daycard hidden" id="d4">
     <h3>周四 · 休息 / 轻活动</h3><div class="kind rest">休息日</div>
-    <p class="rest-note">完全休息，或慢走20分钟；只做康复 + 足踝强化。</p>
+    <p class="rest-note">完全休息，或慢走 20 分钟；只做康复 + 足踝强化。<b>回归周重点：今晚睡够 7.5 小时。</b></p>
   </div>
 
   <div class="daycard hidden" id="d5">
-    <h3>周五 · 腿（重点补课）<span style="color:var(--warn);font-size:12px">★ 康复优先</span></h3>
-    <div class="kind leg">力量日 · 补腿</div>
+    <h3>周五 · 腿（重点补课）<span style="color:var(--warn);font-size:12px">★ 康复优先 · 回归周轻量</span></h3>
+    <div class="kind leg">力量日 · 史密斯 + 自重</div>
+    <div class="warm"><b>热身 8~10 分钟：</b>跑步机平坡快走 8 分钟 → 髋绕环 → 徒手臀桥 2 组，每组 15 次 → 靠墙静蹲 1 组 30 秒（先热开膝盖，痛就减）</div>
 
-    <div class="ex-note"><div class="ic">⚠</div><div class="tx"><b>无动作示范：</b>靠墙静蹲是康复主项，按文字做——脚后跟发力，膝朝脚尖、背贴墙不塌；酸就停、痛就撤（3×45秒）。</div></div>
-    <div class="ex" data-gif="videos/0114-Kxquu2E.gif" data-jpg="images/0114-Kxquu2E.gif" data-cap="台阶下蹲离心（慢下快上）" data-cue="慢下控制，前脚全掌踩实。">
-      <img class="thumb" src="images/0114-Kxquu2E.jpg" alt="" loading="lazy">
-      <div class="info"><div class="name">台阶下蹲离心</div><div class="name"><small>慢下快上</small></div></div><div class="rep">3×10</div><div class="play">▶</div>
+    <div class="ex" data-gif="videos/0750-Gu2rNJd.gif" data-cap="史密斯机箱式深蹲" data-cue="身后放凳子，臀轻触凳面就起——深度由凳子定死；膝朝脚尖、脚跟发力；只蹲到无痛幅度，膝痛>3分就加高凳面或减重。">
+      <div class="ord">1</div><img class="thumb" src="images/0750-Gu2rNJd.jpg" alt="" data-tag="深蹲" loading="lazy">
+      <div class="info"><div class="name">史密斯箱式深蹲<small>坐凳子限位 · 深度可控</small></div><div class="set">3组，每组 8~10 次</div><div class="rest">组间休 120秒 · RPE 6</div></div><div class="sets" data-n="0" title="点一下 记1组"><b class="cnt">0</b><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="play">▶</div>
     </div>
-    <div class="ex" data-gif="videos/0085-wQ2c4XD.gif" data-jpg="images/0085-wQ2c4XD.jpg" data-cap="罗马尼亚硬拉 / 臀桥" data-cue="微屈膝，髋后推，背平直不圆。">
-      <img class="thumb" src="images/0085-wQ2c4XD.jpg" alt="" loading="lazy">
-      <div class="info"><div class="name">罗马尼亚硬拉</div></div><div class="rep">4×12</div><div class="play">▶</div>
+    <div class="ex" data-gif="videos/3013-u0cNiij.gif" data-cap="臀桥（图示为自重版，本动作做史密斯臀推）" data-cue="图示是自重臀桥——你要做的是负重版：背上架史密斯杆、肩靠凳，顶髋夹臀、肩-髋-膝成一线，顶端停1秒；手只扶不拉。">
+      <div class="ord">2</div><img class="thumb" src="images/3013-u0cNiij.jpg" alt="" data-tag="臀桥" loading="lazy">
+      <div class="info"><div class="name">史密斯臀推<small>负重臀桥 · 不靠握力</small></div><div class="set">2组，每组 10~12 次</div><div class="rest">组间休 90秒 · RPE 7</div></div><div class="sets" data-n="0" title="点一下 记1组"><b class="cnt">0</b><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="play">▶</div>
     </div>
-    <div class="ex" data-gif="videos/3013-u0cNiij.gif" data-jpg="images/3013-u0cNiij.jpg" data-cap="臀桥" data-cue="顶髋夹臀，肩-髋-膝一线。">
-      <img class="thumb" src="images/3013-u0cNiij.jpg" alt="" loading="lazy">
-      <div class="info"><div class="name">臀桥</div></div><div class="rep">4×12</div><div class="play">▶</div>
+    <div class="ex" data-gif="videos/0624-sVQCCeG.gif" data-cap="靠墙静蹲（图示为靠墙行进坐，同一姿势）" data-cue="背贴墙滑到屈膝约105°停住不动；脚后跟发力、膝朝脚尖、背不塌。图上抬腿是进阶版，你先把静止蹲做稳。">
+      <div class="ord">3</div><img class="thumb" src="images/0624-sVQCCeG.jpg" alt="" data-tag="静蹲" loading="lazy">
+      <div class="info"><div class="name">靠墙静蹲<small>康复主项 · 背贴墙静止</small></div><div class="set">3~4组，每组 40~60 秒</div><div class="rest">组间休 60秒</div></div><div class="sets" data-n="0" title="点一下 记1组"><b class="cnt">0</b><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="play">▶</div>
     </div>
-    <div class="ex" data-gif="videos/1372-8ozhUIZ.gif" data-jpg="images/1372-8ozhUIZ.jpg" data-cap="单腿提踵" data-cue="慢起慢落，脚尖朝前不外翻。">
-      <img class="thumb" src="images/1372-8ozhUIZ.jpg" alt="" loading="lazy">
-      <div class="info"><div class="name">单腿提踵</div></div><div class="rep">4×15</div><div class="play">▶</div>
+    <div class="ex" data-gif="videos/3119-75Bgtjy.gif" data-cap="缓慢离心下蹲（姿势参照）" data-cue="4~5 秒慢慢蹲下、1 秒起来；膝朝脚尖、臀往后坐、背挺直；只蹲到无痛幅度，一般半程就够，不加重量。">
+      <div class="ord">4</div><img class="thumb" src="images/3119-75Bgtjy.jpg" alt="" data-tag="深蹲" loading="lazy">
+      <div class="info"><div class="name">缓慢离心下蹲<small>康复 · 慢下 4~5 秒</small></div><div class="set">2组，每组 10 次</div><div class="rest">组间休 60秒</div></div><div class="sets" data-n="0" title="点一下 记1组"><b class="cnt">0</b><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="play">▶</div>
     </div>
-    <div class="ex-note"><div class="ic">⚠</div><div class="tx"><b>无动作示范：</b>库里没有标准深蹲示范，按文字做——膝朝脚尖、臀后坐、背挺直，在无痛幅度内做半程（3×10）。</div></div>
+    <div class="ex" data-gif="videos/0773-6MaEjVA.gif" data-cap="史密斯机站姿提踵" data-cue="杠在肩上，手只扶不承重；脚跟沉到最低再顶到最高；下放 2 秒，别弹。">
+      <div class="ord">5</div><img class="thumb" src="images/0773-6MaEjVA.jpg" alt="" data-tag="提踵" loading="lazy">
+      <div class="info"><div class="name">史密斯站姿提踵<small>杠在肩上 · 免握力</small></div><div class="set">2组，每组 12~15 次</div><div class="rest">组间休 45~60秒 · RPE 6~7</div></div><div class="sets" data-n="0" title="点一下 记1组"><b class="cnt">0</b><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="play">▶</div>
+    </div>
+    <div class="ex" data-gif="videos/1564-tFGKm99.gif" data-cap="站姿股四头肌拉伸" data-cue="单脚站、同侧手抓脚踝拉向臀；膝朝下不外翻、髋不前倾；拉到轻微牵扯停 30 秒；站不稳就扶墙或改侧卧版。">
+      <div class="ord">6</div><img class="thumb" src="images/1564-tFGKm99.jpg" alt="" data-tag="腿拉伸" loading="lazy">
+      <div class="info"><div class="name">股四头肌拉伸<small>站姿 · 收尾放松</small></div><div class="set">3组，每组 30 秒</div><div class="rest">组间休 30秒</div></div><div class="sets" data-n="0" title="点一下 记1组"><b class="cnt">0</b><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="play">▶</div>
+    </div>
+    <div class="warm tone-ok"><b>组间休息原则：</b>大肌群复合动作休 90~120 秒；康复与孤立动作休 45~60 秒。整体 RPE 6~7（腿是补课项，不追重量）。</div>
+    <div class="warm tone-warn2"><b>膝盖红线：</b>当日膝痛 &gt;3 分（10 分制）或次日加重 → ① 幅度减半或改纯康复 ③④，离心下蹲暂停，臀桥保留；避免下山、长距离暴走、跳跃类动作。</div>
   </div>
 
   <div class="daycard hidden" id="d6">
-    <h3>周六 · 有氧 + 足踝强化</h3><div class="kind">有氧日</div>
+    <h3>周六 · 有氧 + 足踝强化<span style="color:var(--warn);font-size:12px">★ 本周降档</span></h3><div class="kind">有氧日 · 跑步机</div>
+    <div class="warm tone-danger brd"><b>本周六（12.5）改法：</b>本周有氧额度周一（65 km 骑行）已经吃满 —— 这天只做平地慢走 30 分钟，或直接休息；<b>不再骑车、不爬坡</b>。腿或膝盖有反应就休息。</div>
     <ul class="tips">
-      <li>骑行 或 爬坡15°，50~60分钟（你的强项，别丢）</li>
-      <li>足踝强化：抓毛巾20 + 提踵20 + 弹力带足外翻15</li>
+      <li>回归周二选一：跑步机坡度 <b>6~10%</b> 走 <b>40~50 分钟</b>；或轻松骑行 <b>≤40 km</b>（心率 110~130，不追速度、不顶风硬骑）</li>
+      <li>强度：中低强度，能说话不喘到说不出（心率约 110~135，或 RPE 5~6）；想冲就最后 10 分钟把坡度加 2 档</li>
+      <li>足踝强化：抓毛巾 3组每组 15 次 + 提踵 3组每组 15 次 + 足外翻 3组每组 15 次</li>
     </ul>
+    <div class="restbar"><b>开始前：</b>平地慢走 5 分钟热身再加坡；结束后降坡慢走 3 分钟冷却；拉伸小腿 + 股四头 + 髋前侧各 2 组，每组 30 秒。</div>
+    <div class="warm tone-danger brd"><b>本周手部调整：</b>同周二——跑步机不扶扶手；「抓毛巾」减到 10 次。若周六手还酸，这天改成<b>平地快走 40 分钟</b>（坡度调 0，最省小臂）。</div>
   </div>
 
   <div class="daycard hidden" id="d7">
-    <h3>周日 · 休息 / 轻有氧</h3><div class="kind rest">休息日</div>
-    <p class="rest-note">慢走30分钟 或 完全休息；只做康复 + 足踝强化。</p>
+    <h3>周日 · 休息 / 轻有氧</h3><div class="kind rest">休息日 · 为下周恢复做准备</div>
+    <p class="rest-note">慢走 30 分钟 或 完全休息；只做康复 + 足踝强化。睡前早点放下手机——下周一开始回满容量。</p>
   </div>
 
-  <!-- ⑥ 每天必做 -->
-  <div class="sec"><div class="n">6</div><h2>每天必做</h2><span class="tag">雷打不动</span></div>
-  <div class="must">
-    <h3>康复三件套（每天10分钟）</h3>
-    <div class="grp"><div class="grp-t">1. 靠墙静蹲</div><ul><li>40~60秒 × 4组（酸停、痛撤）</li></ul></div>
-    <div class="grp"><div class="grp-t">2. 缓慢下蹲</div><ul><li>4~5秒下、10次 × 3组</li></ul></div>
-    <div class="grp"><div class="grp-t">3. 股四头肌拉伸</div><ul><li>30秒 × 3组</li></ul></div>
-  </div>
-  <div class="must">
-    <h3>足踝强化（每天5分钟，治扁平足）</h3>
-    <ul><li>抓毛巾 20次</li><li>提踵 20次</li><li>弹力带足外翻 15次</li></ul>
+  <!-- ③ 周期 -->
+  <div class="sec"><span class="n">3</span><h2>周期推进</h2><span class="tag">6~8 个月 · 求稳不反弹</span></div>
+  <div class="card">
+    <div class="tbl-wrap"><table class="tb">
+      <tr><th>阶段</th><th>周次</th><th>重点</th><th>强度</th></tr>
+      <tr><td>适应期</td><td>1~4 周</td><td>重建动作模式，腿日/康复做到位，不追重量</td><td>RPE 6~7</td></tr>
+      <tr><td>增量期</td><td>5~12 周</td><td>双进阶：次数加到上限 → 加负荷 → 次数退回下限</td><td>RPE 7~8</td></tr>
+      <tr><td>巩固期</td><td>13 周起</td><td>循环推进，每 4~8 周插入 1 周减载</td><td>RPE 7~8</td></tr>
+    </table></div>
+    <ul class="tips">
+      <li><b>进阶幅度：</b>上肢每次 +1~2.5 kg，下肢每次 +2.5~5 kg</li>
+      <li><b>减载周：</b>容量降到 50~60%，强度不变，解除累积疲劳</li>
+      <li><b>称重：</b>每周 1~2 次（晨起排尿后空腹），看 7 日移动平均；每周降 0.4~0.7 kg，太快就减小赤字</li>
+      <li class="warn"><b>平台期：</b>连续 2~3 周无变化再调整——先加有氧或微调碳水，别频繁改</li>
+    </ul>
   </div>
 
-  <footer>动作示范取自本地训练库（1324个动作）· 面拉为视频示范 · 仅含 康复/周计划/每日必做 · 科学 · 可持续 · 不反弹</footer>
+  <!-- ④ 饮食 -->
+  <div class="sec"><span class="n">4</span><h2>饮食营养</h2><span class="tag">2100 kcal · 蛋白 140 g 保肌</span></div>
+  <div class="card">
+    <h3>热量与宏量</h3>
+    <div class="tbl-wrap"><table class="tb">
+      <tr><th>项目</th><th>数值</th><th>说明</th></tr>
+      <tr><td>TDEE</td><td>约 2650 kcal</td><td>久坐修正</td></tr>
+      <tr><td><b>每日目标</b></td><td><b>2100 kcal</b></td><td>温和赤字，约 -20%</td></tr>
+      <tr><td>蛋白质</td><td>140 g</td><td>减脂期保肌，不能砍</td></tr>
+      <tr><td>脂肪</td><td>60 g</td><td>保激素</td></tr>
+      <tr><td>碳水</td><td>250 g</td><td>剩余热量，保训练表现</td></tr>
+    </table></div>
+    <div class="warm" style="margin-top:8px"><b>走 / 暴走 ≥8~10 km 当天：</b>摄入加到 2350~2400 kcal，<b>不要全额补回 500 kcal</b>（全额补回是上次反弹回 77 kg 的路径）。</div>
+    <div class="warm tone-warn2"><b>骑行 / 大运动量日（&gt;2 小时或 &gt;40 km）：</b>当日摄入提到 <b>2600~2900 kcal</b>——蛋白仍 140 g，<b>碳水加到 320~360 g</b>（米饭、面、香蕉、运动饮料都行），补电解质与 3 L 水。<br><b>参考：</b>65 km / 4 小时骑行 ≈ 消耗 1670 kcal，当天总消耗约 4300~4500 kcal。此时死守 2100 = 净赤字近 2000 kcal，掉的是肌肉、还压免疫力（你正在着凉）。<b>吃不够比吃多更危险。</b></div>
+  </div>
+  <div class="card">
+    <h3>超市采购清单（每周）</h3>
+    <ul class="tips">
+      <li><b>蛋白源：</b>鸡胸 / 鸡腿去皮、鸡蛋、瘦牛肉、鱼虾、豆腐 / 豆干、无糖酸奶</li>
+      <li><b>碳水源：</b>米饭、燕麦、全麦面包、红薯 / 土豆、杂粮</li>
+      <li><b>脂肪源：</b>橄榄油、坚果（小包装）、牛油果、鸡蛋黄</li>
+      <li><b>蔬果纤维：</b>绿叶菜、西兰花、番茄、黄瓜、低糖水果（莓类 / 苹果）</li>
+    </ul>
+    <div class="mini-h">外卖点餐策略</div>
+    <div class="tbl-wrap"><table class="tb">
+      <tr><th>场景</th><th>点什么</th><th>怎么改</th><th>避什么</th></tr>
+      <tr><td>中式快餐</td><td>两份素 + 一份瘦肉/鱼 + 米饭</td><td>饭减半、菜过水去油</td><td>红烧 / 糖醋 / 油炸</td></tr>
+      <tr><td>轻食沙拉</td><td>鸡胸 / 虾仁基底 + 油醋汁</td><td>酱料分开放、加一份主食</td><td>沙拉酱、蜜汁</td></tr>
+      <tr><td>面 / 粉</td><td>清汤 + 加蛋加肉 + 少面</td><td>少喝汤、多加青菜</td><td>油泼、辣油、肥牛</td></tr>
+    </table></div>
+  </div>
+  <div class="card tone-warn2">
+    <h3><span class="dot" style="background:var(--warn)"></span>偶发吃爆 · 48 小时怎么处理</h3>
+    <div class="sub">一顿放开不会毁掉进度，真正决定结果的是接下来两天——别用断食或加练去"赎罪"。</div>
+    <div class="tbl-wrap"><table class="tb">
+      <tr><th>别做</th><th>为什么</th></tr>
+      <tr><td>第二天断食 / 只吃沙拉</td><td>血糖大起大落 → 48 小时内二次暴食，循环从此开始</td></tr>
+      <tr><td>加练有氧"消耗掉"</td><td>多练 40 分钟抵约 300 kcal，却换来更饿、更累、更容易放弃</td></tr>
+      <tr><td>一天称三次体重</td><td>糖原带水 + 钠潴留，涨 1~2 kg 全是水，3~5 天回落</td></tr>
+    </table></div>
+    <ul class="tips">
+      <li><b>算术先安心：</b>超 1500 kcal ≈ 0.2 kg 脂肪；每天赤字 550 kcal，<b>3 天正常吃就抵回来</b>。本周仍可能持平或小降。</li>
+      <li><b>次日怎么吃：</b>不跳早餐（2 蛋 + 无糖酸奶/牛奶 + 一份主食），全天 2100 kcal 照常，蛋白 140 g 优先，蔬菜 500 g，水 2.5~3 L 帮排钠。</li>
+      <li><b>训练照计划：</b>该练什么练什么，<b>不加练</b>；当天如果是休息日就照休息。</li>
+      <li><b>称重：</b>跳过次日，隔 2~3 天早上再称，只信 7 日均值。</li>
+      <li class="warn"><b>找诱因而不是骂自己：</b>熬夜 + 睡眠不足 → 饥饿素升、瘦素降，第二天特别想吃高糖高油。<b>23:30 前睡是最有效的"控食欲"手段</b>；零食尽量别囤在家里。</li>
+    </ul>
+  </div>
+
+  <div class="rule"><b>防反弹三铁律：</b>① 旅行归位——出去玩回来立刻接回计划，别"休息几天"；② 零食不进家门——用健康替代，不是硬戒断；③ 有氧别断——有氧一断，体重很快回 77 kg。</div>
+
+  <!-- ⑤ 补剂 -->
+  <div class="sec"><span class="n">5</span><h2>补剂建议</h2><span class="tag">需要才用 · 够用就好</span></div>
+  <div class="card">
+    <div class="tbl-wrap"><table class="tb">
+      <tr><th>补剂</th><th>分级</th><th>是否要</th><th>剂量 / 时机</th></tr>
+      <tr><td>一水肌酸</td><td>A</td><td><b>建议</b></td><td>3~5 g/天，任意时间，天天服；减脂期保肌保力量</td></tr>
+      <tr><td>乳清蛋白</td><td>A</td><td>按需</td><td>20~40 g/次，蛋白吃不够时补</td></tr>
+      <tr><td>维生素 D</td><td>A（缺乏者）</td><td>可选</td><td>1000~2000 IU/天，随餐；最好先检测</td></tr>
+      <tr><td>BCAA</td><td>C</td><td><b>不需要</b></td><td>蛋白已 140 g/天，无需额外补</td></tr>
+    </table></div>
+    <p class="note">立场：肌酸是这里性价比最高的一项；BCAA / "燃脂"类不必买。</p>
+  </div>
+
+  <!-- ⑥ 康复 -->
+  <div class="sec"><span class="n">6</span><h2>康复方案</h2><span class="tag">核心 · 每天做 · 点图看示范</span></div>
+  <div class="rule"><b>铁律：酸可以，痛不行（0-3 分内），痛就撤，别硬撑。</b></div>
+
+  <div class="card stfold" data-fold-group="rehab">
+    <h3><span class="dot"></span>怎么用这一节</h3>
+    <div class="stfold-body">
+      <div class="sub">先降载、再修复 · 四组小类按需展开 · 点卡片看大图和完整要领</div>
+      <ul class="tips">
+        <li><b>优先级：</b>膝盖（每天）→ 双侧前臂（本周重点）→ 足踝（有氧日）。全部守住「酸可以、痛不行」。</li>
+        <li><b>几天没做怎么重启：</b>不用补量。<b>今天</b>先拉伸 + 热敷，每侧 30 秒 × 2 组；离心腕伸隔天做、先<b>每侧 1 组</b>观察一天，没加重再回正常量。</li>
+        <li><b>可插队：</b>靠墙静蹲、离心下蹲、股四头拉伸放到腿日任何位置都行；当天膝盖发紧就先做静蹲激活，再做深蹲。</li>
+        <li class="warn"><b>停练信号：</b>握拳 / 拧毛巾时肘外侧刺痛、酸痛升到 4 分以上、夜间痛或局部肿胀 → 停下所有拉类动作，警惕网球肘，需要就诊。</li>
+      </ul>
+      <div class="ex-note tone-ok"><div class="ic">✓</div><div class="tx"><b>带 ▶动图 的卡</b>能看示范动画；其余是姿势/肌肉示意图，按卡上的文字要点做即可。器械被占时康复动作可以插队先做。</div></div>
+    </div>
+  </div>
+
+  <div class="card stfold" data-fold-group="rehab">
+    <h3><span class="dot"></span>膝盖 · 康复三件套（每天做）</h3>
+    <div class="stfold-body">
+      <div class="sub">靠墙静蹲 → 离心下蹲 → 股四头拉伸 · 只在无痛幅度内 · 自重就够</div>
+      <div class="stgrid" data-group="knee"></div>
+      <div class="warm tone-warn2 brd"><b>膝盖红线：</b>当日痛 &gt;3 分（10 分制）或次日加重 → 静蹲 / 离心下蹲减半或暂停，股四头拉伸保留；避免下山、长距离暴走、跳跃类动作。</div>
+    </div>
+  </div>
+
+  <div class="card stfold" data-fold-group="rehab">
+    <h3><span class="dot"></span>双侧前臂康复（本周重点）</h3>
+    <div class="stfold-body">
+      <div class="sub">每日 2~3 次 · 腕伸肌拉伸 + 离心腕伸 + 握力降载 · <b>左右手都做</b></div>
+      <div class="ex-note"><div class="ic">⚠</div><div class="tx"><b>为什么改双侧：</b>右手在好转、左手开始酸，是典型的<b>双侧过用</b>——右手不舒服这几天，开门、提东西、握器械都下意识用左手代偿了。酸的位置在小臂上方外侧靠近肘，是<b>腕伸肌群</b>的过用积累，<b>不是拉伤、也不是网球肘</b>。所以拉伸本身解决不了，真正管用的是<b>降载 + 离心修复</b>，而且<b>双手都要算进降载</b>：只治右手，左手会一直被用。</div></div>
+      <div class="stgrid" data-group="forearm"></div>
+      <ul class="tips">
+        <li><b>③ 握力降载（本周核心，双手都算）：</b>不拎重物、不拧毛巾、不打游戏手柄、少用鼠标硬握、不拎菜袋；器械握把<b>能松就松</b>。左手这次多半是代偿出来的，光治右手它会一直被用。</li>
+        <li><b>④ 热敷（两臂都敷）：</b>已过 48 小时、是酸不是肿，用<b>热敷</b> 10~15 分钟促进循环；运动后再热敷一次。</li>
+        <li class="warn"><b>停练信号：</b>握拳 / 拧毛巾时肘外侧刺痛、酸痛升到 4 分以上、夜间痛或局部肿胀 → 停下所有拉类动作，警惕肱骨外上髁炎（网球肘），需要就诊。</li>
+      </ul>
+      <p class="note">※ 加回握力动作：等<b>双手都连续 3~5 天绿灯</b>（捏着不酸、握拳无刺痛）再逐样加回——先锤式弯举 → 观察 2~3 天，再下拉改引体，最后硬拉 / 杠铃划船；每次只加一样，退回黄灯就退回上一档。</p>
+    </div>
+  </div>
+
+  <div class="card stfold" data-fold-group="rehab">
+    <h3><span class="dot"></span>足踝强化 + 扁平足修复</h3>
+    <div class="stfold-body">
+      <div class="sub">抓毛巾 · 提踵 · 足外翻 · 踝绕环 · 每周 2 次（有氧日做）</div>
+      <div class="stgrid" data-group="ankle"></div>
+      <ul class="tips">
+        <li>抓毛巾 3 组，每组 15 次（本周双手前臂酸痛，<b>减到 10 次</b>）</li>
+        <li>足外翻 3 组，每组 15 次（弹力带）</li>
+        <li>配足弓支撑鞋垫；鞋后跟外侧磨损是扁平足 + 拇外翻的信号，换鞋时留意</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ⑦ 拉伸 -->
+  <div class="sec"><span class="n">7</span><h2>拉伸方案</h2><span class="tag">练后 · 每天 10~15 分钟 · 点图看示范</span></div>
+
+  <div class="card stfold" data-fold-group="stretch">
+    <h3><span class="dot"></span>怎么用这一节</h3>
+    <div class="stfold-body">
+      <div class="sub">什么时候拉 · 拉多久 · 什么感觉 · 呼吸节奏</div>
+      <ul class="tips">
+        <li><b>时机：</b>力量 / 有氧<b>练完趁身体热</b>拉，效果最好；休息日当成恢复单独做也行。不要一上来就拉冷身体。</li>
+        <li><b>时长：</b>静态拉伸每个动作 <b>20~30 秒 × 2~3 组</b>，组间歇 15 秒；全套 10~15 分钟。</li>
+        <li><b>力度：</b>拉到<b>轻微牵扯 + 一点点不适</b>就停，<b>不要痛、不要弹震</b>（来回甩）。疼 = 拉过头，退回去。</li>
+        <li><b>呼吸：</b>慢慢呼气时再往里多进一点，别憋气；每个动作做 3~5 次深呼吸。</li>
+        <li><b>顺序：</b>先大肌群后小肌群——下肢 → 髋背 → 上肢 → 颈肩；左右对称、两边都做。</li>
+      </ul>
+      <div class="ex-note tone-ok"><div class="ic">✓</div><div class="tx"><b>每张卡都有图：</b>点小图放大看动作示范；<b>带 ▶示范 的卡</b>有动图，其余是肌肉/姿势示意图，按卡上的文字要点做即可。</div></div>
+    </div>
+  </div>
+
+  <div class="card stfold" data-fold-group="stretch">
+    <h3><span class="dot"></span>骑行后 10 分钟（≥30 km 当天优先做）</h3>
+    <div class="stfold-body">
+      <div class="sub">先走 3~5 分钟再拉 · 髋 → 腿 → 小腿 → 小臂 · 每个 20~30 秒 × 2</div>
+      <div class="stgrid" data-group="ride"></div>
+      <div class="warm tone-warn2 brd"><b>红线：</b>刺痛、麻木、放射性痛立刻停；膝痛 &gt;3 分下肢幅度减半或跳过。腕伸肌握把 60 km 后必做，左右都做。</div>
+    </div>
+  </div>
+
+  <div class="card stfold" data-fold-group="stretch">
+    <h3><span class="dot"></span>下肢 · 髋腿（膝友好）</h3>
+    <div class="stfold-body">
+      <div class="sub">股四头 · 臀 · 腘绳 · 小腿 · 髋屈肌；护膝是重点</div>
+      <div class="stgrid" data-group="lower"></div>
+    </div>
+  </div>
+
+  <div class="card stfold" data-fold-group="stretch">
+    <h3><span class="dot"></span>上肢 · 背 · 胸</h3>
+    <div class="stfold-body">
+      <div class="sub">腕伸肌 · 胸大肌 · 背阔 · 肩后束 · 上背</div>
+      <div class="stgrid" data-group="upper"></div>
+    </div>
+  </div>
+
+  <div class="card stfold" data-fold-group="stretch">
+    <h3><span class="dot"></span>颈 · 肩 · 收尾</h3>
+    <div class="stfold-body">
+      <div class="sub">久坐 / 练后收尾 · 放松神经</div>
+      <div class="stgrid" data-group="neck"></div>
+      <div class="warm tone-danger brd"><b>红线：</b>拉伸时出现<b>刺痛、麻木、放射性痛</b>（尤其颈肩），立刻停——那是神经受压信号，不是拉伸感；膝痛 &gt;3 分时下肢拉伸幅度减半或跳过。</div>
+    </div>
+  </div>
+
+  <footer>动作示范取自本地训练库（1324 个动作）· 依据《减脂塑形规划_20261117》重排 · 科学 · 可持续 · 不反弹<br>4~6 周复评一次（体重趋势、围度、动作质量、膝与前臂状态）</footer>
+</div>
+
+<!-- 组间休息倒计时：点一次计数后自动开始，取该动作推荐休息时间的上限 -->
+<div class="rest-float" id="rest-float" hidden>
+  <div class="rest-float__top">
+    <span class="rest-float__label">组间休息 · <b id="rest-name"></b></span>
+    <button type="button" class="rest-float__close" id="rest-close" aria-label="收起休息倒计时">×</button>
+  </div>
+  <div class="rest-float__time" id="rest-time">00:00</div>
+  <div class="rest-float__hint" id="rest-hint"></div>
+  <div class="rest-float__track" aria-hidden="true"><div class="rest-float__fill" id="rest-fill"></div></div>
+  <div class="visually-hidden" role="status" aria-live="polite" id="rest-announce"></div>
 </div>
 
 <!-- lightbox -->
@@ -326,41 +702,308 @@
 </div>
 
 <script>
-  // day nav
+  const _d=new Date();
+  const _dk=_d.getFullYear()+'-'+(_d.getMonth()+1)+'-'+_d.getDate();
+
+  // ---- 板块折叠（手风琴）：点开一个自动关掉其他；再点当前展开的可全部关掉 ----
+  (function(){
+    const secs=[...document.querySelectorAll('.sec')];
+    const items=[];
+    let savedSecTitle=null;
+    try{ const sv=JSON.parse(localStorage.getItem('xlfold_sec')||'null'); if(typeof sv==='string') savedSecTitle=sv; }catch(e){}
+    secs.forEach(function(sec){
+      const title=sec.querySelector('h2');
+      const isWeek=/运动方案/.test(title?title.textContent:'');
+      // 收集该标题后、下一个标题前的兄弟节点作为内容体（仅限同容器内，避免误伤 lightbox/script）
+      const body=[];
+      let n=sec.nextElementSibling;
+      while(n && n.classList && !n.classList.contains('sec') && n.parentElement===sec.parentElement){
+        body.push(n); n=n.nextElementSibling;
+      }
+      // 箭头
+      const arw=document.createElement('span');
+      arw.className='arw'; arw.textContent='▾';
+      sec.appendChild(arw);
+      // 默认折叠状态：运动方案不折，其余折；有记忆则按记忆恢复
+      let open=isWeek;
+      if(savedSecTitle!==null && title) open=(savedSecTitle===title.textContent.trim());
+      function setState(v){
+        open=v;
+        sec.classList.toggle('folded',!open);
+        body.forEach(function(el){ el.style.display=open?'':'none'; });
+      }
+      setState(open);
+      items.push({setState:setState,isOpen:function(){return open;},titleText:title?title.textContent.trim():''});
+    });
+    function saveSecFold(){
+      try{
+        const cur=items.find(function(it){return it.isOpen();});
+        localStorage.setItem('xlfold_sec',JSON.stringify(cur?cur.titleText:''));
+      }catch(e){}
+    }
+    // 联动：要打开的点当前、关掉其他全部；要关闭的点（当前已开）则全部关掉
+    secs.forEach(function(sec,idx){
+      sec.addEventListener('click',function(){
+        const willOpen=!items[idx].isOpen();
+        items.forEach(function(it,i){ it.setState(willOpen && i===idx); });
+        saveSecFold();
+      });
+    });
+  })();
+
   const nav=document.getElementById('daynav');
+  function selectDay(d,scroll){
+    document.querySelectorAll('.dbtn').forEach(x=>x.classList.toggle('on',x.dataset.d===d));
+    document.querySelectorAll('.daycard').forEach(c=>c.classList.add('hidden'));
+    const t=document.getElementById(d);
+    if(!t) return;
+    t.classList.remove('hidden');
+    if(scroll) t.scrollIntoView({behavior:'smooth',block:'start'});
+  }
   nav.addEventListener('click',e=>{
     const b=e.target.closest('.dbtn'); if(!b) return;
-    document.querySelectorAll('.dbtn').forEach(x=>x.classList.remove('on'));
-    b.classList.add('on');
-    document.querySelectorAll('.daycard').forEach(c=>c.classList.add('hidden'));
-    const t=document.getElementById(b.dataset.d); t.classList.remove('hidden');
-    t.scrollIntoView({behavior:'smooth',block:'start'});
+    selectDay(b.dataset.d,true);
+    try{ localStorage.setItem('xlday_v1',JSON.stringify({date:_dk,d:b.dataset.d})); }catch(err){}
   });
-  // lightbox
+  // ---- 今天自动定位：本次会话里手动选过的仅当天有效，否则按星期几 ----
+  (function(){
+    const DAY_MAP={1:'d1',2:'d2',3:'d3',4:'d4',5:'d5',6:'d6',0:'d7'};
+    const todayReal=DAY_MAP[new Date().getDay()]||'d1';
+    let today=todayReal;
+    try{
+      const saved=JSON.parse(localStorage.getItem('xlday_v1')||'null');
+      if(saved && saved.date===_dk && document.getElementById(saved.d)) today=saved.d;
+    }catch(e){}
+    selectDay(today,false);
+    // 「今」标在真正的今天按钮上，与恢复的选中项分开
+    const tbtn=document.querySelector('.dbtn[data-d="'+todayReal+'"]');
+    if(tbtn){
+      tbtn.classList.add('today');
+      const badge=document.createElement('span');
+      badge.className='today-badge'; badge.textContent='今'; badge.setAttribute('aria-hidden','true');
+      tbtn.appendChild(badge);
+    }
+  })();
+  // ---- 缩略图上叠加动作名角标：不熟悉动作时看图即可对上号 ----
+  document.querySelectorAll('.ex > .thumb').forEach(function(img){
+    const wrap=document.createElement('span');
+    wrap.className='thumb-wrap';
+    img.parentNode.insertBefore(wrap,img);
+    wrap.appendChild(img);
+    const tag=document.createElement('span');
+    tag.className='thumb-tag';
+    tag.textContent=img.dataset.tag||'';
+    wrap.appendChild(tag);
+  });
+
   const lb=document.getElementById('lb'),
         lbCap=document.getElementById('lb-cap'),lbCue=document.getElementById('lb-cue');
+  function lbImage(src,label){
+    const media=document.getElementById('lb-media');
+    const wrap=document.createElement('div');
+    wrap.className='lb-imgwrap';
+    const im=document.createElement('img');
+    im.src=src; im.alt=label||'';
+    wrap.appendChild(im);
+    const tag=document.createElement('div');
+    tag.className='lb-onimg';
+    tag.textContent=label||'';
+    wrap.appendChild(tag);
+    media.replaceChildren(wrap);
+  }
   const FULL = {
-    '0025':'平躺在长凳上，双脚平放地面，背部贴紧凳面。双手正握杠铃，握距略宽于肩。将杠铃从架上推起，在胸部正上方伸直手臂持稳。缓慢将杠铃下放到胸部，肘部内收贴近身体。杠铃轻触胸部时停顿一下。手臂伸直将杠铃推回起始位置。重复至目标次数。',
-    '0405':'坐在凳上，双手各持一只哑铃放在大腿上。将哑铃举到肩高，掌心朝前。将哑铃向上推举直到手臂在头顶完全伸直。在顶端停顿一下，再缓慢将哑铃降回肩高。重复至目标次数。',
-    '0308':'平躺在长凳上，双手各持一只哑铃，掌心相对。双臂伸直在胸部正上方，肘部微屈。保持肘部微屈，将双臂向两侧画大弧线下放，直到胸部有拉伸感。停顿一下，再反向将哑铃收回起始位置。重复至目标次数。',
-    '0334':'双脚与肩同宽站立，双手各持一只哑铃，掌心朝向身体。保持背部挺直、核心收紧。将双臂向两侧平举至与地面平行，肘部保持微屈。在顶端停顿一下，再缓慢将手臂降回起始位置。重复至目标次数。',
-    '0333':'双脚与肩同宽站立，双手各持一只哑铃。膝盖微屈，髋部前倾，保持背部挺直。将大臂夹紧身体两侧，肘部弯曲成90度。将手臂向后伸直，在顶端挤压三头肌。停顿一下，再缓慢将哑铃降回起始位置。重复至目标次数。',
-    '0652':'双手正握单杠，掌心朝前（远离身体），手臂完全伸直悬垂。收紧核心，肩胛骨向后收紧。弯曲肘部将身体向上拉向单杠，胸部靠近杠。在顶端停顿，再缓慢将身体降回起始位置。重复至目标次数。',
-    '0027':'双脚与肩同宽站立，膝盖微屈。髋部前倾，保持背部挺直、挺胸。正握杠铃，握距略宽于肩。肩胛骨后缩、背部发力，将杠铃拉向中下胸部。在顶端停顿一下，再缓慢将杠铃降回起始位置。重复至目标次数。',
-    '2330':'坐在高位下拉机上，膝盖卡在护垫下。正握横杆，握距略宽于肩。身体微微后倾、挺胸，下背保持自然微拱。将横杆下拉至上胸，同时收紧肩胛骨。在底端停顿一下，再缓慢将横杆放回起始位置。重复至目标次数。',
-    '0294':'直立，双手各持一只哑铃，掌心朝前、手臂完全伸直。保持大臂固定不动，呼气并弯举重量，收缩二头肌。继续上举直到二头肌完全收缩、哑铃到达肩高。在收缩位置短暂停顿并挤压二头肌。吸气并缓慢将哑铃降回起始位置。重复至目标次数。',
-    '0114':'面对凳子或台阶站立，杠铃置于上背部。一只脚踩上凳子/台阶，确保全脚掌接触表面。脚后跟发力踩稳，向上踏上凳子/台阶，髋和膝完全伸直。在顶端短暂停顿，再降回起始位置。换另一条腿重复。左右交替至目标次数。',
-    '0085':'双脚与肩同宽站立，脚尖朝前。正握杠铃，握距略宽于肩。髋部前屈，保持背部挺直、膝盖微屈。将杠铃沿身体下放靠近身体，向地面方向。下放时感受腘绳肌的拉伸。一旦感受到腘绳肌拉伸，向前顶髋站直。在顶端挤压臀部。将杠铃降回起始位置并重复。',
-    '3013':'仰卧，膝盖弯曲、双脚平放地面。双臂放在身体两侧，掌心朝下。收紧臀部和核心，将髋部抬离地面，直到身体从膝到肩成一条直线。在顶端停顿并挤压臀部。缓慢将髋部降回起始位置。重复至目标次数。',
-    '1372':'双脚与肩同宽站立，杠铃横置于上背部。仅用脚尖将脚跟尽量抬高离地。在顶端停顿一下，再缓慢将脚跟降回起始位置。重复至目标次数。',
-    'facepull':'面拉（Face Pull）完整动作要领：①将龙门架绳索调至面部高度（或略高于眼睛）；②装上绳索把手，双手分握绳两端，掌心相对（中立握）；③向后退一步拉出张力，双脚与肩同宽或前后弓步站，核心收紧、躯干几乎直立；④以肘部领先，将绳索拉向面部/额头，肘部保持高且外展（约肩高或略高）；⑤拉到末端时双手向外旋，前臂向上、手在耳侧，呈W形，挤压后束与中下斜方肌；⑥顶端停顿1秒，再缓慢（2至3秒）有控制地放回。要点：重量要轻、次数要高（3×12至15）；肩不耸起、躯干不后仰借力；肘部始终高且宽；拉到面部而非胸口（否则变成划船）。'
+    '0748':'把史密斯机横杆调到胸部高度，两边挂钩对称。平躺在卧推凳上，双脚踩实地面。掌心与掌根承托横杆、虚握不攥死，握距略宽于肩。推开挂钩举起横杆，肘部内收约45度，缓慢下放到胸部。轻触胸部停顿一下，再推回起始位置、手臂完全伸直。史密斯机轨迹固定，不需要你用核心去平衡，更适合右小臂使不上劲的状态。',
+    '0765':'调整座椅高度，让把手停在肩高。坐上器械，背贴靠垫、双脚平放地面。掌心承托虚握，推离支架至手臂伸直。缓慢下放到肩高，肘部保持微屈。再向上推举至手臂完全伸直，顶端停顿一下。腰别拱起借力，肋骨下沉。',
+    '0596':'调整座椅，背部贴靠垫，双手握把手、肘部微屈固定。呼气把两侧把手向胸前合拢，末端停一下夹紧胸部；吸气缓慢打开回到起始位，感受胸部被拉开。要点：肘角全程固定，靠胸发力而不是靠手推；打开时不要超过肩线。',
+    '0334':'坐在凳子上、背靠靠背（站姿也行但更容易晃），双脚踩实地面。双手各握一只最轻的哑铃（先试 2~4 kg），掌心朝向身体，虚握、不攥死。手臂自然下垂，肘部保持轻微弯曲并固定。呼气把双臂向两侧抬起，抬到与地面平行、约肩高就停；顶端停 1 秒，感受肩膀外侧发力。吸气用 2 秒缓慢放回起始位置。全程不耸肩、不甩身体、不用惯性。右/左小臂一有酸感就立刻停，改徒手侧平举或 500 ml 水瓶；能轻松做满 3 组 15 次、第二天前臂不酸，再考虑加 1 kg。',
+    '0200':'高位滑轮挂绳索把手，面朝器械站立，双脚与肩同宽、膝盖微屈。双手掌心相对握绳两端，肘部贴紧体侧、上臂全程不动。呼气靠伸直肘把绳索往下压，直到手臂接近伸直，停一下；吸气缓慢回位。手腕保持中立不塌不翘，重量宁可轻。',
+    '0276':'仰卧，双臂向上伸直、双腿抬起屈膝，大腿与地面垂直、小腿与地面平行，腰背自然贴地。收紧腹部，对侧的手和腿同时缓慢向地面放下，放到接近地面就停（不要碰到地面，也不要让腰拱起来）。停 1 秒，再缓慢收回起始位，换另一侧。全程用腹部控制，速度越慢越有效；不要憋气，腰一拱起来就说明太难，把手脚放高一点或减小幅度。',
+    '0872':'仰卧，双手放在身体两侧或轻轻扶住耳侧，不要抱头往前拽脖子。双腿并拢抬起，屈膝约 90 度，小腿放松。呼气时用下腹把骨盆向后卷、尾骨卷离地面，膝盖往胸口方向靠近；顶端停 1 秒，感受下腹收缩。吸气缓慢 2~3 秒放回，脚跟不落地。全程腰背贴地、别用惯性甩腿。',
+    '0818':'调整高位下拉机的座椅高度，坐上去让大腿能卡在膝垫下方、双脚踩实地面。双手分握两个平行把手（掌心相对，中立握），虚握不攥死。身体微微后倾、挺胸，下背保持自然微拱。呼气时用肘把把手拉向上胸，同时收紧肩胛骨；在底端停 1 秒。吸气缓慢放到手臂接近伸直。拉的时候想"用肘往下压"，别用手拽，也别拉到颈后。腕伸肌有酸感就减重量。',
+    '2616':'坐在高位下拉机上，调好膝垫把大腿固定住，双脚踩实地面。换用 V 形杆，双手握两侧、掌心相对，形成窄握。身体微后倾、挺胸，呼气把 V 把拉向上胸，肘部靠近身体、肩胛骨收紧；顶端停 1 秒。吸气缓慢 2~3 秒放回。这个握法更集中背阔下沿，轨迹和双把手版本一样；腕伸肌不舒服就减重量或换回平行握。',
+    '0180':'坐在龙门架低位滑轮前，双脚踩住踏板，膝盖微屈。握把手，虚握、掌心朝下。背部挺直，身体略前倾，肘部保持微屈。先收肩胛骨，再用肘把把手拉向身体。顶端停顿一下，再缓慢送回起始位置。别后仰甩腰。',
+    '0233':'面拉（图示为「绳索站姿后束划船」，轨迹一致，只是拉的高度不同）：①绳索把手挂到龙门架高位滑轮，调到面部或略高于眼睛的高度；②双手分握绳两端，掌心相对、虚握，拇指向后；③退一步拉出张力，核心收紧、躯干几乎直立；④以肘领先、肘高且外展，把绳索拉向面部/额头；⑤末端双手向外旋、前臂向上、手在耳侧成 W 形，挤压后束与中下斜方肌；⑥停 1 秒，再缓慢 2~3 秒放回。重量要轻、次数要高，本周右手酸，虚握别攥死。',
+    '0750':'把史密斯机横杆调到肩高，在身后放一张凳子或跳箱。背对凳子站在横杆下，横杆落在斜方肌上部，双脚与肩同宽、脚尖略外八。解锁后站直。屈髋屈膝下蹲，臀部向后坐，直到轻触凳面即停——凳子就是限位，深度被定死，不会蹲过头。停顿一下，脚后跟发力站起。只蹲到无痛幅度；当日膝痛超过3分就加高凳面或减重量。',
+    '3013':'仰卧，膝盖弯曲、双脚平放地面。收紧臀部和核心，将髋部抬离地面，直到身体从膝到肩成一条直线。在顶端停顿并挤压臀部。缓慢将髋部降回起始位置。本计划做的是负重版（史密斯杆架在髋部、肩靠凳），手只扶不拉；动作轨迹与自重臀桥一致。',
+    '0773':'把史密斯机横杆调到"站直时肩膀刚好顶住"的高度。站到横杆下，双脚与肩同宽、脚尖朝前，双手扶杆只做稳定、不承重。小腿发力，缓慢把脚跟抬离地面，顶到脚尖最高点。停顿一下，再缓慢把脚跟降回地面、降到最低的拉伸位。下放用2秒，别弹。',
+    '0624':'靠墙静蹲（图示为「靠墙行进坐」，同一姿势）：①背贴墙站立，双脚与肩同宽，脚往前迈出半步；②背沿墙缓慢下滑，直到屈膝约105°（大腿接近水平但别硬撑到90°以下），膝盖在脚踝正上方、膝朝脚尖不外翻；③脚后跟发力踩实，背贴墙不塌、腰不悬空；④保持静止不动40~60秒，正常呼吸别憋气；⑤结束后沿墙缓慢站起。图上交替抬腿是进阶版，你现在只要静止蹲，别抬腿。',
+    '3119':'自重深蹲（缓慢下蹲的姿势参照）：①双脚与肩同宽站立，脚尖略外八；②屈髋屈膝，臀部向后向下坐，像坐椅子一样；③膝朝脚尖方向、不内扣，脚掌三点踩实；④背保持挺直、胸口朝前，别弓背塌腰；⑤蹲到无痛幅度就起。离心版：4~5秒慢慢蹲下、1秒起来，不加重量。',
+    '1564':'站姿股四头肌拉伸（扶物版）：①站直，双脚与肩同宽，一手扶墙或椅子保持平衡；②屈起一侧膝盖，同侧手抓住脚踝或脚背，把脚拉向臀部；③膝盖朝下、不外翻，髋部不前倾、不塌腰；④感觉大腿前侧有牵扯感就保持20~30秒；⑤缓慢松开，换另一侧。站不稳就改侧卧版。',
+    '0613':'侧卧股四头肌拉伸（躺着更稳）：①侧躺，双腿伸直，头枕在下侧手臂上；②弯曲上面那条腿，用同侧手抓住脚踝或脚背；③轻轻把脚拉向臀部，直到大腿前侧有拉伸感，同时髋部别往后翻；④保持20~30秒，缓慢松开，换另一侧。膝盖朝下不外翻；腰别塌。',
+    '0721':'腕伸肌拉伸：双脚与肩同宽站立，把右手向侧面伸直、与地面平行、掌心朝下；用左手抓住右手，轻轻往身体方向拉，感受右侧前臂外侧被拉开。保持 15~30 秒后放松，换另一侧。双手都要做，拉到轻微牵扯就够，不要痛；本周双侧前臂酸痛请每日做 2~3 次。',
+    '0165':'龙门架绳索锤式弯举（恢复后再加回）：直立，双脚与肩同宽，双手握绳索两端、掌心相对（中立握）。大臂固定贴紧体侧不动，屈肘把绳索向上弯举，二头收紧到肩高。顶端挤压一下，再缓慢降回。中立握对腕伸肌最友好；若小臂外侧有酸感，减重量或直接跳过。'
   };
+  // ---- 小类折叠：点标题展开/收起，手风琴联动；拉伸/康复各自独立 ----
+  (function(){
+    const cards=[...document.querySelectorAll('.stfold')];
+    if(!cards.length) return;
+    // 按 data-fold-group 分组，组间互不影响
+    const groups={};
+    cards.forEach(function(card){
+      const g=card.dataset.foldGroup||'x';
+      (groups[g]||(groups[g]=[])).push(card);
+    });
+    // 默认展开：拉伸=怎么用/骑行后；康复=怎么用/膝盖三件套
+    const defaults={
+      stretch:['怎么用这一节','骑行后'],
+      rehab:['怎么用这一节','膝盖']
+    };
+    Object.keys(groups).forEach(function(g){
+      const items=[];
+      let savedTitle=null;
+      try{ const sv=JSON.parse(localStorage.getItem('xlfold_'+g)||'null'); if(typeof sv==='string') savedTitle=sv; }catch(e){}
+      const openByDefault=defaults[g]||[];
+      groups[g].forEach(function(card){
+        const title=card.querySelector('h3');
+        const body=card.querySelector('.stfold-body');
+        if(!title||!body) return;
+        const txt=title.textContent||'';
+        const arw=document.createElement('span');
+        arw.className='arw'; arw.textContent='▾';
+        title.appendChild(arw);
+        let open=(savedTitle!==null) ? (savedTitle===txt.trim())
+                                     : openByDefault.some(function(k){return txt.indexOf(k)>=0;});
+        function setState(v){
+          open=v;
+          card.classList.toggle('folded',!open);
+          body.style.display=open?'':'none';
+        }
+        setState(open);
+        const item={setState:setState,isOpen:function(){return open;},titleText:txt.trim()};
+        const idx=items.length;
+        items.push(item);
+        title.addEventListener('click',function(){
+          const willOpen=!item.isOpen();
+          items.forEach(function(it,i){ if(it) it.setState(willOpen && i===idx); });
+          try{
+            const cur=items.find(function(it){return it.isOpen();});
+            localStorage.setItem('xlfold_'+g,JSON.stringify(cur?cur.titleText:''));
+          }catch(e){}
+        });
+      });
+    });
+  })();
+
+  // ---- 拉伸卡片：一张图 + 一句要点，点开看大图与完整要领 ----
+  const STRETCH={
+    hip1585:{n:'髋屈肌 / 髂腰肌',p:'弓步 · 大腿根前侧',dur:'30秒×2/侧',img:'images/1585-0mB6wHO.jpg',
+      tip:'弓步、后腿伸直，收紧臀部把髋往前送，别塌腰；感觉后侧大腿根前面被拉开。',
+      full:'双脚前后开立成弓步，后腿向后伸直、脚跟抬起。收紧臀部把骨盆轻轻往前推，不要塌腰、不要顶腰。感觉后侧大腿根前面有牵扯就停住，保持20~30秒，换边。骑行后这里最紧，优先拉。'},
+    quad1564:{n:'股四头（站姿）',p:'大腿前侧 · 扶墙',dur:'30秒×2/侧',gif:'videos/1564-tFGKm99.gif',img:'images/1564-tFGKm99.jpg',
+      tip:'单脚扶墙，同侧手抓脚踝把脚拉向臀；膝朝下不外翻、髋不前顶。',
+      full:'单脚站立、另一手扶墙保持平衡。同侧手抓住脚踝或脚背，把脚跟拉向臀部。膝盖尽量朝下、不要向外翻，髋部不要往前顶，腰别塌。感觉大腿前侧被拉开就停20~30秒，换边。膝痛>3分时减半或改侧卧版。'},
+    quadSide0613:{n:'股四头（侧卧）',p:'大腿前侧 · 站不稳用这版',dur:'30秒×2/侧',gif:'videos/0613-BWnJR72.gif',img:'images/0613-BWnJR72.jpg',
+      tip:'侧躺，上面那条腿屈膝，抓脚踝把脚拉向臀；髋别往前翻。',
+      full:'侧躺在垫子上，下面腿伸直，上面腿屈膝。同侧手抓住脚踝把脚跟拉向臀部，膝盖朝下不外翻，髋部不要往前翻、腰别塌。保持20~30秒换边。站姿版站不稳就用这个。'},
+    ham1548:{n:'腘绳肌（坐姿伸腿）',p:'大腿后侧 · 坐凳子',dur:'30秒×2/侧',img:'images/1548-xGgAGPm.jpg',
+      tip:'坐凳上，一腿伸直脚跟着地、脚尖朝上，背挺直从髋部前折，别弓背低头。',
+      full:'坐在凳子边缘，一腿伸直、脚跟着地、脚尖朝上，另一腿屈膝踩地。背挺直，从髋部开始慢慢前折（不是弓背低头），手往脚尖方向够。感觉大腿后侧拉住就停20~30秒，换边。'},
+    hamStrap1599:{n:'腘绳肌（毛巾辅助）',p:'大腿后侧 · 站姿',dur:'30秒×2/侧',img:'images/1599-xTjr103.jpg',
+      tip:'站姿用毛巾套住脚掌，腿伸直、背挺直往上抬，别弓背硬拽。',
+      full:'站姿，一腿伸直，用毛巾或弹力带套住脚掌。保持背挺直，把腿往上抬到有牵扯感就停，不要弓背硬拽。保持20~30秒换边。柔韧性差就先用坐姿伸腿版。'},
+    calf1407:{n:'小腿（扶墙弓步）',p:'腓肠肌 / 比目鱼肌',dur:'30秒×2/侧',img:'images/1407-PzNxakt.jpg',
+      tip:'面对墙弓步，后腿脚跟踩实；直腿拉上段，微屈膝再拉下段。扁平足重点拉。',
+      full:'面对墙双手扶墙，一脚在前一脚在后成弓步。后腿脚跟踩实地面、脚尖朝前，身体往墙压。腿伸直拉小腿上段（腓肠肌）30秒，再微屈膝拉下段（比目鱼肌）30秒，换边。扁平足重点做。'},
+    glute2567:{n:'臀部梨状肌（4字）',p:'坐骨周围 · 坐姿',dur:'30秒×2/侧',img:'images/2567-QY39eBr.jpg',
+      tip:'坐凳上，右脚踝搭左膝成「4」字，双手抱左大腿往胸口拉，感觉右臀深处被拉开。',
+      full:'坐在凳子上，右脚踝搭在左膝盖上成「4」字。双手抱住左大腿后侧往胸口拉，背挺直、从髋部微微前倾。感觉右侧臀部深处被拉开就停20~30秒，换边。别用脖子使劲抬头。'},
+    wrist0721:{n:'腕伸肌拉伸',p:'小臂外侧 · 左右都做',dur:'30秒×3',gif:'videos/0721-UtmIqcI.gif',img:'images/0721-UtmIqcI.jpg',
+      tip:'手臂前伸、掌心朝下，另一手扣住手背往下压；左右都做，拉到轻微牵扯。',
+      full:'双脚与肩同宽站立，右手向侧面伸直、与地面平行、掌心朝下。左手抓住右手，轻轻往身体方向拉，感受右侧前臂外侧被拉开。保持15~30秒后放松，换另一侧。拉到轻微牵扯就够，不要痛。恢复期每天2~3次；握把60 km 后必做。',warn:true},
+    chest1271:{n:'胸大肌 / 肩前',p:'门框版 · 胸前打开',dur:'30秒×2/侧',img:'images/1271-Uto7l43.jpg',
+      tip:'站门框边，前臂贴框、肘约与肩同高，身体轻向前转；肘别高过肩太多。',
+      full:'站在门框边，前臂贴住门框、肘约与肩同高，身体轻轻向前转，感觉胸前和肩前被拉开。肘别高过肩太多，避免顶到肩关节。每侧30秒×2。瑜伽垫上可垫膝跪姿做。'},
+    lat1346:{n:'背阔肌（跪姿）',p:'腋下到侧腰',dur:'20~30秒×2',img:'images/1346-f38OEuO.jpg',
+      tip:'四点跪姿、双手撑地往前爬，臀部坐向脚跟，感觉腋下和侧腰被拉开；肩往下沉别耸。',
+      full:'四点跪姿，双手撑地慢慢往前爬，臀部往后坐向脚跟，胸口轻轻下沉。感觉腋下到侧腰被拉开就停20~30秒，做2组。肩往下沉、别耸肩。没有单杠也能拉背阔。'},
+    rearDeltoid0669:{n:'肩后束 / 上背',p:'横臂拉肩',dur:'30秒×2/侧',img:'images/0669-xifhB5W.jpg',
+      tip:'右臂横过胸前，左手压住右上臂靠近肘处，把臂往身体拉近；感觉肩后侧被拉开。',
+      full:'右臂横过胸前，左手压住右上臂靠近肘的位置，把臂往身体方向拉近。感觉肩后侧被拉开就停30秒，换边。也可用泡沫轴横放上背滚动放松。'},
+    upperBack1365:{n:'上背 / 菱形肌',p:'双手后扣 · 挺胸',dur:'20~30秒×2',img:'images/1365-GSDioYu.jpg',
+      tip:'站立或坐姿，双手在身后扣住、手臂伸直往后抬，肩胛往中间夹，挺胸。',
+      full:'站立或坐姿，双手在身后十指扣住，手臂伸直向后上方抬起，同时肩胛骨往中间夹、胸口打开。感觉上背和肩胛之间被挤开就停20~30秒，做2组。别耸肩、别塌腰。'},
+    butterfly1494:{n:'蝴蝶式开髋',p:'大腿内侧 · 坐姿',dur:'30秒×2',img:'images/1494-bWlZvXh.jpg',
+      tip:'坐姿脚底相对、膝盖往两侧沉，背挺直从髋部前倾，感觉大腿内侧被拉开。',
+      full:'坐在垫子上，脚底相对、脚跟靠近身体，膝盖自然往两侧下沉。双手握脚，背挺直，从髋部慢慢前倾。感觉大腿内侧被拉开就停20~30秒，做2组。膝盖外侧可垫毛巾减少牵扯。'},
+    neck1403:{n:'颈侧 / 上斜方肌',p:'脖子到肩 · 左右换边',dur:'20~30秒×2/侧',img:'images/1403-x2chWLO.jpg',
+      tip:'坐直，右手绕过头顶轻放左耳上方，把头往右侧带；另一肩下沉、别耸肩。',
+      full:'坐直或站直，右手绕过头顶轻轻放在左耳上方，把头往右侧带，感觉左侧脖子到肩被拉开。另一肩主动下沉、别跟着耸。20~30秒×2，换边。动作要轻、慢，别硬压。'},
+    spine1363:{n:'坐姿脊柱放松',p:'婴儿式替代 · 收尾',dur:'20~30秒×2',img:'images/1363-JbC2iaV.jpg',
+      tip:'坐凳上，双臂前伸、背微拱，从下背开始一节节放松；做 5~8 次深呼吸。',
+      full:'坐在凳子上，双脚踩地，双臂向前伸直，背微微拱起，从下背开始一节节放松，像婴儿式那样把身体交出去。保持20~30秒，做5~8次深呼吸。垫子上也可以直接做婴儿式跪坐、额头贴地、双臂前伸。'},
+    lowBack0690:{n:'下背 / 坐姿前折',p:'腰背 · 久坐放松',dur:'20~30秒×2',img:'images/0690-QFmz6ch.jpg',
+      tip:'坐凳上，双手上举或前伸，从髋部前折，感觉下背被拉开；别弓背硬压。',
+      full:'坐在凳子上，双脚踩地，双手向上举或向前伸，从髋部开始慢慢前折，感觉下背和腰侧被拉开。保持20~30秒做2组。动作慢，别弓背硬压、别憋气。'},
+    wall0624:{n:'靠墙静蹲',p:'康复主项 · 背贴墙静止',dur:'3~4组×40~60秒',gif:'videos/0624-sVQCCeG.gif',img:'images/0624-sVQCCeG.jpg',
+      tip:'背贴墙下滑到屈膝约105°停住不动；脚后跟发力、膝朝脚尖。图上是「行进坐」交替抬腿——你只做静止蹲，别抬腿。',
+      full:'背贴墙下滑到屈膝约105°停住不动，像坐在一张看不见的椅子上。脚后跟发力、膝盖朝脚尖不外翻、背不要塌。角度停在「大腿酸」的位置，不要硬推到90°以下。保持40~60秒，做3~4组，组间休息60秒。酸就停，膝盖上方痛立刻停。参考图上交替抬腿是进阶版，你只做静止蹲。'},
+    ecc3119:{n:'缓慢离心下蹲',p:'慢下4~5秒 · 自重',dur:'3组×10次',gif:'videos/3119-75Bgtjy.gif',img:'images/3119-75Bgtjy.jpg',
+      tip:'4~5秒慢慢蹲下、1秒起来；膝朝脚尖、臀往后坐、背挺直；只蹲到无痛幅度，一般半程就够。',
+      full:'双脚与肩同宽站立，双手前平举保持平衡。用4~5秒慢慢蹲下，臀往后坐、膝朝脚尖、背挺直；到无痛幅度就停（一般半程就够），再用1秒站起来。做3组，每组10次，组间休息60秒。自重就行，不要加重量。膝痛>3分或次日加重就暂停。'},
+    wristCurl0385:{n:'离心腕伸（哑铃）',p:'前臂搭腿 · 慢放3~4秒',dur:'隔天·2组×15次',gif:'videos/0385-BLCvwr2.gif',img:'images/0385-BLCvwr2.jpg',
+      tip:'前臂搭在腿上、掌心朝下握1~2 kg哑铃（或水瓶）；只用手腕把重量慢慢放下3~4秒，再用另一只手帮忙抬回。左右都做。',
+      full:'坐在凳子上，前臂搭在同侧大腿上、手腕悬在膝盖前，掌心朝下握1~2 kg哑铃（或500 ml水瓶）。只用手腕动作把重量慢慢放下3~4秒——这是重点；再用另一只手帮忙抬回起点。抬起不用力，放下才算数。隔天做，每侧2组×15次；重启首日先每侧1组观察一天。放下时若肘外侧刺痛立刻停。',warn:true},
+    bandWrist0994:{n:'弹力带反向腕弯举',p:'轻量替代 · 掌心朝下',dur:'隔天·2组×15次',gif:'videos/0994-Ezpnw9d.gif',img:'images/0994-Ezpnw9d.jpg',
+      tip:'坐稳，前臂搭腿，弹力带固定脚下、掌心朝下握住带端；手腕慢慢往下压再缓慢回位。酸痛就停，别硬撑。',
+      full:'坐在凳子上，前臂搭在同侧大腿上，弹力带一端踩在脚下、另一端用手掌朝下握住。手腕缓慢下压到有牵扯，再用2~3秒慢慢回位。左右都做，隔天2组×15次。这是哑铃版的轻量替代——握力更省，酸痛明显时先用这个。肘外侧刺痛立刻停。'},
+    calf1373:{n:'站姿提踵',p:'自重 · 有氧日足踝',dur:'3组×15次',gif:'videos/1373-bJYHBIN.gif',img:'images/1373-bJYHBIN.jpg',
+      tip:'站直，脚跟沉到最低再顶到最高，顶端停1秒；下放2秒别弹。手可轻扶墙，掌心虚贴不抓。',
+      full:'自然站立，双脚与肩同宽，可轻扶墙保持平衡（掌心虚贴，不要抓）。先把脚跟沉到最低，再用力踮起到最高，顶端停1秒，然后用2秒缓慢下放，不要弹。做3组，每组15次。扁平足重点做，配足弓支撑鞋垫效果更好。'},
+    calfBand0999:{n:'弹力带单腿提踵',p:'进阶版 · 单腿稳定',dur:'3组×15次/侧',gif:'videos/0999-9JprnPh.gif',img:'images/0999-9JprnPh.jpg',
+      tip:'弹力带踩在脚下、两端用手拉住，单腿踮起再慢放；先徒手做稳再上弹力带，膝盖不适就退回双腿版。',
+      full:'弹力带中段踩在脚下，两端用手拉住保持张力。单腿站立，脚跟沉到最低再踮起到最高，顶端停1秒，慢放2秒。左右各3组×15次。先徒手站姿提踵做稳再加弹力带；膝盖或足踝不适就退回双腿版。'},
+    ankle1368:{n:'踝绕环',p:'足踝活动度 · 热身/放松',dur:'每侧15圈×2',gif:'videos/1368-uL9CsKm.gif',img:'images/1368-uL9CsKm.jpg',
+      tip:'单脚站立，脚尖画圈——顺时针、逆时针各15圈；动作慢而完整，幅度越大越好，别甩。',
+      full:'单脚站立（可扶墙），抬起另一只脚，用脚尖在空中画圈：顺时针15圈、逆时针15圈，做2组。动作要慢而完整，尽量画大圈，不要甩。可在有氧前当热身、有氧后当放松。扁平足和踝关节僵硬的人适合每天做。'},
+    peroneal1388:{n:'足外侧放松（腓骨肌）',p:'拉伸 · 不是外翻强化',dur:'30秒×2/侧',gif:'videos/1388-XhfS1DZ.gif',img:'images/1388-XhfS1DZ.jpg',
+      tip:'坐姿，一腿搭膝，手抓脚掌把脚慢慢往内翻，感觉脚踝外侧被拉开；这是放松，弹力带足外翻强化另做。',
+      full:'坐姿，一腿搭在另一腿膝上，手抓住脚掌把脚缓慢往内翻方向拉，感觉脚踝外侧到小腿外侧被拉开就停，保持30秒×2，换边。这张卡是足外侧放松拉伸，不是弹力带足外翻强化——强化仍按「足外翻 3组×15次」的文字做。'}
+  };
+  const STGROUPS={
+    ride:['hip1585','quad1564','ham1548','calf1407','glute2567','wrist0721','chest1271'],
+    lower:['quad1564','quadSide0613','glute2567','ham1548','hamStrap1599','calf1407','hip1585','butterfly1494'],
+    upper:['wrist0721','chest1271','lat1346','rearDeltoid0669','upperBack1365'],
+    neck:['neck1403','lowBack0690','spine1363'],
+    knee:['wall0624','ecc3119','quad1564','quadSide0613'],
+    forearm:['wrist0721','wristCurl0385','bandWrist0994'],
+    ankle:['calf1373','calfBand0999','ankle1368','peroneal1388']
+  };
+  function openSt(k){
+    const v=STRETCH[k]; if(!v) return;
+    lbImage(v.gif||v.img,v.n);
+    lbCap.textContent=v.n;
+    lbCue.textContent=v.tip;
+    document.getElementById('lb-full').textContent=(v.full||'').replace(/([。；])/g,'$1\n');
+    lb.classList.add('open');
+  }
+  document.querySelectorAll('.stgrid[data-group]').forEach(function(grid){
+    (STGROUPS[grid.dataset.group]||[]).forEach(function(k,i){
+      const v=STRETCH[k]; if(!v) return;
+      const card=document.createElement('div');
+      card.className='stcard'; card.setAttribute('role','button'); card.tabIndex=0;
+      const pic=document.createElement('div'); pic.className='pic';
+      const im=document.createElement('img'); im.src=v.img; im.alt=v.n; im.loading='lazy';
+      const num=document.createElement('span'); num.className='n'; num.textContent=String(i+1);
+      const pl=document.createElement('span'); pl.className='play'; pl.textContent=v.gif?'▶ 动图':'看图';
+      pic.appendChild(im); pic.appendChild(num); pic.appendChild(pl);
+      const bd=document.createElement('div'); bd.className='bd';
+      const b=document.createElement('b'); b.textContent=v.n;
+      const pp=document.createElement('div'); pp.className='p'; pp.textContent=v.p;
+      const f=document.createElement('span'); f.className='f'+(v.warn?' warn':''); f.textContent=v.dur;
+      bd.appendChild(b); bd.appendChild(pp); bd.appendChild(f);
+      card.appendChild(pic); card.appendChild(bd);
+      card.addEventListener('click',function(){openSt(k)});
+      card.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); openSt(k); } });
+      grid.appendChild(card);
+    });
+  });
+
   function openLb(el){
     const media=document.getElementById('lb-media');
     if((el.dataset.type||'gif')==='video'){
       media.innerHTML='<iframe src="'+el.dataset.video+'" allowfullscreen="true" sandbox="allow-scripts allow-same-origin allow-presentation"></iframe>';
     }else{
-      media.innerHTML='<img src="'+el.dataset.gif+'" alt="">';
+      lbImage(el.dataset.gif,(el.querySelector('.thumb')||{}).dataset?el.querySelector('.thumb').dataset.tag:'');
     }
     lbCap.textContent=el.dataset.cap||'';
     lbCue.textContent=el.dataset.cue||'';
@@ -369,13 +1012,227 @@
     document.getElementById('lb-full').textContent=(FULL[key]||'').replace(/([。；])/g,'$1\n');
     lb.classList.add('open');
   }
+  function bigImg(src){
+    const DEMO_LABEL={
+      '1564-tFGKm99':'站姿股四头拉伸','0613-BWnJR72':'侧卧股四头拉伸',
+      '0721-UtmIqcI':'腕伸肌拉伸'
+    };
+    const base=(src.split('/').pop()||'').replace(/\.[^.]+$/,'');
+    lbImage(src,DEMO_LABEL[base]||'');
+    document.getElementById('lb-cap').textContent='';
+    document.getElementById('lb-cue').textContent='';
+    document.getElementById('lb-full').textContent='';
+    document.getElementById('lb').classList.add('open');
+  }
   function closeLb(){ lb.classList.remove('open'); document.getElementById('lb-media').innerHTML=''; }
   document.querySelectorAll('.ex').forEach(ex=>{
+    if(!ex.dataset.gif && !ex.dataset.video){ ex.style.cursor='default'; return; }
     ex.addEventListener('click',()=>openLb(ex));
+  });
+  const SET_MAX=6;
+  const _sk='xlsets_'+_dk;
+  function loadSets(){ try{ return JSON.parse(localStorage.getItem(_sk)||'{}'); }catch(e){ return {}; } }
+  function saveSets(){ try{ localStorage.setItem(_sk,JSON.stringify(SETS)); }catch(e){} }
+  let SETS=loadSets();
+  // 清理 14 天前的旧计数数据，避免 localStorage 无限累积
+  (function(){
+    try{
+      const nowMs=Date.now();
+      for(let i=localStorage.length-1;i>=0;i--){
+        const k=localStorage.key(i);
+        if(!k || k.indexOf('xlsets_')!==0) continue;
+        const p=k.slice(7).split('-').map(Number);
+        if(p.length===3 && !p.some(isNaN) && nowMs-new Date(p[0],p[1]-1,p[2]).getTime()>14*864e5){
+          localStorage.removeItem(k);
+        }
+      }
+    }catch(e){}
+  })();
+
+  // ---- 组间休息倒计时：每记 1 组就按该动作推荐休息的上限开始读秒 ----
+  const restFloat=document.getElementById('rest-float'),
+        restName=document.getElementById('rest-name'),
+        restTime=document.getElementById('rest-time'),
+        restHint=document.getElementById('rest-hint'),
+        restFill=document.getElementById('rest-fill'),
+        restAnnounce=document.getElementById('rest-announce'),
+        restClose=document.getElementById('rest-close');
+  const durationFmt=(typeof Intl!=='undefined' && typeof Intl.DurationFormat==='function')
+    ? new Intl.DurationFormat('zh-CN',{style:'digital'}) : null;
+  function clock(sec){
+    sec=Math.max(0,Math.ceil(sec));
+    const m=Math.floor(sec/60), s=sec%60;
+    if(durationFmt) return durationFmt.format({minutes:m,seconds:s});
+    return String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
+  }
+  // 从「组间休 90~120秒 · RPE 7~8」里取秒数的最大值；无标注时按 60 秒兜底
+  function maxRest(text){
+    let max=0;
+    String(text||'').replace(/(\d+(?:\.\d+)?)\s*(分钟|秒|min|s)/g,function(all,n,u){
+      const v=parseFloat(n)*((u==='分钟'||u==='min')?60:1);
+      if(v>max && v<=600) max=v;
+      return all;
+    });
+    return Math.round(max)||60;
+  }
+  // ---- 休息结束提醒：短提示音（本地生成，无音频文件）+ 震动 + 后台标题闪烁 ----
+  let audioCtx=null;
+  function ensureAudio(){
+    try{
+      const AC=window.AudioContext||window.webkitAudioContext;
+      if(AC && !audioCtx) audioCtx=new AC();
+      if(audioCtx && audioCtx.state==='suspended') audioCtx.resume();
+    }catch(e){}
+  }
+  function beepRest(){
+    try{
+      if(!audioCtx) return;
+      if(audioCtx.state==='suspended') audioCtx.resume();
+      const t0=audioCtx.currentTime;
+      [0,.3,.6].forEach(function(off){
+        const o=audioCtx.createOscillator(), g=audioCtx.createGain();
+        o.type='sine'; o.frequency.value=880;
+        g.gain.setValueAtTime(0.0001,t0+off);
+        g.gain.exponentialRampToValueAtTime(0.22,t0+off+0.03);
+        g.gain.exponentialRampToValueAtTime(0.0001,t0+off+0.24);
+        o.connect(g); g.connect(audioCtx.destination);
+        o.start(t0+off); o.stop(t0+off+0.28);
+      });
+    }catch(e){}
+  }
+  function vibRest(){
+    try{ if(navigator.vibrate) navigator.vibrate([300,120,300,120,300]); }catch(e){}
+  }
+  const ORIG_TITLE=document.title;
+  let titleTimer=null;
+  function flashTitle(on){
+    if(titleTimer){ clearInterval(titleTimer); titleTimer=null; }
+    document.title=ORIG_TITLE;
+    if(on && document.hidden){
+      let f=false;
+      titleTimer=setInterval(function(){ f=!f; document.title=(f?'⏰ ':'')+ORIG_TITLE; },900);
+    }
+  }
+
+  let restState=null, restTimer=null;
+  function hideRest(){
+    if(restTimer){ clearInterval(restTimer); restTimer=null; }
+    if(restState && restState.inline) restState.inline.remove();
+    restState=null;
+    restFloat.hidden=true;
+    restFloat.classList.remove('done');
+    restFill.style.width='0';
+    flashTitle(false);
+  }
+  function finishRest(){
+    if(!restState) return;
+    if(restTimer){ clearInterval(restTimer); restTimer=null; }
+    restState.done=true;
+    restTime.textContent='00:00';
+    restFill.style.width='100%';
+    restFloat.classList.add('done');
+    restHint.textContent='休息结束 · 可以练下一组了';
+    restClose.textContent='收起';
+    restAnnounce.textContent='休息结束，可以继续下一组：'+restState.name;
+    if(restState.inline){
+      restState.inline.textContent=' · ✅ 休息结束';
+      restState.inline.classList.add('done');
+    }
+    beepRest();
+    vibRest();
+    flashTitle(true);
+  }
+  function tickRest(){
+    if(!restState || restState.done) return;
+    const left=restState.endAt-performance.now();
+    const label=clock(left/1000);
+    restTime.textContent=label;
+    restFill.style.width=(100*(1-Math.max(0,Math.min(1,left/(restState.total*1000)))))+'%';
+    if(restState.inline) restState.inline.textContent=' · ⏱ 休息 '+label;
+    if(left<=0) finishRest();
+  }
+  function startRest(ex){
+    const restEl=ex.querySelector('.rest');
+    const nameEl=ex.querySelector('.name');
+    let name='动作';
+    if(nameEl){
+      const c=nameEl.cloneNode(true), sm=c.querySelector('small');
+      if(sm) sm.remove();
+      name=(c.textContent||'').trim()||'动作';
+    }
+    const total=maxRest(restEl?restEl.textContent:'');
+    ensureAudio();
+    hideRest();
+    const inline=document.createElement('span');
+    inline.className='rest-inline';
+    if(restEl) restEl.appendChild(inline);
+    restState={name:name,total:total,endAt:performance.now()+total*1000,inline:inline,done:false};
+    restFloat.hidden=false;
+    restFloat.classList.remove('done');
+    restName.textContent=name;
+    restTime.textContent=clock(total);
+    restHint.textContent='推荐最长 '+total+' 秒 · 按动作要求组间休息';
+    restFill.style.width='0';
+    restClose.textContent='×';
+    restAnnounce.textContent='开始休息 '+total+' 秒：'+name;
+    tickRest();
+    restTimer=setInterval(tickRest,250);
+  }
+  restClose.addEventListener('click',hideRest);
+  document.addEventListener('visibilitychange',function(){
+    if(!document.hidden){ flashTitle(false); tickRest(); }
+  });
+
+  document.querySelectorAll('.ex').forEach(function(ex){
+    const bar=ex.querySelector('.sets'); if(!bar) return;
+    const ordEl=ex.querySelector('.ord');
+    const card=ex.closest('.daycard');
+    const id=(card?card.id:'x')+'_'+(ordEl?ordEl.textContent.trim():'0');
+    const setTxt=(ex.querySelector('.set')||{}).textContent||'';
+    const mt=setTxt.match(/(\d+)\s*组/);
+    const target=mt?Math.max(1,Math.min(SET_MAX,parseInt(mt[1],10))):SET_MAX;
+    bar.dataset.target=target;
+    function render(){
+      const n=SETS[id]||0;
+      bar.dataset.n=n;
+      Array.prototype.forEach.call(bar.querySelectorAll('i'),function(seg,i){
+        seg.classList.toggle('on', i<n && i<target);
+        seg.classList.toggle('extra', i<n && i>=target);
+      });
+      bar.classList.toggle('full',n>=target);
+      const cnt=bar.querySelector('.cnt');
+      if(cnt){
+        cnt.textContent=n;
+        cnt.classList.toggle('hot', n>0 && n<target);
+        cnt.classList.toggle('done', n>=target);
+      }
+      bar.title=n>=SET_MAX?('已完成 '+n+' 组，点一下清零')
+                          :('目标 '+target+' 组，已完成 '+n+' 组，点一下 +1');
+    }
+    function bump(){
+      const n=SETS[id]||0;
+      const next=(n>=SET_MAX)?0:Math.min(SET_MAX,n+1);
+      SETS[id]=next;
+      saveSets(); render();
+      if(next>n) startRest(ex); else hideRest();
+    }
+    render();
+    [bar,ordEl,ex.querySelector('.thumb')].forEach(function(el){
+      if(!el) return;
+      el.addEventListener('click',function(ev){ ev.stopPropagation(); ev.preventDefault(); bump(); });
+    });
+    bar.addEventListener('dblclick',function(ev){ ev.stopPropagation(); SETS[id]=0; saveSets(); render(); hideRest(); });
   });
   document.getElementById('lb-close').addEventListener('click',closeLb);
   lb.addEventListener('click',e=>{ if(e.target===lb) closeLb(); });
   document.addEventListener('keydown',e=>{ if(e.key==='Escape') closeLb(); });
+
+  // ---- 离线缓存：https 或 localhost 下注册 service worker（健身房没信号也能用）----
+  if('serviceWorker' in navigator && (location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1')){
+    window.addEventListener('load',function(){
+      navigator.serviceWorker.register('sw.js').catch(function(){});
+    });
+  }
 </script>
 </body>
 </html>
