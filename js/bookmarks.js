@@ -1,116 +1,5 @@
 const bookmarks = [
   {
-    "cat": "书签栏",
-    "icon": "📁",
-    "items": [
-      [
-        "英雄梯队排行 - 海克斯大乱斗数据",
-        "https://haidou.pro/",
-        "js/icons/icon_113d6172c48027.png"
-      ],
-      [
-        "海克斯大乱斗英雄胜率、海克斯与出装排行",
-        "https://arammeta.com/zh-cn/",
-        "js/icons/icon_232d86b730fb7.png"
-      ],
-      [
-        "云顶之弈主题站",
-        "https://lol.qq.com/tft/#/index?ADTAG=lolweb.data.tab",
-        "js/icons/icon_1e330c2e4c7ee2.png"
-      ],
-      [
-        "微社区-金铲铲之战",
-        "https://jcc.qq.com/ingame/#/view-lineup-mode17s18",
-        "js/icons/icon_5510c02b9617b.png"
-      ],
-      [
-        "云顶大数据",
-        "https://www.datatft.com/",
-        "js/icons/icon_1d37c49efa0b0b.png"
-      ],
-      [
-        "START云游戏：腾讯官方，一键启动，让...",
-        "https://start.qq.com/webgame/gamedetail/600015?ADTAG=10000000",
-        "js/icons/icon_13c72eae5aca93.png"
-      ],
-      [
-        "网页修改",
-        "javascript:document.body.contentEditable='true'; document.designMode='on'; void 0",
-        "🔗"
-      ],
-      [
-        "杀死标签",
-        "chrome://kill/",
-        "🔗"
-      ],
-      [
-        "导入书签",
-        "chrome://settings/importData",
-        "js/icons/icon_929ea2cfed69a.png"
-      ],
-      [
-        "网易云音乐",
-        "https://music.163.com/#/my/m/music/playlist?id=376674873",
-        "js/icons/icon_196663f7e1d36a.png"
-      ],
-      [
-        "来点新闻 - 每天一分钟 知晓天下事 -...",
-        "http://come.news/",
-        "js/icons/icon_194b9879520c13.png"
-      ],
-      [
-        "中国铁路地图",
-        "http://cnrail.geogv.org/zhcn/about",
-        "🔗"
-      ],
-      [
-        "STELE - 中国遗产地图",
-        "http://stele.geogv.org/zhcn/about#map=5.67/35.8492/107.9827",
-        "js/icons/icon_12d1d2e4ec3886.png"
-      ],
-      [
-        "微信文件传输助手网页版",
-        "https://filehelper.weixin.qq.com/",
-        "js/icons/icon_12cde75c78966a.png"
-      ],
-      [
-        "电脑访问你的手机",
-        "https://plhvc.microsoft.com/v2/?addons=deeplink-navigation&targetUrl=https://aka.ms/yourpc-a11y-continue-link",
-        "js/icons/icon_855ab61e34f9b.png"
-      ],
-      [
-        "WEB OS-我的桌面",
-        "http://192.168.194.3:8088/",
-        "js/icons/icon_1fe85f2eeba42f.png"
-      ],
-      [
-        "产品管理 - 卡世界号卡管理系统",
-        "https://ksjhaoka.com/#/goods/sale",
-        "js/icons/icon_427d228a6cf9a.png"
-      ],
-      [
-        "下载 - 比特币",
-        "https://bitcoin.org/zh_CN/download",
-        "js/icons/icon_180fae322b8f28.png"
-      ],
-      [
-        "1Panel",
-        "http://ereee.cc:23252/",
-        "js/icons/icon_1c3ad9fbc4c0ea.png"
-      ],
-      [
-        "gmail.com - Gmail",
-        "https://mail.google.com/mail/u/0/#inbox",
-        "js/icons/icon_f0d117f9eaa16.png"
-      ],
-      [
-        "GitHub - APKstart: W...",
-        "https://github.com/RoutineMiku/apkstart",
-        "js/icons/icon_17e0de75776586.png"
-      ]
-    ]
-  },
-  {
     "cat": "电子书查询",
     "icon": "📁",
     "items": [
@@ -663,7 +552,7 @@ const bookmarks = [
       [
         "Flathub | Linux 应用商店",
         "https://flathub.org/zh-Hans/setup",
-        "js/icons/icon_14b659969aac6c.png"
+        "js/icons/icon_4e2aa25a203bd.png"
       ],
       [
         "科技lion官方网站 - KEJILIO...",
@@ -869,8 +758,8 @@ const bookmarks = [
       ],
       [
         "私人定制：为自己打造Linux小系统 -...",
-        "http://os.51cto.com/art/201403/431943.htm",
-        "js/icons/icon_3d59a1b260263.png"
+        "https://www.51cto.com/article/431943.html",
+        "js/icons/icon_1aab363ee752b1.png"
       ],
       [
         "【油猴Tampermonkey】脚本安装...",
@@ -880,7 +769,7 @@ const bookmarks = [
       [
         "网络安全工程师绝对不能错过的11张思维导...",
         "http://netsecurity.51cto.com/art/201709/552172.htm",
-        "js/icons/icon_3d59a1b260263.png"
+        "js/icons/icon_1aab363ee752b1.png"
       ],
       [
         "Forvo：发音指南，世界上所有词语的母...",
@@ -888,19 +777,9 @@ const bookmarks = [
         "js/icons/icon_1b3e7a1330bc46.png"
       ],
       [
-        "CSS border边框属性教程(col...",
-        "http://www.divcss5.com/rumen/r120.shtml",
-        "🔗"
-      ],
-      [
-        "【Python】Python3实现阿里云...",
-        "https://www.52pojie.cn/thread-783673-1-1.html",
-        "🔗"
-      ],
-      [
         "鱼C工作室-免费编程视频教学|Pytho...",
         "https://ilovefishc.com/",
-        "js/icons/icon_3b49898b5e9ed.png"
+        "js/icons/icon_10ac85d84631e6.png"
       ],
       [
         "aardio 编程语言 - 官网",
@@ -908,19 +787,9 @@ const bookmarks = [
         "js/icons/icon_13d9f810cf714d.png"
       ],
       [
-        "查询网站历史",
-        "https://web.archive.org/",
-        "js/icons/icon_5f3043928a744.png"
-      ],
-      [
         "搜索引擎实用语法 - 知乎",
         "https://zhuanlan.zhihu.com/p/349614983",
         "js/icons/icon_1b86c4c876aeeb.png"
-      ],
-      [
-        "html天气定位代码 - 编程开发",
-        "https://theme.b5b6.com/html/3301.html",
-        "🔗"
       ],
       [
         "Linux dd命令：备份与恢复指南-腾...",
@@ -946,12 +815,12 @@ const bookmarks = [
       [
         "篡改猴  | Tampermonkey",
         "https://www.tampermonkey.net/",
-        "js/icons/icon_d368580a08267.png"
+        "js/icons/icon_1b1fbad0f791c6.png"
       ],
       [
         "软件大全（致力于做最好的在线文档资源网站...",
         "https://www.kdocs.cn/l/ccWIxSREKMTH",
-        "js/icons/icon_aa2023c7fe582.png"
+        "js/icons/icon_c666b3d1a4854.png"
       ],
       [
         "Ventoy",
@@ -961,12 +830,12 @@ const bookmarks = [
       [
         "微PE工具箱 - 下载",
         "https://www.wepe.com.cn/download.html",
-        "js/icons/icon_1748b5d27ed69b.png"
+        "js/icons/icon_320ee3e937758.png"
       ],
       [
         "FirPE 维护系统 – FirPE P...",
         "http://firpe.cn/page-247",
-        "js/icons/icon_f15ede00142f0.png"
+        "js/icons/icon_111c4942e2f9f7.png"
       ],
       [
         "一个不知道叫什么好的U盘启动工具集 | ...",
@@ -974,19 +843,9 @@ const bookmarks = [
         "🔗"
       ],
       [
-        "ndd: notepad--是一个国产跨...",
-        "https://gitee.com/cxasm/notepad--/tree/master/",
-        "js/icons/icon_10416df16bfd8f.png"
-      ],
-      [
-        "SSH工具 SSH客户端",
-        "http://www.hostbuf.com/?install_fs",
+        "ndd 发行版 - Gitee.com",
+        "https://gitee.com/cxasm/notepad--/releases#",
         "🔗"
-      ],
-      [
-        "FinalShell-离线码生",
-        "https://launium.com/app/finalshell/",
-        "js/icons/icon_1ce7dbd844d322.png"
       ],
       [
         "Tabby开源终端工具",
@@ -1006,17 +865,17 @@ const bookmarks = [
       [
         "LX Music - 一个免费&开源的音...",
         "https://lxmusic.toside.cn/",
-        "js/icons/icon_dc9a4704b2ce6.png"
+        "js/icons/icon_b6689995f3220.png"
       ],
       [
         "洛雪音源/MusicFree音源及全渠道...",
         "https://music.imwzh.com/",
-        "js/icons/icon_9777d6816cf28.png"
+        "js/icons/icon_93c0b3c09657.png"
       ],
       [
         "LX Music 洛雪音乐在线音源和本地...",
         "https://www.11zhang.com/1441.html",
-        "js/icons/icon_1d7cf8af22efc2.png"
+        "js/icons/icon_65a8a2baa9bef.png"
       ],
       [
         "网抑云音乐 | AlgerKong ｜ ...",
@@ -1024,13 +883,18 @@ const bookmarks = [
         "js/icons/icon_1200a2eb05409d.png"
       ],
       [
-        "Dism++ | 全新的 Windows...",
-        "https://dism.cf/",
-        "js/icons/icon_1e86b776691e0a.png"
-      ],
-      [
         "实用工具合集 - 淘帖 - 吾爱破解 -...",
         "https://www.52pojie.cn/forum.php?mod=collection&action=view&ctid=2124",
+        "js/icons/icon_12c674b91efb6.png"
+      ],
+      [
+        "远程桌面软件-airan-desk（开源...",
+        "https://www.52pojie.cn/thread-2100340-1-1.html",
+        "js/icons/icon_12c674b91efb6.png"
+      ],
+      [
+        "B站评论清理工具一键删除(删除自己发过的...",
+        "https://www.52pojie.cn/thread-2108631-1-1.html",
         "js/icons/icon_12c674b91efb6.png"
       ],
       [
@@ -1054,19 +918,14 @@ const bookmarks = [
         "js/icons/icon_b23d5b3dd2f8b.png"
       ],
       [
-        "冒险岛079服务端_linux版（ubu...",
-        "https://blog.csdn.net/qq_31392539/article/details/89489926",
-        "js/icons/icon_1b4c74f4222732.png"
-      ],
-      [
         "共享文件LocalSend：与附近设备共...",
         "https://localsend.org/zh-CN",
         "js/icons/icon_19df87015c39ec.png"
       ],
       [
-        "1.3.2 · Ryubing / Ry...",
-        "https://git.ryujinx.app/ryubing/ryujinx/-/releases/1.3.2",
-        "js/icons/icon_9b1a435f0950b.png"
+        "Ryubing / Ryujinx · ...",
+        "https://git.ryujinx.app/projects/Ryubing/releases",
+        "js/icons/icon_119716552ec0bc.png"
       ],
       [
         "Python.org",
@@ -1129,29 +988,64 @@ const bookmarks = [
         "js/icons/icon_1c3db5f7278cec.png"
       ],
       [
-        "1401软件安全论坛|吾爱技术吧|软件破...",
-        "http://www.52js8.com/forum.php",
-        "js/icons/icon_3b6d8b724e69d.png"
+        "openGym：开源健身和体重追踪器，现...",
+        "https://github.com/DuarteSantos8/openGym",
+        "js/icons/icon_1c3db5f7278cec.png"
       ],
       [
-        "匹配结果-世界各国身份信息、地址、信用卡...",
-        "http://www.haoweichi.com/Index/custom_result",
-        "js/icons/icon_d327a1cddb237.png"
+        "GitHub - 安卓本地AI平台 让本...",
+        "https://github.com/WWRJ3321/IRIDIS",
+        "js/icons/icon_17e0de75776586.png"
       ],
       [
-        "资源分享_IT密码",
-        "https://www.itpwd.com/res/",
-        "🔗"
+        "Win11设置 · valinet/Ex...",
+        "https://github.com/valinet/ExplorerPatcher/releases",
+        "js/icons/icon_17e0de75776586.png"
       ],
       [
-        "软件仓库-火哥分享",
-        "https://www.firepx.com/app/",
-        "js/icons/icon_1f4c228f29cf2b.png"
+        "云顶自动化发行版 · WJZ-P/TFT...",
+        "https://github.com/WJZ-P/TFT-Hextech-Helper/releases",
+        "js/icons/icon_17e0de75776586.png"
+      ],
+      [
+        "Win优化设置工具/ExplorerPa...",
+        "https://github.com/valinet/ExplorerPatcher",
+        "js/icons/icon_17e0de75776586.png"
+      ],
+      [
+        "网页截图助手/screenshot-ex...",
+        "https://github.com/moduwusuowei/screenshot-extension",
+        "js/icons/icon_17e0de75776586.png"
+      ],
+      [
+        "FlClash发行版 v0.8.93 ·...",
+        "https://github.com/chen08209/FlClash/releases/tag/v0.8.93",
+        "js/icons/icon_17e0de75776586.png"
+      ],
+      [
+        "开源广场-立创EDA开源硬件平台，硬件工...",
+        "https://oshwhub.com/explore",
+        "js/icons/icon_f76687449714c.png"
       ],
       [
         "晨钟网络科技 - 致力于开发小众实用软件",
         "http://jamcz.com/",
         "js/icons/icon_49ff75ac439df.png"
+      ],
+      [
+        "匹配结果-世界各国身份信息、地址、信用卡...",
+        "https://www.haoweichi.com/",
+        "js/icons/icon_7d4c589c13666.png"
+      ],
+      [
+        "资源分享_IT密码",
+        "https://www.itpwd.com/res/",
+        "js/icons/icon_e65fcf07127a6.png"
+      ],
+      [
+        "软件仓库-火哥分享",
+        "https://www.firepx.com/app/",
+        "js/icons/icon_1f4c228f29cf2b.png"
       ],
       [
         "Goto-Mars 银河系漫游指北",
@@ -1166,7 +1060,7 @@ const bookmarks = [
       [
         "Apps for Linux-Flath...",
         "https://flathub.org/",
-        "js/icons/icon_14b659969aac6c.png"
+        "js/icons/icon_4e2aa25a203bd.png"
       ],
       [
         "AI智能音频分离软件SpleeterGU...",
@@ -1186,12 +1080,7 @@ const bookmarks = [
       [
         "适用于 NVIDIA RTX 虚拟工作站...",
         "https://cloud.google.com/compute/docs/gpus/grid-drivers-table",
-        "js/icons/icon_38770c26fc1fe.png"
-      ],
-      [
-        "开源广场-立创EDA开源硬件平台，硬件工...",
-        "https://oshwhub.com/explore",
-        "js/icons/icon_f76687449714c.png"
+        "js/icons/icon_1ba2daa9ce0917.png"
       ],
       [
         "VirtualBox 下载",
@@ -1204,24 +1093,14 @@ const bookmarks = [
         "js/icons/icon_189d965db6b216.png"
       ],
       [
-        "远程桌面软件-airan-desk（开源...",
-        "https://www.52pojie.cn/thread-2100340-1-1.html",
-        "js/icons/icon_12c674b91efb6.png"
-      ],
-      [
         "番茄小说下载器zhongbai2333/...",
         "https://github.com/zhongbai2333/Tomato-Novel-Downloader",
         "js/icons/icon_17e0de75776586.png"
       ],
       [
-        "B站评论清理工具一键删除(删除自己发过的...",
-        "https://www.52pojie.cn/thread-2108631-1-1.html",
-        "js/icons/icon_12c674b91efb6.png"
-      ],
-      [
         "人体与解剖 3D 模型库合集：12个可下...",
         "https://www.chuangzaojia.com/hub/topic/show/1534",
-        "js/icons/icon_16aff5c4d77bdd.png"
+        "js/icons/icon_8ed3837562a39.png"
       ],
       [
         "源仓库最新地址发布页 - 官网入口|备用...",
@@ -1239,14 +1118,9 @@ const bookmarks = [
         "js/icons/icon_10ff0722bfc32e.png"
       ],
       [
-        "告别服务器！Cloudflare + C...",
-        "https://www.cunzhangblog.com/cloudmail",
-        "js/icons/icon_1bdebefe8a1823.png"
-      ],
-      [
         "EasyTier - 简单、安全、去中心...",
         "https://easytier.cn/",
-        "js/icons/icon_f750ad3424a0c.png"
+        "js/icons/icon_14f090adb87069.png"
       ],
       [
         "dyebean - NAT 类型在线检测",
@@ -1257,11 +1131,6 @@ const bookmarks = [
         "Vue.js - 渐进式 JavaScr...",
         "https://cn.vuejs.org/",
         "js/icons/icon_29f0237ab7b27.png"
-      ],
-      [
-        "FlClash发行版 v0.8.93 ·...",
-        "https://github.com/chen08209/FlClash/releases/tag/v0.8.93",
-        "js/icons/icon_17e0de75776586.png"
       ],
       [
         "TimThumb——超好用的 PHP 略...",
@@ -1279,39 +1148,14 @@ const bookmarks = [
         "js/icons/icon_10125537506c0e.png"
       ],
       [
-        "Win11设置 · valinet/Ex...",
-        "https://github.com/valinet/ExplorerPatcher/releases",
-        "js/icons/icon_17e0de75776586.png"
-      ],
-      [
-        "云顶自动化发行版 · WJZ-P/TFT...",
-        "https://github.com/WJZ-P/TFT-Hextech-Helper/releases",
-        "js/icons/icon_17e0de75776586.png"
-      ],
-      [
-        "Win优化设置工具/ExplorerPa...",
-        "https://github.com/valinet/ExplorerPatcher",
-        "js/icons/icon_17e0de75776586.png"
-      ],
-      [
         "MP工具箱",
         "https://www.mouseplus.cn/mp/",
-        "js/icons/icon_bbd35eebf2826.png"
-      ],
-      [
-        "网页截图助手/screenshot-ex...",
-        "https://github.com/moduwusuowei/screenshot-extension",
-        "js/icons/icon_17e0de75776586.png"
+        "js/icons/icon_15474838010564.png"
       ],
       [
         "IP8",
         "https://ip8.com/",
         "js/icons/icon_13ac1c29d912f6.png"
-      ],
-      [
-        "使用Python（嵌入式、绿色版）分发自...",
-        "https://www.jianshu.com/p/8bd34d13415e",
-        "js/icons/icon_9014e435321a7.png"
       ],
       [
         "MSSH - 轻量级 SSH 客户端 -...",
@@ -1362,21 +1206,6 @@ const bookmarks = [
         "LanRenTFT: 懒人云顶助手",
         "https://gitee.com/LanRenZhiNeng/lan-ren-tft",
         "js/icons/icon_10416df16bfd8f.png"
-      ],
-      [
-        "GitHub - 安卓本地AI平台 让本...",
-        "https://github.com/WWRJ3321/IRIDIS",
-        "js/icons/icon_17e0de75776586.png"
-      ],
-      [
-        "notepad--v3.9.2 · 爬山...",
-        "https://gitee.com/cxasm/notepad--/releases/tag/v3.9.2",
-        "js/icons/icon_10416df16bfd8f.png"
-      ],
-      [
-        "openGym：开源健身和体重追踪器，现...",
-        "https://github.com/DuarteSantos8/openGym",
-        "js/icons/icon_1c3db5f7278cec.png"
       ]
     ]
   },
@@ -1392,7 +1221,7 @@ const bookmarks = [
       [
         "微信开发者平台",
         "https://developers.weixin.qq.com/console/index?tab1=business&tab2=dev",
-        "js/icons/icon_d496c5fa7c10b.png"
+        "js/icons/icon_12d0c5fdc6d729.png"
       ],
       [
         "AstrBotDevs/AstrBot:...",
@@ -1407,7 +1236,7 @@ const bookmarks = [
       [
         "New API",
         "https://vg.a3e.top/",
-        "js/icons/icon_e5c8c5aa27c58.png"
+        "js/icons/icon_36a0a74470d4b.png"
       ],
       [
         "[AstrBot最新教程]软件完全免费！...",
@@ -1420,14 +1249,14 @@ const bookmarks = [
         "js/icons/icon_dd4bae8ec8580.png"
       ],
       [
-        "Qclaw - 随时随地，微信一下，Qc...",
-        "https://claw.guanjia.qq.com/#home",
-        "js/icons/icon_14e170a6d24c9e.png"
-      ],
-      [
         "OpenAI",
         "https://openai.com/zh-Hans-CN/",
         "js/icons/icon_1a84c88add4aed.png"
+      ],
+      [
+        "chat.Qwen.ai",
+        "https://chat.qwen.ai/",
+        "js/icons/icon_10c4d675369208.png"
       ],
       [
         "DeepSeek 开放平台",
@@ -1437,27 +1266,17 @@ const bookmarks = [
       [
         "叶的助手 - 飞书妙搭",
         "https://miaoda.feishu.cn/app/app_4jpj9e883r4fc",
-        "js/icons/icon_18eda6062b8c01.png"
+        "js/icons/icon_74be8dd5feb24.png"
       ],
       [
         "开发者后台 - 飞书开放平台",
         "https://open.feishu.cn/app?lang=zh-CN",
-        "js/icons/icon_a5b860bcda210.png"
+        "js/icons/icon_74be8dd5feb24.png"
       ],
       [
         "QQ机器人管理端",
         "https://q.qq.com/qqbot/#/home?appid=1903106076",
         "js/icons/icon_46da080794314.png"
-      ],
-      [
-        "在树莓派部署Openclaw(无需科学上...",
-        "https://hexchip.com/archives/a378c0d5f55f5165",
-        "🔗"
-      ],
-      [
-        "chat.Qwen.ai",
-        "https://chat.qwen.ai/",
-        "js/icons/icon_ac7928aad0909.png"
       ],
       [
         "Flova AI - 面向动画与影视创作...",
@@ -1467,17 +1286,128 @@ const bookmarks = [
       [
         "GitHub - 1314521gjy/...",
         "https://github.com/1314521gjy/ninfer-fusion-kvmem",
-        "js/icons/icon_17e0de75776586.png"
+        "js/icons/icon_1c3db5f7278cec.png"
       ],
       [
         "GitHub - AI逆向工程",
         "https://github.com/storytold/craft-anything",
-        "js/icons/icon_17e0de75776586.png"
+        "js/icons/icon_1c3db5f7278cec.png"
+      ]
+    ]
+  },
+  {
+    "cat": "书签栏",
+    "icon": "📁",
+    "items": [
+      [
+        "英雄梯队排行 - 海克斯大乱斗数据",
+        "https://haidou.pro/",
+        "js/icons/icon_113d6172c48027.png"
       ],
       [
-        "WorkBuddy - AI Agent...",
-        "https://www.workbuddy.cn/",
-        "js/icons/icon_dd4bae8ec8580.png"
+        "海克斯大乱斗英雄胜率、海克斯与出装排行",
+        "https://arammeta.com/zh-cn/",
+        "js/icons/icon_232d86b730fb7.png"
+      ],
+      [
+        "云顶之弈主题站",
+        "https://lol.qq.com/tft/#/index?ADTAG=lolweb.data.tab",
+        "js/icons/icon_1e330c2e4c7ee2.png"
+      ],
+      [
+        "微社区-金铲铲之战",
+        "https://jcc.qq.com/ingame/#/view-lineup-mode17s18",
+        "js/icons/icon_5510c02b9617b.png"
+      ],
+      [
+        "云顶大数据",
+        "https://www.datatft.com/",
+        "js/icons/icon_1d37c49efa0b0b.png"
+      ],
+      [
+        "START云游戏：腾讯官方，一键启动，让...",
+        "https://start.qq.com/webgame/gamedetail/600015?ADTAG=10000000",
+        "js/icons/icon_13c72eae5aca93.png"
+      ],
+      [
+        "网页修改",
+        "javascript:document.body.contentEditable='true'; document.designMode='on'; void 0",
+        "🔗"
+      ],
+      [
+        "杀死标签",
+        "chrome://kill/",
+        "🔗"
+      ],
+      [
+        "导入书签",
+        "chrome://settings/importData",
+        "js/icons/icon_929ea2cfed69a.png"
+      ],
+      [
+        "Euamoni喜欢的音乐 - 歌单 - ...",
+        "https://music.163.com/#/playlist?id=376674873",
+        "js/icons/icon_1f33d2a825a95c.png"
+      ],
+      [
+        "来点新闻",
+        "http://come.news/",
+        "js/icons/icon_38fe9dc2e4eb1.png"
+      ],
+      [
+        "中国铁路地图",
+        "http://cnrail.geogv.org/zhcn/about",
+        "🔗"
+      ],
+      [
+        "STELE - 中国遗产地图",
+        "http://stele.geogv.org/zhcn/about#map=5.67/35.8492/107.9827",
+        "js/icons/icon_1d26a22bc36235.png"
+      ],
+      [
+        "微信文件传输助手网页版",
+        "https://filehelper.weixin.qq.com/",
+        "js/icons/icon_12cde75c78966a.png"
+      ],
+      [
+        "电脑访问你的手机",
+        "https://plhvc.microsoft.com/v2/?addons=deeplink-navigation&targetUrl=https://aka.ms/yourpc-a11y-continue-link",
+        "js/icons/icon_855ab61e34f9b.png"
+      ],
+      [
+        "WEB OS-我的桌面",
+        "http://192.168.194.3:8088/",
+        "js/icons/icon_14fd6cd913b3ac.png"
+      ],
+      [
+        "TF登录",
+        "http://192.168.194.3:8866/user-login",
+        "js/icons/icon_1585a707f5e4eb.png"
+      ],
+      [
+        "个人网址导航",
+        "http://192.168.194.3:8000/",
+        "js/icons/icon_18429acb521fc0.png"
+      ],
+      [
+        "产品管理 - 卡世界号卡管理系统",
+        "https://ksjhaoka.com/#/goods/sale",
+        "js/icons/icon_427d228a6cf9a.png"
+      ],
+      [
+        "下载 - 比特币",
+        "https://bitcoin.org/zh_CN/download",
+        "js/icons/icon_180fae322b8f28.png"
+      ],
+      [
+        "1Panel",
+        "http://ereee.cc:23252/",
+        "js/icons/icon_1c3ad9fbc4c0ea.png"
+      ],
+      [
+        "gmail.com - Gmail",
+        "https://mail.google.com/mail/u/0/#inbox",
+        "js/icons/icon_f0d117f9eaa16.png"
       ]
     ]
   },
