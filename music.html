@@ -1,60 +1,65 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
-<head>
+  <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>mmPlayer 在线音乐播放器</title>
+    <link rel="icon" href="./favicon.ico" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+
+    <!-- SEO 元数据 -->
+    <title>AlgerMusicPlayer ｜ algerkong</title>
+    <meta
+      name="description"
+      content="AlgerMusicPlayer 音乐播放器，支持在线播放、歌词显示、音乐下载等功能。提供海量音乐资源，让您随时随地享受音乐。"
+    />
+    <meta
+      name="keywords"
+      content="AlgerMusic, AlgerMusicPlayer, 音乐播放器, 在线音乐, 歌词显示, 音乐下载, AlgerKong, algerkong"
+    />
+
+    <!-- 作者信息 -->
+    <meta name="author" content="algerkong" />
+    <meta name="author-url" content="https://github.com/algerkong" />
+
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+
+    <!-- 资源预加载 -->
+
+    <!-- 样式表 -->
+
+    <!-- 百度统计 -->
+    <script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement('script');
+        hm.src = 'https://hm.baidu.com/hm.js?75a7ee3d3875dfdd2fe9d134883ddcbd';
+        var s = document.getElementsByTagName('script')[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script>
+    <script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement('script');
+        hm.src = 'https://hm.baidu.com/hm.js?27b3850e627d266b20b38cce19af18f7';
+        var s = document.getElementsByTagName('script')[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script>
+    <!-- 动画配置 -->
     <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-
-        html, body {
-            width: 100%;
-            height: 100%;
-            overflow: hidden;
-            background: #fff;
-        }
-
-        .max {
-            position: absolute;
-            left: 0;
-            top: 0;
-            width: 100%;
-            height: 100%;
-            z-index: 9;
-        }
-
-        .con {
-            width: 100%;
-            height: 100%;
-            border: none;
-            display: block;
-        }
-
-        .back-link {
-            position: fixed;
-            left: 8px;
-            top: 8px;
-            z-index: 99;
-            font-size: 18px;
-            text-decoration: none;
-            background: rgba(255, 255, 255, 0.85);
-            border-radius: 50%;
-            width: 36px;
-            height: 36px;
-            line-height: 36px;
-            text-align: center;
-            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
-            opacity: 0.6;
-            transition: opacity 0.2s;
-        }
-
-        .back-link:hover { opacity: 1; }
+      :root {
+        --animate-delay: 0.5s;
+      }
     </style>
-</head>
-<body>
-    <div class="max">
-        <a class="back-link" href="./index.html" title="返回主页">🔙</a>
-        <iframe name="iFrame1" class="con" src="https://netease-music.fe-mm.com/#/music/playlist"></iframe>
-    </div>
-</body>
+    <script type="module" crossorigin src="./assets/index-sIn0tXhP.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BKTS5n_c.css">
+  </head>
+
+  <body>
+    <div id="app"></div>
+  </body>
 </html>
