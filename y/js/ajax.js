@@ -109,6 +109,27 @@ function ajaxUrl(music, callback)
         return true;
     }
     
+    // 默认API曾失败过且洛雪音源可用时：音源优先，默认API垫底
+    if(window.LXSource && window.lxFallback && LXSource.isReady() && LXSource.apiIsLast()) {
+        lxFallback(music, function(m2){
+            if(m2.url !== null && m2.url !== "err" && m2.url !== "") {
+                callback(m2);
+            } else {
+                // 音源全部失败，退回默认API(不再重复走音源)
+                requestDefaultApi(music, callback, true);
+            }
+        });
+        return true;
+    }
+    
+    requestDefaultApi(music, callback, false);
+    return true;
+}
+
+// 请求默认API获取播放链接
+// skipLx: 失败时跳过洛雪音源回退(刚试过音源全部失败时传true，避免重复请求)
+function requestDefaultApi(music, callback, skipLx)
+{
     $.ajax({ 
         type: mkPlayer.method, 
         url: mkPlayer.api,
@@ -128,11 +149,16 @@ function ajaxUrl(music, callback)
                     jsonData.url = jsonData.url.replace(/m7c.music./g, "m7.music.");
                     jsonData.url = jsonData.url.replace(/m8c.music./g, "m8.music.");
                 }
-            } else if(music.source == "qianqian") {    // 千千音乐：直链 CORS 开放，无需防盗链处理
-                // worker 已返回 https 音频直链，浏览器可直接跨域播放，无需替换域名
+            } else if(music.source == "baidu") {    // 解决百度音乐防盗链
+                jsonData.url = jsonData.url.replace(/http:\/\/zhangmenshiting.qianqian.com/g, "https://gss0.bdstatic.com/y0s1hSulBw92lNKgpU_Z2jR7b2w6buu");
             }
             
             if(jsonData.url === "") {
+                // 默认API无链接，尝试洛雪音源回退
+                if(!skipLx && window.lxFallback) {
+                    lxFallback(music, callback);
+                    return true;
+                }
                 music.url = "err";
             } else {
                 music.url = jsonData.url;    // 记录结果
@@ -144,8 +170,15 @@ function ajaxUrl(music, callback)
             return true;
         },   //success
         error: function(XMLHttpRequest, textStatus, errorThrown) {
-            layer.msg('歌曲链接获取失败 - ' + XMLHttpRequest.status);
             console.error(XMLHttpRequest + textStatus + errorThrown);
+            // 默认API请求失败，记录降级并尝试洛雪音源回退
+            if(window.LXSource && LXSource.reportApiFail) LXSource.reportApiFail();
+            if(!skipLx && window.lxFallback) {
+                layer.msg('换源请稍后');
+                lxFallback(music, callback);
+            } else {
+                layer.msg('歌曲链接获取失败 - ' + XMLHttpRequest.status);
+            }
         }   // error 
     }); //ajax
     

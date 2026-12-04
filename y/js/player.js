@@ -6,8 +6,7 @@
  *************************************************/
 // 播放器功能配置
 var mkPlayer = {
-
-    api: "https://yy.527733.xyz/api", // php 自带api地址 api: "api.php", 
+    api: "https://yy.527733.xyz/api", // php自带api地址  api: "api.php", 
     loadcount: 20,  // 搜索结果一次加载多少条
     method: "POST",     // 数据传输方式(POST/GET)
     defaultlist: 3,    // 默认要显示的播放列表编号
@@ -36,6 +35,24 @@ var rem = [];
 function audioErr() {
     // 没播放过，直接跳过
     if(rem.playlist === undefined) return true;
+    
+    // 播放链接失效时，先尝试洛雪音源换链接重试（每首歌只重试一次）
+    var lxMusic = musicList[1] && musicList[1].item ? musicList[1].item[rem.playid] : null;
+    if(lxMusic && !lxMusic.lxTried && window.LXSource && LXSource.isReady()) {
+        lxMusic.lxTried = true;    // 标记已尝试过，避免死循环
+        lxMusic.url = null;
+        layer.msg('换源请稍后');
+        LXSource.getUrl(lxMusic).then(function(res) {
+            if(res) {
+                lxMusic.url = res.url;
+                lxMusic.lxSource = res.script;
+                play(lxMusic);      // 用新链接重新播放
+            } else {
+                audioErr();         // 洛雪音源也无法获取，走原有失败逻辑
+            }
+        });
+        return true;
+    }
     
     if(rem.errCount > 10) { // 连续播放失败的歌曲过多
         layer.msg('似乎出了点问题~播放已停止');

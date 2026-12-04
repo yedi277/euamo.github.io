@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=0">
+<title>洛雪音源失效检测面板</title>
+<style>
+    :root {
+        --bg: #14161c;
+        --panel: #1d2028;
+        --panel2: #242834;
+        --border: #333a4a;
+        --text: #e3e6ee;
+        --muted: #8a93a6;
+        --ok: #4ade80;
+        --fail: #f87171;
+        --warn: #facc15;
+        --accent: #6ea8fe;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+        background: var(--bg);
+        color: var(--text);
+        font-family: "Microsoft YaHei", "Segoe UI", sans-serif;
+        padding: 20px;
+        font-size: 14px;
+    }
+    .wrap { max-width: 1080px; margin: 0 auto; }
+    h1 { font-size: 20px; margin-bottom: 4px; }
+    .sub { color: var(--muted); margin-bottom: 16px; line-height: 1.6; }
+    .toolbar {
+        display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
+        background: var(--panel); border: 1px solid var(--border);
+        border-radius: 10px; padding: 12px 14px; margin-bottom: 16px;
+    }
+    .toolbar label { color: var(--muted); font-size: 13px; }
+    select, input[type="text"] {
+        background: var(--panel2); color: var(--text);
+        border: 1px solid var(--border); border-radius: 6px;
+        padding: 6px 8px; font-size: 13px; outline: none;
+    }
+    input[type="text"] { width: 210px; }
+    button {
+        background: var(--accent); color: #10131a; border: none;
+        border-radius: 6px; padding: 7px 14px; font-size: 13px;
+        cursor: pointer; font-weight: 600;
+    }
+    button:hover { filter: brightness(1.1); }
+    button.ghost {
+        background: var(--panel2); color: var(--text);
+        border: 1px solid var(--border); font-weight: normal;
+    }
+    button:disabled { opacity: .45; cursor: not-allowed; }
+    #summary { margin: 0 0 12px; color: var(--muted); }
+    #summary b.ok { color: var(--ok); }
+    #summary b.fail { color: var(--fail); }
+    .card {
+        background: var(--panel); border: 1px solid var(--border);
+        border-radius: 10px; margin-bottom: 12px; overflow: hidden;
+    }
+    .card-head {
+        display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+        padding: 12px 14px; border-bottom: 1px solid var(--border);
+        background: var(--panel2);
+    }
+    .card-head .name { font-weight: 700; flex: 1; min-width: 200px; word-break: break-all; }
+    .tag {
+        font-size: 12px; padding: 2px 8px; border-radius: 20px;
+        border: 1px solid var(--border); color: var(--muted); white-space: nowrap;
+    }
+    .tag.ok   { color: var(--ok); border-color: var(--ok); }
+    .tag.fail { color: var(--fail); border-color: var(--fail); }
+    .tag.warn { color: var(--warn); border-color: var(--warn); }
+    .tag.plat { color: var(--accent); }
+    .card-body { padding: 10px 14px; color: var(--muted); font-size: 13px; line-height: 1.7; }
+    .card-body .err { color: var(--fail); word-break: break-all; }
+    .card-body .result-url { color: var(--text); word-break: break-all; }
+    .card-body a { color: var(--accent); }
+    .test-btns { display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
+    .spin {
+        display: inline-block; width: 12px; height: 12px;
+        border: 2px solid var(--muted); border-top-color: var(--accent);
+        border-radius: 50%; animation: sp .8s linear infinite; vertical-align: -2px;
+    }
+    @keyframes sp { to { transform: rotate(360deg); } }
+    .hint { color: var(--muted); font-size: 12px; margin-top: 14px; line-height: 1.8; }
+    .hint code { background: var(--panel2); padding: 1px 5px; border-radius: 4px; color: var(--accent); }
+</style>
+</head>
+<body>
+<div class="wrap">
+    <h1>洛雪音源失效检测面板</h1>
+    <div class="sub">
+        加载 <b>js/lx/</b> 目录下的洛雪音源脚本，并逐个测试取播放链接是否有效。
+        播放器默认 API 失败时会自动使用其中可用的音源。
+    </div>
+
+    <div class="toolbar">
+        <label>测试平台
+            <select id="platform">
+                <option value="wy">网易 (wy)</option>
+                <option value="tx">QQ (tx)</option>
+                <option value="kg">酷狗 (kg)</option>
+                <option value="kw">酷我 (kw)</option>
+                <option value="mg">咪咕 (mg)</option>
+            </select>
+        </label>
+        <label>测试歌曲ID
+            <input type="text" id="songid">
+        </label>
+        <label>音质
+            <select id="quality">
+                <option value="128k">128k</option>
+                <option value="320k">320k</option>
+                <option value="flac">flac</option>
+                <option value="hires">hires</option>
+            </select>
+        </label>
+        <button id="btn-test-all">测试全部音源</button>
+        <button id="btn-reload" class="ghost">重新加载脚本</button>
+        <button id="btn-reset-prio" class="ghost">重置优先级</button>
+        <button id="btn-stop" class="ghost">停止</button>
+        <span id="loading" hidden><span class="spin"></span> 加载脚本中...</span>
+    </div>
+
+    <div id="summary">等待加载...</div>
+    <div id="hint" class="card" hidden><div class="card-body"></div></div>
+    <div id="cards"></div>
+
+    <div class="hint">
+        <b>使用说明</b><br>
+        · 各平台默认测试ID可在上方修改（QQ平台填 songmid，酷狗填 hash）。<br>
+        · 标记 <span class="tag fail">CORS</span> 表示浏览器跨域被拦截，该音源无法在网页端直连使用（洛雪桌面客户端不受此限制）。<br>
+        · 检测结果仅代表当前时刻该音源接口状态，音源接口随时可能失效。<br>
+        · 也可以直接访问 <code>../..</code> 回到播放器，播放失败时会自动尝试这些音源。
+    </div>
+</div>
+
+<script src="lx-source.js"></script>
+<script>
+(function () {
+    'use strict';
+
+    var DEFAULT_IDS = {
+        wy: '347230',               // 网易 海阔天空
+        tx: '0039MnYb0qxYhV',       // QQ 晴天(songmid)
+        kg: '2ff7c35f45ecb5d3a6e19418f28a95e2', // 酷狗 hash
+        kw: '118977152',            // 酷我
+        mg: '138598664'             // 咪咕
+    };
+
+    var elPlatform = document.getElementById('platform');
+    var elSongId   = document.getElementById('songid');
+    var elQuality  = document.getElementById('quality');
+    var elSummary  = document.getElementById('summary');
+    var elCards    = document.getElementById('cards');
+    var elLoading  = document.getElementById('loading');
+    var btnAll     = document.getElementById('btn-test-all');
+    var btnReload  = document.getElementById('btn-reload');
+    var btnStop    = document.getElementById('btn-stop');
+
+    var stopFlag = false;
+    var results = {};   // scriptName -> {status:'ok'|'fail'|'pending', detail, url, ms, cors}
+
+    function $(id) { return document.getElementById(id); }
+
+    function esc(s) {
+        return String(s).replace(/[&<>"']/g, function (c) {
+            return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+        });
+    }
+
+    function onPlatformChange() {
+        elSongId.value = DEFAULT_IDS[elPlatform.value] || '';
+    }
+    elPlatform.addEventListener('change', onPlatformChange);
+    onPlatformChange();
+
+    function statusTag(st) {
+        if (st === 'ok') return '<span class="tag ok">可用</span>';
+        if (st === 'fail') return '<span class="tag fail">失败</span>';
+        if (st === 'pending') return '<span class="spin"></span> <span class="tag warn">测试中</span>';
+        return '<span class="tag">未测试</span>';
+    }
+
+    function renderCard(reg) {
+        var platforms = [];
+        if (reg.inited && reg.inited.sources) {
+            Object.keys(reg.inited.sources).forEach(function (k) {
+                var q = (reg.inited.sources[k].qualitys || []).join('/');
+                platforms.push('<span class="tag plat">' + esc(k) + (q ? '(' + esc(q) + ')' : '') + '</span>');
+            });
+        }
+        var body = '';
+        if (reg.error) {
+            body = '<div class="err">✘ ' + esc(reg.error) + '</div>';
+        } else if (!reg.handler) {
+            body = '<div class="err">✘ 脚本未注册取链接处理器</div>';
+        } else if (platforms.length) {
+            body = '支持平台: ' + platforms.join(' ');
+        } else {
+            body = '脚本已加载（未声明平台，仍会参与尝试）';
+        }
+
+        var r = results[reg.name];
+        var testHtml = '';
+        if (r) {
+            if (r.status === 'pending') {
+                testHtml = '<div>测试中...</div>';
+            } else if (r.status === 'ok') {
+                testHtml = '<div class="result-url">✔ ' + esc(r.detail) + ' · ' + r.ms + 'ms<br>' +
+                    '<a href="' + esc(r.url) + '" target="_blank" rel="noreferrer">' + esc(r.url) + '</a></div>';
+            } else {
+                testHtml = '<div class="err">✘ ' + esc(r.detail) + ' · ' + r.ms + 'ms' +
+                    (r.cors ? ' <span class="tag fail">CORS</span>' : '') + '</div>';
+            }
+        }
+
+        return '<div class="card" id="card-' + esc(encodeURIComponent(reg.name)) + '">' +
+            '<div class="card-head">' +
+                '<span class="name">' + esc(reg.name) + '</span>' +
+                (r ? statusTag(r.status) : '') +
+                '<button class="ghost" data-test="' + esc(reg.name) + '">测这个</button>' +
+            '</div>' +
+            '<div class="card-body">' + body + testHtml + '</div>' +
+        '</div>';
+    }
+
+    function render() {
+        var regs = LXSource.getAllResults();
+        elCards.innerHTML = regs.map(renderCard).join('') ||
+            '<div class="card"><div class="card-body">没有发现任何音源脚本</div></div>';
+
+        var ok = 0, fail = 0, total = regs.length;
+        regs.forEach(function (reg) {
+            var r = results[reg.name];
+            if (r && r.status === 'ok') ok++;
+            if (r && r.status === 'fail') fail++;
+        });
+        var tested = ok + fail;
+        elSummary.innerHTML = '脚本目录: <code style="color:var(--accent)">' + esc(LXSource.getBase()) + '</code> &nbsp;|&nbsp; ' +
+            '脚本共 <b>' + total + '</b> 个，可用 <b>' + regs.filter(function(r){return !!r.handler && !r.error;}).length + '</b> 个' +
+            ' &nbsp;|&nbsp; 已测试 <b>' + tested + '</b>/<b>' + total + '</b>' +
+            ' &nbsp;|&nbsp; <b class="ok">通过 ' + ok + '</b> / <b class="fail">失败 ' + fail + '</b>';
+
+        // 全部脚本加载失败时的诊断提示
+        var elHint = document.getElementById('hint');
+        var usable = regs.filter(function (r) { return !!r.handler; }).length;
+        if (regs.length > 0 && usable === 0) {
+            var errs = regs.map(function (r) { return (r.error || ''); }).join(' ');
+            var maybeWrongHost = /404|加载失败|Failed to fetch|NetworkError/i.test(errs) ||
+                !/\.(php|localhost|127\.0\.0\.1)/i.test(location.host + '');
+            elHint.hidden = false;
+            elHint.querySelector('.card-body').innerHTML =
+                '<b style="color:var(--fail)">⚠ 所有音源脚本都加载失败</b><br>' +
+                '当前页面地址: <span class="result-url">' + esc(location.href) + '</span><br>' +
+                '常见原因：<br>' +
+                '1. 页面不是通过本地 PHP 服务器打开的（如被静态预览托管、或直接双击文件打开），' +
+                '请用 <span class="result-url">http://localhost/y/js/lx/check.html</span> 这样的地址访问；<br>' +
+                '2. PHP 服务器没在运行；<br>' +
+                '3. js/lx/ 目录里的脚本文件缺失。<br>' +
+                '第一个脚本的实际错误: <span class="err">' + esc(regs[0].error || '未知') + '</span>';
+        } else {
+            elHint.hidden = true;
+        }
+    }
+
+    function isCorsError(msg) {
+        return /Failed to fetch|CORS|NetworkError/i.test(msg);
+    }
+
+    function testOne(reg) {
+        var source = elPlatform.value;
+        var songId = elSongId.value.trim();
+        var quality = elQuality.value;
+        if (!songId) { alert('请填写测试歌曲ID'); return; }
+        if (!reg.handler) {
+            results[reg.name] = { status: 'fail', detail: '脚本不可用: ' + (reg.error || '未注册处理器'), ms: 0, cors: false };
+            render();
+            return;
+        }
+        results[reg.name] = { status: 'pending' };
+        render();
+        var t0 = Date.now();
+        LXSource.testUrl(reg.name, source, songId, quality).then(function (url) {
+            if (!url || !/^https?:\/\//i.test(String(url))) throw new Error('返回的不是有效链接');
+            results[reg.name] = { status: 'ok', detail: '获取成功(' + source + '/' + quality + ')', url: url, ms: Date.now() - t0, cors: false };
+            render();
+        }).catch(function (err) {
+            var msg = (err && err.message) ? err.message : String(err);
+            results[reg.name] = { status: 'fail', detail: msg, ms: Date.now() - t0, cors: isCorsError(msg) };
+            render();
+        });
+    }
+
+    async function testAll() {
+        var regs = LXSource.getAllResults().filter(function (r) { return !!r.handler; });
+        if (!regs.length) {
+            var failed = LXSource.getAllResults().length;
+            alert(failed > 0
+                ? '没有可测试的音源：' + failed + ' 个脚本全部加载失败。\n请检查上方红色提示——确认页面是通过本地 PHP 服务器访问的（如 http://localhost/y/js/lx/check.html），而不是静态预览或直接打开文件。'
+                : '没有发现任何音源脚本，请确认 js/lx/ 目录里有 .js 音源文件。');
+            return;
+        }
+        stopFlag = false;
+        btnAll.disabled = true;
+        for (var i = 0; i < regs.length; i++) {
+            if (stopFlag) break;
+            testOne(regs[i]);
+            await new Promise(function (res) { setTimeout(res, 400); });
+        }
+        btnAll.disabled = false;
+    }
+
+    btnAll.addEventListener('click', testAll);
+    btnStop.addEventListener('click', function () { stopFlag = true; });
+    btnReload.addEventListener('click', function () {
+        results = {};
+        elLoading.hidden = false;
+        LXSource.reload().then(function () {
+            elLoading.hidden = true;
+            render();
+        });
+    });
+
+    document.getElementById('btn-reset-prio').addEventListener('click', function () {
+        if (!confirm('确定重置音源优先级吗？\n（清除成功排序记忆，默认API恢复首位）')) return;
+        LXSource.resetPriority();
+        render();
+    });
+
+    elCards.addEventListener('click', function (e) {
+        var name = e.target.getAttribute && e.target.getAttribute('data-test');
+        if (!name) return;
+        var regs = LXSource.getAllResults();
+        for (var i = 0; i < regs.length; i++) {
+            if (regs[i].name === name) { testOne(regs[i]); return; }
+        }
+    });
+
+    // 初始加载
+    elLoading.hidden = false;
+    LXSource.init().then(function () {
+        elLoading.hidden = true;
+        render();
+    });
+})();
+</script>
+</body>
+</html>
