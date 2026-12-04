@@ -21,6 +21,11 @@
 
     /* ================= 基础配置 ================= */
 
+    // GitHub Pages 绑定自定义域名（如 527733.xyz）时填写：'用户名/仓库名'
+    // 例：var GH_REPO_CONFIG = 'yedi277/music-player';
+    // 注意：使用 xxx.github.io 域名时无需填写（自动从域名推导）
+    var GH_REPO_CONFIG = 'yedi277/euamo.github.io';
+
     // 播放器平台名 -> 洛雪音源平台码 映射
     var PLATFORM_MAP = {
         netease: 'wy',
@@ -36,16 +41,16 @@
         mg: 'mg'
     };
 
-    // 目录列表接口不可用时使用的兜底文件清单（与 js/lx/ 目录保持一致，
-    // 已剔除 2026-12-04 测试后手动删除的失效源）
+    // 目录列表接口不可用时使用的兜底文件清单（与 js/lx/ 目录保持一致，文件名随目录重命名同步）
     var FALLBACK_SCRIPTS = [
         'hello world 260925.js',
-        '【推荐】全豆要[聚合音源]v9.3.js',
-        '【推荐】星海音乐源v3.2.15.js',
-        '【推荐】玉宁熙-Pro v1.2.2.js',
+        '全豆要[聚合音源]v9.3.js',
+        '星海音乐源v3.2.15.js',
+        'yecao202412.js',
         '大鱼吃小鱼v1.9.0.js',
         '惜缘惜梦v3.0.1.js',
-        '杰翔聚合音源v2.3.0.js'
+        '杰翔聚合音源v2.3.0.js',
+        '玉宁熙-Pro v1.2.2.js'
     ];
 
     var REQUEST_TIMEOUT = 12000;   // 单个音源取链接超时(毫秒)
@@ -297,27 +302,96 @@
         try { return decodeURIComponent(href); } catch (e) { return href; }
     }
 
-    // 尝试通过目录列表自动发现脚本，失败则用内置清单
-    function discoverScripts() {
-        return fetch(BASE, { headers: { 'Accept': 'text/html' } }).then(function (resp) {
-            if (!resp.ok) throw new Error('dir list http ' + resp.status);
-            return resp.text();
-        }).then(function (text) {
-            var names = [];
-            if (/<\s*(html|table|body)/i.test(text)) {
-                var doc = new DOMParser().parseFromString(text, 'text/html');
-                doc.querySelectorAll('a[href]').forEach(function (a) {
-                    var h = decodeHref(a.getAttribute('href') || '');
-                    if (/\.js$/i.test(h) && h.indexOf('/') === -1 && h !== SELF_FILE) {
-                        names.push(h);
-                    }
-                });
+    // GitHub Pages 场景：通过 GitHub Contents API 实时列出仓库目录
+    // （api.github.com 支持 CORS；未认证限额 60 次/小时/IP，超出则自动回退兜底清单）
+    // github.io 域名自动推导 owner/repo；绑定自定义域名时读取 GH_REPO_CONFIG
+    function githubApiList() {
+        var host = location.hostname;
+        var owner, repo, dirPath;
+        var parts = location.pathname.split('/').filter(function (s) { return s; });
+        // 去掉路径末尾的加载器自身文件名，得到目录路径
+        if (parts.length && parts[parts.length - 1] === SELF_FILE) parts.pop();
+        var isGhio = /\.github\.io$/i.test(host);
+        var cfg = (GH_REPO_CONFIG || '').trim();
+        if (!isGhio && !/^[^\/]+\/[^\/]+$/.test(cfg)) {
+            return Promise.reject(new Error('not github.io and no GH_REPO_CONFIG'));
+        }
+        if (isGhio) {
+            owner = host.replace(/\.github\.io$/i, '').split('.').pop();  // xxx.github.io -> xxx
+            // 项目页: /<repo>/js/lx/ ；用户页(<user>.github.io 且仓库同名): /js/lx/
+            if (parts.length >= 3 && parts[0].toLowerCase() !== owner.toLowerCase()) {
+                repo = parts[0];
+                dirPath = parts.slice(1).join('/');
+            } else {
+                repo = owner;
+                dirPath = parts.join('/');
             }
-            if (!names.length) throw new Error('no js found in dir listing');
+        } else {
+            // 自定义域名：GitHub Pages 固定从根路径服务
+            var cfgParts = cfg.split('/');
+            owner = cfgParts[0];
+            repo = cfgParts[1];
+            // 兼容万一仓库部署在子路径的情况
+            if (parts.length >= 3 && parts[0].toLowerCase() === repo.toLowerCase()) {
+                dirPath = parts.slice(1).join('/');
+            } else {
+                dirPath = parts.join('/');
+            }
+        }
+        var url = 'https://api.github.com/repos/' + encodeURIComponent(owner) + '/' +
+                  encodeURIComponent(repo) + '/contents' + (dirPath ? '/' + dirPath : '');
+        return fetch(url, { headers: { 'Accept': 'application/vnd.github+json' } }).then(function (r) {
+            if (!r.ok) throw new Error('github api http ' + r.status);
+            return r.json();
+        }).then(function (items) {
+            if (!Array.isArray(items)) throw new Error('github api bad response');
+            return items.filter(function (it) {
+                return it && it.type === 'file' && /\.js$/i.test(it.name) && it.name !== SELF_FILE;
+            }).map(function (it) { return it.name; });
+        }).then(function (names) {
+            if (!names.length) throw new Error('github api empty');
             return names;
-        }).catch(function () {
-            return FALLBACK_SCRIPTS.slice();
         });
+    }
+
+    // 自动发现脚本：优先 list.php（PHP 自动生成的实时清单），
+    // 其次目录列表，再 GitHub API（GitHub Pages 场景），最后内置兜底清单。
+    // 增删改名源文件无需手动同步。
+    function discoverScripts() {
+        return fetch(BASE + 'list.php', { headers: { 'Accept': 'application/json' } })
+            .then(function (resp) {
+                if (!resp.ok) throw new Error('list.php http ' + resp.status);
+                return resp.json();
+            })
+            .then(function (names) {
+                if (!Array.isArray(names) || !names.length) throw new Error('list.php empty');
+                return names.filter(function (n) {
+                    return typeof n === 'string' && /\.js$/i.test(n) && n !== SELF_FILE && n.indexOf('/') === -1;
+                });
+            })
+            .catch(function () {
+                return fetch(BASE, { headers: { 'Accept': 'text/html' } }).then(function (resp) {
+                    if (!resp.ok) throw new Error('dir list http ' + resp.status);
+                    return resp.text();
+                }).then(function (text) {
+                    var names = [];
+                    if (/<\s*(html|table|body)/i.test(text)) {
+                        var doc = new DOMParser().parseFromString(text, 'text/html');
+                        doc.querySelectorAll('a[href]').forEach(function (a) {
+                            var h = decodeHref(a.getAttribute('href') || '');
+                            if (/\.js$/i.test(h) && h.indexOf('/') === -1 && h !== SELF_FILE) {
+                                names.push(h);
+                            }
+                        });
+                    }
+                    if (!names.length) throw new Error('no js found in dir listing');
+                    return names;
+                }).catch(function () {
+                    return githubApiList().catch(function () {
+                        return FALLBACK_SCRIPTS.slice();
+                    });
+                });
+            });
     }
 
     // 执行单个音源脚本，收集其 request 处理器与音源声明
