@@ -1,6 +1,6 @@
 /* 减脂塑形方案 离线缓存（service worker）
    策略：图片/动图 cache-first（健身房没信号也能看示范）；页面 network-first（有网先拿最新，断网回退缓存）。 */
-const VER='xl-v20261130c';
+const VER='xl-v20261206d';
 const CORE=['./','./1.html','./index.html'];
 
 self.addEventListener('install',function(e){

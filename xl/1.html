@@ -204,6 +204,7 @@
     justify-content:center;font-size:11px;color:var(--sec);transition:transform .2s}
   .stfold.folded>h3 .arw{transform:rotate(-90deg)}
   .stfold.folded .stfold-body{display:none}
+  .stfold>h3 .fc-hint{margin-left:8px;font-size:12px;font-weight:400;color:var(--ter);white-space:nowrap}
   /* 拉伸：一动作一卡，图在上、要点在下，点图看大图 */
   .stgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:8px 0 4px}
   @media(min-width:560px){.stgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
@@ -326,20 +327,22 @@
   </div>
 
   <!-- ② 一周 -->
-  <div class="sec"><span class="n">2</span><h2>运动方案</h2><span class="tag">本周回归减载 · 容量 ~65% · 下周恢复</span></div>
+  <div class="sec"><span class="n">2</span><h2>运动方案</h2><span class="tag">本周恢复容量 · 容量 ~85% · 先求连续性</span></div>
 
-  <div class="card tone-warn2">
-    <h3><span class="dot" style="background:var(--warn)"></span>本周（11.30~12.6）= 回归减载周</h3>
-    <div class="sub">这三天没怎么练，累的主因不是训练——是天气转冷、被子薄了夜里着凉 + 熬夜。身体正忙着回暖和补觉，此时硬练很容易真感冒，所以本周先降量、把底子养回来。</div>
+  <div class="card tone-ok stfold" data-fold-group="week">
+    <h3><span class="dot" style="background:#16a34a"></span>本周（12.7~12.13）= 恢复容量周<span class="fc-hint">7 条 · 点标题展开</span></h3>
+    <div class="stfold-body">
+    <div class="sub">减载周（11.30~12.6）已结束，状态回来了。本周把容量从 65% 拉回 <b>85~90%</b>，而不是一次回满；真正要盯的是<b>连续性</b>——上周力量只练了 1~2 次，这周的目标是「练满 4 次不断」。</div>
     <ul class="tips">
-      <li><b>先解决累的根：</b>换厚被子 / 加毯子，睡前热水澡或泡脚 10 分钟暖脚；本周目标是连续 3 天在 23:30 前睡着，睡够 7.5 小时。</li>
-      <li><b>怎么减：</b>每个动作组数砍 1~2 组（总量约 65%），重量维持上周水平不降；RPE 全部压到 6~7，每组留 3~4 次余量。</li>
-      <li><b>着凉红线：</b>如果开始鼻塞、嗓子疼、发冷加重 → 力量日改慢走 30 分钟，别硬练；发烧就直接休息。</li>
-      <li><b>周一已超量（11.30）：</b>骑行 <b>65.63 km</b>（3h58m，均心率 132、最高 189，消耗 1669 kcal）+ 轻量推日，双练总量远超减载意图 → <b>周二改成完全休息或慢走 20 分钟</b>，本周别再补有氧。</li>
-      <li><b>练后保暖：</b>出了汗尽快擦干换衣服，别穿着湿衣服吹馆里的冷风；练完 30 分钟内离开健身房。</li>
-      <li><b>饮食看运动量：</b>常规日 2100 kcal 照旧；像今天这种 4 小时骑行 + 力量双练，当日加到 <b>2600~2900 kcal</b>（见第 4 节「骑行日加量」），别硬守 2100。</li>
-      <li><b>下周预告：</b>睡够了、着凉感消失 → 下周（12.7 起）恢复完整容量（卧推/深蹲回 4 组），重量往上加一档；到时说一声就改回来。</li>
+      <li><b>容量怎么加：</b>每个动作在减载基础上加 1 组（卧推 3→4、下拉 3→4、深蹲 3→4，其余 2→3）；重量先不动，RPE 回到 7~7.5，每组留 2~3 次余量。练完觉得还有余力，下周再加重量。</li>
+      <li><b>上周实况（12.5 周六）：</b>骑行 <b>27.31 km</b>（1h24m、均速 19.34 km/h、<b>均心率 145</b>、爬升 113 m、消耗 834 kcal、训练负荷 204 偏高）。这个强度对减脂没必要——下次把它<b>压到心率 130~135</b>，同样时间能多骑 3~5 km，第二天也不至于疲劳。</li>
+      <li><b>口腔溃疡（已满一周）：</b>本周前 3 天<b>不吃辣、不吃腌卤、不吃硬脆、不吃烫</b>；主食换粥 / 烂面，蛋白靠蒸蛋、豆腐、鱼、无糖酸奶；每天补复合维生素 B + 锌，饭后用氯己定漱口。<b>超过 2 周（12.10 之后）还没好，去口腔科。</b></li>
+      <li><b>睡眠是本周第一指标：</b>上周连续多天过 0 点（最晚到 1 点）。本周硬指标「<b>23:30 前睡着 ≥4 天</b>」，比多练一次重要得多。</li>
+      <li><b>重点已锁定「三头 + 宽肩」，二头不管：</b>① 三头排 2 个动作——<b>下压</b>打外侧头、<b>绳索过顶臂屈伸</b>打长头（长头占三头体积最大，只有在过顶位才被拉伸，只做下压等于练了三分之一）；② 三角肌中束<b>每周 2 练</b>——周一 4 组，周三末尾补 2 组轻重量，中束恢复快，分成两次比一次堆 6 组效果好；③ 二头弯举<b>继续不做</b>，前臂伤好之前不碰。</li>
+      <li><b>腹肌：周一 / 周三 / 周五三个力量日，末尾各 2 个动作 × 3 组（共 18 组），周一另加死虫 3 组。</b>腹肌恢复快（48 小时内就能再练），所以不按「一周 2 次」排——<b>每次力量训练收尾都练一遍</b>。两件事要分开看：<b>显形靠体脂</b>（现在 20.8%，练得再厚也被盖住，要到 13~15% 才看得见）＋<b>厚度靠渐进超负荷</b>。腹直肌被横腱划分成上下几段，靠不同动作分别打：<b>上腹＝仰卧卷腹</b>（脊柱屈，肋骨往骨盆卷）、<b>下腹＝坐姿踢腿</b>（骨盆后倾，腰腹收紧把骨盆往后卷、屁股往后滚，腿被带着走）。两个都走<b>8~12 次力竭</b>的负重区间——卷腹托片在头后方、踢腿脚踝夹哑铃；<b>8~12 次力竭才长厚度，20 次以上只是练耐力</b>。都不靠握力，也不会把腰练坏。</li>
+      <li><b>饮食：</b>常规日 2100 kcal、蛋白 130~140 g；周六骑行日（40~60 km）加到 <b>2500~2700 kcal</b>，别硬守 2100。溃疡期吃软食容易缺蛋白，用蛋白粉补 20~25 g 最省事。</li>
     </ul>
+    </div>
   </div>
 
   <div class="daynav" id="daynav">
@@ -348,48 +351,61 @@
     <button class="dbtn" data-d="d3">周三<small>拉</small></button>
     <button class="dbtn" data-d="d4">周四<small>休息</small></button>
     <button class="dbtn" data-d="d5">周五<small>腿</small></button>
-    <button class="dbtn" data-d="d6">周六<small>有氧</small></button>
+    <button class="dbtn" data-d="d6">周六<small>长有氧</small></button>
     <button class="dbtn" data-d="d7">周日<small>休息</small></button>
   </div>
 
   <div class="daycard" id="d1">
-    <h3>周一 · 推（胸 / 肩 / 三头）<span style="color:var(--warn);font-size:12px">★ 已完成 · 11.30</span></h3><div class="kind">力量日 · 史密斯 + 蝴蝶机 + 龙门架 · 容量 ~65%</div>
-    <div class="warm tone-ok"><b>11.30 实际完成：</b>骑行 65.63 km（3 小时 58 分、均速 16.58 km/h、均心率 132、最高 189、爬升 334 m、消耗 1669 kcal）+ 本页轻量推日。<b>双练已超量</b>，周二按休息执行。</div>
+    <h3>周一 · 推（胸 / 肩 / 三头）<span style="color:var(--warn);font-size:12px">★ 恢复容量 · 三头 2 动作 · 末尾腹肌</span></h3><div class="kind">力量日 · 史密斯 + 蝴蝶机 + 龙门架 · 约 68 分钟</div>
+    <div class="warm tone-ok"><b>本周（12.7）怎么练：</b>每个动作比上周多 1 组，重量维持不变，RPE 回到 7~7.5（每组留 2~3 次余量）。<b>溃疡期若吃饭受影响</b>（吃不下、蛋白不够），就还按上周的 3/2/2/3/2/2 做，别硬加。</div>
     <div class="warm"><b>热身 8~10 分钟：</b>跑步机快走 5 分钟 → 肩绕环 + <b>弹力带外旋</b>各 15 次 → 史密斯空杆卧推 2 组，每组 15 次（激活胸肩三头，顺带试握距）</div>
 
     <div class="ex" data-gif="videos/0748-trqKQv2.gif" data-cap="史密斯机平板卧推" data-cue="横杆调到胸高；两边挂钩对称；掌心与掌根承托、虚握不攥死；肘内收约45°，下放轻触胸就推。">
       <div class="ord">1</div><img class="thumb" src="images/0748-trqKQv2.jpg" alt="" data-tag="卧推" loading="lazy">
-      <div class="info"><div class="name">史密斯平板卧推<small>轨迹固定 · 不用管平衡</small></div><div class="set">3组，每组 8~10 次</div><div class="rest">组间休 90~120秒 · RPE 6~7</div></div><div class="sets" data-n="0" title="点一下 记1组"><b class="cnt">0</b><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="play">▶</div>
+      <div class="info"><div class="name">史密斯平板卧推<small>轨迹固定 · 不用管平衡</small></div><div class="set">4组，每组 8~10 次</div><div class="rest">组间休 90~120秒 · RPE 7~8</div></div><div class="sets" data-n="0" title="点一下 记1组"><b class="cnt">0</b><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="play">▶</div>
     </div>
     <div class="ex" data-gif="videos/0765-xUwnBMT.gif" data-cap="史密斯机坐姿肩推" data-cue="座椅调到把手在肩高；掌心承托虚握；腰别拱起借力，肋骨下沉；推到顶不锁死肘。">
       <div class="ord">2</div><img class="thumb" src="images/0765-xUwnBMT.jpg" alt="" data-tag="肩推" loading="lazy">
-      <div class="info"><div class="name">史密斯坐姿肩推<small>坐姿 · 省握力</small></div><div class="set">2组，每组 8~10 次</div><div class="rest">组间休 90秒 · RPE 6~7</div></div><div class="sets" data-n="0" title="点一下 记1组"><b class="cnt">0</b><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="play">▶</div>
+      <div class="info"><div class="name">史密斯坐姿肩推<small>坐姿 · 省握力</small></div><div class="set">3组，每组 8~10 次</div><div class="rest">组间休 90秒 · RPE 7</div></div><div class="sets" data-n="0" title="点一下 记1组"><b class="cnt">0</b><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="play">▶</div>
     </div>
     <div class="ex" data-gif="videos/0596-v3xmPAR.gif" data-cap="蝴蝶机夹胸" data-cue="座椅调到把手与胸同高；肘角固定靠胸收，不靠手推；打开到不过肩线。">
       <div class="ord">3</div><img class="thumb" src="images/0596-v3xmPAR.jpg" alt="" data-tag="夹胸" loading="lazy">
-      <div class="info"><div class="name">蝴蝶机夹胸<small>胸肌孤立 · 肘角固定</small></div><div class="set">2组，每组 12~15 次</div><div class="rest">组间休 60秒 · RPE 6~7</div></div><div class="sets" data-n="0" title="点一下 记1组"><b class="cnt">0</b><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="play">▶</div>
+      <div class="info"><div class="name">蝴蝶机夹胸<small>胸肌孤立 · 肘角固定</small></div><div class="set">2组，每组 12~15 次</div><div class="rest">组间休 60秒 · RPE 7</div></div><div class="sets" data-n="0" title="点一下 记1组"><b class="cnt">0</b><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="play">▶</div>
     </div>
     <div class="ex" data-gif="videos/0334-DsgkuIt.gif" data-cap="哑铃侧平举（轻重量）" data-cue="先试最轻的哑铃（约 2~4 kg），掌心朝身体、虚握不攥死；坐姿靠背更稳，肘微屈固定，抬到肩高就停；顶端停 1 秒、慢放 2 秒；不耸肩、不甩身体。小臂一酸就停，改徒手或 500 ml 水瓶。">
       <div class="ord">4</div><img class="thumb" src="images/0334-DsgkuIt.jpg" alt="" data-tag="侧平举" loading="lazy">
-      <div class="info"><div class="name">哑铃侧平举<small>轻重量 · 虚握 · 换掉小龙门架</small></div><div class="set">3组，每组 12~15 次</div><div class="rest">组间休 45~60秒 · RPE 7</div></div><div class="sets" data-n="0" title="点一下 记1组"><b class="cnt">0</b><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="play">▶</div>
+      <div class="info"><div class="name">哑铃侧平举<small>轻重量 · 虚握 · 换掉小龙门架</small></div><div class="set">4组，每组 12~15 次</div><div class="rest">组间休 45~60秒 · RPE 7~8</div></div><div class="sets" data-n="0" title="点一下 记1组"><b class="cnt">0</b><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="play">▶</div>
     </div>
-    <p class="note">※ 原「龙门架低位绳索侧平举」已换成哑铃侧平举：你的龙门架偏小、最小配重仍拉不动；哑铃重量更好控制，虚握也更省小臂。</p>
     <div class="ex" data-gif="videos/0200-dU605di.gif" data-cap="龙门架绳索下压（三头）" data-cue="肘夹紧体侧不动，只靠肘伸直往下压；末端把手往两边分，挤一下三头；手腕保持中立。">
       <div class="ord">5</div><img class="thumb" src="images/0200-dU605di.jpg" alt="" data-tag="下压" loading="lazy">
-      <div class="info"><div class="name">龙门架下压（三头）<small>绳索 · 最护腕</small></div><div class="set">2组，每组 12~15 次</div><div class="rest">组间休 45~60秒 · RPE 7</div></div><div class="sets" data-n="0" title="点一下 记1组"><b class="cnt">0</b><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="play">▶</div>
+      <div class="info"><div class="name">龙门架下压（三头）<small>绳索 · 最护腕</small></div><div class="set">3组，每组 12~15 次</div><div class="rest">组间休 45~60秒 · RPE 7</div></div><div class="sets" data-n="0" title="点一下 记1组"><b class="cnt">0</b><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="play">▶</div>
     </div>
+    <div class="ex" data-gif="videos/0194-2IxROQ1.gif" data-cap="绳索过顶臂屈伸（三头长头）" data-cue="背对龙门架，绳索调低位；双手握绳两端，上臂举过头顶、肘尖朝前上方贴着耳侧固定不动；只让小臂向后下放，感到三头被拉开，再伸直。肘别往外张、别用腰借力。">
+      <div class="ord">6</div><img class="thumb" src="images/0194-2IxROQ1.jpg" alt="" data-tag="过顶臂屈伸" loading="lazy">
+      <div class="info"><div class="name">绳索过顶臂屈伸<small>三头长头 · 过顶拉伸位 · 绳索不靠握力</small></div><div class="set">3组，每组 12~15 次</div><div class="rest">组间休 45~60秒 · RPE 7</div></div><div class="sets" data-n="0" title="点一下 记1组"><b class="cnt">0</b><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="play">▶</div>
+    </div>
+    <p class="note">※ 为什么加这个：三头有长头 / 外侧头 / 内侧头，<b>下压只打到外侧头</b>；长头是三者里体积最大的，只有手臂举过头顶（肩屈位）才被拉到最长。想涨上臂围度，这两个动作缺一不可。绳索握把不靠握力，前臂不吃力。</p>
     <div class="ex" data-gif="videos/0276-iny3m5y.gif" data-cap="死虫式" data-cue="仰卧，手臂和腿都举到与地面垂直；腰背贴地、不要拱起。对侧手脚同时缓慢放下到接近地面但不碰，停一下再收回换边；全程慢、别憋气。">
-      <div class="ord">6</div><img class="thumb" src="images/0276-iny3m5y.jpg" alt="" data-tag="死虫" loading="lazy">
-      <div class="info"><div class="name">死虫式<small>腹肌 · 不靠握力 · 腰不拱</small></div><div class="set">2组，每组 10 次/侧</div><div class="rest">组间休 30秒</div></div><div class="sets" data-n="0" title="点一下 记1组"><b class="cnt">0</b><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="play">▶</div>
+      <div class="ord">7</div><img class="thumb" src="images/0276-iny3m5y.jpg" alt="" data-tag="死虫" loading="lazy">
+      <div class="info"><div class="name">死虫式<small>腹肌 · 不靠握力 · 腰不拱</small></div><div class="set">3组，每组 10 次/侧</div><div class="rest">组间休 30秒</div></div><div class="sets" data-n="0" title="点一下 记1组"><b class="cnt">0</b><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="play">▶</div>
     </div>
-    <div class="warm tone-ok"><b>组间休息原则：</b>大肌群复合动作（卧推 / 肩推）休 90~120 秒；孤立动作（夹胸 / 侧平举 / 下压）休 45~60 秒；腹肌收尾休 30 秒。回归周每组留 3~4 次余量（RPE 6~7），感觉轻松是正常的，别加练。</div>
+    <div class="ex" data-gif="videos/0274-TFqbd8t.gif" data-cap="仰卧卷腹（上腹 · 头后托片 · 8~12次力竭）" data-cue="仰卧屈膝、双脚踩实地面；双手托一片哑铃片放在头后方，片压在枕骨上方、别压脖子，双手只扶稳、绝不往下拉头。下巴留一拳空隙，眼睛看斜上方。呼气用腹肌把肋骨往骨盆卷，肩胛骨离地就够，腰全程贴地；顶端停 1 秒，吸气 2~3 秒慢放，肩胛骨别完全落回、保持一点张力。重量选到「第 8~12 次正好做不动」；动作一变形的那个不算，立刻停。">
+      <div class="ord">8</div><img class="thumb" src="images/0274-TFqbd8t.jpg" alt="" data-tag="仰卧卷腹" loading="lazy">
+      <div class="info"><div class="name">仰卧卷腹<small>上腹 · 头后托片 · 腰不离开地面</small></div><div class="set">3组，每组 8~12 次力竭</div><div class="rest">组间休 60秒 · RPE 9~10</div></div><div class="sets" data-n="0" title="点一下 记1组"><b class="cnt">0</b><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="play">▶</div>
+    </div>
+    <div class="ex" data-gif="videos/0689-Hgs6Nl1.gif" data-cap="坐姿踢腿（下腹 · 骨盆后卷带腿 · 8~12次力竭）" data-cue="坐在平凳前端，双手在身后握住凳边支撑，身体略后仰约 30°，双腿并拢伸直、脚离地，两脚踝之间夹一只哑铃。腰腹收紧，把骨盆向后卷、屁股往后滚，腿被骨盆带着往后上方走——不是主动抬腿，腿自己几乎不动。卷到最紧停 1 秒，感受下腹收缩；吸气 3 秒慢放，脚不落地、保持张力。背别塌、别甩腿，手只撑住不往上拉。重量选到「第 8~12 次正好做不动」。">
+      <div class="ord">9</div><img class="thumb" src="images/0689-Hgs6Nl1.jpg" alt="" data-tag="坐姿踢腿" loading="lazy">
+      <div class="info"><div class="name">坐姿踢腿<small>下腹 · 骨盆后卷带腿 · 脚踝夹哑铃</small></div><div class="set">3组，每组 8~12 次力竭</div><div class="rest">组间休 60秒 · RPE 9~10</div></div><div class="sets" data-n="0" title="点一下 记1组"><b class="cnt">0</b><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="play">▶</div>
+    </div>
+    <p class="note">※ <b>三天都练、都放末尾</b>（腹肌恢复快）：周一 / 周三 / 周五收尾各 6 组。<br>※ <b>上腹＝仰卧卷腹、下腹＝坐姿踢腿</b>，各 3 组——一个练脊柱屈（肋骨往骨盆卷），一个练骨盆后倾（骨盆往后卷带腿）；只做一个，另一半是空的。<br>※ <b>两个都 8~12 次力竭</b>：动作一变形就停，变形那次不算。<br>※ <b>上腹</b>：片托头后方枕骨上、不压颈，双手只扶稳不拉头；<b>不是坐起来</b>——腰一离地就变成屈髋。<br>※ <b>下腹</b>：收腰、腿基本不动，骨盆往后卷把腿带过来；<b>别主动抬腿</b>（累的是大腿根）。脚踝夹哑铃，腿放下不落地。</p>
+    <div class="warm tone-ok"><b>组间休息原则：</b>大肌群复合动作（卧推 / 肩推）休 90~120 秒；孤立动作（夹胸 / 侧平举 / 下压 / 过顶臂屈伸）休 45~60 秒；死虫休 30 秒；两个腹肌动作打到力竭、休 60 秒。恢复容量周其他动作每组留 2~3 次余量（RPE 7~7.5）；<b>腹肌是例外，按 8~12 次力竭打</b>，力竭不影响前面的推日内容。练完还有明显余力，<b>这周也别自己加</b>，留给下周加重。</div>
   </div>
 
   <div class="daycard hidden" id="d2">
-    <h3>周二 · 有氧 + 足踝强化<span style="color:var(--warn);font-size:12px">★ 本周改为休息</span></h3><div class="kind">有氧日 · 跑步机</div>
-    <div class="warm tone-danger brd"><b>本周二（12.1）改法：</b>昨天 65 km 骑行 + 力量双练，且你还在着凉、欠睡眠 —— 今天<b>完全休息</b>，最多慢走 20 分钟，<b>不爬坡、不骑车</b>。足踝强化也停一天。若嗓子疼 / 发冷加重，连慢走都省掉。</div>
+    <h3>周二 · 有氧 + 足踝强化</h3><div class="kind">有氧日 · 跑步机</div>
+    <div class="warm tone-ok"><b>本周（12.8）怎么练：</b>回到常规量 —— 坡度走 <b>40~50 分钟</b>。上周有氧额度被骑行占满、周二休息了一天，这周补回来；溃疡期体力一般就走到 40 分钟收，别硬撑。</div>
     <ul class="tips">
-      <li>跑步机 <b>坡度 6~10%</b>、速度 4.5~5.5 km/h，走 <b>30~40 分钟</b>（不跑，只爬坡快走；回归周比常规少 20 分钟）</li>
+      <li>跑步机 <b>坡度 6~10%</b>、速度 4.5~5.5 km/h，走 <b>40~50 分钟</b>（不跑，只爬坡快走）</li>
       <li>强度：边走能轻松聊天、几乎不喘（心率约 105~125，或 RPE 4~5）</li>
       <li>足踝强化：抓毛巾 3组每组 15 次 + 提踵 3组每组 15 次 + 足外翻 3组每组 15 次（弹力带）</li>
     </ul>
@@ -398,53 +414,60 @@
   </div>
 
   <div class="daycard hidden" id="d3">
-    <h3>周三 · 拉（背 / 后束）<span style="color:var(--warn);font-size:12px">★ 下拉替代引体 · 回归周轻量</span></h3>
-    <div class="kind">力量日 · 高位下拉机 + 龙门架，双手省着用</div>
+    <h3>周三 · 拉（背 / 后束）<span style="color:var(--warn);font-size:12px">★ 下拉替代引体 · 末尾补中束 + 腹肌</span></h3>
+    <div class="kind">力量日 · 高位下拉机 + 龙门架 · 双手省着用</div>
     <div class="warm"><b>热身 8~10 分钟：</b>跑步机快走 5 分钟 → 肩胛下沉激活 10 次 → 高位下拉轻重量 2 组，每组 15 次（先把背叫醒）</div>
 
     <div class="ex" data-gif="videos/0818-rkg41Fb.gif" data-cap="高位下拉（双把手平行握 · 中立握）" data-cue="坐在高位下拉机上，膝盖卡住护垫；双手分握两个平行把手，掌心相对，最省腕；身体微后倾挺胸，拉向上胸别拉颈后；回程慢放到手臂伸直。">
       <div class="ord">1</div><img class="thumb" src="images/0818-rkg41Fb.jpg" alt="" data-tag="下拉" loading="lazy">
-      <div class="info"><div class="name">高位下拉（中立对握）<small>双把手平行握 · 坐姿机 · 替代引体</small></div><div class="set">3组，每组 10~12 次</div><div class="rest">组间休 90~120秒 · RPE 7~8</div></div><div class="sets" data-n="0" title="点一下 记1组"><b class="cnt">0</b><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="play">▶</div>
+      <div class="info"><div class="name">高位下拉（中立对握）<small>双把手平行握 · 坐姿机 · 替代引体</small></div><div class="set">4组，每组 10~12 次</div><div class="rest">组间休 90~120秒 · RPE 7~8</div></div><div class="sets" data-n="0" title="点一下 记1组"><b class="cnt">0</b><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="play">▶</div>
     </div>
     <div class="ex" data-gif="videos/0180-hvV79Si.gif" data-cap="龙门架坐姿划船（低位）" data-cue="背挺直略前倾；先虚握把肩胛往后收，再用手肘往身后拉；别后仰甩腰。">
       <div class="ord">2</div><img class="thumb" src="images/0180-hvV79Si.jpg" alt="" data-tag="划船" loading="lazy">
-      <div class="info"><div class="name">龙门架坐姿划船<small>低位滑轮 · 虚握</small></div><div class="set">2组，每组 10~12 次</div><div class="rest">组间休 90秒 · RPE 7</div></div><div class="sets" data-n="0" title="点一下 记1组"><b class="cnt">0</b><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="play">▶</div>
+      <div class="info"><div class="name">龙门架坐姿划船<small>低位滑轮 · 虚握</small></div><div class="set">3组，每组 10~12 次</div><div class="rest">组间休 90秒 · RPE 7</div></div><div class="sets" data-n="0" title="点一下 记1组"><b class="cnt">0</b><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="play">▶</div>
     </div>
     <div class="ex" data-gif="videos/2616-4c9BhzB.gif" data-cap="高位下拉（V 形杆窄握 · 中立握）" data-cue="换成 V 形杆窄握（掌心相对），更集中背阔下沿；同样坐在高位下拉机上、膝卡护垫，拉向上胸；腕伸肌不舒服就减重量。">
       <div class="ord">3</div><img class="thumb" src="images/2616-4c9BhzB.jpg" alt="" data-tag="下拉" loading="lazy">
-      <div class="info"><div class="name">高位下拉（窄握/V 把）<small>背阔辅助 · 换握法不换轨迹</small></div><div class="set">2组，每组 10~12 次</div><div class="rest">组间休 90秒 · RPE 7</div></div><div class="sets" data-n="0" title="点一下 记1组"><b class="cnt">0</b><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="play">▶</div>
+      <div class="info"><div class="name">高位下拉（窄握/V 把）<small>背阔辅助 · 换握法不换轨迹</small></div><div class="set">3组，每组 10~12 次</div><div class="rest">组间休 90秒 · RPE 7</div></div><div class="sets" data-n="0" title="点一下 记1组"><b class="cnt">0</b><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="play">▶</div>
     </div>
-    <p class="note">※ ①②的图已换成真正的坐姿高位下拉机（有座椅 + 膝垫），不是龙门架；双把手和 V 把都是中立握，腕伸肌更省。</p>
-    <div class="ex" data-gif="videos/0233-ZfyAGhK.gif" data-cap="面拉（图示为绳索站姿后束划船，轨迹一致）" data-cue="绳索调至面部高度；用绳、虚握；肘领先、往脸拉；末端双手外旋成 W 形夹后束。">
+    <div class="ex" data-gif="videos/0233-ZfyAGhK.gif" data-cap="面拉（图示为绳索站姿后束划船，轨迹一致）" data-cue="滑轮挂到面部高度、装绳索把手。双手掌心相对握绳两端、拇指朝后，虚握别攥死。退一步拉出张力，双脚前后错开站，躯干直立。呼气，以肘领先往脸拉——肘要高于手腕，中途肘一沉就变成划船了。拉到额头时双手向两侧外旋、前臂竖起，手停在耳侧成 W 形，停 1 秒。吸气 2~3 秒放回。全程不耸肩、不用腰后仰借力；重量宁轻，15 次能做满但最后 2~3 次吃力就对了。">
       <div class="ord">4</div><img class="thumb" src="images/0233-ZfyAGhK.jpg" alt="" data-tag="面拉" loading="lazy">
-      <div class="info"><div class="name">面拉 Face Pull<small>龙门架绳索 · 后束/肩袖</small></div><div class="set">2组，每组 15 次</div><div class="rest">组间休 45~60秒 · RPE 7</div></div><div class="sets" data-n="0" title="点一下 记1组"><b class="cnt">0</b><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="play">▶</div>
+      <div class="info"><div class="name">面拉 Face Pull<small>龙门架绳索 · 后束/肩袖</small></div><div class="set">3组，每组 15 次</div><div class="rest">组间休 45~60秒 · RPE 7</div></div><div class="sets" data-n="0" title="点一下 记1组"><b class="cnt">0</b><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="play">▶</div>
     </div>
-    <div class="ex" data-gif="videos/0872-nCU1Ekp.gif" data-cap="反向卷腹" data-cue="仰卧，双手放身体两侧或轻扶耳侧，不抱头拽脖子；双腿并拢抬起、屈膝约90°，用下腹把骨盆卷离地面，尾骨往上卷；顶端停1秒，缓慢放下但脚不落地。">
-      <div class="ord">5</div><img class="thumb" src="images/0872-nCU1Ekp.jpg" alt="" data-tag="卷腹" loading="lazy">
-      <div class="info"><div class="name">反向卷腹<small>下腹 · 不靠握力 · 别拽脖子</small></div><div class="set">2组，每组 12 次</div><div class="rest">组间休 30秒</div></div><div class="sets" data-n="0" title="点一下 记1组"><b class="cnt">0</b><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="play">▶</div>
+    <div class="ex" data-gif="videos/0334-DsgkuIt.gif" data-cap="哑铃侧平举（轻重量 · 中束补量）" data-cue="这次是补量，用比周一更轻的哑铃（2~3 kg）；坐姿靠背、肘微屈固定，抬到肩高停 1 秒，慢放 3 秒；全程不耸肩、不甩身体。目标是「烧」的感觉，不是重量。">
+      <div class="ord">5</div><img class="thumb" src="images/0334-DsgkuIt.jpg" alt="" data-tag="侧平举" loading="lazy">
+      <div class="info"><div class="name">哑铃侧平举（补量）<small>中束第 2 练 · 更轻 · 慢放</small></div><div class="set">2组，每组 15~20 次</div><div class="rest">组间休 45秒 · RPE 6~7</div></div><div class="sets" data-n="0" title="点一下 记1组"><b class="cnt">0</b><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="play">▶</div>
     </div>
-    <div class="warm tone-ok"><b>组间休息原则：</b>大肌群复合动作（下拉 / 划船）休 90~120 秒；孤立动作（面拉）休 45~60 秒；腹肌收尾休 30 秒。回归周每组留 3~4 次余量（RPE 6~7）；背部强度下周再给够。</div>
-    <p class="note">※ 面拉 = 把绳索拉到<b>面部高度</b>并外旋收尾；本地库里最接近的是「绳索站姿后束划船」，轨迹相同，拉到额头、手在耳侧成 W 形就是标准面拉。</p>
+    <p class="note">※ 中束为什么要练两次：三角肌中束是肩宽的<b>唯一决定因素</b>（肩宽 90% 来自它 + 背阔），而中束以慢肌为主、恢复快，48 小时就够。<b>每周 4 组集中在一天，不如 6 组分两天</b>。这天只补 2 组、用轻重量，作用是「加频率」不是「加疲劳」。</p>
+    <div class="ex" data-gif="videos/0274-TFqbd8t.gif" data-cap="仰卧卷腹（上腹 · 头后托片 · 8~12次力竭）" data-cue="仰卧屈膝、双脚踩实地面；双手托一片哑铃片放在头后方，片压在枕骨上方、别压脖子，双手只扶稳、绝不往下拉头。下巴留一拳空隙，眼睛看斜上方。呼气用腹肌把肋骨往骨盆卷，肩胛骨离地就够，腰全程贴地；顶端停 1 秒，吸气 2~3 秒慢放，肩胛骨别完全落回、保持一点张力。重量选到「第 8~12 次正好做不动」；动作一变形的那个不算，立刻停。">
+      <div class="ord">6</div><img class="thumb" src="images/0274-TFqbd8t.jpg" alt="" data-tag="仰卧卷腹" loading="lazy">
+      <div class="info"><div class="name">仰卧卷腹<small>上腹 · 头后托片 · 腰不离开地面</small></div><div class="set">3组，每组 8~12 次力竭</div><div class="rest">组间休 60秒 · RPE 9~10</div></div><div class="sets" data-n="0" title="点一下 记1组"><b class="cnt">0</b><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="play">▶</div>
+    </div>
+    <div class="ex" data-gif="videos/0689-Hgs6Nl1.gif" data-cap="坐姿踢腿（下腹 · 骨盆后卷带腿 · 8~12次力竭）" data-cue="坐在平凳前端，双手在身后握住凳边支撑，身体略后仰约 30°，双腿并拢伸直、脚离地，两脚踝之间夹一只哑铃。腰腹收紧，把骨盆向后卷、屁股往后滚，腿被骨盆带着往后上方走——不是主动抬腿，腿自己几乎不动。卷到最紧停 1 秒，感受下腹收缩；吸气 3 秒慢放，脚不落地、保持张力。背别塌、别甩腿，手只撑住不往上拉。重量选到「第 8~12 次正好做不动」。">
+      <div class="ord">7</div><img class="thumb" src="images/0689-Hgs6Nl1.jpg" alt="" data-tag="坐姿踢腿" loading="lazy">
+      <div class="info"><div class="name">坐姿踢腿<small>下腹 · 骨盆后卷带腿 · 脚踝夹哑铃</small></div><div class="set">3组，每组 8~12 次力竭</div><div class="rest">组间休 60秒 · RPE 9~10</div></div><div class="sets" data-n="0" title="点一下 记1组"><b class="cnt">0</b><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="play">▶</div>
+    </div>
+    <div class="warm tone-ok"><b>组间休息原则：</b>大肌群复合动作（下拉 / 划船）休 90~120 秒；孤立动作（面拉 / 侧平举）休 45~60 秒；两个腹肌动作都打到力竭，休 60 秒（力竭后 30 秒不够，第三组会掉一半次数）。恢复容量周其他动作每组留 2~3 次余量（RPE 7~7.5）；<b>腹肌这两个是例外，按 8~12 次力竭打</b>——腹肌恢复快、又排在收尾，力竭不影响后面的训练。背部是你的强项，这周强度给够。</div>
     <div class="ex-note"><div class="ic">⚠</div><div class="tx"><b>二头本周暂停：</b>弯举属重握力动作，本周不排；二头靠 ①② 顺带刺激。等<b>双手</b>前臂都酸痛消失，再逐步加回「龙门架绳索锤式弯举」（3组，每组 12 次，中立握）。</div></div>
   </div>
 
   <div class="daycard hidden" id="d4">
     <h3>周四 · 休息 / 轻活动</h3><div class="kind rest">休息日</div>
-    <p class="rest-note">完全休息，或慢走 20 分钟；只做康复 + 足踝强化。<b>回归周重点：今晚睡够 7.5 小时。</b></p>
+    <p class="rest-note">完全休息，或慢走 20 分钟；只做康复 + 足踝强化。<b>本周重点：今晚 23:30 前睡，睡够 7.5 小时。</b></p>
   </div>
 
   <div class="daycard hidden" id="d5">
-    <h3>周五 · 腿（重点补课）<span style="color:var(--warn);font-size:12px">★ 康复优先 · 回归周轻量</span></h3>
+    <h3>周五 · 腿（重点补课）<span style="color:var(--warn);font-size:12px">★ 康复优先 · 末尾腹肌</span></h3>
     <div class="kind leg">力量日 · 史密斯 + 自重</div>
     <div class="warm"><b>热身 8~10 分钟：</b>跑步机平坡快走 8 分钟 → 髋绕环 → 徒手臀桥 2 组，每组 15 次 → 靠墙静蹲 1 组 30 秒（先热开膝盖，痛就减）</div>
 
     <div class="ex" data-gif="videos/0750-Gu2rNJd.gif" data-cap="史密斯机箱式深蹲" data-cue="身后放凳子，臀轻触凳面就起——深度由凳子定死；膝朝脚尖、脚跟发力；只蹲到无痛幅度，膝痛>3分就加高凳面或减重。">
       <div class="ord">1</div><img class="thumb" src="images/0750-Gu2rNJd.jpg" alt="" data-tag="深蹲" loading="lazy">
-      <div class="info"><div class="name">史密斯箱式深蹲<small>坐凳子限位 · 深度可控</small></div><div class="set">3组，每组 8~10 次</div><div class="rest">组间休 120秒 · RPE 6</div></div><div class="sets" data-n="0" title="点一下 记1组"><b class="cnt">0</b><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="play">▶</div>
+      <div class="info"><div class="name">史密斯箱式深蹲<small>坐凳子限位 · 深度可控</small></div><div class="set">4组，每组 8~10 次</div><div class="rest">组间休 120秒 · RPE 7</div></div><div class="sets" data-n="0" title="点一下 记1组"><b class="cnt">0</b><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="play">▶</div>
     </div>
     <div class="ex" data-gif="videos/3013-u0cNiij.gif" data-cap="臀桥（图示为自重版，本动作做史密斯臀推）" data-cue="图示是自重臀桥——你要做的是负重版：背上架史密斯杆、肩靠凳，顶髋夹臀、肩-髋-膝成一线，顶端停1秒；手只扶不拉。">
       <div class="ord">2</div><img class="thumb" src="images/3013-u0cNiij.jpg" alt="" data-tag="臀桥" loading="lazy">
-      <div class="info"><div class="name">史密斯臀推<small>负重臀桥 · 不靠握力</small></div><div class="set">2组，每组 10~12 次</div><div class="rest">组间休 90秒 · RPE 7</div></div><div class="sets" data-n="0" title="点一下 记1组"><b class="cnt">0</b><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="play">▶</div>
+      <div class="info"><div class="name">史密斯臀推<small>负重臀桥 · 不靠握力</small></div><div class="set">3组，每组 10~12 次</div><div class="rest">组间休 90秒 · RPE 7</div></div><div class="sets" data-n="0" title="点一下 记1组"><b class="cnt">0</b><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="play">▶</div>
     </div>
     <div class="ex" data-gif="videos/0624-sVQCCeG.gif" data-cap="靠墙静蹲（图示为靠墙行进坐，同一姿势）" data-cue="背贴墙滑到屈膝约105°停住不动；脚后跟发力、膝朝脚尖、背不塌。图上抬腿是进阶版，你先把静止蹲做稳。">
       <div class="ord">3</div><img class="thumb" src="images/0624-sVQCCeG.jpg" alt="" data-tag="静蹲" loading="lazy">
@@ -452,25 +475,33 @@
     </div>
     <div class="ex" data-gif="videos/3119-75Bgtjy.gif" data-cap="缓慢离心下蹲（姿势参照）" data-cue="4~5 秒慢慢蹲下、1 秒起来；膝朝脚尖、臀往后坐、背挺直；只蹲到无痛幅度，一般半程就够，不加重量。">
       <div class="ord">4</div><img class="thumb" src="images/3119-75Bgtjy.jpg" alt="" data-tag="深蹲" loading="lazy">
-      <div class="info"><div class="name">缓慢离心下蹲<small>康复 · 慢下 4~5 秒</small></div><div class="set">2组，每组 10 次</div><div class="rest">组间休 60秒</div></div><div class="sets" data-n="0" title="点一下 记1组"><b class="cnt">0</b><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="play">▶</div>
+      <div class="info"><div class="name">缓慢离心下蹲<small>康复 · 慢下 4~5 秒</small></div><div class="set">3组，每组 10 次</div><div class="rest">组间休 60秒</div></div><div class="sets" data-n="0" title="点一下 记1组"><b class="cnt">0</b><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="play">▶</div>
     </div>
     <div class="ex" data-gif="videos/0773-6MaEjVA.gif" data-cap="史密斯机站姿提踵" data-cue="杠在肩上，手只扶不承重；脚跟沉到最低再顶到最高；下放 2 秒，别弹。">
       <div class="ord">5</div><img class="thumb" src="images/0773-6MaEjVA.jpg" alt="" data-tag="提踵" loading="lazy">
-      <div class="info"><div class="name">史密斯站姿提踵<small>杠在肩上 · 免握力</small></div><div class="set">2组，每组 12~15 次</div><div class="rest">组间休 45~60秒 · RPE 6~7</div></div><div class="sets" data-n="0" title="点一下 记1组"><b class="cnt">0</b><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="play">▶</div>
+      <div class="info"><div class="name">史密斯站姿提踵<small>杠在肩上 · 免握力</small></div><div class="set">3组，每组 12~15 次</div><div class="rest">组间休 45~60秒 · RPE 6~7</div></div><div class="sets" data-n="0" title="点一下 记1组"><b class="cnt">0</b><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="play">▶</div>
+    </div>
+    <div class="ex" data-gif="videos/0274-TFqbd8t.gif" data-cap="仰卧卷腹（上腹 · 头后托片 · 8~12次力竭）" data-cue="仰卧屈膝、双脚踩实地面；双手托一片哑铃片放在头后方，片压在枕骨上方、别压脖子，双手只扶稳、绝不往下拉头。下巴留一拳空隙，眼睛看斜上方。呼气用腹肌把肋骨往骨盆卷，肩胛骨离地就够，腰全程贴地；顶端停 1 秒，吸气 2~3 秒慢放，肩胛骨别完全落回、保持一点张力。重量选到「第 8~12 次正好做不动」；动作一变形的那个不算，立刻停。">
+      <div class="ord">6</div><img class="thumb" src="images/0274-TFqbd8t.jpg" alt="" data-tag="仰卧卷腹" loading="lazy">
+      <div class="info"><div class="name">仰卧卷腹<small>上腹 · 头后托片 · 腰不离开地面</small></div><div class="set">3组，每组 8~12 次力竭</div><div class="rest">组间休 60秒 · RPE 9~10</div></div><div class="sets" data-n="0" title="点一下 记1组"><b class="cnt">0</b><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="play">▶</div>
+    </div>
+    <div class="ex" data-gif="videos/0689-Hgs6Nl1.gif" data-cap="坐姿踢腿（下腹 · 骨盆后卷带腿 · 8~12次力竭）" data-cue="坐在平凳前端，双手在身后握住凳边支撑，身体略后仰约 30°，双腿并拢伸直、脚离地，两脚踝之间夹一只哑铃。腰腹收紧，把骨盆向后卷、屁股往后滚，腿被骨盆带着往后上方走——不是主动抬腿，腿自己几乎不动。卷到最紧停 1 秒，感受下腹收缩；吸气 3 秒慢放，脚不落地、保持张力。背别塌、别甩腿，手只撑住不往上拉。重量选到「第 8~12 次正好做不动」。">
+      <div class="ord">7</div><img class="thumb" src="images/0689-Hgs6Nl1.jpg" alt="" data-tag="坐姿踢腿" loading="lazy">
+      <div class="info"><div class="name">坐姿踢腿<small>下腹 · 骨盆后卷带腿 · 脚踝夹哑铃</small></div><div class="set">3组，每组 8~12 次力竭</div><div class="rest">组间休 60秒 · RPE 9~10</div></div><div class="sets" data-n="0" title="点一下 记1组"><b class="cnt">0</b><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="play">▶</div>
     </div>
     <div class="ex" data-gif="videos/1564-tFGKm99.gif" data-cap="站姿股四头肌拉伸" data-cue="单脚站、同侧手抓脚踝拉向臀；膝朝下不外翻、髋不前倾；拉到轻微牵扯停 30 秒；站不稳就扶墙或改侧卧版。">
-      <div class="ord">6</div><img class="thumb" src="images/1564-tFGKm99.jpg" alt="" data-tag="腿拉伸" loading="lazy">
+      <div class="ord">8</div><img class="thumb" src="images/1564-tFGKm99.jpg" alt="" data-tag="腿拉伸" loading="lazy">
       <div class="info"><div class="name">股四头肌拉伸<small>站姿 · 收尾放松</small></div><div class="set">3组，每组 30 秒</div><div class="rest">组间休 30秒</div></div><div class="sets" data-n="0" title="点一下 记1组"><b class="cnt">0</b><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="play">▶</div>
     </div>
-    <div class="warm tone-ok"><b>组间休息原则：</b>大肌群复合动作休 90~120 秒；康复与孤立动作休 45~60 秒。整体 RPE 6~7（腿是补课项，不追重量）。</div>
+    <div class="warm tone-ok"><b>组间休息原则：</b>大肌群复合动作休 90~120 秒；康复与孤立动作休 45~60 秒；两个腹肌动作打到力竭、休 60 秒。深蹲这周给到 RPE 7，其余动作 RPE 6~7（腿仍是补课项，<b>加组不加重量</b>）。腹肌排在拉伸之前做完——腿累了也不影响腹肌，腹肌力竭也不影响腿。</div>
     <div class="warm tone-warn2"><b>膝盖红线：</b>当日膝痛 &gt;3 分（10 分制）或次日加重 → ① 幅度减半或改纯康复 ③④，离心下蹲暂停，臀桥保留；避免下山、长距离暴走、跳跃类动作。</div>
   </div>
 
   <div class="daycard hidden" id="d6">
-    <h3>周六 · 有氧 + 足踝强化<span style="color:var(--warn);font-size:12px">★ 本周降档</span></h3><div class="kind">有氧日 · 跑步机</div>
-    <div class="warm tone-danger brd"><b>本周六（12.5）改法：</b>本周有氧额度周一（65 km 骑行）已经吃满 —— 这天只做平地慢走 30 分钟，或直接休息；<b>不再骑车、不爬坡</b>。腿或膝盖有反应就休息。</div>
+    <h3>周六 · 长有氧（骑行 / 坡走）<span style="color:var(--warn);font-size:12px">★ 本周骑行 40~60 km</span></h3><div class="kind">有氧日 · 骑行或跑步机</div>
+    <div class="warm tone-ok"><b>12.5 已骑 27.31 km</b>（1h24m、均速 19.34 km/h、<b>均心率 145</b>、爬升 113 m、834 kcal、训练负荷 204）。心率 145 说明骑得偏用力 —— 这周的目标是「<b>同样时间骑更远、心率更低</b>」：均心率压到 <b>130~135</b>，距离 40~60 km，全程能正常说话。</div>
     <ul class="tips">
-      <li>回归周二选一：跑步机坡度 <b>6~10%</b> 走 <b>40~50 分钟</b>；或轻松骑行 <b>≤40 km</b>（心率 110~130，不追速度、不顶风硬骑）</li>
+      <li>二选一：<b>骑行 40~60 km</b>（均心率 130~135、踏频 80~90，平路别冲、爬坡用轻齿）；或跑步机坡度 6~10% 走 <b>50~60 分钟</b></li>
       <li>强度：中低强度，能说话不喘到说不出（心率约 110~135，或 RPE 5~6）；想冲就最后 10 分钟把坡度加 2 档</li>
       <li>足踝强化：抓毛巾 3组每组 15 次 + 提踵 3组每组 15 次 + 足外翻 3组每组 15 次</li>
     </ul>
@@ -479,8 +510,8 @@
   </div>
 
   <div class="daycard hidden" id="d7">
-    <h3>周日 · 休息 / 轻有氧</h3><div class="kind rest">休息日 · 为下周恢复做准备</div>
-    <p class="rest-note">慢走 30 分钟 或 完全休息；只做康复 + 足踝强化。睡前早点放下手机——下周一开始回满容量。</p>
+    <h3>周日 · 休息 / 轻有氧</h3><div class="kind rest">休息日 · 复盘本周</div>
+    <p class="rest-note">慢走 30 分钟 或 完全休息；只做康复 + 足踝强化。花 2 分钟记三件事：这周练了几次、睡够几天、体重/腰围。<b>下周（12.14 起）给重量加一档</b>。</p>
   </div>
 
   <!-- ③ 周期 -->
@@ -513,7 +544,7 @@
       <tr><td>碳水</td><td>250 g</td><td>剩余热量，保训练表现</td></tr>
     </table></div>
     <div class="warm" style="margin-top:8px"><b>走 / 暴走 ≥8~10 km 当天：</b>摄入加到 2350~2400 kcal，<b>不要全额补回 500 kcal</b>（全额补回是上次反弹回 77 kg 的路径）。</div>
-    <div class="warm tone-warn2"><b>骑行 / 大运动量日（&gt;2 小时或 &gt;40 km）：</b>当日摄入提到 <b>2600~2900 kcal</b>——蛋白仍 140 g，<b>碳水加到 320~360 g</b>（米饭、面、香蕉、运动饮料都行），补电解质与 3 L 水。<br><b>参考：</b>65 km / 4 小时骑行 ≈ 消耗 1670 kcal，当天总消耗约 4300~4500 kcal。此时死守 2100 = 净赤字近 2000 kcal，掉的是肌肉、还压免疫力（你正在着凉）。<b>吃不够比吃多更危险。</b></div>
+    <div class="warm tone-warn2"><b>骑行 / 大运动量日，按距离分三档（蛋白各档都守 140 g，并补电解质、水 3 L）：</b><br>① <b>20~40 km（1~1.5 小时）</b>→ 当日 <b>2300~2450 kcal</b>，碳水 250~290 g；<br>② <b>40~60 km（1.5~2.5 小时）</b>→ <b>2500~2700 kcal</b>，碳水 300~340 g；<br>③ <b>&gt;60 km 或 &gt;3 小时</b>（如 11.30 那次 65 km / 4 小时）→ <b>2800~2900 kcal</b>，碳水 340~370 g。<br><b>参考：</b>12.5 骑 27.31 km / 1h25m ≈ 834 kcal（活动 714），当日总消耗约 3400 kcal——吃 2100 时净赤字约 1300（偏大但可接受），吃 2400 更利于第二天恢复。<b>大运动量日吃不够，掉的是肌肉，还压免疫力。</b></div>
   </div>
   <div class="card">
     <h3>超市采购清单（每周）</h3>
@@ -818,11 +849,12 @@
     '0334':'坐在凳子上、背靠靠背（站姿也行但更容易晃），双脚踩实地面。双手各握一只最轻的哑铃（先试 2~4 kg），掌心朝向身体，虚握、不攥死。手臂自然下垂，肘部保持轻微弯曲并固定。呼气把双臂向两侧抬起，抬到与地面平行、约肩高就停；顶端停 1 秒，感受肩膀外侧发力。吸气用 2 秒缓慢放回起始位置。全程不耸肩、不甩身体、不用惯性。右/左小臂一有酸感就立刻停，改徒手侧平举或 500 ml 水瓶；能轻松做满 3 组 15 次、第二天前臂不酸，再考虑加 1 kg。',
     '0200':'高位滑轮挂绳索把手，面朝器械站立，双脚与肩同宽、膝盖微屈。双手掌心相对握绳两端，肘部贴紧体侧、上臂全程不动。呼气靠伸直肘把绳索往下压，直到手臂接近伸直，停一下；吸气缓慢回位。手腕保持中立不塌不翘，重量宁可轻。',
     '0276':'仰卧，双臂向上伸直、双腿抬起屈膝，大腿与地面垂直、小腿与地面平行，腰背自然贴地。收紧腹部，对侧的手和腿同时缓慢向地面放下，放到接近地面就停（不要碰到地面，也不要让腰拱起来）。停 1 秒，再缓慢收回起始位，换另一侧。全程用腹部控制，速度越慢越有效；不要憋气，腰一拱起来就说明太难，把手脚放高一点或减小幅度。',
-    '0872':'仰卧，双手放在身体两侧或轻轻扶住耳侧，不要抱头往前拽脖子。双腿并拢抬起，屈膝约 90 度，小腿放松。呼气时用下腹把骨盆向后卷、尾骨卷离地面，膝盖往胸口方向靠近；顶端停 1 秒，感受下腹收缩。吸气缓慢 2~3 秒放回，脚跟不落地。全程腰背贴地、别用惯性甩腿。',
+        '0274':'仰卧卷腹（上腹 · 8~12 次力竭）：①仰卧屈膝，双脚踩实地面、与髋同宽；②双手托一片哑铃片放在头后方，片压在枕骨上方、别压脖子，双手只负责扶稳，绝不往下拉头；③下巴和胸口之间留一拳空隙，眼睛看斜上方；④呼气，用腹肌把肋骨往骨盆方向卷，肩胛骨离地就够——不是「坐起来」，腰全程贴地；⑤顶端停 1 秒，吸气 2~3 秒慢放，肩胛骨别完全落回、留一点张力。重量：选到「第 8~12 次正好做不动」的那片，拿不准就从最轻的试——手举过头顶后力臂长，一片 5 kg 就已经不轻。力竭判定：还能保持标准动作的最后 1 次；动作一变形的那个不算，立刻停。做错的两个信号：腰一离地（变成屈髋，练到髂腰肌）、脖子或后脑不舒服（片压太低，或手在拉头）——出现就减轻重量或退回自重。组间休 60 秒。',
+        '0689':'坐姿踢腿（下腹 · 8~12 次力竭）：①坐在平凳前端，双手在身后握住凳边支撑；②身体略后仰约 30 度，背挺直别塌；③双腿并拢伸直、脚离地，两脚踝之间夹一只哑铃（夹不稳就抱在胸前）；④呼气，腰腹收紧，把骨盆向后卷、屁股往后滚，腿被骨盆「带」着往后上方走——不是主动抬腿，腿自己几乎不动，大腿和躯干的夹角变化主要来自骨盆旋转；⑤卷到最紧停 1 秒，吸气 3 秒慢放，脚不落地、保持张力。为什么这么做：腹直肌下部的功能就是让骨盆后倾，所以要先卷骨盆、腿被带动；主动抬腿的那一版，累的是大腿根（髂腰肌）。重量选到「第 8~12 次正好做不动」。要点：手只撑住、不能往上拉借力；背一塌、腰一拱就停，把腿抬高一点、幅度缩小。这个动作腰全程不用离地，比躺着抬腿对腰友好得多。组间休 60 秒。',
     '0818':'调整高位下拉机的座椅高度，坐上去让大腿能卡在膝垫下方、双脚踩实地面。双手分握两个平行把手（掌心相对，中立握），虚握不攥死。身体微微后倾、挺胸，下背保持自然微拱。呼气时用肘把把手拉向上胸，同时收紧肩胛骨；在底端停 1 秒。吸气缓慢放到手臂接近伸直。拉的时候想"用肘往下压"，别用手拽，也别拉到颈后。腕伸肌有酸感就减重量。',
     '2616':'坐在高位下拉机上，调好膝垫把大腿固定住，双脚踩实地面。换用 V 形杆，双手握两侧、掌心相对，形成窄握。身体微后倾、挺胸，呼气把 V 把拉向上胸，肘部靠近身体、肩胛骨收紧；顶端停 1 秒。吸气缓慢 2~3 秒放回。这个握法更集中背阔下沿，轨迹和双把手版本一样；腕伸肌不舒服就减重量或换回平行握。',
     '0180':'坐在龙门架低位滑轮前，双脚踩住踏板，膝盖微屈。握把手，虚握、掌心朝下。背部挺直，身体略前倾，肘部保持微屈。先收肩胛骨，再用肘把把手拉向身体。顶端停顿一下，再缓慢送回起始位置。别后仰甩腰。',
-    '0233':'面拉（图示为「绳索站姿后束划船」，轨迹一致，只是拉的高度不同）：①绳索把手挂到龙门架高位滑轮，调到面部或略高于眼睛的高度；②双手分握绳两端，掌心相对、虚握，拇指向后；③退一步拉出张力，核心收紧、躯干几乎直立；④以肘领先、肘高且外展，把绳索拉向面部/额头；⑤末端双手向外旋、前臂向上、手在耳侧成 W 形，挤压后束与中下斜方肌；⑥停 1 秒，再缓慢 2~3 秒放回。重量要轻、次数要高，本周右手酸，虚握别攥死。',
+    '0233':'面拉 Face Pull（绳索 · 后束 / 肩袖 / 中下斜方）——这个动作错法多，按下面顺序一步步做。① 滑轮调到「面部高度」，就是站好后眼睛或鼻子那一格，宁高勿低；② 装绳索把手，不要用直杆，没有绳索就没法做外旋；③ 重量先挂最轻一档，面拉练的是后束和肩袖，不是练重量；④ 双手各握绳一端，掌心相对、拇指朝后，虚握，指头搭住就行，绝不攥死；⑤ 退一步把绳子拉出张力，双脚前后错开半步站、膝盖微屈；⑥ 躯干直立、核心收紧，肩膀先往下沉，把耸肩这个动作提前掐死；⑦ 呼气，肩胛骨先微微后缩，再以肘领先、肘抬高向外展，把绳索往脸拉；⑧ 关键：肘要始终高于手腕，中途肘一下沉就变成划船、练到背阔去了；⑨ 拉到额头或眼睛高度，双手顺势向两侧外旋、前臂竖起来，手停在耳侧成 W 形，这一步不做外旋等于没做；⑩ 停 1 秒，感受肩后侧和中下斜方夹紧；⑪ 吸气，2~3 秒缓慢放回，手臂接近伸直但别锁死。四个最常见的错：重量太大，变成全身往后倒着拉；耸肩，斜方上束代偿、肩在视觉上反而更窄；肘下沉，变成划船练不到后束；拉到胸口而不是脸，轨迹太低白做。参数：3 组 × 15 次，RPE 7，最后 2~3 次略吃力但动作不变形就对了。前臂一有酸感立刻减重量。',
     '0750':'把史密斯机横杆调到肩高，在身后放一张凳子或跳箱。背对凳子站在横杆下，横杆落在斜方肌上部，双脚与肩同宽、脚尖略外八。解锁后站直。屈髋屈膝下蹲，臀部向后坐，直到轻触凳面即停——凳子就是限位，深度被定死，不会蹲过头。停顿一下，脚后跟发力站起。只蹲到无痛幅度；当日膝痛超过3分就加高凳面或减重量。',
     '3013':'仰卧，膝盖弯曲、双脚平放地面。收紧臀部和核心，将髋部抬离地面，直到身体从膝到肩成一条直线。在顶端停顿并挤压臀部。缓慢将髋部降回起始位置。本计划做的是负重版（史密斯杆架在髋部、肩靠凳），手只扶不拉；动作轨迹与自重臀桥一致。',
     '0773':'把史密斯机横杆调到"站直时肩膀刚好顶住"的高度。站到横杆下，双脚与肩同宽、脚尖朝前，双手扶杆只做稳定、不承重。小腿发力，缓慢把脚跟抬离地面，顶到脚尖最高点。停顿一下，再缓慢把脚跟降回地面、降到最低的拉伸位。下放用2秒，别弹。',
