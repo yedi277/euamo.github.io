@@ -1,2 +1,0 @@
-const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./opencc-Kw7lyI7q.js","./index-sIn0tXhP.js","./index-BKTS5n_c.css"])))=>i.map(i=>d[i]);
-import{cM as n,aH as r}from"./index-sIn0tXhP.js";async function a(t){if(!t||t.length===0)return t||[];switch(n().setData?.lyricTranslationEngine||"none"){case"opencc":return(await(await r(()=>import("./opencc-Kw7lyI7q.js"),__vite__mapDeps([0,1,2]),import.meta.url)).ensureOpenccConverter()).translateLines(t);default:return t.map(e=>({...e,trText:e.trText||""}))}}const u={translateLyrics:a};export{u as default,a as translateLyrics};
