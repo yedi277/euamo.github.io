@@ -117718,13 +117718,24 @@ const seedPresetMusicSources = async () => {
       continue;
     }
     try {
-      const res = await fetch(resolvePresetUrl(preset.url), { redirect: "follow" });
-      if (!res.ok) {
-        results.push(`${preset.name}: HTTP ${res.status} 跳过`);
+      let content = null;
+      for (const candidate of [preset.url, `assets/${preset.url}`]) {
+        try {
+          const res = await fetch(resolvePresetUrl(candidate), { redirect: "follow" });
+          if (!res.ok) continue;
+          const text = await res.text();
+          if (text && text.length > 32 && !text.trimStart().startsWith("<")) {
+            content = text;
+            break;
+          }
+        } catch {
+        }
+      }
+      if (!content) {
+        results.push(`${preset.name}: 未找到脚本跳过`);
         continue;
       }
-      const content = await res.text();
-      if (!content || content.length < 32) {
+      if (content.length < 32) {
         results.push(`${preset.name}: 空脚本跳过`);
         continue;
       }
