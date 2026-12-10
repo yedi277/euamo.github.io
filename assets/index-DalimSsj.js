@@ -14578,6 +14578,8 @@ const localMusic$2 = {
   title: "Local Music",
   scanFolder: "Scan Folder",
   removeFolder: "Remove Folder",
+  folderManage: "Folders",
+  addFolder: "Add Folder",
   scanning: "Scanning...",
   scanComplete: "Scan Complete",
   playAll: "Play All",
@@ -14601,7 +14603,7 @@ const localMusic$2 = {
   storagePermissionDenied: "Storage permission denied, cannot scan local music",
   downloading: "Downloading",
   downloaded: "Downloaded",
-  cached: "Cached songs",
+  cached: "Cached",
   cachedCount: "Cached songs",
   cachedSongsUnit: "",
   cachedSize: "Disk usage",
@@ -14904,6 +14906,38 @@ const __vite_glob_0_10 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.de
   __proto__: null,
   default: podcast$1
 }, Symbol.toStringTag, { value: "Module" }));
+const remote$1 = {
+  title: "Remote",
+  connected: "Connected",
+  manualTitle: "Enter computer address",
+  manualPlaceholder: "192.168.1.10:31888",
+  manualHint: "On the computer, open Settings → Network → Remote Control and enable it to see an address like 192.168.1.10:31888. Phone and computer must be on the same Wi-Fi; port defaults to 31888 when only an IP is given.",
+  connect: "Connect",
+  connecting: "Connecting",
+  scanTitle: "Scan local network",
+  scanAction: "Scan",
+  scanEmpty: "No device found. Make sure Remote Control is enabled on the computer and both are on the same subnet, or enter the address manually.",
+  recentTitle: "Recent",
+  recentClear: "Clear",
+  invalidAddress: "Invalid address, use IP or IP:port",
+  connectFailed: "Connection failed",
+  timeout: "Connection timed out",
+  lostConnection: "Disconnected from computer",
+  commandFailed: "Command failed",
+  nothingPlaying: "Nothing playing on computer",
+  favorite: "Favorite",
+  favorited: "Favorited",
+  queue: "Queue {n}",
+  queueTitle: "Computer play queue",
+  queueEmpty: "Queue is empty",
+  disconnect: "Disconnect",
+  reload: "Reload",
+  panelMode: "Panel"
+};
+const __vite_glob_0_11 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+  __proto__: null,
+  default: remote$1
+}, Symbol.toStringTag, { value: "Module" }));
 const search$1 = {
   title: {
     hotSearch: "Hot Search",
@@ -14936,7 +14970,7 @@ const search$1 = {
   hot: "Hot Searches",
   suggestions: "Search Suggestions"
 };
-const __vite_glob_0_11 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+const __vite_glob_0_12 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
   default: search$1
 }, Symbol.toStringTag, { value: "Module" }));
@@ -14952,6 +14986,9 @@ const settings$2 = {
     application: "Application Settings",
     network: "Network Settings",
     system: "System Management",
+    remote: "Remote",
+    sync: "Data Sync",
+    other: "Other",
     donation: "Donation",
     about: "About"
   },
@@ -15072,6 +15109,8 @@ const settings$2 = {
     offlineDownloadDesc: "When enabled, a download button appears in song menus and the play bar. Songs are saved on the device for offline playback (off by default)",
     backgroundPlay: "Background Playback",
     backgroundPlayDesc: "Keep music playing when the screen is off or locked (shows a persistent notification)",
+    mediaCardKeepAlive: "Persistent Media Card",
+    mediaCardKeepAliveDesc: "When enabled, the system media card shows the last played song (paused) right after the app starts, ready to resume; when disabled, it only appears during playback",
     apiBase: "API Endpoint",
     apiBaseDesc: "Music API server address. If the default server fails, write a new address here and it takes effect immediately. For security, the saved address is never shown and can only be overwritten",
     apiBasePlaceholder: "Enter new API address (https://...)",
@@ -15171,6 +15210,13 @@ const settings$2 = {
       minimize: "Minimize to Tray",
       close: "Exit Directly"
     },
+    autoLaunch: "Launch at Login",
+    autoLaunchDesc: "Start the player automatically on system login, with a startup mode",
+    autoLaunchModes: {
+      normal: "Normal window",
+      hidden: "Silent (tray only)",
+      mini: "Mini player"
+    },
     shortcut: "Shortcut Settings",
     shortcutDesc: "Customize global shortcuts",
     download: "Download Management",
@@ -15208,8 +15254,6 @@ const settings$2 = {
     }
   },
   system: {
-    cache: "Cache Management",
-    cacheDesc: "Clear cache",
     diskCache: "Disk Cache",
     diskCacheDesc: "Cache played music and lyrics on local disk to speed up repeated playback",
     cacheDirectory: "Cache Directory",
@@ -15221,6 +15265,8 @@ const settings$2 = {
     recommendCacheBtn: "Random Cache",
     recommendStyle: "Music Style",
     recommendSelectStyle: "Select style",
+    recommendStyleHint: "Leave empty to pick randomly from recommended songs",
+    recommendStart: "Start Caching",
     recommendCount: "Cache Count",
     recommendProgress: "Caching {done} / {total}",
     recommendSuccess: "{success} succeeded",
@@ -15257,41 +15303,9 @@ const settings$2 = {
     switchDirectoryDestroyContent: "If you do not migrate, do you want to destroy old cache files in the previous directory?",
     switchDirectoryDestroyConfirm: "Destroy",
     switchDirectoryKeepOld: "Keep Old Cache",
-    cacheClearTitle: "Select cache types to clear:",
-    cacheTypes: {
-      history: {
-        label: "Play History",
-        description: "Clear played song records"
-      },
-      favorite: {
-        label: "Favorites",
-        description: "Clear local favorite songs (cloud favorites not affected)"
-      },
-      user: {
-        label: "User Data",
-        description: "Clear login info and user-related data"
-      },
-      settings: {
-        label: "App Settings",
-        description: "Clear all custom app settings"
-      },
-      downloads: {
-        label: "Download History",
-        description: "Clear download history (downloaded files not affected)"
-      },
-      resources: {
-        label: "Music Resources",
-        description: "Clear cached music files, lyrics and other resources"
-      },
-      lyrics: {
-        label: "Lyrics Resources",
-        description: "Clear cached lyrics resources"
-      }
-    },
     restart: "Restart",
     restartDesc: "Restart application",
     messages: {
-      clearSuccess: "Cache cleared successfully, some settings will take effect after restart",
       diskCacheClearSuccess: "Disk cache cleaned",
       diskCacheClearFailed: "Failed to clean disk cache",
       diskCacheStatsLoadFailed: "Failed to load cache status",
@@ -15553,9 +15567,14 @@ const settings$2 = {
     info: {
       length: "Current length: {length} characters"
     }
+  },
+  remote: {
+    entryTitle: "Remote control (phone / web controls desktop)",
+    entryDesc: "Use this device as a remote for the desktop player on the same Wi-Fi. Enable it in desktop Settings → Network → Remote Control",
+    entryBtn: "Open remote"
   }
 };
-const __vite_glob_0_12 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+const __vite_glob_0_13 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
   default: settings$2
 }, Symbol.toStringTag, { value: "Module" }));
@@ -15594,7 +15613,7 @@ const songItem$1 = {
     }
   }
 };
-const __vite_glob_0_13 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+const __vite_glob_0_14 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
   default: songItem$1
 }, Symbol.toStringTag, { value: "Module" }));
@@ -15651,7 +15670,7 @@ const user$2 = {
     deleteFailed: "Failed to delete"
   }
 };
-const __vite_glob_0_14 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+const __vite_glob_0_15 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
   default: user$2
 }, Symbol.toStringTag, { value: "Module" }));
@@ -15729,7 +15748,7 @@ const webdav$1 = {
     busy: "A sync is already running"
   }
 };
-const __vite_glob_0_15 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+const __vite_glob_0_16 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
   default: webdav$1
 }, Symbol.toStringTag, { value: "Module" }));
@@ -15738,7 +15757,7 @@ const artist = {
   albums: "专辑",
   description: "艺人介绍"
 };
-const __vite_glob_0_16 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+const __vite_glob_0_17 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
   default: artist
 }, Symbol.toStringTag, { value: "Module" }));
@@ -15808,7 +15827,7 @@ const common = {
     favorite: "收藏"
   }
 };
-const __vite_glob_0_17 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+const __vite_glob_0_18 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
   default: common
 }, Symbol.toStringTag, { value: "Module" }));
@@ -16161,7 +16180,7 @@ const comp = {
   pwaNewVersion: "发现新版本，点击刷新立即生效",
   pwaRefresh: "刷新"
 };
-const __vite_glob_0_18 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+const __vite_glob_0_19 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
   default: comp
 }, Symbol.toStringTag, { value: "Module" }));
@@ -16173,7 +16192,7 @@ const donation = {
   noMessage: "暂无留言",
   title: "捐赠列表"
 };
-const __vite_glob_0_19 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+const __vite_glob_0_20 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
   default: donation
 }, Symbol.toStringTag, { value: "Module" }));
@@ -16303,7 +16322,7 @@ const download$2 = {
     resumeFailed: "恢复下载失败"
   }
 };
-const __vite_glob_0_20 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+const __vite_glob_0_21 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
   default: download$2
 }, Symbol.toStringTag, { value: "Module" }));
@@ -16321,7 +16340,7 @@ const favorite = {
   descending: "降",
   ascending: "升"
 };
-const __vite_glob_0_21 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+const __vite_glob_0_22 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
   default: favorite
 }, Symbol.toStringTag, { value: "Module" }));
@@ -16374,7 +16393,7 @@ const history$1 = {
     latestNightSong: "最晚播放的歌曲"
   }
 };
-const __vite_glob_0_22 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+const __vite_glob_0_23 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
   default: history$1
 }, Symbol.toStringTag, { value: "Module" }));
@@ -16382,6 +16401,8 @@ const localMusic$1 = {
   title: "本地音乐",
   scanFolder: "扫描文件夹",
   removeFolder: "移除文件夹",
+  folderManage: "文件夹管理",
+  addFolder: "添加文件夹",
   scanning: "正在扫描...",
   scanComplete: "扫描完成",
   playAll: "播放全部",
@@ -16405,7 +16426,7 @@ const localMusic$1 = {
   storagePermissionDenied: "未获得存储权限，无法扫描本地音乐",
   downloading: "正在下载",
   downloaded: "已下载",
-  cached: "已缓存歌曲",
+  cached: "已缓存",
   cachedCount: "缓存歌曲数",
   cachedSongsUnit: "首",
   cachedSize: "占用空间",
@@ -16442,7 +16463,7 @@ const localMusic$1 = {
   taskQueued: "排队中…",
   taskFailed: "下载失败"
 };
-const __vite_glob_0_23 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+const __vite_glob_0_24 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
   default: localMusic$1
 }, Symbol.toStringTag, { value: "Module" }));
@@ -16508,7 +16529,7 @@ const login = {
   qrTitle: "扫码登录",
   uidWarning: "注意：UID登录仅用于查看用户公开信息，无法访问需要登录权限的功能"
 };
-const __vite_glob_0_24 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+const __vite_glob_0_25 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
   default: login
 }, Symbol.toStringTag, { value: "Module" }));
@@ -16660,7 +16681,7 @@ const player$1 = {
     clearConfirmContent: "这将清空所有播放列表中的歌曲并停止当前播放。是否继续？"
   }
 };
-const __vite_glob_0_25 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+const __vite_glob_0_26 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
   default: player$1
 }, Symbol.toStringTag, { value: "Module" }));
@@ -16704,9 +16725,41 @@ const podcast = {
   searchPlaceholder: "搜索播客、电台节目...",
   searchResults: "搜索结果"
 };
-const __vite_glob_0_26 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+const __vite_glob_0_27 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
   default: podcast
+}, Symbol.toStringTag, { value: "Module" }));
+const remote = {
+  title: "遥控器",
+  connected: "已连接",
+  manualTitle: "输入电脑地址",
+  manualPlaceholder: "192.168.1.10:31888",
+  manualHint: "在电脑端打开「设置 → 网络 → 远程控制」，开启后即可看到形如 192.168.1.10:31888 的地址。手机与电脑需要在同一个 Wi-Fi 下；只填 IP 时默认端口 31888。",
+  connect: "连接",
+  connecting: "连接中",
+  scanTitle: "局域网扫描",
+  scanAction: "扫描",
+  scanEmpty: "没有发现设备。请确认电脑端已开启远程控制、与手机在同一网段，或直接在下方手动输入地址。",
+  recentTitle: "最近连接",
+  recentClear: "清空",
+  invalidAddress: "地址格式不对，请填 IP 或 IP:端口",
+  connectFailed: "连接失败",
+  timeout: "连接超时",
+  lostConnection: "与电脑的连接已断开",
+  commandFailed: "指令发送失败",
+  nothingPlaying: "电脑当前未播放",
+  favorite: "收藏",
+  favorited: "已收藏",
+  queue: "列表 {n}",
+  queueTitle: "电脑播放列表",
+  queueEmpty: "播放列表为空",
+  disconnect: "断开连接",
+  reload: "刷新",
+  panelMode: "面板"
+};
+const __vite_glob_0_28 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+  __proto__: null,
+  default: remote
 }, Symbol.toStringTag, { value: "Module" }));
 const search = {
   title: {
@@ -16740,7 +16793,7 @@ const search = {
   hot: "热门搜索",
   suggestions: "搜索建议"
 };
-const __vite_glob_0_27 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+const __vite_glob_0_29 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
   default: search
 }, Symbol.toStringTag, { value: "Module" }));
@@ -16756,6 +16809,9 @@ const settings$1 = {
     application: "应用设置",
     network: "网络设置",
     system: "系统管理",
+    remote: "遥控",
+    sync: "数据同步",
+    other: "其他设置",
     donation: "捐赠支持",
     about: "关于"
   },
@@ -16876,6 +16932,8 @@ const settings$1 = {
     offlineDownloadDesc: "开启后歌曲菜单与播放条出现下载按钮，歌曲保存到本机，无网络也能播放（默认关闭）",
     backgroundPlay: "后台播放",
     backgroundPlayDesc: "开启后锁屏/黑屏时音乐继续播放（顶部通知栏会显示常驻提示）",
+    mediaCardKeepAlive: "媒体卡片常驻",
+    mediaCardKeepAliveDesc: "开启后启动应用即恢复上次播放歌曲的系统媒体卡片（暂停态），可直接续播；关闭则仅在播放时显示",
     apiBase: "API 线路",
     apiBaseDesc: "音乐接口服务器地址。默认线路失效时在此写入新地址立即生效；出于安全考虑已保存的地址不显示，只能重新写入覆盖",
     apiBasePlaceholder: "输入新 API 地址（https://...）",
@@ -16976,6 +17034,13 @@ const settings$1 = {
       minimize: "最小化到托盘",
       close: "直接退出"
     },
+    autoLaunch: "开机自启",
+    autoLaunchDesc: "系统登录时自动启动播放器，可指定启动形态",
+    autoLaunchModes: {
+      normal: "正常启动",
+      hidden: "静默启动（仅托盘）",
+      mini: "直接进入迷你播放器"
+    },
     shortcut: "快捷键设置",
     shortcutDesc: "自定义全局快捷键",
     download: "下载管理",
@@ -17013,8 +17078,6 @@ const settings$1 = {
     }
   },
   system: {
-    cache: "缓存管理",
-    cacheDesc: "清除缓存",
     diskCache: "磁盘缓存",
     diskCacheDesc: "将播放过的音乐与歌词缓存到本地磁盘，提升二次播放速度",
     cacheDirectory: "缓存目录",
@@ -17026,6 +17089,8 @@ const settings$1 = {
     recommendCacheBtn: "随机缓存",
     recommendStyle: "音乐风格",
     recommendSelectStyle: "选择风格",
+    recommendStyleHint: "不选风格则从「推荐音乐」随机挑选",
+    recommendStart: "开始缓存",
     recommendCount: "缓存数量",
     recommendProgress: "正在缓存 {done} / {total} 首",
     recommendSuccess: "成功 {success} 首",
@@ -17062,41 +17127,9 @@ const settings$1 = {
     switchDirectoryDestroyContent: "不迁移时，是否销毁旧目录缓存文件？",
     switchDirectoryDestroyConfirm: "销毁",
     switchDirectoryKeepOld: "保留旧缓存",
-    cacheClearTitle: "请选择要清除的缓存类型：",
-    cacheTypes: {
-      history: {
-        label: "播放历史",
-        description: "清除播放过的歌曲记录"
-      },
-      favorite: {
-        label: "收藏记录",
-        description: "清除本地收藏的歌曲记录(不会影响云端收藏)"
-      },
-      user: {
-        label: "用户数据",
-        description: "清除登录信息和用户相关数据"
-      },
-      settings: {
-        label: "应用设置",
-        description: "清除应用的所有自定义设置"
-      },
-      downloads: {
-        label: "下载记录",
-        description: "清除下载历史记录(不会删除已下载的文件)"
-      },
-      resources: {
-        label: "音乐资源",
-        description: "清除已加载的音乐文件、歌词等资源缓存"
-      },
-      lyrics: {
-        label: "歌词资源",
-        description: "清除已加载的歌词资源缓存"
-      }
-    },
     restart: "重启",
     restartDesc: "重启应用",
     messages: {
-      clearSuccess: "清除成功，部分设置在重启后生效",
       diskCacheClearSuccess: "磁盘缓存已清理",
       diskCacheClearFailed: "清理磁盘缓存失败",
       diskCacheStatsLoadFailed: "读取缓存状态失败",
@@ -17358,9 +17391,14 @@ const settings$1 = {
     info: {
       length: "当前长度：{length} 字符"
     }
+  },
+  remote: {
+    entryTitle: "遥控器（手机 / 网页控制电脑）",
+    entryDesc: "把当前设备当遥控器，控制同一 Wi-Fi 下电脑版的播放。需在电脑端「设置 → 网络 → 远程控制」开启服务",
+    entryBtn: "打开遥控器"
   }
 };
-const __vite_glob_0_28 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+const __vite_glob_0_30 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
   default: settings$1
 }, Symbol.toStringTag, { value: "Module" }));
@@ -17399,7 +17437,7 @@ const songItem = {
     }
   }
 };
-const __vite_glob_0_29 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+const __vite_glob_0_31 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
   default: songItem
 }, Symbol.toStringTag, { value: "Module" }));
@@ -17456,7 +17494,7 @@ const user$1 = {
     deleteFailed: "删除失败"
   }
 };
-const __vite_glob_0_30 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+const __vite_glob_0_32 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
   default: user$1
 }, Symbol.toStringTag, { value: "Module" }));
@@ -17534,11 +17572,11 @@ const webdav = {
     busy: "正在同步中，请稍候"
   }
 };
-const __vite_glob_0_31 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+const __vite_glob_0_33 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
   default: webdav
 }, Symbol.toStringTag, { value: "Module" }));
-const allLangModules = /* @__PURE__ */ Object.assign({ "./lang/en-US/artist.ts": __vite_glob_0_0, "./lang/en-US/common.ts": __vite_glob_0_1, "./lang/en-US/comp.ts": __vite_glob_0_2, "./lang/en-US/donation.ts": __vite_glob_0_3, "./lang/en-US/download.ts": __vite_glob_0_4, "./lang/en-US/favorite.ts": __vite_glob_0_5, "./lang/en-US/history.ts": __vite_glob_0_6, "./lang/en-US/localMusic.ts": __vite_glob_0_7, "./lang/en-US/login.ts": __vite_glob_0_8, "./lang/en-US/player.ts": __vite_glob_0_9, "./lang/en-US/podcast.ts": __vite_glob_0_10, "./lang/en-US/search.ts": __vite_glob_0_11, "./lang/en-US/settings.ts": __vite_glob_0_12, "./lang/en-US/songItem.ts": __vite_glob_0_13, "./lang/en-US/user.ts": __vite_glob_0_14, "./lang/en-US/webdav.ts": __vite_glob_0_15, "./lang/zh-CN/artist.ts": __vite_glob_0_16, "./lang/zh-CN/common.ts": __vite_glob_0_17, "./lang/zh-CN/comp.ts": __vite_glob_0_18, "./lang/zh-CN/donation.ts": __vite_glob_0_19, "./lang/zh-CN/download.ts": __vite_glob_0_20, "./lang/zh-CN/favorite.ts": __vite_glob_0_21, "./lang/zh-CN/history.ts": __vite_glob_0_22, "./lang/zh-CN/localMusic.ts": __vite_glob_0_23, "./lang/zh-CN/login.ts": __vite_glob_0_24, "./lang/zh-CN/player.ts": __vite_glob_0_25, "./lang/zh-CN/podcast.ts": __vite_glob_0_26, "./lang/zh-CN/search.ts": __vite_glob_0_27, "./lang/zh-CN/settings.ts": __vite_glob_0_28, "./lang/zh-CN/songItem.ts": __vite_glob_0_29, "./lang/zh-CN/user.ts": __vite_glob_0_30, "./lang/zh-CN/webdav.ts": __vite_glob_0_31 });
+const allLangModules = /* @__PURE__ */ Object.assign({ "./lang/en-US/artist.ts": __vite_glob_0_0, "./lang/en-US/common.ts": __vite_glob_0_1, "./lang/en-US/comp.ts": __vite_glob_0_2, "./lang/en-US/donation.ts": __vite_glob_0_3, "./lang/en-US/download.ts": __vite_glob_0_4, "./lang/en-US/favorite.ts": __vite_glob_0_5, "./lang/en-US/history.ts": __vite_glob_0_6, "./lang/en-US/localMusic.ts": __vite_glob_0_7, "./lang/en-US/login.ts": __vite_glob_0_8, "./lang/en-US/player.ts": __vite_glob_0_9, "./lang/en-US/podcast.ts": __vite_glob_0_10, "./lang/en-US/remote.ts": __vite_glob_0_11, "./lang/en-US/search.ts": __vite_glob_0_12, "./lang/en-US/settings.ts": __vite_glob_0_13, "./lang/en-US/songItem.ts": __vite_glob_0_14, "./lang/en-US/user.ts": __vite_glob_0_15, "./lang/en-US/webdav.ts": __vite_glob_0_16, "./lang/zh-CN/artist.ts": __vite_glob_0_17, "./lang/zh-CN/common.ts": __vite_glob_0_18, "./lang/zh-CN/comp.ts": __vite_glob_0_19, "./lang/zh-CN/donation.ts": __vite_glob_0_20, "./lang/zh-CN/download.ts": __vite_glob_0_21, "./lang/zh-CN/favorite.ts": __vite_glob_0_22, "./lang/zh-CN/history.ts": __vite_glob_0_23, "./lang/zh-CN/localMusic.ts": __vite_glob_0_24, "./lang/zh-CN/login.ts": __vite_glob_0_25, "./lang/zh-CN/player.ts": __vite_glob_0_26, "./lang/zh-CN/podcast.ts": __vite_glob_0_27, "./lang/zh-CN/remote.ts": __vite_glob_0_28, "./lang/zh-CN/search.ts": __vite_glob_0_29, "./lang/zh-CN/settings.ts": __vite_glob_0_30, "./lang/zh-CN/songItem.ts": __vite_glob_0_31, "./lang/zh-CN/user.ts": __vite_glob_0_32, "./lang/zh-CN/webdav.ts": __vite_glob_0_33 });
 const buildLanguageMessages = () => {
   const messages2 = {};
   Object.entries(allLangModules).forEach(([path, module2]) => {
@@ -19055,7 +19093,7 @@ function createRouter(options) {
     return nextTick().then(() => scrollBehavior(to2, from, scrollPosition)).then((position) => position && scrollToPosition(position)).catch((err) => triggerError(err, to2, from));
   }
   const go = (delta) => routerHistory.go(delta);
-  let started;
+  let started2;
   const installedApps = /* @__PURE__ */ new Set();
   const router2 = {
     currentRoute,
@@ -19085,8 +19123,8 @@ function createRouter(options) {
         enumerable: true,
         get: () => unref(currentRoute)
       });
-      if (isBrowser$3 && !started && currentRoute.value === START_LOCATION_NORMALIZED) {
-        started = true;
+      if (isBrowser$3 && !started2 && currentRoute.value === START_LOCATION_NORMALIZED) {
+        started2 = true;
         push(routerHistory.location).catch((err) => {
         });
       }
@@ -19107,7 +19145,7 @@ function createRouter(options) {
           removeHistoryListener && removeHistoryListener();
           removeHistoryListener = null;
           currentRoute.value = START_LOCATION_NORMALIZED;
-          started = false;
+          started2 = false;
           ready = false;
         }
         unmountApp();
@@ -24503,7 +24541,7 @@ function requireLodash() {
         function valuesIn(object4) {
           return object4 == null ? [] : baseValues(object4, keysIn2(object4));
         }
-        function clamp(number4, lower, upper) {
+        function clamp2(number4, lower, upper) {
           if (upper === undefined$1) {
             upper = lower;
             lower = undefined$1;
@@ -25185,7 +25223,7 @@ function requireLodash() {
         lodash2.camelCase = camelCase;
         lodash2.capitalize = capitalize2;
         lodash2.ceil = ceil;
-        lodash2.clamp = clamp;
+        lodash2.clamp = clamp2;
         lodash2.clone = clone2;
         lodash2.cloneDeep = cloneDeep;
         lodash2.cloneDeepWith = cloneDeepWith;
@@ -25525,6 +25563,8 @@ const musicApiPort = 30488;
 const lanApiEnabled = false;
 const lanApiAdapters = [];
 const closeAction = "ask";
+const autoLaunchEnabled = false;
+const autoLaunchMode = "normal";
 const musicQuality = "higher";
 const lyricTranslationEngine = "none";
 const fontFamily$1 = "system-ui";
@@ -25558,7 +25598,7 @@ const diskCacheCleanupPolicy = "lru";
 const elnkMode = false;
 const webCacheLimitMB = 1024;
 const webCacheAutoClean = true;
-const localData = {
+const setDataDefault = {
   isProxy,
   proxyConfig,
   enableRealIP,
@@ -25571,6 +25611,8 @@ const localData = {
   lanApiEnabled,
   lanApiAdapters,
   closeAction,
+  autoLaunchEnabled,
+  autoLaunchMode,
   musicQuality,
   lyricTranslationEngine,
   fontFamily: fontFamily$1,
@@ -25615,7 +25657,7 @@ const layoutRouter = [
       keepAlive: true,
       isMobile: true
     },
-    component: () => __vitePreload(() => Promise.resolve().then(() => index$x), true ? void 0 : void 0, import.meta.url)
+    component: () => __vitePreload(() => Promise.resolve().then(() => index$y), true ? void 0 : void 0, import.meta.url)
   },
   {
     path: "/search",
@@ -25626,7 +25668,7 @@ const layoutRouter = [
       icon: "icon-Search",
       keepAlive: true
     },
-    component: () => __vitePreload(() => Promise.resolve().then(() => index$v), true ? void 0 : void 0, import.meta.url)
+    component: () => __vitePreload(() => Promise.resolve().then(() => index$w), true ? void 0 : void 0, import.meta.url)
   },
   {
     path: "/list",
@@ -25637,7 +25679,7 @@ const layoutRouter = [
       keepAlive: true,
       isMobile: true
     },
-    component: () => __vitePreload(() => Promise.resolve().then(() => index$t), true ? void 0 : void 0, import.meta.url)
+    component: () => __vitePreload(() => Promise.resolve().then(() => index$u), true ? void 0 : void 0, import.meta.url)
   },
   {
     path: "/album",
@@ -25648,7 +25690,7 @@ const layoutRouter = [
       keepAlive: true,
       isMobile: true
     },
-    component: () => __vitePreload(() => Promise.resolve().then(() => index$r), true ? void 0 : void 0, import.meta.url)
+    component: () => __vitePreload(() => Promise.resolve().then(() => index$s), true ? void 0 : void 0, import.meta.url)
   },
   {
     path: "/toplist",
@@ -25659,7 +25701,7 @@ const layoutRouter = [
       keepAlive: true,
       isMobile: true
     },
-    component: () => __vitePreload(() => Promise.resolve().then(() => index$p), true ? void 0 : void 0, import.meta.url)
+    component: () => __vitePreload(() => Promise.resolve().then(() => index$q), true ? void 0 : void 0, import.meta.url)
   },
   {
     path: "/mv",
@@ -25672,7 +25714,7 @@ const layoutRouter = [
       back: true,
       hideInSidebar: true
     },
-    component: () => __vitePreload(() => Promise.resolve().then(() => index$n), true ? void 0 : void 0, import.meta.url)
+    component: () => __vitePreload(() => Promise.resolve().then(() => index$o), true ? void 0 : void 0, import.meta.url)
   },
   {
     path: "/podcast",
@@ -25684,12 +25726,12 @@ const layoutRouter = [
       isMobile: false,
       back: true
     },
-    component: () => __vitePreload(() => Promise.resolve().then(() => index$l), true ? void 0 : void 0, import.meta.url)
+    component: () => __vitePreload(() => Promise.resolve().then(() => index$m), true ? void 0 : void 0, import.meta.url)
   },
   {
     path: "/history",
     name: "history",
-    component: () => __vitePreload(() => Promise.resolve().then(() => index$i), true ? void 0 : void 0, import.meta.url),
+    component: () => __vitePreload(() => Promise.resolve().then(() => index$j), true ? void 0 : void 0, import.meta.url),
     meta: {
       title: "comp.history",
       icon: "icon-a-TicketStar",
@@ -25708,7 +25750,7 @@ const layoutRouter = [
       electronOnly: true,
       hideInSidebar: true
     },
-    component: () => __vitePreload(() => Promise.resolve().then(() => index$g), true ? void 0 : void 0, import.meta.url)
+    component: () => __vitePreload(() => Promise.resolve().then(() => index$h), true ? void 0 : void 0, import.meta.url)
   },
   {
     path: "/user",
@@ -25720,7 +25762,7 @@ const layoutRouter = [
       noScroll: true,
       isMobile: true
     },
-    component: () => __vitePreload(() => Promise.resolve().then(() => index$d), true ? void 0 : void 0, import.meta.url)
+    component: () => __vitePreload(() => Promise.resolve().then(() => index$e), true ? void 0 : void 0, import.meta.url)
   },
   {
     path: "/set",
@@ -25732,7 +25774,7 @@ const layoutRouter = [
       noScroll: true,
       back: true
     },
-    component: () => __vitePreload(() => Promise.resolve().then(() => index$b), true ? void 0 : void 0, import.meta.url)
+    component: () => __vitePreload(() => Promise.resolve().then(() => index$c), true ? void 0 : void 0, import.meta.url)
   }
 ];
 
@@ -26253,7 +26295,7 @@ class CapacitorHttpPluginWeb extends WebPlugin {
     return this.request(Object.assign(Object.assign({}, options), { method: "DELETE" }));
   }
 }
-registerPlugin("CapacitorHttp", {
+const CapacitorHttp = registerPlugin("CapacitorHttp", {
   web: () => new CapacitorHttpPluginWeb()
 });
 var Directory;
@@ -26489,10 +26531,17 @@ class OfflineDownloadEngine {
     };
   }
   /** 拿到 WebView 可直接加载的播放地址（http://localhost/_capacitor_file_/...）。
-   * 记录里只存文件名：按候选目录顺序探测（新公共目录 → App 专属目录 → 旧版 offline-music）。 */
+   * 记录里只存文件名：按候选目录顺序探测（新公共目录 → App 专属目录 → 旧版 offline-music）。
+   * 注意：Filesystem v6 的 getUri 不校验文件存在（直接 Uri.fromFile），
+   * 必须先 stat 确认文件在，否则缓存歌曲（Download/Music/cache 子目录）会被
+   * 第一个候选 Download/Music 的"假命中"拦住，返回 404 地址导致播放失败。 */
   async getPlayableUrl(filename) {
     for (const candidate of MUSIC_DIR_CANDIDATES) {
       try {
+        await Filesystem.stat({
+          directory: candidate.directory,
+          path: `${candidate.base}/${filename}`
+        });
         const uri = await Filesystem.getUri({
           directory: candidate.directory,
           path: `${candidate.base}/${filename}`
@@ -26550,7 +26599,7 @@ class OfflineDownloadEngine {
   async moveCacheToDownload(record) {
     for (const from of CACHE_DIR_CANDIDATES) {
       try {
-        await Filesystem.getUri({
+        await Filesystem.stat({
           directory: from.directory,
           path: `${from.base}/${record.filename}`
         });
@@ -26812,15 +26861,32 @@ const useSettingsStore = /* @__PURE__ */ defineStore("settings", () => {
   let systemThemeCleanup = null;
   const setData2 = /* @__PURE__ */ ref({});
   let persistTimer = null;
+  let pendingSnapshot = null;
+  const writeSnapshot = () => {
+    if (pendingSnapshot === null) return;
+    const snapshot = pendingSnapshot;
+    pendingSnapshot = null;
+    try {
+      localStorage.setItem("appSettings", JSON.stringify(snapshot));
+    } catch (error) {
+      console.error("设置持久化失败（可能超出 localStorage 配额）:", error);
+    }
+  };
   const persistSettings = (snapshot) => {
+    pendingSnapshot = snapshot;
     if (persistTimer) clearTimeout(persistTimer);
     persistTimer = setTimeout(() => {
-      try {
-        localStorage.setItem("appSettings", JSON.stringify(snapshot));
-      } catch (error) {
-        console.error("设置持久化失败:", error);
-      }
+      persistTimer = null;
+      writeSnapshot();
     }, 600);
+  };
+  const flushSettings = () => {
+    if (isElectron) return;
+    if (persistTimer) {
+      clearTimeout(persistTimer);
+      persistTimer = null;
+    }
+    writeSnapshot();
   };
   const setSetData = (data) => {
     const mergedData = {
@@ -26843,11 +26909,18 @@ const useSettingsStore = /* @__PURE__ */ defineStore("settings", () => {
       }
       return void 0;
     };
-    const mergedSettings = lodashExports.mergeWith({}, localData, savedSettings, customizer);
+    const mergedSettings = lodashExports.mergeWith({}, setDataDefault, savedSettings, customizer);
     setSetData(mergedSettings);
     return mergedSettings;
   };
   setData2.value = getInitialSettings();
+  if (!isElectron && typeof window !== "undefined") {
+    window.addEventListener("pagehide", flushSettings);
+    window.addEventListener("beforeunload", flushSettings);
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "hidden") flushSettings();
+    });
+  }
   const setCustomApiPlugin = (plugin2) => {
     setSetData({
       customApiPlugin: plugin2.content,
@@ -27005,6 +27078,7 @@ const useSettingsStore = /* @__PURE__ */ defineStore("settings", () => {
     systemFonts,
     showDownloadDrawer,
     setSetData,
+    flushSettings,
     toggleTheme,
     setAutoTheme,
     setMiniMode,
@@ -35555,8 +35629,8 @@ const FocusTrap = /* @__PURE__ */ defineComponent({
   }
 });
 const _hoisted_1$22 = ["onMousedown"];
-const _hoisted_2$1A = ["onScroll", "onWheel"];
-const _hoisted_3$1u = ["onMousedown"];
+const _hoisted_2$1B = ["onScroll", "onWheel"];
+const _hoisted_3$1v = ["onMousedown"];
 const scrollbarProps$1 = {
   ...useTheme.props,
   duration: {
@@ -36233,7 +36307,7 @@ const Scrollbar$1 = /* @__PURE__ */ defineComponent({
           var _a4;
           return (_a4 = $slots.default) == null ? void 0 : _a4.call($slots);
         })], 6))
-      }, 1032, ["onResize"]))], 46, _hoisted_2$1A)), internalHoistYRail ? null : createYRail(void 0, void 0), xScrollable && (openBlock(), createElementBlock("div", {
+      }, 1032, ["onResize"]))], 46, _hoisted_2$1B)), internalHoistYRail ? null : createYRail(void 0, void 0), xScrollable && (openBlock(), createElementBlock("div", {
         ref: "xRailRef",
         class: normalizeClass$1([`${mergedClsPrefix}-scrollbar-rail`, `${mergedClsPrefix}-scrollbar-rail--horizontal`, `${mergedClsPrefix}-scrollbar-rail--horizontal--${xPlacement}`]),
         style: normalizeStyle(this.horizontalRailStyle),
@@ -36251,7 +36325,7 @@ const Scrollbar$1 = /* @__PURE__ */ defineComponent({
             left: rtlEnabled ? void 0 : this.xBarLeftPx
           }),
           onMousedown: this.handleXScrollMouseDown
-        }, null, 46, _hoisted_3$1u)) : null
+        }, null, 46, _hoisted_3$1v)) : null
       }))], 6))]);
     };
     const scrollbarNode = this.container ? createChildren() : (openBlock(), createBlock(VResizeObserver, {
@@ -39300,10 +39374,10 @@ var index_cssr_default$u = c$1([c$1("@keyframes rotator", `
  width: 1em;
  `)])])]);
 const _hoisted_1$1_ = ["viewBox"];
-const _hoisted_2$1z = ["values", "dur"];
-const _hoisted_3$1t = ["stroke-width", "cx", "cy", "r", "stroke-dasharray", "stroke-dashoffset"];
-const _hoisted_4$1m = ["values", "dur"];
-const _hoisted_5$1d = ["values", "dur"];
+const _hoisted_2$1A = ["values", "dur"];
+const _hoisted_3$1u = ["stroke-width", "cx", "cy", "r", "stroke-dasharray", "stroke-dashoffset"];
+const _hoisted_4$1o = ["values", "dur"];
+const _hoisted_5$1e = ["values", "dur"];
 const duration = "1.6s";
 const exposedLoadingProps = {
   strokeWidth: {
@@ -39373,7 +39447,7 @@ var Loading_default = /* @__PURE__ */ defineComponent({
         dur: duration,
         fill: "freeze",
         repeatCount: "indefinite"
-      }, null, 8, _hoisted_2$1z), createBaseVNode("circle", {
+      }, null, 8, _hoisted_2$1A), createBaseVNode("circle", {
         class: normalizeClass$1(`${clsPrefix}-base-loading__icon`),
         fill: "none",
         stroke: "currentColor",
@@ -39392,14 +39466,14 @@ var Loading_default = /* @__PURE__ */ defineComponent({
         dur: duration,
         fill: "freeze",
         repeatCount: "indefinite"
-      }, null, 8, _hoisted_4$1m), createBaseVNode("animate", {
+      }, null, 8, _hoisted_4$1o), createBaseVNode("animate", {
         attributeName: "stroke-dashoffset",
         values: `${5.67 * radius};${1.42 * radius};${5.67 * radius}`,
         begin: "0s",
         dur: duration,
         fill: "freeze",
         repeatCount: "indefinite"
-      }, null, 8, _hoisted_5$1d)], 10, _hoisted_3$1t)])], 14, _hoisted_1$1_))], 2)], 2)) : (openBlock(), createElementBlock("div", {
+      }, null, 8, _hoisted_5$1e)], 10, _hoisted_3$1u)])], 14, _hoisted_1$1_))], 2)], 2)) : (openBlock(), createElementBlock("div", {
         key: "placeholder",
         class: normalizeClass$1(`${clsPrefix}-base-loading__placeholder`)
       }, [normalizeVNode(() => {
@@ -39912,10 +39986,10 @@ var WordCount_default = /* @__PURE__ */ defineComponent({
   }
 });
 const _hoisted_1$1Z = ["autofocus", "rows", "placeholder", "value", "disabled", "maxlength", "minlength", "readonly", "tabindex", "onBlur", "onFocus", "onInput", "onChange", "onScroll"];
-const _hoisted_2$1y = ["type", "tabindex", "placeholder", "disabled", "maxlength", "minlength", "value", "readonly", "autofocus", "size", "onBlur", "onFocus", "onInput", "onChange"];
-const _hoisted_3$1s = ["onMousedown", "onClick"];
-const _hoisted_4$1l = ["type", "tabindex", "placeholder", "disabled", "maxlength", "minlength", "value", "readonly", "onBlur", "onFocus", "onInput", "onChange"];
-const _hoisted_5$1c = ["tabindex", "onFocus", "onBlur", "onClick", "onMousedown", "onMouseenter", "onMouseleave", "onCompositionstart", "onCompositionend", "onKeyup", "onKeydown"];
+const _hoisted_2$1z = ["type", "tabindex", "placeholder", "disabled", "maxlength", "minlength", "value", "readonly", "autofocus", "size", "onBlur", "onFocus", "onInput", "onChange"];
+const _hoisted_3$1t = ["onMousedown", "onClick"];
+const _hoisted_4$1n = ["type", "tabindex", "placeholder", "disabled", "maxlength", "minlength", "value", "readonly", "onBlur", "onFocus", "onInput", "onChange"];
+const _hoisted_5$1d = ["tabindex", "onFocus", "onBlur", "onClick", "onMousedown", "onMouseenter", "onMouseleave", "onCompositionstart", "onCompositionend", "onKeyup", "onKeydown"];
 const inputProps = {
   ...useTheme.props,
   bordered: {
@@ -40928,7 +41002,7 @@ var Input_default = /* @__PURE__ */ defineComponent({
       onChange: (e2) => {
         this.handleChange(e2, 0);
       }
-    }), null, 16, _hoisted_2$1y), this.showPlaceholder1 ? (openBlock(), createElementBlock("div", {
+    }), null, 16, _hoisted_2$1z), this.showPlaceholder1 ? (openBlock(), createElementBlock("div", {
       key: 0,
       class: normalizeClass$1(`${mergedClsPrefix}-input__placeholder`)
     }, [createBaseVNode("span", null, [normalizeVNode(() => this.mergedPlaceholder[0])])], 2)) : normalizeVNode(() => null), this.autosize ? (openBlock(), createElementBlock("div", {
@@ -40986,7 +41060,7 @@ var Input_default = /* @__PURE__ */ defineComponent({
         clsPrefix: mergedClsPrefix
       }, {
         default: () => (openBlock(), createBlock(EyeOff_default))
-      }, 1032, ["clsPrefix"]))]))], 64))], 42, _hoisted_3$1s)) : null])], 2)) : null;
+      }, 1032, ["clsPrefix"]))]))], 64))], 42, _hoisted_3$1t)) : null])], 2)) : null;
     }))], 2), this.pair ? (openBlock(), createElementBlock("span", {
       key: 0,
       class: normalizeClass$1(`${mergedClsPrefix}-input__separator`)
@@ -41017,7 +41091,7 @@ var Input_default = /* @__PURE__ */ defineComponent({
       onChange: (e2) => {
         this.handleChange(e2, 1);
       }
-    }, null, 46, _hoisted_4$1l), this.showPlaceholder2 ? (openBlock(), createElementBlock("div", {
+    }, null, 46, _hoisted_4$1n), this.showPlaceholder2 ? (openBlock(), createElementBlock("div", {
       key: 0,
       class: normalizeClass$1(`${mergedClsPrefix}-input__placeholder`)
     }, [createBaseVNode("span", null, [normalizeVNode(() => this.mergedPlaceholder[1])])], 2)) : normalizeVNode(() => null)], 2), normalizeVNode(() => resolveWrappedSlot($slots.suffix, (children) => {
@@ -41054,7 +41128,7 @@ var Input_default = /* @__PURE__ */ defineComponent({
         if (renderCount) return renderCount(props);
         return (_a3 = $slots.count) == null ? void 0 : _a3.call($slots, props);
       }
-    }, 1024)) : normalizeVNode(() => null)], 46, _hoisted_5$1c);
+    }, 1024)) : normalizeVNode(() => null)], 46, _hoisted_5$1d);
   }
 });
 var input_group_cssr_default = cB("input-group", `
@@ -47003,7 +47077,7 @@ var index_cssr_default$l = c$1([cB("checkbox", `
  --n-merged-color-table: var(--n-color-table-popover);
  `))]);
 const _hoisted_1$1U = ["id"];
-const _hoisted_2$1x = ["tabindex", "aria-checked", "aria-labelledby", "onKeyup", "onKeydown", "onClick"];
+const _hoisted_2$1y = ["tabindex", "aria-checked", "aria-labelledby", "onKeyup", "onKeydown", "onClick"];
 const checkboxProps = {
   ...useTheme.props,
   size: String,
@@ -47303,7 +47377,7 @@ var Checkbox_default = /* @__PURE__ */ defineComponent({
         }, [normalizeVNode(() => CheckMark_default())], 2))
       }, 1024), createBaseVNode("div", {
         class: normalizeClass$1(`${mergedClsPrefix}-checkbox-box__border`)
-      }, null, 2)], 2)], 2), normalizeVNode(() => labelNode)], 46, _hoisted_2$1x);
+      }, null, 2)], 2)], 2), normalizeVNode(() => labelNode)], 46, _hoisted_2$1y);
     })();
   }
 });
@@ -47678,11 +47752,11 @@ var index_cssr_default$k = c$1([cB("base-selection", `
  overflow: hidden;
  `)])])]);
 const _hoisted_1$1T = ["disabled", "value", "autofocus", "onBlur", "onFocus", "onKeydown", "onInput", "onCompositionstart", "onCompositionend"];
-const _hoisted_2$1w = ["tabindex"];
-const _hoisted_3$1r = ["title"];
-const _hoisted_4$1k = ["value", "readonly", "disabled", "autofocus", "onFocus", "onBlur", "onInput", "onCompositionstart", "onCompositionend"];
-const _hoisted_5$1b = ["tabindex"];
-const _hoisted_6$13 = ["onClick", "onMouseenter", "onMouseleave", "onKeydown", "onFocusin", "onFocusout", "onMousedown"];
+const _hoisted_2$1x = ["tabindex"];
+const _hoisted_3$1s = ["title"];
+const _hoisted_4$1m = ["value", "readonly", "disabled", "autofocus", "onFocus", "onBlur", "onInput", "onCompositionstart", "onCompositionend"];
+const _hoisted_5$1c = ["tabindex"];
+const _hoisted_6$14 = ["onClick", "onMouseenter", "onMouseleave", "onKeydown", "onFocusin", "onFocusout", "onMousedown"];
 var Selection_default = /* @__PURE__ */ defineComponent({
   name: "InternalSelection",
   props: {
@@ -48358,7 +48432,7 @@ var Selection_default = /* @__PURE__ */ defineComponent({
         ref: "multipleElRef",
         class: normalizeClass$1(`${clsPrefix}-base-selection-tags`),
         tabindex: disabled ? void 0 : 0
-      }, [normalizeVNode(() => tags), normalizeVNode(() => suffix2)], 10, _hoisted_2$1w));
+      }, [normalizeVNode(() => tags), normalizeVNode(() => suffix2)], 10, _hoisted_2$1x));
       body = ((body2) => {
         return openBlock(), createElementBlock(Fragment, {
           key: 8
@@ -48398,7 +48472,7 @@ var Selection_default = /* @__PURE__ */ defineComponent({
           onInput: this.handlePatternInputInput,
           onCompositionstart: this.handleCompositionStart,
           onCompositionend: this.handleCompositionEnd
-        }), null, 16, _hoisted_4$1k), showSelectedLabel ? (openBlock(), createElementBlock("div", {
+        }), null, 16, _hoisted_4$1m), showSelectedLabel ? (openBlock(), createElementBlock("div", {
           class: normalizeClass$1(`${clsPrefix}-base-selection-label__render-label ${clsPrefix}-base-selection-overlay`),
           key: "input"
         }, [createBaseVNode("div", {
@@ -48420,7 +48494,7 @@ var Selection_default = /* @__PURE__ */ defineComponent({
           key: "placeholder"
         }, [createBaseVNode("div", {
           class: normalizeClass$1(`${clsPrefix}-base-selection-overlay__wrapper`)
-        }, [normalizeVNode(() => this.filterablePlaceholder)], 2)], 2)) : normalizeVNode(() => null), normalizeVNode(() => suffix2)], 10, _hoisted_3$1r);
+        }, [normalizeVNode(() => this.filterablePlaceholder)], 2)], 2)) : normalizeVNode(() => null), normalizeVNode(() => suffix2)], 10, _hoisted_3$1s);
       })();
     } else body = ((body2) => {
       return openBlock(), createElementBlock("div", {
@@ -48451,7 +48525,7 @@ var Selection_default = /* @__PURE__ */ defineComponent({
         key: "placeholder"
       }, [createBaseVNode("div", {
         class: normalizeClass$1(`${clsPrefix}-base-selection-placeholder__inner`)
-      }, [normalizeVNode(() => this.placeholder)], 2)], 2)), normalizeVNode(() => suffix2)], 10, _hoisted_5$1b);
+      }, [normalizeVNode(() => this.placeholder)], 2)], 2)), normalizeVNode(() => suffix2)], 10, _hoisted_5$1c);
     })();
     return openBlock(), createElementBlock("div", {
       ref: "selfRef",
@@ -48476,7 +48550,7 @@ var Selection_default = /* @__PURE__ */ defineComponent({
     }, null, 2)) : normalizeVNode(() => null), bordered ? (openBlock(), createElementBlock("div", {
       key: 2,
       class: normalizeClass$1(`${clsPrefix}-base-selection__state-border`)
-    }, null, 2)) : normalizeVNode(() => null)], 46, _hoisted_6$13);
+    }, null, 2)) : normalizeVNode(() => null)], 46, _hoisted_6$14);
   }
 });
 const codeDark = {
@@ -50873,7 +50947,7 @@ var Select_default = /* @__PURE__ */ defineComponent({
       };
     });
     function getMergedOptions(values) {
-      const remote = props.remote;
+      const remote2 = props.remote;
       const {
         value: memoValOptMap
       } = memoValOptMapRef;
@@ -50886,7 +50960,7 @@ var Select_default = /* @__PURE__ */ defineComponent({
       const options = [];
       values.forEach((value) => {
         if (valOptMap.has(value)) options.push(valOptMap.get(value));
-        else if (remote && memoValOptMap.has(value)) options.push(memoValOptMap.get(value));
+        else if (remote2 && memoValOptMap.has(value)) options.push(memoValOptMap.get(value));
         else if (wrappedFallbackOption) {
           const option = wrappedFallbackOption(value);
           if (option) options.push(option);
@@ -50995,10 +51069,10 @@ var Select_default = /* @__PURE__ */ defineComponent({
     function updateMemorizedOptions() {
       var _a2;
       const {
-        remote,
+        remote: remote2,
         multiple
       } = props;
-      if (remote) {
+      if (remote2) {
         const {
           value: memoValOptMap
         } = memoValOptMapRef;
@@ -51091,12 +51165,12 @@ var Select_default = /* @__PURE__ */ defineComponent({
       if (wrappedFallbackOptionRef.value) return Array.from(value);
       else {
         const {
-          remote
+          remote: remote2
         } = props;
         const {
           value: valOptMap
         } = valOptMapRef;
-        if (remote) {
+        if (remote2) {
           const {
             value: memoValOptMap
           } = memoValOptMapRef;
@@ -51111,11 +51185,11 @@ var Select_default = /* @__PURE__ */ defineComponent({
       if (mergedDisabledRef.value) return;
       const {
         tag: tag2,
-        remote,
+        remote: remote2,
         clearFilterAfterSelect,
         valueField
       } = props;
-      if (tag2 && !remote) {
+      if (tag2 && !remote2) {
         const {
           value: beingCreatedOptions
         } = beingCreatedOptionsRef;
@@ -51127,13 +51201,13 @@ var Select_default = /* @__PURE__ */ defineComponent({
           beingCreatedOptionsRef.value = emptyArray;
         }
       }
-      if (remote) memoValOptMapRef.value.set(option[valueField], option);
+      if (remote2) memoValOptMapRef.value.set(option[valueField], option);
       if (props.multiple) {
         const changedValue = createClearedMultipleSelectValue(mergedValueRef.value);
         const index2 = changedValue.findIndex((value) => value === option[valueField]);
         if (~index2) {
           changedValue.splice(index2, 1);
-          if (tag2 && !remote) {
+          if (tag2 && !remote2) {
             const createdOptionIndex = getCreatedOptionIndex(option[valueField]);
             if (~createdOptionIndex) {
               createdOptionsRef.value.splice(createdOptionIndex, 1);
@@ -51146,7 +51220,7 @@ var Select_default = /* @__PURE__ */ defineComponent({
         }
         doUpdateValue(changedValue, getMergedOptions(changedValue));
       } else {
-        if (tag2 && !remote) {
+        if (tag2 && !remote2) {
           const createdOptionIndex = getCreatedOptionIndex(option[valueField]);
           if (~createdOptionIndex) createdOptionsRef.value = [createdOptionsRef.value[createdOptionIndex]];
           else createdOptionsRef.value = emptyArray;
@@ -51167,10 +51241,10 @@ var Select_default = /* @__PURE__ */ defineComponent({
       patternRef.value = value;
       const {
         tag: tag2,
-        remote
+        remote: remote2
       } = props;
       doSearch(value);
-      if (tag2 && !remote) {
+      if (tag2 && !remote2) {
         if (!value) {
           beingCreatedOptionsRef.value = emptyArray;
           return;
@@ -51199,11 +51273,11 @@ var Select_default = /* @__PURE__ */ defineComponent({
       const {
         multiple,
         tag: tag2,
-        remote,
+        remote: remote2,
         clearCreatedOptionsOnClear
       } = props;
       if (!multiple && props.filterable) closeMenu();
-      if (tag2 && !remote && clearCreatedOptionsOnClear) createdOptionsRef.value = emptyArray;
+      if (tag2 && !remote2 && clearCreatedOptionsOnClear) createdOptionsRef.value = emptyArray;
       doClear();
       if (multiple) doUpdateValue([], []);
       else doUpdateValue(null, null);
@@ -58023,7 +58097,7 @@ const drawerDark = {
   self: self$I
 };
 const _hoisted_1$1G = ["onMouseenter", "onMouseleave", "onMousedown"];
-const _hoisted_2$1v = {
+const _hoisted_2$1w = {
   key: 1,
   role: "none"
 };
@@ -58230,7 +58304,7 @@ var DrawerBodyWrapper_default = /* @__PURE__ */ defineComponent({
       $slots,
       mergedClsPrefix
     } = this;
-    return this.displayDirective === "show" || this.displayed || this.show ? withDirectives((openBlock(), createElementBlock("div", _hoisted_2$1v, [(openBlock(), createBlock(FocusTrap, {
+    return this.displayDirective === "show" || this.displayed || this.show ? withDirectives((openBlock(), createElementBlock("div", _hoisted_2$1w, [(openBlock(), createBlock(FocusTrap, {
       disabled: !this.showMask || !this.trapFocus,
       active: this.show,
       autoFocus: this.autoFocus,
@@ -63466,8 +63540,8 @@ var index_cssr_default$5 = c$1([c$1("body >", [cB("image-container", "position: 
  border-radius: inherit;
  `)])]);
 const _hoisted_1$1C = ["onClick"];
-const _hoisted_2$1u = ["onMousedown", "onDblclick", "src", "onDragstart"];
-const _hoisted_3$1q = ["onWheel"];
+const _hoisted_2$1v = ["onMousedown", "onDblclick", "src", "onDragstart"];
+const _hoisted_3$1r = ["onWheel"];
 const BLEEDING = 32;
 const imagePreviewProps = {
   ...imagePreviewSharedProps,
@@ -64023,9 +64097,9 @@ var ImagePreview_default = /* @__PURE__ */ defineComponent({
               src: this.previewSrc,
               ref: "previewRef",
               onDragstart: this.handleDragStart
-            }), null, 16, _hoisted_2$1u))], 2)), [[vShow, this.mergedShow]]);
+            }), null, 16, _hoisted_2$1v))], 2)), [[vShow, this.mergedShow]]);
           }
-        }, 1032, ["onAfterLeave", "appear", "onEnter", "onBeforeLeave"]))], 46, _hoisted_3$1q)), [[zindexable, {
+        }, 1032, ["onAfterLeave", "appear", "onEnter", "onBeforeLeave"]))], 46, _hoisted_3$1r)), [[zindexable, {
           enabled: this.mergedShow
         }]]);
       }
@@ -65273,11 +65347,11 @@ const pageHeaderLight = createTheme({
   self: self$b
 });
 const _hoisted_1$1B = ["id"];
-const _hoisted_2$1t = ["stop-color"];
-const _hoisted_3$1p = ["stop-color"];
-const _hoisted_4$1j = ["viewBox"];
-const _hoisted_5$1a = ["d", "stroke-width"];
-const _hoisted_6$12 = ["d", "stroke-width"];
+const _hoisted_2$1u = ["stop-color"];
+const _hoisted_3$1q = ["stop-color"];
+const _hoisted_4$1l = ["viewBox"];
+const _hoisted_5$1b = ["d", "stroke-width"];
+const _hoisted_6$13 = ["d", "stroke-width"];
 const iconMap$1 = {
   success: (openBlock(), createBlock(Success_default)),
   error: (openBlock(), createBlock(Error_default)),
@@ -65380,10 +65454,10 @@ var Circle_default = /* @__PURE__ */ defineComponent({
       }, [createBaseVNode("stop", {
         offset: "0%",
         "stop-color": from
-      }, null, 8, _hoisted_2$1t), createBaseVNode("stop", {
+      }, null, 8, _hoisted_2$1u), createBaseVNode("stop", {
         offset: "100%",
         "stop-color": to2
-      }, null, 8, _hoisted_3$1p)], 8, _hoisted_1$1B)]));
+      }, null, 8, _hoisted_3$1q)], 8, _hoisted_1$1B)]));
     };
     return () => {
       const {
@@ -65428,14 +65502,14 @@ var Circle_default = /* @__PURE__ */ defineComponent({
         "stroke-linecap": "round",
         fill: "none",
         style: normalizeStyle(railPathStyle)
-      }, null, 14, _hoisted_5$1a)]), createBaseVNode("g", null, [createBaseVNode("path", {
+      }, null, 14, _hoisted_5$1b)]), createBaseVNode("g", null, [createBaseVNode("path", {
         class: normalizeClass$1([`${clsPrefix}-progress-graph-circle-fill`, percentage === 0 && `${clsPrefix}-progress-graph-circle-fill--empty`]),
         d: fillPathString,
         "stroke-width": strokeWidth,
         "stroke-linecap": "round",
         fill: "none",
         style: normalizeStyle(fillPathStyle)
-      }, null, 14, _hoisted_6$12)])], 8, _hoisted_4$1j))], 6)], 2), showIndicator ? (openBlock(), createElementBlock("div", {
+      }, null, 14, _hoisted_6$13)])], 8, _hoisted_4$1l))], 6)], 2), showIndicator ? (openBlock(), createElementBlock("div", {
         key: 0
       }, [slots.default ? (openBlock(), createElementBlock("div", {
         key: 0,
@@ -65616,11 +65690,11 @@ var Line_default = /* @__PURE__ */ defineComponent({
   }
 });
 const _hoisted_1$1A = ["id"];
-const _hoisted_2$1s = ["stop-color"];
-const _hoisted_3$1o = ["stop-color"];
-const _hoisted_4$1i = ["d", "stroke-width"];
-const _hoisted_5$19 = ["d", "stroke-width"];
-const _hoisted_6$11 = ["viewBox"];
+const _hoisted_2$1t = ["stop-color"];
+const _hoisted_3$1p = ["stop-color"];
+const _hoisted_4$1k = ["d", "stroke-width"];
+const _hoisted_5$1a = ["d", "stroke-width"];
+const _hoisted_6$12 = ["viewBox"];
 function circlePath(r2, sw, vw = 100) {
   return `m ${vw / 2} ${vw / 2 - r2} a ${r2} ${r2} 0 1 1 0 ${2 * r2} a ${r2} ${r2} 0 1 1 0 -${2 * r2}`;
 }
@@ -65683,10 +65757,10 @@ var MultipleCircle_default = /* @__PURE__ */ defineComponent({
       }, [createBaseVNode("stop", {
         offset: "0%",
         "stop-color": form
-      }, null, 8, _hoisted_2$1s), createBaseVNode("stop", {
+      }, null, 8, _hoisted_2$1t), createBaseVNode("stop", {
         offset: "100%",
         "stop-color": to2
-      }, null, 8, _hoisted_3$1o)], 8, _hoisted_1$1A));
+      }, null, 8, _hoisted_3$1p)], 8, _hoisted_1$1A));
     };
     return () => {
       const {
@@ -65725,7 +65799,7 @@ var MultipleCircle_default = /* @__PURE__ */ defineComponent({
             strokeDashoffset: 0,
             stroke: railColor[index2]
           }, railStyle[index2]])
-        }, null, 14, _hoisted_4$1i), createBaseVNode("path", {
+        }, null, 14, _hoisted_4$1k), createBaseVNode("path", {
           class: normalizeClass$1([`${clsPrefix}-progress-graph-circle-fill`, p2 === 0 && `${clsPrefix}-progress-graph-circle-fill--empty`]),
           d: circlePath(viewBoxWidth / 2 - strokeWidth / 2 * (1 + 2 * index2) - circleGap * index2, strokeWidth, viewBoxWidth),
           "stroke-width": strokeWidth,
@@ -65736,8 +65810,8 @@ var MultipleCircle_default = /* @__PURE__ */ defineComponent({
             strokeDashoffset: 0,
             stroke: typeof fillColor[index2] === "object" ? `url(#gradient-${index2})` : fillColor[index2]
           })
-        }, null, 14, _hoisted_5$19)]);
-      }))], 8, _hoisted_6$11))], 2)], 2), showIndicator && slots.default ? (openBlock(), createElementBlock("div", {
+        }, null, 14, _hoisted_5$1a)]);
+      }))], 8, _hoisted_6$12))], 2)], 2), showIndicator && slots.default ? (openBlock(), createElementBlock("div", {
         key: 0
       }, [createBaseVNode("div", {
         class: normalizeClass$1(`${clsPrefix}-progress-text`)
@@ -66446,7 +66520,7 @@ function useRefs() {
   return [refs, setRefs];
 }
 const _hoisted_1$1y = ["tabindex", "aria-valuenow", "aria-valuemin", "aria-valuemax", "aria-orientation", "aria-disabled", "onFocus", "onBlur", "onMouseenter", "onMouseleave"];
-const _hoisted_2$1r = ["onKeydown", "onMousedown", "onTouchstart"];
+const _hoisted_2$1s = ["onKeydown", "onMousedown", "onTouchstart"];
 const eventButtonLeft = 0;
 const sliderProps = {
   ...useTheme.props,
@@ -67095,7 +67169,7 @@ var Slider_default = /* @__PURE__ */ defineComponent({
       key: 0
     }, [normalizeVNode(() => mark.label())], 64)) : (openBlock(), createElementBlock(Fragment, {
       key: 1
-    }, [normalizeVNode(() => mark.label)], 64))], 6))))], 2)) : normalizeVNode(() => null)], 2)], 46, _hoisted_2$1r);
+    }, [normalizeVNode(() => mark.label)], 64))], 6))))], 2)) : normalizeVNode(() => null)], 2)], 46, _hoisted_2$1s);
   }
 });
 var index_cssr_default$2 = c$1([c$1("@keyframes spin-rotate", `
@@ -71289,6 +71363,8 @@ const updateNativeMediaMetadata = (meta) => {
   if (!isCapacitorNative) return;
   try {
     (_a2 = getPlugin()) == null ? void 0 : _a2.updateMetadata(meta);
+    lastMeta = { ...meta };
+    saveLastMetaToStorage();
   } catch (error) {
     console.error("推送媒体元数据失败:", error);
   }
@@ -71297,6 +71373,11 @@ const updateNativeMediaPlaybackState = (state2) => {
   var _a2;
   if (!isCapacitorNative) return;
   try {
+    lastPlaying = state2.playing === true;
+    if (lastMeta && state2.durationMs && state2.durationMs > 0) {
+      lastMeta.durationMs = state2.durationMs;
+      saveLastMetaToStorage();
+    }
     (_a2 = getPlugin()) == null ? void 0 : _a2.updatePlaybackState(state2);
   } catch (error) {
     console.error("推送媒体播放状态失败:", error);
@@ -71320,6 +71401,82 @@ const addNativeMediaControlListener = (listener) => {
     console.error("注册媒体控制监听失败:", error);
     return () => {
     };
+  }
+};
+const MEDIA_CARD_META_KEY = "amp_media_card_meta";
+let lastMeta = null;
+let lastPlaying = false;
+const saveLastMetaToStorage = () => {
+  try {
+    if (lastMeta && lastMeta.title) {
+      localStorage.setItem(MEDIA_CARD_META_KEY, JSON.stringify(lastMeta));
+    }
+  } catch (error) {
+    console.error("缓存媒体卡片元数据失败:", error);
+  }
+};
+const loadLastMetaFromStorage = () => {
+  try {
+    const raw = localStorage.getItem(MEDIA_CARD_META_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    if (parsed && typeof parsed.title === "string" && parsed.title) return parsed;
+  } catch (error) {
+    console.error("读取媒体卡片元数据失败:", error);
+  }
+  return null;
+};
+const setMediaCardKeepAlive = (enabled) => {
+  var _a2, _b2;
+  if (!isCapacitorNative) return;
+  try {
+    if (enabled) {
+      const meta = lastMeta || loadLastMetaFromStorage();
+      if (meta) {
+        enableBackgroundAudio();
+        (_a2 = getPlugin()) == null ? void 0 : _a2.updateMetadata({
+          title: meta.title,
+          artist: meta.artist || "",
+          album: meta.album || "",
+          durationMs: meta.durationMs,
+          artworkUrl: meta.artworkUrl
+        });
+        (_b2 = getPlugin()) == null ? void 0 : _b2.updatePlaybackState({
+          playing: lastPlaying,
+          positionMs: 0,
+          durationMs: meta.durationMs
+        });
+      }
+    } else if (!lastPlaying) {
+      disableBackgroundAudio();
+    }
+  } catch (error) {
+    console.error("切换媒体卡片常驻失败:", error);
+  }
+};
+const restoreMediaCardOnStartup = () => {
+  var _a2, _b2;
+  if (!isCapacitorNative) return;
+  try {
+    const saved = JSON.parse(localStorage.getItem("appSettings") || "{}");
+    if ((saved == null ? void 0 : saved.mediaCardKeepAlive) !== true) return;
+    const meta = loadLastMetaFromStorage();
+    if (!meta) return;
+    enableBackgroundAudio();
+    (_a2 = getPlugin()) == null ? void 0 : _a2.updateMetadata({
+      title: meta.title,
+      artist: meta.artist || "",
+      album: meta.album || "",
+      durationMs: meta.durationMs,
+      artworkUrl: meta.artworkUrl
+    });
+    (_b2 = getPlugin()) == null ? void 0 : _b2.updatePlaybackState({
+      playing: false,
+      positionMs: 0,
+      durationMs: meta.durationMs
+    });
+  } catch (error) {
+    console.error("恢复常驻媒体卡片失败:", error);
   }
 };
 class AudioService {
@@ -71446,11 +71603,24 @@ class AudioService {
     });
   }
   updateMediaSessionMetadata(track2) {
-    var _a2, _b2, _c, _d;
+    var _a2, _b2, _c, _d, _e, _f, _g, _h;
     try {
-      if (!("mediaSession" in navigator)) return;
       const artists = track2.ar ? track2.ar.map((a2) => a2.name) : (_b2 = (_a2 = track2.song) == null ? void 0 : _a2.artists) == null ? void 0 : _b2.map((a2) => a2.name);
       const album = track2.al ? track2.al.name : (_d = (_c = track2.song) == null ? void 0 : _c.album) == null ? void 0 : _d.name;
+      updateNativeMediaMetadata({
+        title: track2.name || "",
+        artist: artists ? artists.join(",") : "",
+        album: album || "",
+        // 封面同时下发给原生：系统媒体卡没大图会渲染成空壳（ColorOS 尤其明显）
+        artworkUrl: track2.picUrl ? getImgUrl(track2.picUrl, "512y512") : void 0
+      });
+    } catch (error) {
+      console.error("推送原生媒体元数据失败:", error);
+    }
+    try {
+      if (!("mediaSession" in navigator)) return;
+      const artists = track2.ar ? track2.ar.map((a2) => a2.name) : (_f = (_e = track2.song) == null ? void 0 : _e.artists) == null ? void 0 : _f.map((a2) => a2.name);
+      const album = track2.al ? track2.al.name : (_h = (_g = track2.song) == null ? void 0 : _g.album) == null ? void 0 : _h.name;
       const artwork = ["96", "128", "192", "256", "384", "512", "1024"].map((size2) => ({
         src: getImgUrl(track2.picUrl, `${size2}y${size2}`),
         type: "image/jpg",
@@ -71462,13 +71632,8 @@ class AudioService {
         album: album || "",
         artwork
       });
-      updateNativeMediaMetadata({
-        title: track2.name || "",
-        artist: artists ? artists.join(",") : "",
-        album: album || ""
-      });
     } catch (error) {
-      console.error("更新媒体会话元数据时出错:", error);
+      console.error("更新 DOM 媒体会话元数据时出错:", error);
     }
   }
   updateMediaSessionState(isPlaying) {
@@ -76216,7 +76381,7 @@ const maybeWithAuthCredentials = (url2) => {
 };
 const factory = (env) => {
   const globalObject = utils$1.global !== void 0 && utils$1.global !== null ? utils$1.global : globalThis;
-  const { ReadableStream: ReadableStream2, TextEncoder } = globalObject;
+  const { ReadableStream: ReadableStream2, TextEncoder: TextEncoder2 } = globalObject;
   env = utils$1.merge.call(
     {
       skipUndefined: true
@@ -76237,7 +76402,7 @@ const factory = (env) => {
     return false;
   }
   const isReadableStreamSupported = isFetchSupported && isFunction(ReadableStream2);
-  const encodeText = isFetchSupported && (typeof TextEncoder === "function" ? /* @__PURE__ */ ((encoder) => (str) => encoder.encode(str))(new TextEncoder()) : async (str) => new Uint8Array(await new Request(str).arrayBuffer()));
+  const encodeText = isFetchSupported && (typeof TextEncoder2 === "function" ? /* @__PURE__ */ ((encoder) => (str) => encoder.encode(str))(new TextEncoder2()) : async (str) => new Uint8Array(await new Request(str).arrayBuffer()));
   const supportsRequestStream = isRequestSupported && isReadableStreamSupported && test(() => {
     let duplexAccessed = false;
     const request2 = new Request(platform.origin, {
@@ -76570,7 +76735,7 @@ const factory = (env) => {
           } else if (typeof responseData.size === "number") {
             materializedSize = responseData.size;
           } else if (typeof responseData === "string") {
-            materializedSize = typeof TextEncoder === "function" ? new TextEncoder().encode(responseData).byteLength : responseData.length;
+            materializedSize = typeof TextEncoder2 === "function" ? new TextEncoder2().encode(responseData).byteLength : responseData.length;
           }
         }
         if (typeof materializedSize === "number" && materializedSize > maxContentLength) {
@@ -79265,6 +79430,7 @@ const usePlaylistStore = /* @__PURE__ */ defineStore(
       // Actions
       setPlayList,
       prepareSongPlayback,
+      playAtIndex,
       addToNextPlay,
       removeFromPlayList,
       clearPlayAll,
@@ -79314,54 +79480,54 @@ const playlist = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProp
   usePlaylistStore
 }, Symbol.toStringTag, { value: "Module" }));
 function getUserDetail$1() {
-  return request.get("/user/account");
+  return request$1.get("/user/account");
 }
 function logout() {
-  return request.get("/logout");
+  return request$1.get("/logout");
 }
 function loginByUid(uid2) {
-  return request.get("/user/detail", {
+  return request$1.get("/user/detail", {
     params: { uid: uid2 }
   });
 }
 function getUserDetail(uid2) {
-  return request.get("/user/detail", { params: { uid: uid2 } });
+  return request$1.get("/user/detail", { params: { uid: uid2 } });
 }
 function getUserPlaylist(uid2, limit2 = 30, offset = 0) {
-  return request.get("/user/playlist", { params: { uid: uid2, limit: limit2, offset } });
+  return request$1.get("/user/playlist", { params: { uid: uid2, limit: limit2, offset } });
 }
 function getUserRecord(uid2, type4 = 0) {
-  return request.get("/user/record", {
+  return request$1.get("/user/record", {
     params: { uid: uid2, type: type4 },
     noRetry: true
   });
 }
 function getRecentSongs(limit2 = 100) {
-  return request.get("/record/recent/song", {
+  return request$1.get("/record/recent/song", {
     params: { limit: limit2 },
     noRetry: true
   });
 }
 function getRecentPlaylists(limit2 = 100) {
-  return request.get("/record/recent/playlist", {
+  return request$1.get("/record/recent/playlist", {
     params: { limit: limit2 },
     noRetry: true
   });
 }
 function getRecentAlbums(limit2 = 100) {
-  return request.get("/record/recent/album", {
+  return request$1.get("/record/recent/album", {
     params: { limit: limit2 },
     noRetry: true
   });
 }
 function getUserFollows(uid2, limit2 = 30, offset = 0) {
-  return request.get("/user/follows", { params: { uid: uid2, limit: limit2, offset } });
+  return request$1.get("/user/follows", { params: { uid: uid2, limit: limit2, offset } });
 }
 function getUserFollowers(uid2, limit2 = 30, offset = 0) {
-  return request.post("/user/followeds", { uid: uid2, limit: limit2, offset });
+  return request$1.post("/user/followeds", { uid: uid2, limit: limit2, offset });
 }
 const getUserAlbumSublist = (params) => {
-  return request({
+  return request$1({
     url: "/album/sublist",
     method: "get",
     params: {
@@ -79461,6 +79627,12 @@ const useUserStore = /* @__PURE__ */ defineStore("user", () => {
     }
   };
   const handleLogout = async () => {
+    const flushLocalSettings = () => {
+      try {
+        useSettingsStore().flushSettings();
+      } catch {
+      }
+    };
     try {
       await logout();
       user2.value = null;
@@ -79469,6 +79641,7 @@ const useUserStore = /* @__PURE__ */ defineStore("user", () => {
       playList.value = [];
       albumList.value = [];
       clearLoginStatus();
+      flushLocalSettings();
       window.location.reload();
     } catch (error) {
       console.error("登出失败:", error);
@@ -79478,6 +79651,7 @@ const useUserStore = /* @__PURE__ */ defineStore("user", () => {
       playList.value = [];
       albumList.value = [];
       clearLoginStatus();
+      flushLocalSettings();
       window.location.reload();
     }
   };
@@ -79694,14 +79868,14 @@ const getApiBase = () => {
 };
 getApiBase();
 const baseURL = window.electron ? `http://127.0.0.1:${setData == null ? void 0 : setData.musicApiPort}` : getApiBase();
-const request = axios.create({
+const request$1 = axios.create({
   baseURL,
   timeout: 15e3,
   withCredentials: true
 });
 const MAX_RETRIES = 1;
 const RETRY_DELAY = 500;
-request.interceptors.request.use(
+request$1.interceptors.request.use(
   (config2) => {
     setData = getSetData();
     config2.baseURL = window.electron ? `http://127.0.0.1:${setData == null ? void 0 : setData.musicApiPort}` : getApiBase();
@@ -79738,7 +79912,7 @@ request.interceptors.request.use(
   }
 );
 const NO_RETRY_URLS = ["暂时没有"];
-request.interceptors.response.use(
+request$1.interceptors.response.use(
   (response) => {
     return response;
   },
@@ -79766,53 +79940,53 @@ request.interceptors.response.use(
       config2.retryCount++;
       console.error(`请求重试第 ${config2.retryCount} 次`);
       await new Promise((resolve2) => setTimeout(resolve2, RETRY_DELAY));
-      return request(config2);
+      return request$1(config2);
     }
     console.error(`重试${MAX_RETRIES}次后仍然失败`);
     return Promise.reject(error);
   }
 );
 const getHotSinger = (params) => {
-  return request.get("/top/artists", { params });
+  return request$1.get("/top/artists", { params });
 };
 const getSearchKeyword = () => {
-  return request.get("/search/default");
+  return request$1.get("/search/default");
 };
 const getHotSearch = () => {
-  return request.get("/search/hot/detail");
+  return request$1.get("/search/hot/detail");
 };
 const getPlaylistCategory = () => {
-  return request.get("/playlist/catlist");
+  return request$1.get("/playlist/catlist");
 };
 const getRecommendMusic = (params) => {
-  return request.get("/personalized/newsong", { params });
+  return request$1.get("/personalized/newsong", { params });
 };
 const getDayRecommend = () => {
-  return request.get("/recommend/songs");
+  return request$1.get("/recommend/songs");
 };
 const getNewAlbum = () => {
-  return request.get("/album/newest");
+  return request$1.get("/album/newest");
 };
 const getBanners = (type4 = 0) => {
-  return request.get("/banner", { params: { type: type4 } });
+  return request$1.get("/banner", { params: { type: type4 } });
 };
 const getPersonalizedPlaylist = (limit2 = 30) => {
-  return request.get("/personalized", { params: { limit: limit2 } });
+  return request$1.get("/personalized", { params: { limit: limit2 } });
 };
 const getPersonalFM = () => {
-  return request.get("/personal_fm");
+  return request$1.get("/personal_fm");
 };
 const getPrivateContent = () => {
-  return request.get("/personalized/privatecontent");
+  return request$1.get("/personalized/privatecontent");
 };
 const getPersonalizedMV = () => {
-  return request.get("/personalized/mv");
+  return request$1.get("/personalized/mv");
 };
 const getTopAlbum = (params) => {
-  return request.get("/top/album", { params });
+  return request$1.get("/top/album", { params });
 };
 const getPersonalizedDJ = () => {
-  return request.get("/personalized/djprogram");
+  return request$1.get("/personalized/djprogram");
 };
 const home = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
@@ -80145,12 +80319,12 @@ const resolveSong = async (song, options = {}) => {
 const saveData$1 = (...args) => musicDB.saveData(...args);
 const getData$1 = (...args) => musicDB.getData(...args);
 const fmTrash = (id) => {
-  return request.post("/fm_trash", null, {
+  return request$1.post("/fm_trash", null, {
     params: { id, timestamp: Date.now() }
   });
 };
 const getMusicQualityDetail = (id) => {
-  return request.get("/song/music/detail", { params: { id } });
+  return request$1.get("/song/music/detail", { params: { id } });
 };
 const getMusicUrl = async (id, isDownloaded = false) => {
   const userStore = useUserStore();
@@ -80158,7 +80332,7 @@ const getMusicUrl = async (id, isDownloaded = false) => {
   try {
     if (userStore.user && isDownloaded && userStore.user.vipType !== 0) {
       const url2 = "/song/download/url/v1";
-      const res = await request.get(url2, {
+      const res = await request$1.get(url2, {
         params: {
           id,
           level: settingStore.setData.musicQuality || "higher",
@@ -80173,7 +80347,7 @@ const getMusicUrl = async (id, isDownloaded = false) => {
   } catch (error) {
     console.error("error", error);
   }
-  return await request.get("/song/url/v1", {
+  return await request$1.get("/song/url/v1", {
     params: {
       id,
       level: settingStore.setData.musicQuality || "higher",
@@ -80182,7 +80356,7 @@ const getMusicUrl = async (id, isDownloaded = false) => {
   });
 };
 const getMusicDetail = (ids) => {
-  return request.get("/song/detail", { params: { ids: ids.join(",") } });
+  return request$1.get("/song/detail", { params: { ids: ids.join(",") } });
 };
 const getMusicLrc = async (id) => {
   const TEN_DAYS_MS = 10 * 24 * 60 * 60 * 1e3;
@@ -80191,7 +80365,7 @@ const getMusicLrc = async (id) => {
     if ((cachedLyric == null ? void 0 : cachedLyric.createTime) && Date.now() - cachedLyric.createTime < TEN_DAYS_MS) {
       return { ...cachedLyric, data: cachedLyric.data };
     }
-    const res = await request.get("/lyric/new", { params: { id } });
+    const res = await request$1.get("/lyric/new", { params: { id } });
     if (res == null ? void 0 : res.data) {
       try {
         await saveData$1("music_lyric", { id, data: res.data, createTime: Date.now() });
@@ -80224,23 +80398,23 @@ const getParsingMusicUrl = async (_id, data) => {
   };
 };
 const likeSong = (id, like = true) => {
-  return request.get("/like", { params: { id, like } });
+  return request$1.get("/like", { params: { id, like } });
 };
 const dislikeRecommendedSong = (id) => {
-  return request.get("/recommend/songs/dislike", {
+  return request$1.get("/recommend/songs/dislike", {
     params: { id }
   });
 };
 const getLikedList = (uid2) => {
-  return request.get("/likelist", {
+  return request$1.get("/likelist", {
     params: { uid: uid2, noLogin: true }
   });
 };
 const createPlaylist = (params) => {
-  return request.post("/playlist/create", params);
+  return request$1.post("/playlist/create", params);
 };
 const updatePlaylistTracks = (params) => {
-  return request.post("/playlist/tracks", params);
+  return request$1.post("/playlist/tracks", params);
 };
 function getMusicListByType(type4, id) {
   if (type4 === "album") {
@@ -80251,7 +80425,7 @@ function getMusicListByType(type4, id) {
   return Promise.reject(new Error("未知列表类型"));
 }
 function getAlbumDetail(id) {
-  return request({
+  return request$1({
     url: "/album",
     method: "get",
     params: {
@@ -80260,7 +80434,7 @@ function getAlbumDetail(id) {
   });
 }
 function getPlaylistDetail(id) {
-  return request({
+  return request$1({
     url: "/playlist/detail",
     method: "get",
     params: {
@@ -80269,34 +80443,34 @@ function getPlaylistDetail(id) {
   });
 }
 function subscribePlaylist(params) {
-  return request({
+  return request$1({
     url: "/playlist/subscribe",
     method: "post",
     params
   });
 }
 function subscribeAlbum(params) {
-  return request({
+  return request$1({
     url: "/album/sub",
     method: "post",
     params
   });
 }
 function getHistoryRecommendDates() {
-  return request({
+  return request$1({
     url: "/history/recommend/songs",
     method: "get"
   });
 }
 function getHistoryRecommendSongs(date4) {
-  return request({
+  return request$1({
     url: "/history/recommend/songs/detail",
     method: "get",
     params: { date: date4 }
   });
 }
 function getIntelligenceList(params) {
-  return request({
+  return request$1({
     url: "/playmode/intelligence/list",
     method: "get",
     params
@@ -80515,6 +80689,7 @@ const usePlayerStore = /* @__PURE__ */ defineStore("player", () => {
     // Playlist - Actions
     setPlayList: playlist2.setPlayList,
     prepareSongPlayback: playlist2.prepareSongPlayback,
+    playAtIndex: playlist2.playAtIndex,
     addToNextPlay: playlist2.addToNextPlay,
     removeFromPlayList: playlist2.removeFromPlayList,
     clearPlayAll: playlist2.clearPlayAll,
@@ -80568,7 +80743,7 @@ const player = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProper
   useSongDetail,
   useSongUrl
 }, Symbol.toStringTag, { value: "Module" }));
-const _sfc_main$1G = /* @__PURE__ */ defineComponent({
+const _sfc_main$1H = /* @__PURE__ */ defineComponent({
   __name: "PlayBottom",
   props: {
     height: {
@@ -80595,7 +80770,7 @@ const _export_sfc = (sfc, props) => {
   }
   return target;
 };
-const PlayBottom = /* @__PURE__ */ _export_sfc(_sfc_main$1G, [["__scopeId", "data-v-d511f212"]]);
+const PlayBottom = /* @__PURE__ */ _export_sfc(_sfc_main$1H, [["__scopeId", "data-v-d511f212"]]);
 const _imports_0 = "" + new URL("icon-DF7H1_vZ.png", import.meta.url).href;
 function _getDefaults() {
   return {
@@ -82740,40 +82915,40 @@ marked.parseInline;
 _Parser.parse;
 _Lexer.lex;
 const _hoisted_1$1v = { class: "p-6 pb-4" };
-const _hoisted_2$1q = { class: "mb-6 flex items-center" };
-const _hoisted_3$1n = { class: "min-w-0 flex-1" };
-const _hoisted_4$1h = { class: "mb-1.5 text-2xl font-bold tracking-tight text-neutral-900 dark:text-white" };
-const _hoisted_5$18 = { class: "flex items-center gap-2" };
-const _hoisted_6$10 = { class: "inline-flex items-center rounded-full bg-neutral-100 px-2.5 py-0.5 text-xs font-semibold text-neutral-500 dark:bg-neutral-800 dark:text-neutral-400" };
-const _hoisted_7$Z = {
+const _hoisted_2$1r = { class: "mb-6 flex items-center" };
+const _hoisted_3$1o = { class: "min-w-0 flex-1" };
+const _hoisted_4$1j = { class: "mb-1.5 text-2xl font-bold tracking-tight text-neutral-900 dark:text-white" };
+const _hoisted_5$19 = { class: "flex items-center gap-2" };
+const _hoisted_6$11 = { class: "inline-flex items-center rounded-full bg-neutral-100 px-2.5 py-0.5 text-xs font-semibold text-neutral-500 dark:bg-neutral-800 dark:text-neutral-400" };
+const _hoisted_7$_ = {
   key: 0,
   class: "inline-flex items-center rounded-full bg-primary/10 px-2.5 py-0.5 text-xs font-semibold text-primary dark:bg-primary/20"
 };
-const _hoisted_8$X = {
+const _hoisted_8$Y = {
   key: 0,
   class: "mb-6 overflow-hidden rounded-2xl bg-neutral-50 dark:bg-neutral-800/50"
 };
-const _hoisted_9$T = ["innerHTML"];
-const _hoisted_10$S = {
+const _hoisted_9$U = ["innerHTML"];
+const _hoisted_10$T = {
   key: 1,
   class: "mb-6 rounded-2xl bg-neutral-50 p-4 dark:bg-neutral-800/50"
 };
-const _hoisted_11$M = { class: "mb-2.5 flex items-center justify-between" };
-const _hoisted_12$H = { class: "text-sm text-neutral-500 dark:text-neutral-400" };
-const _hoisted_13$F = { class: "text-sm font-bold text-primary" };
-const _hoisted_14$A = { class: "relative h-2 w-full overflow-hidden rounded-full bg-neutral-200 dark:bg-neutral-700" };
-const _hoisted_15$z = {
+const _hoisted_11$N = { class: "mb-2.5 flex items-center justify-between" };
+const _hoisted_12$I = { class: "text-sm text-neutral-500 dark:text-neutral-400" };
+const _hoisted_13$G = { class: "text-sm font-bold text-primary" };
+const _hoisted_14$D = { class: "relative h-2 w-full overflow-hidden rounded-full bg-neutral-200 dark:bg-neutral-700" };
+const _hoisted_15$A = {
   key: 2,
   class: "mb-6 rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-700 dark:border-amber-900/60 dark:bg-amber-950/30 dark:text-amber-200"
 };
-const _hoisted_16$x = { class: "mb-1 font-semibold" };
-const _hoisted_17$t = ["disabled"];
-const _hoisted_18$s = ["disabled"];
-const _hoisted_19$p = {
+const _hoisted_16$y = { class: "mb-1 font-semibold" };
+const _hoisted_17$u = ["disabled"];
+const _hoisted_18$t = ["disabled"];
+const _hoisted_19$q = {
   key: 3,
   class: "mt-4 text-center text-xs text-neutral-400 dark:text-neutral-500"
 };
-const _sfc_main$1F = /* @__PURE__ */ defineComponent({
+const _sfc_main$1G = /* @__PURE__ */ defineComponent({
   __name: "UpdateModal",
   setup(__props) {
     marked.setOptions({ breaks: true, gfm: true });
@@ -82918,7 +83093,7 @@ const _sfc_main$1F = /* @__PURE__ */ defineComponent({
       }, {
         default: withCtx(() => [
           createBaseVNode("div", _hoisted_1$1v, [
-            createBaseVNode("div", _hoisted_2$1q, [
+            createBaseVNode("div", _hoisted_2$1r, [
               _cache[1] || (_cache[1] = createBaseVNode("div", { class: "mr-5 h-20 w-20 flex-shrink-0 overflow-hidden rounded-2xl shadow-lg ring-2 ring-neutral-100 dark:ring-neutral-800" }, [
                 createBaseVNode("img", {
                   src: _imports_0,
@@ -82926,39 +83101,39 @@ const _sfc_main$1F = /* @__PURE__ */ defineComponent({
                   class: "h-full w-full object-cover"
                 })
               ], -1)),
-              createBaseVNode("div", _hoisted_3$1n, [
-                createBaseVNode("h2", _hoisted_4$1h, toDisplayString$1(unref(t2)("comp.update.title")) + " " + toDisplayString$1(updateVersionText.value), 1),
-                createBaseVNode("div", _hoisted_5$18, [
-                  createBaseVNode("span", _hoisted_6$10, toDisplayString$1(unref(t2)("comp.update.currentVersion")) + " " + toDisplayString$1(currentVersionText.value), 1),
-                  showNewBadge.value ? (openBlock(), createElementBlock("span", _hoisted_7$Z, " NEW ")) : createCommentVNode("", true)
+              createBaseVNode("div", _hoisted_3$1o, [
+                createBaseVNode("h2", _hoisted_4$1j, toDisplayString$1(unref(t2)("comp.update.title")) + " " + toDisplayString$1(updateVersionText.value), 1),
+                createBaseVNode("div", _hoisted_5$19, [
+                  createBaseVNode("span", _hoisted_6$11, toDisplayString$1(unref(t2)("comp.update.currentVersion")) + " " + toDisplayString$1(currentVersionText.value), 1),
+                  showNewBadge.value ? (openBlock(), createElementBlock("span", _hoisted_7$_, " NEW ")) : createCommentVNode("", true)
                 ])
               ])
             ]),
-            hasReleaseNotes.value ? (openBlock(), createElementBlock("div", _hoisted_8$X, [
+            hasReleaseNotes.value ? (openBlock(), createElementBlock("div", _hoisted_8$Y, [
               createVNode(_component_n_scrollbar, { style: { "max-height": "300px" } }, {
                 default: withCtx(() => [
                   createBaseVNode("div", {
                     class: "update-body p-5 text-sm leading-relaxed text-neutral-600 dark:text-neutral-300",
                     innerHTML: parsedReleaseNotes.value
-                  }, null, 8, _hoisted_9$T)
+                  }, null, 8, _hoisted_9$U)
                 ]),
                 _: 1
               })
             ])) : createCommentVNode("", true),
-            showProgressCard.value ? (openBlock(), createElementBlock("div", _hoisted_10$S, [
-              createBaseVNode("div", _hoisted_11$M, [
-                createBaseVNode("span", _hoisted_12$H, toDisplayString$1(progressText.value), 1),
-                createBaseVNode("span", _hoisted_13$F, toDisplayString$1(progressPercent.value) + "%", 1)
+            showProgressCard.value ? (openBlock(), createElementBlock("div", _hoisted_10$T, [
+              createBaseVNode("div", _hoisted_11$N, [
+                createBaseVNode("span", _hoisted_12$I, toDisplayString$1(progressText.value), 1),
+                createBaseVNode("span", _hoisted_13$G, toDisplayString$1(progressPercent.value) + "%", 1)
               ]),
-              createBaseVNode("div", _hoisted_14$A, [
+              createBaseVNode("div", _hoisted_14$D, [
                 createBaseVNode("div", {
                   class: "absolute inset-y-0 left-0 rounded-full bg-primary transition-all duration-300 ease-out shadow-[0_0_10px_rgba(34,197,94,0.4)]",
                   style: normalizeStyle({ width: `${progressPercent.value}%` })
                 }, null, 4)
               ])
             ])) : createCommentVNode("", true),
-            showErrorCard.value ? (openBlock(), createElementBlock("div", _hoisted_15$z, [
-              createBaseVNode("div", _hoisted_16$x, toDisplayString$1(unref(t2)("comp.update.autoUpdateFailed")), 1),
+            showErrorCard.value ? (openBlock(), createElementBlock("div", _hoisted_15$A, [
+              createBaseVNode("div", _hoisted_16$y, toDisplayString$1(unref(t2)("comp.update.autoUpdateFailed")), 1),
               createBaseVNode("div", null, toDisplayString$1(errorText.value), 1)
             ])) : createCommentVNode("", true),
             createBaseVNode("div", {
@@ -82968,14 +83143,14 @@ const _sfc_main$1F = /* @__PURE__ */ defineComponent({
                 class: "flex-1 rounded-xl bg-neutral-100 py-2.5 text-sm font-semibold text-neutral-600 transition-all duration-200 hover:bg-neutral-200 disabled:cursor-not-allowed disabled:opacity-50 dark:bg-neutral-800 dark:text-neutral-300 dark:hover:bg-neutral-700",
                 disabled: isChecking.value,
                 onClick: closeModal
-              }, toDisplayString$1(unref(t2)("comp.update.cancel")), 9, _hoisted_17$t),
+              }, toDisplayString$1(unref(t2)("comp.update.cancel")), 9, _hoisted_17$u),
               createBaseVNode("button", {
                 class: "flex-1 rounded-xl bg-primary py-2.5 text-sm font-semibold text-white transition-all duration-200 hover:scale-[1.02] hover:bg-primary/90 active:scale-95 disabled:cursor-not-allowed disabled:opacity-50",
                 disabled: primaryButtonDisabled.value,
                 onClick: handlePrimaryAction
-              }, toDisplayString$1(primaryButtonText.value), 9, _hoisted_18$s)
+              }, toDisplayString$1(primaryButtonText.value), 9, _hoisted_18$t)
             ], 2),
-            showManualHint.value ? (openBlock(), createElementBlock("p", _hoisted_19$p, toDisplayString$1(unref(t2)("comp.update.manualFallbackHint")), 1)) : createCommentVNode("", true)
+            showManualHint.value ? (openBlock(), createElementBlock("p", _hoisted_19$q, toDisplayString$1(unref(t2)("comp.update.manualFallbackHint")), 1)) : createCommentVNode("", true)
           ])
         ]),
         _: 1
@@ -82983,8 +83158,8 @@ const _sfc_main$1F = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const UpdateModal = /* @__PURE__ */ _export_sfc(_sfc_main$1F, [["__scopeId", "data-v-02693ddf"]]);
-const _sfc_main$1E = /* @__PURE__ */ defineComponent({
+const UpdateModal = /* @__PURE__ */ _export_sfc(_sfc_main$1G, [["__scopeId", "data-v-02693ddf"]]);
+const _sfc_main$1F = /* @__PURE__ */ defineComponent({
   __name: "SleepTimerTop",
   setup(__props) {
     const { t: t2 } = useI18n();
@@ -83069,7 +83244,7 @@ const _sfc_main$1E = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const SleepTimerTop = /* @__PURE__ */ _export_sfc(_sfc_main$1E, [["__scopeId", "data-v-ae49f3aa"]]);
+const SleepTimerTop = /* @__PURE__ */ _export_sfc(_sfc_main$1F, [["__scopeId", "data-v-ae49f3aa"]]);
 const otherRouter = [
   {
     path: "/user/follows",
@@ -83158,7 +83333,7 @@ const otherRouter = [
       showInMenu: false,
       back: true
     },
-    component: () => __vitePreload(() => Promise.resolve().then(() => index$9), true ? void 0 : void 0, import.meta.url)
+    component: () => __vitePreload(() => Promise.resolve().then(() => index$a), true ? void 0 : void 0, import.meta.url)
   },
   {
     path: "/history-recommend",
@@ -83180,7 +83355,7 @@ const otherRouter = [
       showInMenu: false,
       back: true
     },
-    component: () => __vitePreload(() => Promise.resolve().then(() => index$7), true ? void 0 : void 0, import.meta.url)
+    component: () => __vitePreload(() => Promise.resolve().then(() => index$8), true ? void 0 : void 0, import.meta.url)
   },
   {
     path: "/mobile-search-result",
@@ -83191,7 +83366,7 @@ const otherRouter = [
       showInMenu: false,
       back: true
     },
-    component: () => __vitePreload(() => Promise.resolve().then(() => index$5), true ? void 0 : void 0, import.meta.url)
+    component: () => __vitePreload(() => Promise.resolve().then(() => index$6), true ? void 0 : void 0, import.meta.url)
   },
   {
     path: "/podcast/radio/:id",
@@ -83214,7 +83389,7 @@ const otherRouter = [
       keepAlive: true,
       back: true
     },
-    component: () => __vitePreload(() => Promise.resolve().then(() => index$j), true ? void 0 : void 0, import.meta.url)
+    component: () => __vitePreload(() => Promise.resolve().then(() => index$k), true ? void 0 : void 0, import.meta.url)
   },
   {
     path: "/search-result",
@@ -83226,6 +83401,18 @@ const otherRouter = [
       back: true
     },
     component: () => __vitePreload(() => Promise.resolve().then(() => SearchResult$1), true ? void 0 : void 0, import.meta.url)
+  },
+  {
+    // 手机 / 网页端遥控电脑版播放
+    path: "/remote",
+    name: "remoteControl",
+    meta: {
+      title: "遥控器",
+      keepAlive: false,
+      showInMenu: false,
+      back: true
+    },
+    component: () => __vitePreload(() => Promise.resolve().then(() => index$4), true ? void 0 : void 0, import.meta.url)
   }
 ];
 const icon = "" + new URL("icon-DF7H1_vZ.png", import.meta.url).href;
@@ -83233,10 +83420,10 @@ const _hoisted_1$1u = {
   key: 0,
   class: "app-menu-header"
 };
-const _hoisted_2$1p = ["src"];
-const _hoisted_3$1m = { class: "app-menu-list" };
-const _hoisted_4$1g = { key: 0 };
-const _sfc_main$1D = /* @__PURE__ */ defineComponent({
+const _hoisted_2$1q = ["src"];
+const _hoisted_3$1n = { class: "app-menu-list" };
+const _hoisted_4$1i = { key: 0 };
+const _sfc_main$1E = /* @__PURE__ */ defineComponent({
   __name: "AppMenu",
   props: {
     size: {
@@ -83299,10 +83486,10 @@ const _sfc_main$1D = /* @__PURE__ */ defineComponent({
                 src: unref(icon),
                 class: "w-9 h-9",
                 alt: "logo"
-              }, null, 8, _hoisted_2$1p)
+              }, null, 8, _hoisted_2$1q)
             ])
           ])) : createCommentVNode("", true),
-          createBaseVNode("div", _hoisted_3$1m, [
+          createBaseVNode("div", _hoisted_3$1n, [
             (openBlock(true), createElementBlock(Fragment, null, renderList(__props.menus, (item, index2) => {
               return openBlock(), createElementBlock("div", {
                 key: item.path,
@@ -83332,7 +83519,7 @@ const _sfc_main$1D = /* @__PURE__ */ defineComponent({
                     }, 1032, ["to"])
                   ]),
                   default: withCtx(() => [
-                    !unref(settingsStore).setData.isMenuExpanded ? (openBlock(), createElementBlock("div", _hoisted_4$1g, toDisplayString$1(unref(t2)(item.meta.title)), 1)) : createCommentVNode("", true)
+                    !unref(settingsStore).setData.isMenuExpanded ? (openBlock(), createElementBlock("div", _hoisted_4$1i, toDisplayString$1(unref(t2)(item.meta.title)), 1)) : createCommentVNode("", true)
                   ]),
                   _: 2
                 }, 1032, ["disabled"])
@@ -83344,7 +83531,7 @@ const _sfc_main$1D = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const AppMenu = /* @__PURE__ */ _export_sfc(_sfc_main$1D, [["__scopeId", "data-v-bc82f02e"]]);
+const AppMenu = /* @__PURE__ */ _export_sfc(_sfc_main$1E, [["__scopeId", "data-v-bc82f02e"]]);
 function tryOnScopeDispose(fn) {
   if (getCurrentScope()) {
     onScopeDispose(fn);
@@ -84052,7 +84239,7 @@ function useWindowSize(options = {}) {
   return { width, height };
 }
 const getSearch = (params) => {
-  return request.get("/cloudsearch", {
+  return request$1.get("/cloudsearch", {
     params
   });
 };
@@ -84069,7 +84256,7 @@ const getSearchSuggestions = async (keyword) => {
       console.log("[API] Running in Electron, using IPC proxy.");
       responseData = await window.api.getSearchSuggestions(keyword);
     } else {
-      const res = await request.get("/search/suggest", {
+      const res = await request$1.get("/search/suggest", {
         params: { keywords: keyword }
       });
       const result = ((_a2 = res == null ? void 0 : res.data) == null ? void 0 : _a2.result) || {};
@@ -84227,7 +84414,7 @@ const homepage = "https://github.com/algerkong/AlgerMusicPlayer";
 const scripts = { "prepare": "husky", "format": "prettier --write ./src", "lint": "eslint ./src --fix && npm run lint:i18n", "lint:i18n": "bun scripts/check_i18n.ts", "typecheck:node": "tsc --noEmit -p tsconfig.node.json --composite false", "typecheck:web": "vue-tsc --noEmit -p tsconfig.web.json --composite false", "typecheck": "npm run typecheck:node && npm run typecheck:web", "test": "vitest run", "start": "electron-vite preview", "dev": "electron-vite dev", "dev:web": "vite dev", "build": "electron-vite build && node scripts/downgrade-lx-sources.mjs", "postinstall": "electron-builder install-app-deps", "fix-sandbox": "node scripts/fix-sandbox.js", "build:unpack": "npm run build && electron-builder --dir", "build:win": "npm run build && electron-builder --win --publish never", "build:mac": "npm run build && electron-builder --mac --x64 --publish never && cp dist/latest-mac.yml dist/latest-mac-x64.yml && electron-builder --mac --arm64 --publish never && cp dist/latest-mac.yml dist/latest-mac-arm64.yml && node scripts/merge_latest_mac_yml.mjs dist/latest-mac-x64.yml dist/latest-mac-arm64.yml dist/latest-mac.yml", "build:mac:x64": "npm run build && electron-builder --mac --x64 --publish never && cp dist/latest-mac.yml dist/latest-mac-x64.yml", "build:mac:arm64": "npm run build && electron-builder --mac --arm64 --publish never && cp dist/latest-mac.yml dist/latest-mac-arm64.yml", "build:linux": "npm run build && electron-builder --linux --publish never", "test:e2e": "node scripts/e2e/playback-e2e.mjs", "test:all": "npm run typecheck && npm test && ALGER_PLUGIN_NETWORK_E2E=1 npm test && npm run test:e2e && npm run test:e2e:vip", "test:e2e:vip": "node scripts/e2e/vip-resolve-e2e.mjs", "test:e2e:bulk": "node scripts/e2e/plugins-bulk-e2e.mjs" };
 const dependencies = { "@capacitor/android": "^6.2.4", "@capacitor/app": "^6.0.3", "@capacitor/cli": "^6.2.4", "@capacitor/core": "^6.2.4", "@capacitor/filesystem": "^6.0.4", "@electron-toolkit/preload": "^3.0.2", "@electron-toolkit/utils": "^4.0.0", "@httptoolkit/dbus-native": "^0.1.5", "@unblockneteasemusic/server": "^0.27.10", "big-integer": "^1.6.52", "cheerio": "^1.2.0", "cors": "^2.8.5", "crypto-js": "^4.2.0", "dayjs": "^1.11.23", "electron-store": "^8.2.0", "electron-updater": "^6.6.2", "electron-window-state": "^5.0.3", "express": "^4.22.1", "fflate": "^0.8.3", "file-type": "^22.3.0", "flac-tagger": "^1.0.7", "font-list": "^1.6.0", "form-data": "^4.0.5", "husky": "^9.1.7", "jsencrypt": "^3.5.4", "mpris-service": "^2.1.2", "music-metadata": "^12.5.0", "netease-cloud-music-api-alger": "^4.32.0", "node-fetch": "^2.7.0", "node-machine-id": "^1.1.12", "pinia-plugin-persistedstate": "^4.7.1", "vue-i18n": "^11.2.2" };
 const devDependencies = { "@commitlint/cli": "^20.5.0", "@commitlint/config-conventional": "^20.5.0", "@electron-toolkit/eslint-config": "^2.1.0", "@electron-toolkit/eslint-config-ts": "^3.1.0", "@electron-toolkit/tsconfig": "^1.0.1", "@eslint/js": "^9.39.2", "@rushstack/eslint-patch": "^1.15.0", "@types/howler": "^2.2.12", "@types/node": "^20.19.26", "@types/node-fetch": "^2.6.13", "@types/tinycolor2": "^1.4.6", "@typescript-eslint/eslint-plugin": "^8.49.0", "@typescript-eslint/parser": "^8.49.0", "@vitejs/plugin-legacy": "^6.1.1", "@vitejs/plugin-vue": "^5.2.4", "@vue/compiler-sfc": "^3.5.25", "@vue/eslint-config-prettier": "^10.2.0", "@vue/eslint-config-typescript": "^14.6.0", "@vue/runtime-core": "^3.5.25", "@vueuse/core": "^11.3.0", "@vueuse/electron": "^13.9.0", "animate.css": "^4.1.1", "autoprefixer": "^10.4.22", "axios": "^1.13.2", "cross-env": "^7.0.3", "electron": "^40.1.0", "electron-builder": "^26.0.12", "electron-vite": "^5.0.0", "eslint": "^9.39.2", "eslint-config-prettier": "^10.1.8", "eslint-plugin-import": "^2.32.0", "eslint-plugin-prettier": "^5.5.4", "eslint-plugin-simple-import-sort": "^12.1.1", "eslint-plugin-vue": "^10.6.2", "eslint-plugin-vue-scoped-css": "^2.12.0", "globals": "^16.5.0", "howler": "^2.2.4", "lint-staged": "^15.5.2", "lodash": "^4.17.21", "marked": "^15.0.12", "naive-ui": "^2.43.2", "pinia": "^3.0.4", "sucrase": "^3.35.1", "pinyin-match": "^1.2.10", "postcss": "^8.5.6", "prettier": "3.10.1", "remixicon": "^4.7.0", "sass": "^1.96.0", "tailwindcss": "^3.4.19", "terser": "^5.51.4", "tinycolor2": "^1.6.0", "tunajs": "^1.0.15", "typescript": "^5.9.3", "unplugin-auto-import": "^19.3.0", "unplugin-vue-components": "^28.8.0", "vite": "^6.4.1", "vite-plugin-compression": "^0.5.1", "vite-plugin-vue-devtools": "7.7.2", "vitest": "^3.2.7", "vue": "^3.5.25", "vue-eslint-parser": "^10.2.0", "vue-router": "^4.6.4", "vue-tsc": "^2.2.12" };
-const build$1 = { "appId": "com.alger.music", "productName": "AlgerMusicPlayer", "publish": [{ "provider": "github", "owner": "algerkong", "repo": "AlgerMusicPlayer" }], "extraResources": [{ "from": "resources/html", "to": "html", "filter": ["**/*"] }], "mac": { "icon": "resources/icon.icns", "target": ["dmg", "zip"], "artifactName": "${productName}-${version}-mac-${arch}.${ext}", "darkModeSupport": true, "hardenedRuntime": false, "gatekeeperAssess": false, "entitlements": "build/entitlements.mac.plist", "entitlementsInherit": "build/entitlements.mac.plist", "extendInfo": { "NSCameraUsageDescription": "Application requests access to the device's camera.", "NSDocumentsFolderUsageDescription": "Application requests access to the user's Documents folder.", "NSDownloadsFolderUsageDescription": "Application requests access to the user's Downloads folder." }, "notarize": false, "identity": null, "type": "distribution", "binaries": ["Contents/MacOS/AlgerMusicPlayer"] }, "win": { "icon": "resources/icon.ico", "target": [{ "target": "nsis", "arch": ["x64", "ia32", "arm64"] }], "artifactName": "${productName}-${version}-win-${arch}.${ext}", "requestedExecutionLevel": "asInvoker" }, "linux": { "icon": "build/icons", "target": [{ "target": "AppImage", "arch": ["x64", "arm64"] }, { "target": "deb", "arch": ["x64", "arm64"] }, { "target": "rpm", "arch": ["x64", "arm64"] }], "artifactName": "${productName}-${version}-linux-${arch}.${ext}", "category": "Audio", "maintainer": "Alger <algerkc@qq.com>" }, "nsis": { "oneClick": false, "allowToChangeInstallationDirectory": true, "installerIcon": "resources/icon.ico", "uninstallerIcon": "resources/icon.ico", "createDesktopShortcut": true, "createStartMenuShortcut": true, "shortcutName": "AlgerMusicPlayer", "include": "build/installer.nsh", "deleteAppDataOnUninstall": true, "uninstallDisplayName": "AlgerMusicPlayer" }, "files": ["package.json", "out/**", "resources/**", "node_modules/**", "!node_modules/@capacitor/**", "!node_modules/native-run/**", "!node_modules/**/{*.md,*.map,LICENSE,*.markdown,*.ts}", "!node_modules/**/{test,tests,__tests__,docs,doc,examples,example,coverage,.github,.vscode,.idea,.bin}/**", "!android/**", "!src/**", "!docs/**", "!tests/**", "!scripts/**", "!build/**"], "compression": "maximum", "electronLanguages": ["zh-CN", "zh-TW", "en-US"] };
+const build$1 = { "appId": "com.alger.music", "productName": "AlgerMusicPlayer", "publish": [{ "provider": "github", "owner": "algerkong", "repo": "AlgerMusicPlayer" }], "extraResources": [{ "from": "resources/html", "to": "html", "filter": ["**/*"] }], "mac": { "icon": "resources/icon.icns", "target": ["dmg", "zip"], "artifactName": "${productName}-${version}-mac-${arch}.${ext}", "darkModeSupport": true, "hardenedRuntime": false, "gatekeeperAssess": false, "entitlements": "build/entitlements.mac.plist", "entitlementsInherit": "build/entitlements.mac.plist", "extendInfo": { "NSCameraUsageDescription": "Application requests access to the device's camera.", "NSDocumentsFolderUsageDescription": "Application requests access to the user's Documents folder.", "NSDownloadsFolderUsageDescription": "Application requests access to the user's Downloads folder." }, "notarize": false, "identity": null, "type": "distribution", "binaries": ["Contents/MacOS/AlgerMusicPlayer"] }, "win": { "icon": "resources/icon.ico", "target": [{ "target": "nsis", "arch": ["x64", "ia32", "arm64"] }], "artifactName": "${productName}-${version}-win-${arch}.${ext}", "requestedExecutionLevel": "asInvoker" }, "linux": { "icon": "build/icons", "target": [{ "target": "AppImage", "arch": ["x64", "arm64"] }, { "target": "deb", "arch": ["x64", "arm64"] }, { "target": "rpm", "arch": ["x64", "arm64"] }], "artifactName": "${productName}-${version}-linux-${arch}.${ext}", "category": "Audio", "maintainer": "Alger <algerkc@qq.com>" }, "nsis": { "oneClick": false, "allowToChangeInstallationDirectory": true, "installerIcon": "resources/icon.ico", "uninstallerIcon": "resources/icon.ico", "createDesktopShortcut": true, "createStartMenuShortcut": true, "shortcutName": "AlgerMusicPlayer", "include": "build/installer.nsh", "deleteAppDataOnUninstall": true, "uninstallDisplayName": "AlgerMusicPlayer" }, "files": ["package.json", "out/**", "resources/**", "node_modules/**", "!node_modules/@capacitor/**", "!node_modules/native-run/**", "!node_modules/netease-cloud-music-api-alger/public/docs/**", "!node_modules/netease-cloud-music-api-alger/public/audio_match_demo/**", "!node_modules/**/{*.md,*.map,LICENSE,*.markdown,*.ts}", "!node_modules/**/{test,tests,__tests__,docs,doc,examples,example,coverage,.github,.vscode,.idea,.bin}/**", "!android/**", "!src/**", "!docs/**", "!tests/**", "!scripts/**", "!build/**"], "afterPack": "scripts/after-pack.cjs", "compression": "maximum", "electronLanguages": ["zh-CN", "zh-TW", "en-US"] };
 const pnpm = { "onlyBuiltDependencies": ["electron", "esbuild"] };
 const optionalDependencies = { "jsbi": "^4.3.2", "x11": "^2.3.0" };
 const config = {
@@ -84334,42 +84521,42 @@ ${releaseInfo.body}`,
   }
 };
 const _hoisted_1$1t = { class: "flex items-center gap-2 pb-4 pr-4 pl-1" };
-const _hoisted_2$1o = ["onClick"];
-const _hoisted_3$1l = {
+const _hoisted_2$1p = ["onClick"];
+const _hoisted_3$1m = {
   key: 1,
   class: "flex items-center gap-2 flex-shrink-0"
 };
-const _hoisted_4$1f = {
+const _hoisted_4$1h = {
   key: 0,
   class: "nav-page-title"
 };
-const _hoisted_5$17 = {
+const _hoisted_5$18 = {
   key: 0,
   class: "flex-1"
 };
-const _hoisted_6$$ = ["placeholder"];
-const _hoisted_7$Y = { class: "suggestions-box" };
-const _hoisted_8$W = {
+const _hoisted_6$10 = ["placeholder"];
+const _hoisted_7$Z = { class: "suggestions-box" };
+const _hoisted_8$X = {
   key: 0,
   class: "suggest-loading"
 };
-const _hoisted_9$S = ["onMousedown", "onMouseenter"];
-const _hoisted_10$R = { class: "user-btn" };
-const _hoisted_11$L = { class: "user-menu" };
-const _hoisted_12$G = { class: "user-name" };
-const _hoisted_13$E = {
+const _hoisted_9$T = ["onMousedown", "onMouseenter"];
+const _hoisted_10$S = { class: "user-btn" };
+const _hoisted_11$M = { class: "user-menu" };
+const _hoisted_12$H = { class: "user-name" };
+const _hoisted_13$F = {
   key: 1,
   class: "menu-sep"
 };
-const _hoisted_14$z = { class: "menu-list" };
-const _hoisted_15$y = {
+const _hoisted_14$C = { class: "menu-list" };
+const _hoisted_15$z = {
   key: 2,
   class: "menu-row"
 };
-const _hoisted_16$w = { class: "zoom-ctrl ml-auto" };
-const _hoisted_17$s = { class: "menu-row" };
-const _hoisted_18$r = { class: "ver-chip ml-auto" };
-const _sfc_main$1C = /* @__PURE__ */ defineComponent({
+const _hoisted_16$x = { class: "zoom-ctrl ml-auto" };
+const _hoisted_17$t = { class: "menu-row" };
+const _hoisted_18$s = { class: "ver-chip ml-auto" };
+const _sfc_main$1D = /* @__PURE__ */ defineComponent({
   __name: "SearchBar",
   setup(__props) {
     const router2 = useRouter();
@@ -84659,9 +84846,9 @@ const _sfc_main$1C = /* @__PURE__ */ defineComponent({
                     class: normalizeClass(tab.icon)
                   }, null, 2),
                   createBaseVNode("span", null, toDisplayString$1(tab.label), 1)
-                ], 10, _hoisted_2$1o);
+                ], 10, _hoisted_2$1p);
               }), 128))
-            ], 512)) : showBackButton.value ? (openBlock(), createElementBlock("div", _hoisted_3$1l, [
+            ], 512)) : showBackButton.value ? (openBlock(), createElementBlock("div", _hoisted_3$1m, [
               createBaseVNode("button", {
                 class: "back-btn",
                 onClick: goBack
@@ -84670,7 +84857,7 @@ const _sfc_main$1C = /* @__PURE__ */ defineComponent({
               ])]),
               createVNode(Transition, { name: "nav-title" }, {
                 default: withCtx(() => [
-                  unref(navTitleStore).isVisible && !isSearchExpanded.value ? (openBlock(), createElementBlock("span", _hoisted_4$1f, toDisplayString$1(unref(navTitleStore).title), 1)) : createCommentVNode("", true)
+                  unref(navTitleStore).isVisible && !isSearchExpanded.value ? (openBlock(), createElementBlock("span", _hoisted_4$1h, toDisplayString$1(unref(navTitleStore).title), 1)) : createCommentVNode("", true)
                 ]),
                 _: 1
               })
@@ -84678,7 +84865,7 @@ const _sfc_main$1C = /* @__PURE__ */ defineComponent({
           ]),
           _: 1
         }),
-        !isSearchExpanded.value ? (openBlock(), createElementBlock("div", _hoisted_5$17)) : createCommentVNode("", true),
+        !isSearchExpanded.value ? (openBlock(), createElementBlock("div", _hoisted_5$18)) : createCommentVNode("", true),
         createBaseVNode("div", {
           class: normalizeClass(["search-wrap", isSearchExpanded.value ? "search-wrap--open" : "search-wrap--idle"])
         }, [
@@ -84706,7 +84893,7 @@ const _sfc_main$1C = /* @__PURE__ */ defineComponent({
                   onKeydown: handleKeydown,
                   onFocus: handleFocus,
                   onBlur: handleBlur
-                }, null, 40, _hoisted_6$$), [
+                }, null, 40, _hoisted_6$10), [
                   [vModelText, searchValue.value]
                 ]),
                 searchTypeOptions.value.length && isSearchExpanded.value ? (openBlock(), createBlock(_component_n_dropdown, {
@@ -84735,10 +84922,10 @@ const _sfc_main$1C = /* @__PURE__ */ defineComponent({
               ], 2)
             ]),
             default: withCtx(() => [
-              createBaseVNode("div", _hoisted_7$Y, [
+              createBaseVNode("div", _hoisted_7$Z, [
                 createVNode(_component_n_scrollbar, { style: { "max-height": "260px" } }, {
                   default: withCtx(() => [
-                    suggestionsLoading.value ? (openBlock(), createElementBlock("div", _hoisted_8$W, [
+                    suggestionsLoading.value ? (openBlock(), createElementBlock("div", _hoisted_8$X, [
                       createVNode(_component_n_spin, { size: "small" })
                     ])) : createCommentVNode("", true),
                     (openBlock(true), createElementBlock(Fragment, null, renderList(suggestions.value, (s, i2) => {
@@ -84750,7 +84937,7 @@ const _sfc_main$1C = /* @__PURE__ */ defineComponent({
                       }, [
                         _cache[16] || (_cache[16] = createBaseVNode("i", { class: "ri-search-line suggest-icon" }, null, -1)),
                         createBaseVNode("span", null, toDisplayString$1(s), 1)
-                      ], 42, _hoisted_9$S);
+                      ], 42, _hoisted_9$T);
                     }), 128))
                   ]),
                   _: 1
@@ -84801,7 +84988,7 @@ const _sfc_main$1C = /* @__PURE__ */ defineComponent({
           raw: ""
         }, {
           trigger: withCtx(() => [
-            createBaseVNode("div", _hoisted_10$R, [
+            createBaseVNode("div", _hoisted_10$S, [
               unref(userStore).user ? (openBlock(), createBlock(_component_n_avatar, {
                 key: 0,
                 circle: "",
@@ -84819,7 +85006,7 @@ const _sfc_main$1C = /* @__PURE__ */ defineComponent({
           default: withCtx(() => {
             var _a2, _b2;
             return [
-              createBaseVNode("div", _hoisted_11$L, [
+              createBaseVNode("div", _hoisted_11$M, [
                 unref(userStore).user ? (openBlock(), createElementBlock("div", {
                   key: 0,
                   class: "user-menu-top",
@@ -84830,10 +85017,10 @@ const _sfc_main$1C = /* @__PURE__ */ defineComponent({
                     size: 30,
                     src: unref(getImgUrl)((_a2 = unref(userStore).user) == null ? void 0 : _a2.avatarUrl)
                   }, null, 8, ["src"]),
-                  createBaseVNode("span", _hoisted_12$G, toDisplayString$1((_b2 = unref(userStore).user) == null ? void 0 : _b2.nickname), 1)
+                  createBaseVNode("span", _hoisted_12$H, toDisplayString$1((_b2 = unref(userStore).user) == null ? void 0 : _b2.nickname), 1)
                 ])) : createCommentVNode("", true),
-                unref(userStore).user ? (openBlock(), createElementBlock("div", _hoisted_13$E)) : createCommentVNode("", true),
-                createBaseVNode("div", _hoisted_14$z, [
+                unref(userStore).user ? (openBlock(), createElementBlock("div", _hoisted_13$F)) : createCommentVNode("", true),
+                createBaseVNode("div", _hoisted_14$C, [
                   !unref(userStore).user ? (openBlock(), createElementBlock("div", {
                     key: 0,
                     class: "menu-row",
@@ -84857,10 +85044,10 @@ const _sfc_main$1C = /* @__PURE__ */ defineComponent({
                     _cache[21] || (_cache[21] = createBaseVNode("i", { class: "ri-settings-3-line" }, null, -1)),
                     createBaseVNode("span", null, toDisplayString$1(unref(t2)("comp.searchBar.set")), 1)
                   ]),
-                  unref(isElectron) ? (openBlock(), createElementBlock("div", _hoisted_15$y, [
+                  unref(isElectron) ? (openBlock(), createElementBlock("div", _hoisted_15$z, [
                     _cache[24] || (_cache[24] = createBaseVNode("i", { class: "ri-zoom-in-line" }, null, -1)),
                     createBaseVNode("span", null, toDisplayString$1(unref(t2)("comp.searchBar.zoom")), 1),
-                    createBaseVNode("div", _hoisted_16$w, [
+                    createBaseVNode("div", _hoisted_16$x, [
                       createBaseVNode("button", {
                         class: "zoom-btn",
                         onClick: _cache[8] || (_cache[8] = withModifiers(
@@ -84899,7 +85086,7 @@ const _sfc_main$1C = /* @__PURE__ */ defineComponent({
                       ])])
                     ])
                   ])) : createCommentVNode("", true),
-                  createBaseVNode("div", _hoisted_17$s, [
+                  createBaseVNode("div", _hoisted_17$t, [
                     createBaseVNode("i", {
                       class: normalizeClass(isDark2.value ? "ri-moon-line" : "ri-sun-line")
                     }, null, 2),
@@ -84940,7 +85127,7 @@ const _sfc_main$1C = /* @__PURE__ */ defineComponent({
                   }, [
                     _cache[30] || (_cache[30] = createBaseVNode("i", { class: "ri-github-fill" }, null, -1)),
                     createBaseVNode("span", null, toDisplayString$1(unref(t2)("comp.searchBar.currentVersion")), 1),
-                    createBaseVNode("span", _hoisted_18$r, toDisplayString$1(updateInfo.value.currentVersion), 1),
+                    createBaseVNode("span", _hoisted_18$s, toDisplayString$1(updateInfo.value.currentVersion), 1),
                     updateInfo.value.hasUpdate ? (openBlock(), createBlock(_component_n_tag, {
                       key: 0,
                       type: "success",
@@ -84963,13 +85150,13 @@ const _sfc_main$1C = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const SearchBar = /* @__PURE__ */ _export_sfc(_sfc_main$1C, [["__scopeId", "data-v-2fbca9c1"]]);
+const SearchBar = /* @__PURE__ */ _export_sfc(_sfc_main$1D, [["__scopeId", "data-v-2fbca9c1"]]);
 const _hoisted_1$1s = { class: "relative w-[360px] transform overflow-hidden rounded-2xl bg-white p-6 shadow-2xl transition-all dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800" };
-const _hoisted_2$1n = { class: "text-lg font-bold leading-6 text-neutral-900 dark:text-white mb-2" };
-const _hoisted_3$1k = { class: "mt-2" };
-const _hoisted_4$1e = { class: "text-sm text-neutral-500 dark:text-neutral-400" };
-const _hoisted_5$16 = { class: "mt-6 flex justify-end gap-3" };
-const _sfc_main$1B = /* @__PURE__ */ defineComponent({
+const _hoisted_2$1o = { class: "text-lg font-bold leading-6 text-neutral-900 dark:text-white mb-2" };
+const _hoisted_3$1l = { class: "mt-2" };
+const _hoisted_4$1g = { class: "text-sm text-neutral-500 dark:text-neutral-400" };
+const _hoisted_5$17 = { class: "mt-6 flex justify-end gap-3" };
+const _sfc_main$1C = /* @__PURE__ */ defineComponent({
   __name: "CloseAppConfirmModal",
   props: {
     "show": { type: Boolean, ...{ default: false } },
@@ -85010,9 +85197,9 @@ const _sfc_main$1B = /* @__PURE__ */ defineComponent({
                 }, [..._cache[6] || (_cache[6] = [
                   createBaseVNode("i", { class: "ri-close-line text-xl leading-none" }, null, -1)
                 ])]),
-                createBaseVNode("h3", _hoisted_2$1n, toDisplayString$1(unref(t2)("comp.titleBar.closeApp")), 1),
-                createBaseVNode("div", _hoisted_3$1k, [
-                  createBaseVNode("p", _hoisted_4$1e, toDisplayString$1(unref(t2)("comp.titleBar.closeTitle")), 1)
+                createBaseVNode("h3", _hoisted_2$1o, toDisplayString$1(unref(t2)("comp.titleBar.closeApp")), 1),
+                createBaseVNode("div", _hoisted_3$1l, [
+                  createBaseVNode("p", _hoisted_4$1g, toDisplayString$1(unref(t2)("comp.titleBar.closeTitle")), 1)
                 ]),
                 createBaseVNode("div", {
                   class: "mt-4 flex w-fit cursor-pointer items-center gap-2 group",
@@ -85035,7 +85222,7 @@ const _sfc_main$1B = /* @__PURE__ */ defineComponent({
                     class: normalizeClass(["select-none text-xs text-neutral-500 transition-colors duration-200 group-hover:text-neutral-700 dark:text-neutral-400 dark:group-hover:text-neutral-300", { "text-neutral-800 dark:text-neutral-200": rememberChoice.value }])
                   }, toDisplayString$1(unref(t2)("comp.titleBar.rememberChoice")), 3)
                 ]),
-                createBaseVNode("div", _hoisted_5$16, [
+                createBaseVNode("div", _hoisted_5$17, [
                   createBaseVNode("button", {
                     class: "rounded-full px-4 py-2 text-sm font-medium text-neutral-500 hover:text-neutral-700 hover:bg-neutral-100 dark:text-neutral-400 dark:hover:text-neutral-200 dark:hover:bg-neutral-800 transition-colors focus:outline-none",
                     onClick: _cache[2] || (_cache[2] = ($event) => show.value = false)
@@ -85119,35 +85306,35 @@ const useWindowControls = () => {
   };
 };
 const _hoisted_1$1r = { class: "title-bar__leading" };
-const _hoisted_2$1m = {
+const _hoisted_2$1n = {
   key: 0,
   class: "window-controls window-controls--mac"
 };
-const _hoisted_3$1j = ["aria-label", "title"];
-const _hoisted_4$1d = ["aria-label", "title"];
-const _hoisted_5$15 = ["aria-label", "title"];
-const _hoisted_6$_ = {
+const _hoisted_3$1k = ["aria-label", "title"];
+const _hoisted_4$1f = ["aria-label", "title"];
+const _hoisted_5$16 = ["aria-label", "title"];
+const _hoisted_6$$ = {
   key: 0,
   viewBox: "0 0 12 12",
   class: "traffic-icon traffic-icon--maximize",
   "aria-hidden": "true"
 };
-const _hoisted_7$X = {
+const _hoisted_7$Y = {
   key: 1,
   viewBox: "0 0 12 12",
   class: "traffic-icon traffic-icon--maximize",
   "aria-hidden": "true"
 };
-const _hoisted_8$V = { class: "title-bar__trailing" };
-const _hoisted_9$R = ["aria-label", "title"];
-const _hoisted_10$Q = {
+const _hoisted_8$W = { class: "title-bar__trailing" };
+const _hoisted_9$S = ["aria-label", "title"];
+const _hoisted_10$R = {
   key: 0,
   class: "window-controls window-controls--desktop"
 };
-const _hoisted_11$K = ["aria-label", "title"];
-const _hoisted_12$F = ["aria-label", "title"];
-const _hoisted_13$D = ["aria-label", "title"];
-const _sfc_main$1A = /* @__PURE__ */ defineComponent({
+const _hoisted_11$L = ["aria-label", "title"];
+const _hoisted_12$G = ["aria-label", "title"];
+const _hoisted_13$E = ["aria-label", "title"];
+const _sfc_main$1B = /* @__PURE__ */ defineComponent({
   __name: "TitleBar",
   setup(__props) {
     const { t: t2 } = useI18n();
@@ -85218,7 +85405,7 @@ const _sfc_main$1A = /* @__PURE__ */ defineComponent({
           onDblclick: handleTitleBarDblClick
         }, [
           createBaseVNode("div", _hoisted_1$1r, [
-            unref(isElectron) && isMac ? (openBlock(), createElementBlock("div", _hoisted_2$1m, [
+            unref(isElectron) && isMac ? (openBlock(), createElementBlock("div", _hoisted_2$1n, [
               createBaseVNode("button", {
                 class: "window-control window-control--mac window-control--mac-close",
                 type: "button",
@@ -85243,7 +85430,7 @@ const _sfc_main$1A = /* @__PURE__ */ defineComponent({
                     fill: "none"
                   })
                 ], -1)
-              ])], 8, _hoisted_3$1j),
+              ])], 8, _hoisted_3$1k),
               createBaseVNode("button", {
                 class: "window-control window-control--mac window-control--mac-minimize",
                 type: "button",
@@ -85268,7 +85455,7 @@ const _sfc_main$1A = /* @__PURE__ */ defineComponent({
                     fill: "none"
                   })
                 ], -1)
-              ])], 8, _hoisted_4$1d),
+              ])], 8, _hoisted_4$1f),
               createBaseVNode("button", {
                 class: "window-control window-control--mac window-control--mac-maximize",
                 type: "button",
@@ -85276,25 +85463,25 @@ const _sfc_main$1A = /* @__PURE__ */ defineComponent({
                 title: isMaximized.value ? unref(t2)("comp.titleBar.restore") : unref(t2)("comp.titleBar.maximize"),
                 onClick: withModifiers(handleMacGreenClick, ["stop"])
               }, [
-                !isMaximized.value ? (openBlock(), createElementBlock("svg", _hoisted_6$_, [..._cache[10] || (_cache[10] = [
+                !isMaximized.value ? (openBlock(), createElementBlock("svg", _hoisted_6$$, [..._cache[10] || (_cache[10] = [
                   createBaseVNode("path", {
                     d: "M3 3h3.5L3 6.5zM9 9H5.5L9 5.5z",
                     fill: "#006400"
                   }, null, -1)
-                ])])) : (openBlock(), createElementBlock("svg", _hoisted_7$X, [..._cache[11] || (_cache[11] = [
+                ])])) : (openBlock(), createElementBlock("svg", _hoisted_7$Y, [..._cache[11] || (_cache[11] = [
                   createBaseVNode("path", {
                     d: "M5.5 5.5H2.5L5.5 2.5zM6.5 6.5h3L6.5 9.5z",
                     fill: "#006400"
                   }, null, -1)
                 ])]))
-              ], 8, _hoisted_5$15)
+              ], 8, _hoisted_5$16)
             ])) : createCommentVNode("", true),
             createBaseVNode("span", {
               class: normalizeClass(["title-bar__brand", { "title-bar__brand--mac": unref(isElectron) && isMac }])
             }, " Alger Music ", 2)
           ]),
           _cache[16] || (_cache[16] = createBaseVNode("div", { class: "title-bar__spacer" }, null, -1)),
-          createBaseVNode("div", _hoisted_8$V, [
+          createBaseVNode("div", _hoisted_8$W, [
             !unref(isElectron) ? (openBlock(), createBlock(_component_n_button, {
               key: 0,
               class: "title-bar__download",
@@ -85329,8 +85516,8 @@ const _sfc_main$1A = /* @__PURE__ */ defineComponent({
                   class: "ri-picture-in-picture-line",
                   "aria-hidden": "true"
                 }, null, -1)
-              ])], 8, _hoisted_9$R),
-              !isMac ? (openBlock(), createElementBlock("div", _hoisted_10$Q, [
+              ])], 8, _hoisted_9$S),
+              !isMac ? (openBlock(), createElementBlock("div", _hoisted_10$R, [
                 createBaseVNode("button", {
                   class: "window-control window-control--desktop",
                   type: "button",
@@ -85346,7 +85533,7 @@ const _sfc_main$1A = /* @__PURE__ */ defineComponent({
                     class: "ri-subtract-line",
                     "aria-hidden": "true"
                   }, null, -1)
-                ])], 8, _hoisted_11$K),
+                ])], 8, _hoisted_11$L),
                 createBaseVNode("button", {
                   class: "window-control window-control--desktop",
                   type: "button",
@@ -85362,7 +85549,7 @@ const _sfc_main$1A = /* @__PURE__ */ defineComponent({
                     class: normalizeClass(isMaximized.value ? "ri-checkbox-multiple-blank-line" : "ri-checkbox-blank-line"),
                     "aria-hidden": "true"
                   }, null, 2)
-                ], 8, _hoisted_12$F),
+                ], 8, _hoisted_12$G),
                 createBaseVNode("button", {
                   class: "window-control window-control--desktop window-control--close",
                   type: "button",
@@ -85378,12 +85565,12 @@ const _sfc_main$1A = /* @__PURE__ */ defineComponent({
                     class: "ri-close-line",
                     "aria-hidden": "true"
                   }, null, -1)
-                ])], 8, _hoisted_13$D)
+                ])], 8, _hoisted_13$E)
               ])) : createCommentVNode("", true)
             ], 64)) : createCommentVNode("", true)
           ])
         ], 34),
-        createVNode(_sfc_main$1B, {
+        createVNode(_sfc_main$1C, {
           show: unref(showCloseModal),
           "onUpdate:show": _cache[6] || (_cache[6] = ($event) => /* @__PURE__ */ isRef(showCloseModal) ? showCloseModal.value = $event : null),
           "remember-choice": unref(rememberChoice),
@@ -85394,15 +85581,15 @@ const _sfc_main$1A = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const TitleBar = /* @__PURE__ */ _export_sfc(_sfc_main$1A, [["__scopeId", "data-v-ef8946cb"]]);
+const TitleBar = /* @__PURE__ */ _export_sfc(_sfc_main$1B, [["__scopeId", "data-v-ef8946cb"]]);
 const _hoisted_1$1q = { class: "header-left" };
-const _hoisted_2$1l = {
+const _hoisted_2$1m = {
   key: 1,
   class: "header-logo"
 };
-const _hoisted_3$1i = { class: "header-title" };
-const _hoisted_4$1c = { key: 0 };
-const _sfc_main$1z = /* @__PURE__ */ defineComponent({
+const _hoisted_3$1j = { class: "header-title" };
+const _hoisted_4$1e = { key: 0 };
+const _sfc_main$1A = /* @__PURE__ */ defineComponent({
   __name: "MobileHeader",
   setup(__props) {
     const route = useRoute();
@@ -85435,12 +85622,12 @@ const _sfc_main$1z = /* @__PURE__ */ defineComponent({
             onClick: goBack
           }, [..._cache[0] || (_cache[0] = [
             createBaseVNode("i", { class: "ri-arrow-left-s-line" }, null, -1)
-          ])])) : (openBlock(), createElementBlock("div", _hoisted_2$1l, [..._cache[1] || (_cache[1] = [
+          ])])) : (openBlock(), createElementBlock("div", _hoisted_2$1m, [..._cache[1] || (_cache[1] = [
             createBaseVNode("span", { class: "logo-text" }, "Alger", -1)
           ])]))
         ]),
-        createBaseVNode("div", _hoisted_3$1i, [
-          title.value ? (openBlock(), createElementBlock("span", _hoisted_4$1c, toDisplayString$1(unref(t2)(title.value)), 1)) : createCommentVNode("", true)
+        createBaseVNode("div", _hoisted_3$1j, [
+          title.value ? (openBlock(), createElementBlock("span", _hoisted_4$1e, toDisplayString$1(unref(t2)(title.value)), 1)) : createCommentVNode("", true)
         ]),
         createBaseVNode("div", { class: "header-right" }, [
           createBaseVNode("div", {
@@ -85460,12 +85647,12 @@ const _sfc_main$1z = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const MobileHeader = /* @__PURE__ */ _export_sfc(_sfc_main$1z, [["__scopeId", "data-v-996c63a3"]]);
+const MobileHeader = /* @__PURE__ */ _export_sfc(_sfc_main$1A, [["__scopeId", "data-v-996c63a3"]]);
 const _hoisted_1$1p = {
   key: 1,
   class: "mobile-bottom-menu"
 };
-const _sfc_main$1y = /* @__PURE__ */ defineComponent({
+const _sfc_main$1z = /* @__PURE__ */ defineComponent({
   __name: "MobileLayout",
   props: {
     isPhone: { type: Boolean }
@@ -85541,14 +85728,14 @@ const _sfc_main$1y = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const MobileLayout = /* @__PURE__ */ _export_sfc(_sfc_main$1y, [["__scopeId", "data-v-9689cca1"]]);
+const MobileLayout = /* @__PURE__ */ _export_sfc(_sfc_main$1z, [["__scopeId", "data-v-9689cca1"]]);
 const _hoisted_1$1o = {
   id: "layout-main",
   class: "layout-main"
 };
-const _hoisted_2$1k = { class: "layout-main-page" };
-const _hoisted_3$1h = { class: "main" };
-const _sfc_main$1x = /* @__PURE__ */ defineComponent({
+const _hoisted_2$1l = { class: "layout-main-page" };
+const _hoisted_3$1i = { class: "main" };
+const _sfc_main$1y = /* @__PURE__ */ defineComponent({
   __name: "AppLayout",
   setup(__props) {
     const keepAliveInclude = computed(() => {
@@ -85578,12 +85765,9 @@ const _sfc_main$1x = /* @__PURE__ */ defineComponent({
     provide("shouldShowMobileMenu", shouldShowMobileMenu);
     const isPhone = computed(() => settingsStore.isMobile);
     onMounted(() => {
-      var _a2;
       settingsStore.initializeSettings();
       settingsStore.initializeTheme();
-      if (isCapacitorNative && ((_a2 = settingsStore.setData) == null ? void 0 : _a2.backgroundPlay) !== false) {
-        enableBackgroundAudio();
-      }
+      restoreMediaCardOnStartup();
       const pendingSongId = localStorage.getItem("pendingAddToPlaylistSongId");
       if (pendingSongId) {
         localStorage.removeItem("pendingAddToPlaylistSongId");
@@ -85613,13 +85797,13 @@ const _sfc_main$1x = /* @__PURE__ */ defineComponent({
       }, [
         createBaseVNode("div", _hoisted_1$1o, [
           unref(isElectron) ? (openBlock(), createBlock(TitleBar, { key: 0 })) : createCommentVNode("", true),
-          createBaseVNode("div", _hoisted_2$1k, [
+          createBaseVNode("div", _hoisted_2$1l, [
             !unref(settingsStore).isMobile ? (openBlock(), createBlock(AppMenu, {
               key: 0,
               class: "menu",
               menus: unref(menuStore).menus
             }, null, 8, ["menus"])) : createCommentVNode("", true),
-            createBaseVNode("div", _hoisted_3$1h, [
+            createBaseVNode("div", _hoisted_3$1i, [
               createVNode(SearchBar, { class: "search-bar" }),
               createBaseVNode("div", {
                 class: normalizeClass(["main-content", { "mobile-content": !shouldShowMobileMenu.value }]),
@@ -85670,7 +85854,7 @@ const _sfc_main$1x = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const AppLayout = /* @__PURE__ */ _export_sfc(_sfc_main$1x, [["__scopeId", "data-v-669835de"]]);
+const AppLayout = /* @__PURE__ */ _export_sfc(_sfc_main$1y, [["__scopeId", "data-v-2c2211fa"]]);
 function _typeof(obj) {
   "@babel/helpers - typeof";
   return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function(obj2) {
@@ -87450,7 +87634,7 @@ function useSongItem(props) {
     downloadLyric
   };
 }
-const _sfc_main$1w = /* @__PURE__ */ defineComponent({
+const _sfc_main$1x = /* @__PURE__ */ defineComponent({
   __name: "SongItemDropdown",
   props: {
     item: {},
@@ -87675,8 +87859,8 @@ const _sfc_main$1w = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const SongItemDropdown = /* @__PURE__ */ _export_sfc(_sfc_main$1w, [["__scopeId", "data-v-1b59c580"]]);
-const _sfc_main$1v = /* @__PURE__ */ defineComponent({
+const SongItemDropdown = /* @__PURE__ */ _export_sfc(_sfc_main$1x, [["__scopeId", "data-v-1b59c580"]]);
+const _sfc_main$1w = /* @__PURE__ */ defineComponent({
   __name: "BaseSongItem",
   props: {
     item: {},
@@ -87784,29 +87968,29 @@ const _sfc_main$1v = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const BaseSongItem = /* @__PURE__ */ _export_sfc(_sfc_main$1v, [["__scopeId", "data-v-ca3f4083"]]);
+const BaseSongItem = /* @__PURE__ */ _export_sfc(_sfc_main$1w, [["__scopeId", "data-v-ca3f4083"]]);
 const _hoisted_1$1n = { class: "song-item-content-compact" };
-const _hoisted_2$1j = { class: "song-item-content-compact-wrapper" };
-const _hoisted_3$1g = { class: "song-item-content-compact-title" };
-const _hoisted_4$1b = {
+const _hoisted_2$1k = { class: "song-item-content-compact-wrapper" };
+const _hoisted_3$1h = { class: "song-item-content-compact-title" };
+const _hoisted_4$1d = {
   key: 0,
   class: "text-neutral-400 dark:text-neutral-500"
 };
-const _hoisted_5$14 = { class: "song-item-content-compact-artist" };
-const _hoisted_6$Z = ["onClick"];
-const _hoisted_7$W = { key: 0 };
-const _hoisted_8$U = { class: "song-item-content-compact-album" };
-const _hoisted_9$Q = { class: "song-item-content-compact-duration" };
-const _hoisted_10$P = { class: "song-item-operating-compact" };
-const _hoisted_11$J = {
+const _hoisted_5$15 = { class: "song-item-content-compact-artist" };
+const _hoisted_6$_ = ["onClick"];
+const _hoisted_7$X = { key: 0 };
+const _hoisted_8$V = { class: "song-item-content-compact-album" };
+const _hoisted_9$R = { class: "song-item-content-compact-duration" };
+const _hoisted_10$Q = { class: "song-item-operating-compact" };
+const _hoisted_11$K = {
   key: 0,
   class: "iconfont icon-stop"
 };
-const _hoisted_12$E = {
+const _hoisted_12$F = {
   key: 1,
   class: "iconfont icon-playfill"
 };
-const _sfc_main$1u = /* @__PURE__ */ defineComponent({
+const _sfc_main$1v = /* @__PURE__ */ defineComponent({
   __name: "CompactSongItem",
   props: {
     item: {},
@@ -87907,8 +88091,8 @@ const _sfc_main$1u = /* @__PURE__ */ defineComponent({
         ]),
         content: withCtx(() => [
           createBaseVNode("div", _hoisted_1$1n, [
-            createBaseVNode("div", _hoisted_2$1j, [
-              createBaseVNode("div", _hoisted_3$1g, [
+            createBaseVNode("div", _hoisted_2$1k, [
+              createBaseVNode("div", _hoisted_3$1h, [
                 createVNode(unref(Ellipsis_default), {
                   class: normalizeClass(["text-ellipsis", { "text-green-500": isPlaying.value }]),
                   "line-clamp": "1"
@@ -87917,13 +88101,13 @@ const _sfc_main$1u = /* @__PURE__ */ defineComponent({
                     var _a2, _b2, _c, _d;
                     return [
                       createTextVNode(toDisplayString$1(__props.item.name) + " ", 1),
-                      ((_a2 = __props.item.tns) == null ? void 0 : _a2.length) || ((_b2 = __props.item.alia) == null ? void 0 : _b2.length) ? (openBlock(), createElementBlock("span", _hoisted_4$1b, "（" + toDisplayString$1(((_c = __props.item.tns) == null ? void 0 : _c[0]) || ((_d = __props.item.alia) == null ? void 0 : _d[0])) + "）", 1)) : createCommentVNode("", true)
+                      ((_a2 = __props.item.tns) == null ? void 0 : _a2.length) || ((_b2 = __props.item.alia) == null ? void 0 : _b2.length) ? (openBlock(), createElementBlock("span", _hoisted_4$1d, "（" + toDisplayString$1(((_c = __props.item.tns) == null ? void 0 : _c[0]) || ((_d = __props.item.alia) == null ? void 0 : _d[0])) + "）", 1)) : createCommentVNode("", true)
                     ];
                   }),
                   _: 1
                 }, 8, ["class"])
               ]),
-              createBaseVNode("div", _hoisted_5$14, [
+              createBaseVNode("div", _hoisted_5$15, [
                 createVNode(unref(Ellipsis_default), { "line-clamp": "1" }, {
                   default: withCtx(() => [
                     (openBlock(true), createElementBlock(Fragment, null, renderList(artists.value, (artist2, index2) => {
@@ -87931,8 +88115,8 @@ const _sfc_main$1u = /* @__PURE__ */ defineComponent({
                         createBaseVNode("span", {
                           class: "cursor-pointer hover:text-green-500",
                           onClick: withModifiers(($event) => onArtistClick(artist2.id), ["stop"])
-                        }, toDisplayString$1(artist2.name), 9, _hoisted_6$Z),
-                        index2 < artists.value.length - 1 ? (openBlock(), createElementBlock("span", _hoisted_7$W, " / ")) : createCommentVNode("", true)
+                        }, toDisplayString$1(artist2.name), 9, _hoisted_6$_),
+                        index2 < artists.value.length - 1 ? (openBlock(), createElementBlock("span", _hoisted_7$X, " / ")) : createCommentVNode("", true)
                       ], 64);
                     }), 128))
                   ]),
@@ -87940,7 +88124,7 @@ const _sfc_main$1u = /* @__PURE__ */ defineComponent({
                 })
               ])
             ]),
-            createBaseVNode("div", _hoisted_8$U, [
+            createBaseVNode("div", _hoisted_8$V, [
               createVNode(unref(Ellipsis_default), { "line-clamp": "1" }, {
                 default: withCtx(() => {
                   var _a2;
@@ -87951,11 +88135,11 @@ const _sfc_main$1u = /* @__PURE__ */ defineComponent({
                 _: 1
               })
             ]),
-            createBaseVNode("div", _hoisted_9$Q, toDisplayString$1(formatDuration(getDuration(__props.item))), 1)
+            createBaseVNode("div", _hoisted_9$R, toDisplayString$1(formatDuration(getDuration(__props.item))), 1)
           ])
         ]),
         operating: withCtx(() => [
-          createBaseVNode("div", _hoisted_10$P, [
+          createBaseVNode("div", _hoisted_10$Q, [
             __props.favorite ? (openBlock(), createElementBlock("div", {
               key: 0,
               class: normalizeClass(["song-item-operating-like", { "opacity-0": !isHovering.value && !isFavorite.value }])
@@ -87973,7 +88157,7 @@ const _sfc_main$1u = /* @__PURE__ */ defineComponent({
               }]),
               onClick: onPlayMusic
             }, [
-              isPlaying.value && play2.value ? (openBlock(), createElementBlock("i", _hoisted_11$J)) : (openBlock(), createElementBlock("i", _hoisted_12$E))
+              isPlaying.value && play2.value ? (openBlock(), createElementBlock("i", _hoisted_11$K)) : (openBlock(), createElementBlock("i", _hoisted_12$F))
             ], 2),
             createBaseVNode("div", {
               class: normalizeClass(["song-item-operating-menu", { "opacity-0": !isHovering.value && !isPlaying.value }]),
@@ -87988,16 +88172,16 @@ const _sfc_main$1u = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const CompactSongItem = /* @__PURE__ */ _export_sfc(_sfc_main$1u, [["__scopeId", "data-v-e7bbdd16"]]);
+const CompactSongItem = /* @__PURE__ */ _export_sfc(_sfc_main$1v, [["__scopeId", "data-v-e7bbdd16"]]);
 const _hoisted_1$1m = { class: "cover relative h-14 w-14 md:h-16 md:w-16 flex-shrink-0 overflow-hidden rounded-lg md:rounded-xl bg-neutral-100 dark:bg-neutral-800 shadow-sm" };
-const _hoisted_2$1i = { class: "song-info flex flex-col overflow-hidden flex-1 min-w-0" };
-const _hoisted_3$1f = {
+const _hoisted_2$1j = { class: "song-info flex flex-col overflow-hidden flex-1 min-w-0" };
+const _hoisted_3$1g = {
   key: 0,
   class: "text-neutral-400 dark:text-neutral-500 font-normal"
 };
-const _hoisted_4$1a = ["onClick"];
-const _hoisted_5$13 = { key: 0 };
-const _sfc_main$1t = /* @__PURE__ */ defineComponent({
+const _hoisted_4$1c = ["onClick"];
+const _hoisted_5$14 = { key: 0 };
+const _sfc_main$1u = /* @__PURE__ */ defineComponent({
   __name: "HomeSongItem",
   props: {
     item: {},
@@ -88057,7 +88241,7 @@ const _sfc_main$1t = /* @__PURE__ */ defineComponent({
             createBaseVNode("i", { class: "iconfont icon-playfill text-lg md:text-xl text-white drop-shadow-lg" })
           ], -1))
         ]),
-        createBaseVNode("div", _hoisted_2$1i, [
+        createBaseVNode("div", _hoisted_2$1j, [
           createVNode(unref(Ellipsis_default), {
             class: normalizeClass(["song-name text-sm md:text-base font-semibold text-neutral-800 dark:text-neutral-100 transition-colors duration-200 group-hover:text-primary dark:group-hover:text-white", { "text-green-500": unref(isPlaying) }])
           }, {
@@ -88065,7 +88249,7 @@ const _sfc_main$1t = /* @__PURE__ */ defineComponent({
               var _a2, _b2, _c, _d;
               return [
                 createTextVNode(toDisplayString$1(__props.item.name) + " ", 1),
-                ((_a2 = __props.item.tns) == null ? void 0 : _a2.length) || ((_b2 = __props.item.alia) == null ? void 0 : _b2.length) ? (openBlock(), createElementBlock("span", _hoisted_3$1f, "（" + toDisplayString$1(((_c = __props.item.tns) == null ? void 0 : _c[0]) || ((_d = __props.item.alia) == null ? void 0 : _d[0])) + "）", 1)) : createCommentVNode("", true)
+                ((_a2 = __props.item.tns) == null ? void 0 : _a2.length) || ((_b2 = __props.item.alia) == null ? void 0 : _b2.length) ? (openBlock(), createElementBlock("span", _hoisted_3$1g, "（" + toDisplayString$1(((_c = __props.item.tns) == null ? void 0 : _c[0]) || ((_d = __props.item.alia) == null ? void 0 : _d[0])) + "）", 1)) : createCommentVNode("", true)
               ];
             }),
             _: 1
@@ -88077,8 +88261,8 @@ const _sfc_main$1t = /* @__PURE__ */ defineComponent({
                   createBaseVNode("span", {
                     class: "cursor-pointer hover:text-green-500",
                     onClick: withModifiers(($event) => onArtistClick(artist2.id), ["stop"])
-                  }, toDisplayString$1(artist2.name), 9, _hoisted_4$1a),
-                  index2 < unref(artists).length - 1 ? (openBlock(), createElementBlock("span", _hoisted_5$13, " / ")) : createCommentVNode("", true)
+                  }, toDisplayString$1(artist2.name), 9, _hoisted_4$1c),
+                  index2 < unref(artists).length - 1 ? (openBlock(), createElementBlock("span", _hoisted_5$14, " / ")) : createCommentVNode("", true)
                 ], 64);
               }), 128))
             ]),
@@ -88113,30 +88297,30 @@ const _sfc_main$1t = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const HomeSongItem = /* @__PURE__ */ _export_sfc(_sfc_main$1t, [["__scopeId", "data-v-7b9384f5"]]);
+const HomeSongItem = /* @__PURE__ */ _export_sfc(_sfc_main$1u, [["__scopeId", "data-v-7b9384f5"]]);
 const _hoisted_1$1l = { class: "song-item-content" };
-const _hoisted_2$1h = { class: "song-item-content-wrapper" };
-const _hoisted_3$1e = {
+const _hoisted_2$1i = { class: "song-item-content-wrapper" };
+const _hoisted_3$1f = {
   key: 0,
   class: "text-neutral-400 dark:text-neutral-500"
 };
-const _hoisted_4$19 = ["onClick"];
-const _hoisted_5$12 = { key: 0 };
-const _hoisted_6$Y = { class: "song-item-operating-list" };
-const _hoisted_7$V = {
+const _hoisted_4$1b = ["onClick"];
+const _hoisted_5$13 = { key: 0 };
+const _hoisted_6$Z = { class: "song-item-operating-list" };
+const _hoisted_7$W = {
   key: 0,
   class: "song-item-operating-list-like"
 };
-const _hoisted_8$T = ["title"];
-const _hoisted_9$P = {
+const _hoisted_8$U = ["title"];
+const _hoisted_9$Q = {
   key: 0,
   class: "iconfont icon-stop"
 };
-const _hoisted_10$O = {
+const _hoisted_10$P = {
   key: 1,
   class: "iconfont icon-playfill"
 };
-const _sfc_main$1s = /* @__PURE__ */ defineComponent({
+const _sfc_main$1t = /* @__PURE__ */ defineComponent({
   __name: "ListSongItem",
   props: {
     item: {},
@@ -88257,7 +88441,7 @@ const _sfc_main$1s = /* @__PURE__ */ defineComponent({
         ]),
         content: withCtx(() => [
           createBaseVNode("div", _hoisted_1$1l, [
-            createBaseVNode("div", _hoisted_2$1h, [
+            createBaseVNode("div", _hoisted_2$1i, [
               createVNode(unref(Ellipsis_default), {
                 class: normalizeClass(["song-item-content-title text-ellipsis", { "text-green-500": isPlaying.value }]),
                 "line-clamp": "1"
@@ -88266,7 +88450,7 @@ const _sfc_main$1s = /* @__PURE__ */ defineComponent({
                   var _a2, _b2, _c, _d;
                   return [
                     createTextVNode(toDisplayString$1(__props.item.name) + " ", 1),
-                    ((_a2 = __props.item.tns) == null ? void 0 : _a2.length) || ((_b2 = __props.item.alia) == null ? void 0 : _b2.length) ? (openBlock(), createElementBlock("span", _hoisted_3$1e, "（" + toDisplayString$1(((_c = __props.item.tns) == null ? void 0 : _c[0]) || ((_d = __props.item.alia) == null ? void 0 : _d[0])) + "）", 1)) : createCommentVNode("", true)
+                    ((_a2 = __props.item.tns) == null ? void 0 : _a2.length) || ((_b2 = __props.item.alia) == null ? void 0 : _b2.length) ? (openBlock(), createElementBlock("span", _hoisted_3$1f, "（" + toDisplayString$1(((_c = __props.item.tns) == null ? void 0 : _c[0]) || ((_d = __props.item.alia) == null ? void 0 : _d[0])) + "）", 1)) : createCommentVNode("", true)
                   ];
                 }),
                 _: 1
@@ -88282,8 +88466,8 @@ const _sfc_main$1s = /* @__PURE__ */ defineComponent({
                       createBaseVNode("span", {
                         class: "cursor-pointer hover:text-green-500",
                         onClick: withModifiers(($event) => onArtistClick(artist2.id), ["stop"])
-                      }, toDisplayString$1(artist2.name), 9, _hoisted_4$19),
-                      index2 < artists.value.length - 1 ? (openBlock(), createElementBlock("span", _hoisted_5$12, " / ")) : createCommentVNode("", true)
+                      }, toDisplayString$1(artist2.name), 9, _hoisted_4$1b),
+                      index2 < artists.value.length - 1 ? (openBlock(), createElementBlock("span", _hoisted_5$13, " / ")) : createCommentVNode("", true)
                     ], 64);
                   }), 128))
                 ]),
@@ -88293,8 +88477,8 @@ const _sfc_main$1s = /* @__PURE__ */ defineComponent({
           ])
         ]),
         operating: withCtx(() => [
-          createBaseVNode("div", _hoisted_6$Y, [
-            __props.favorite ? (openBlock(), createElementBlock("div", _hoisted_7$V, [
+          createBaseVNode("div", _hoisted_6$Z, [
+            __props.favorite ? (openBlock(), createElementBlock("div", _hoisted_7$W, [
               createBaseVNode("i", {
                 class: normalizeClass(["iconfont icon-likefill", { "like-active": isFavorite.value }]),
                 onClick: withModifiers(onToggleFavorite, ["stop"])
@@ -88309,12 +88493,12 @@ const _sfc_main$1s = /* @__PURE__ */ defineComponent({
               createBaseVNode("i", {
                 class: normalizeClass(isCacheSong.value ? "ri-download-cloud-fill" : "ri-download-2-line")
               }, null, 2)
-            ], 8, _hoisted_8$T)) : createCommentVNode("", true),
+            ], 8, _hoisted_8$U)) : createCommentVNode("", true),
             createBaseVNode("div", {
               class: normalizeClass(["song-item-operating-list-play bg-gray-300 dark:bg-gray-800 animate__animated", { "bg-green-600": isPlaying.value, animate__flipInY: playLoading.value }]),
               onClick: onPlayMusic
             }, [
-              isPlaying.value && play2.value ? (openBlock(), createElementBlock("i", _hoisted_9$P)) : (openBlock(), createElementBlock("i", _hoisted_10$O))
+              isPlaying.value && play2.value ? (openBlock(), createElementBlock("i", _hoisted_9$Q)) : (openBlock(), createElementBlock("i", _hoisted_10$P))
             ], 2)
           ])
         ]),
@@ -88323,30 +88507,30 @@ const _sfc_main$1s = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const ListSongItem = /* @__PURE__ */ _export_sfc(_sfc_main$1s, [["__scopeId", "data-v-4f70a559"]]);
+const ListSongItem = /* @__PURE__ */ _export_sfc(_sfc_main$1t, [["__scopeId", "data-v-4f70a559"]]);
 const _hoisted_1$1k = { class: "song-item-content" };
-const _hoisted_2$1g = { class: "song-item-content-title" };
-const _hoisted_3$1d = {
+const _hoisted_2$1h = { class: "song-item-content-title" };
+const _hoisted_3$1e = {
   key: 0,
   class: "text-neutral-400 dark:text-neutral-500"
 };
-const _hoisted_4$18 = { class: "song-item-content-name" };
-const _hoisted_5$11 = ["onClick"];
-const _hoisted_6$X = { key: 0 };
-const _hoisted_7$U = { class: "song-item-operating" };
-const _hoisted_8$S = {
+const _hoisted_4$1a = { class: "song-item-content-name" };
+const _hoisted_5$12 = ["onClick"];
+const _hoisted_6$Y = { key: 0 };
+const _hoisted_7$V = { class: "song-item-operating" };
+const _hoisted_8$T = {
   key: 0,
   class: "song-item-operating-like"
 };
-const _hoisted_9$O = {
+const _hoisted_9$P = {
   key: 0,
   class: "iconfont icon-stop"
 };
-const _hoisted_10$N = {
+const _hoisted_10$O = {
   key: 1,
   class: "iconfont icon-playfill"
 };
-const _sfc_main$1r = /* @__PURE__ */ defineComponent({
+const _sfc_main$1s = /* @__PURE__ */ defineComponent({
   __name: "MiniSongItem",
   props: {
     item: {},
@@ -88439,7 +88623,7 @@ const _sfc_main$1r = /* @__PURE__ */ defineComponent({
         ]),
         content: withCtx(() => [
           createBaseVNode("div", _hoisted_1$1k, [
-            createBaseVNode("div", _hoisted_2$1g, [
+            createBaseVNode("div", _hoisted_2$1h, [
               createVNode(unref(Ellipsis_default), {
                 class: normalizeClass(["text-ellipsis", { "text-green-500": isPlaying.value }]),
                 "line-clamp": "1"
@@ -88448,13 +88632,13 @@ const _sfc_main$1r = /* @__PURE__ */ defineComponent({
                   var _a2, _b2, _c, _d;
                   return [
                     createTextVNode(toDisplayString$1(__props.item.name) + " ", 1),
-                    ((_a2 = __props.item.tns) == null ? void 0 : _a2.length) || ((_b2 = __props.item.alia) == null ? void 0 : _b2.length) ? (openBlock(), createElementBlock("span", _hoisted_3$1d, "（" + toDisplayString$1(((_c = __props.item.tns) == null ? void 0 : _c[0]) || ((_d = __props.item.alia) == null ? void 0 : _d[0])) + "）", 1)) : createCommentVNode("", true)
+                    ((_a2 = __props.item.tns) == null ? void 0 : _a2.length) || ((_b2 = __props.item.alia) == null ? void 0 : _b2.length) ? (openBlock(), createElementBlock("span", _hoisted_3$1e, "（" + toDisplayString$1(((_c = __props.item.tns) == null ? void 0 : _c[0]) || ((_d = __props.item.alia) == null ? void 0 : _d[0])) + "）", 1)) : createCommentVNode("", true)
                   ];
                 }),
                 _: 1
               }, 8, ["class"])
             ]),
-            createBaseVNode("div", _hoisted_4$18, [
+            createBaseVNode("div", _hoisted_4$1a, [
               createVNode(unref(Ellipsis_default), {
                 class: "text-ellipsis",
                 "line-clamp": "1"
@@ -88465,8 +88649,8 @@ const _sfc_main$1r = /* @__PURE__ */ defineComponent({
                       createBaseVNode("span", {
                         class: "cursor-pointer hover:text-green-500",
                         onClick: withModifiers(($event) => onArtistClick(artist2.id), ["stop"])
-                      }, toDisplayString$1(artist2.name), 9, _hoisted_5$11),
-                      index2 < artists.value.length - 1 ? (openBlock(), createElementBlock("span", _hoisted_6$X, " / ")) : createCommentVNode("", true)
+                      }, toDisplayString$1(artist2.name), 9, _hoisted_5$12),
+                      index2 < artists.value.length - 1 ? (openBlock(), createElementBlock("span", _hoisted_6$Y, " / ")) : createCommentVNode("", true)
                     ], 64);
                   }), 128))
                 ]),
@@ -88476,8 +88660,8 @@ const _sfc_main$1r = /* @__PURE__ */ defineComponent({
           ])
         ]),
         operating: withCtx(() => [
-          createBaseVNode("div", _hoisted_7$U, [
-            __props.favorite ? (openBlock(), createElementBlock("div", _hoisted_8$S, [
+          createBaseVNode("div", _hoisted_7$V, [
+            __props.favorite ? (openBlock(), createElementBlock("div", _hoisted_8$T, [
               createBaseVNode("i", {
                 class: normalizeClass(["iconfont icon-likefill", { "like-active": isFavorite.value }]),
                 onClick: withModifiers(onToggleFavorite, ["stop"])
@@ -88487,7 +88671,7 @@ const _sfc_main$1r = /* @__PURE__ */ defineComponent({
               class: normalizeClass(["song-item-operating-play bg-gray-300 dark:bg-gray-800 animate__animated", { "bg-green-600": isPlaying.value, animate__flipInY: playLoading.value }]),
               onClick: onPlayMusic
             }, [
-              isPlaying.value && play2.value ? (openBlock(), createElementBlock("i", _hoisted_9$O)) : (openBlock(), createElementBlock("i", _hoisted_10$N))
+              isPlaying.value && play2.value ? (openBlock(), createElementBlock("i", _hoisted_9$P)) : (openBlock(), createElementBlock("i", _hoisted_10$O))
             ], 2)
           ])
         ]),
@@ -88496,34 +88680,34 @@ const _sfc_main$1r = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const MiniSongItem = /* @__PURE__ */ _export_sfc(_sfc_main$1r, [["__scopeId", "data-v-12a47449"]]);
+const MiniSongItem = /* @__PURE__ */ _export_sfc(_sfc_main$1s, [["__scopeId", "data-v-12a47449"]]);
 const _hoisted_1$1j = {
   key: 1,
   class: "w-12 h-12 rounded-xl mr-4 shrink-0 bg-neutral-100 dark:bg-neutral-800 flex items-center justify-center"
 };
-const _hoisted_2$1f = { class: "song-item-content" };
-const _hoisted_3$1c = { class: "song-item-content-title" };
-const _hoisted_4$17 = {
+const _hoisted_2$1g = { class: "song-item-content" };
+const _hoisted_3$1d = { class: "song-item-content-title" };
+const _hoisted_4$19 = {
   key: 0,
   class: "text-neutral-400 dark:text-neutral-500"
 };
-const _hoisted_5$10 = { class: "song-item-content-name" };
-const _hoisted_6$W = ["onClick"];
-const _hoisted_7$T = { key: 0 };
-const _hoisted_8$R = { class: "song-item-operating" };
-const _hoisted_9$N = {
+const _hoisted_5$11 = { class: "song-item-content-name" };
+const _hoisted_6$X = ["onClick"];
+const _hoisted_7$U = { key: 0 };
+const _hoisted_8$S = { class: "song-item-operating" };
+const _hoisted_9$O = {
   key: 0,
   class: "song-item-operating-like"
 };
-const _hoisted_10$M = {
+const _hoisted_10$N = {
   key: 0,
   class: "iconfont icon-stop"
 };
-const _hoisted_11$I = {
+const _hoisted_11$J = {
   key: 1,
   class: "iconfont icon-playfill"
 };
-const _sfc_main$1q = /* @__PURE__ */ defineComponent({
+const _sfc_main$1r = /* @__PURE__ */ defineComponent({
   __name: "StandardSongItem",
   props: {
     item: {},
@@ -88622,8 +88806,8 @@ const _sfc_main$1q = /* @__PURE__ */ defineComponent({
           ])]))
         ]),
         content: withCtx(() => [
-          createBaseVNode("div", _hoisted_2$1f, [
-            createBaseVNode("div", _hoisted_3$1c, [
+          createBaseVNode("div", _hoisted_2$1g, [
+            createBaseVNode("div", _hoisted_3$1d, [
               createVNode(unref(Ellipsis_default), {
                 class: normalizeClass(["text-ellipsis", { "text-green-500": isPlaying.value }]),
                 "line-clamp": "1"
@@ -88632,13 +88816,13 @@ const _sfc_main$1q = /* @__PURE__ */ defineComponent({
                   var _a2, _b2, _c, _d;
                   return [
                     createTextVNode(toDisplayString$1(__props.item.name) + " ", 1),
-                    ((_a2 = __props.item.tns) == null ? void 0 : _a2.length) || ((_b2 = __props.item.alia) == null ? void 0 : _b2.length) ? (openBlock(), createElementBlock("span", _hoisted_4$17, "（" + toDisplayString$1(((_c = __props.item.tns) == null ? void 0 : _c[0]) || ((_d = __props.item.alia) == null ? void 0 : _d[0])) + "）", 1)) : createCommentVNode("", true)
+                    ((_a2 = __props.item.tns) == null ? void 0 : _a2.length) || ((_b2 = __props.item.alia) == null ? void 0 : _b2.length) ? (openBlock(), createElementBlock("span", _hoisted_4$19, "（" + toDisplayString$1(((_c = __props.item.tns) == null ? void 0 : _c[0]) || ((_d = __props.item.alia) == null ? void 0 : _d[0])) + "）", 1)) : createCommentVNode("", true)
                   ];
                 }),
                 _: 1
               }, 8, ["class"])
             ]),
-            createBaseVNode("div", _hoisted_5$10, [
+            createBaseVNode("div", _hoisted_5$11, [
               createVNode(unref(Ellipsis_default), {
                 class: "text-ellipsis",
                 "line-clamp": "1"
@@ -88649,8 +88833,8 @@ const _sfc_main$1q = /* @__PURE__ */ defineComponent({
                       createBaseVNode("span", {
                         class: "cursor-pointer hover:text-green-500",
                         onClick: withModifiers(($event) => onArtistClick(artist2.id), ["stop"])
-                      }, toDisplayString$1(artist2.name), 9, _hoisted_6$W),
-                      index2 < artists.value.length - 1 ? (openBlock(), createElementBlock("span", _hoisted_7$T, " / ")) : createCommentVNode("", true)
+                      }, toDisplayString$1(artist2.name), 9, _hoisted_6$X),
+                      index2 < artists.value.length - 1 ? (openBlock(), createElementBlock("span", _hoisted_7$U, " / ")) : createCommentVNode("", true)
                     ], 64);
                   }), 128))
                 ]),
@@ -88660,8 +88844,8 @@ const _sfc_main$1q = /* @__PURE__ */ defineComponent({
           ])
         ]),
         operating: withCtx(() => [
-          createBaseVNode("div", _hoisted_8$R, [
-            __props.favorite ? (openBlock(), createElementBlock("div", _hoisted_9$N, [
+          createBaseVNode("div", _hoisted_8$S, [
+            __props.favorite ? (openBlock(), createElementBlock("div", _hoisted_9$O, [
               createBaseVNode("i", {
                 class: normalizeClass(["iconfont icon-likefill", { "like-active": isFavorite.value }]),
                 onClick: withModifiers(onToggleFavorite, ["stop"])
@@ -88690,7 +88874,7 @@ const _sfc_main$1q = /* @__PURE__ */ defineComponent({
               class: normalizeClass(["song-item-operating-play bg-gray-300 dark:bg-gray-800 animate__animated", { "bg-green-600": isPlaying.value, animate__flipInY: playLoading.value }]),
               onClick: onPlayMusic
             }, [
-              isPlaying.value && play2.value ? (openBlock(), createElementBlock("i", _hoisted_10$M)) : (openBlock(), createElementBlock("i", _hoisted_11$I))
+              isPlaying.value && play2.value ? (openBlock(), createElementBlock("i", _hoisted_10$N)) : (openBlock(), createElementBlock("i", _hoisted_11$J))
             ], 2)
           ])
         ]),
@@ -88699,8 +88883,8 @@ const _sfc_main$1q = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const StandardSongItem = /* @__PURE__ */ _export_sfc(_sfc_main$1q, [["__scopeId", "data-v-cceb40a5"]]);
-const _sfc_main$1p = /* @__PURE__ */ defineComponent({
+const StandardSongItem = /* @__PURE__ */ _export_sfc(_sfc_main$1r, [["__scopeId", "data-v-cceb40a5"]]);
+const _sfc_main$1q = /* @__PURE__ */ defineComponent({
   __name: "SongItem",
   props: {
     item: {},
@@ -90008,17 +90192,17 @@ function useVolumeControl() {
   };
 }
 const _hoisted_1$1i = { class: "mini-bar-container" };
-const _hoisted_2$1e = ["innerHTML"];
-const _hoisted_3$1b = { class: "song-artist" };
-const _hoisted_4$16 = ["onClick"];
-const _hoisted_5$$ = { class: "control-buttons" };
-const _hoisted_6$V = { class: "function-buttons" };
-const _hoisted_7$S = { class: "function-button" };
-const _hoisted_8$Q = { class: "volume-slider-wrapper transparent-popover" };
-const _hoisted_9$M = { class: "playlist-items" };
-const _hoisted_10$L = { class: "flex items-center justify-between" };
-const _hoisted_11$H = ["onClick"];
-const _sfc_main$1o = /* @__PURE__ */ defineComponent({
+const _hoisted_2$1f = ["innerHTML"];
+const _hoisted_3$1c = { class: "song-artist" };
+const _hoisted_4$18 = ["onClick"];
+const _hoisted_5$10 = { class: "control-buttons" };
+const _hoisted_6$W = { class: "function-buttons" };
+const _hoisted_7$T = { class: "function-button" };
+const _hoisted_8$R = { class: "volume-slider-wrapper transparent-popover" };
+const _hoisted_9$N = { class: "playlist-items" };
+const _hoisted_10$M = { class: "flex items-center justify-between" };
+const _hoisted_11$I = ["onClick"];
+const _sfc_main$1p = /* @__PURE__ */ defineComponent({
   __name: "MiniPlayBar",
   props: {
     pureModeEnabled: { type: Boolean },
@@ -90149,18 +90333,18 @@ const _sfc_main$1o = /* @__PURE__ */ defineComponent({
             createBaseVNode("div", {
               class: "song-title",
               innerHTML: ((_b2 = unref(playMusic)) == null ? void 0 : _b2.name) || "未播放"
-            }, null, 8, _hoisted_2$1e),
-            createBaseVNode("div", _hoisted_3$1b, [
+            }, null, 8, _hoisted_2$1f),
+            createBaseVNode("div", _hoisted_3$1c, [
               (openBlock(true), createElementBlock(Fragment, null, renderList(unref(artistList), (artists, artistsindex) => {
                 return openBlock(), createElementBlock("span", {
                   key: artistsindex,
                   class: "cursor-pointer hover:text-green-500",
                   onClick: withModifiers(($event) => handleArtistClick(artists.id), ["stop"])
-                }, toDisplayString$1(artists.name) + toDisplayString$1(artistsindex < unref(artistList).length - 1 ? " / " : ""), 9, _hoisted_4$16);
+                }, toDisplayString$1(artists.name) + toDisplayString$1(artistsindex < unref(artistList).length - 1 ? " / " : ""), 9, _hoisted_4$18);
               }), 128))
             ])
           ]),
-          createBaseVNode("div", _hoisted_5$$, [
+          createBaseVNode("div", _hoisted_5$10, [
             createBaseVNode("div", {
               class: "control-button previous",
               onClick: _cache[0] || (_cache[0] = //@ts-ignore
@@ -90185,8 +90369,8 @@ const _sfc_main$1o = /* @__PURE__ */ defineComponent({
               createBaseVNode("i", { class: "iconfont icon-next" }, null, -1)
             ])])
           ]),
-          createBaseVNode("div", _hoisted_6$V, [
-            createBaseVNode("div", _hoisted_7$S, [
+          createBaseVNode("div", _hoisted_6$W, [
+            createBaseVNode("div", _hoisted_7$T, [
               createBaseVNode("i", {
                 class: normalizeClass(["iconfont icon-likefill", { "like-active": unref(isFavorite) }]),
                 onClick: _cache[3] || (_cache[3] = //@ts-ignore
@@ -90217,7 +90401,7 @@ const _sfc_main$1o = /* @__PURE__ */ defineComponent({
                 ], 32)
               ]),
               default: withCtx(() => [
-                createBaseVNode("div", _hoisted_8$Q, [
+                createBaseVNode("div", _hoisted_8$R, [
                   createVNode(_component_n_slider, {
                     value: unref(volumeSlider),
                     "onUpdate:value": _cache[6] || (_cache[6] = ($event) => /* @__PURE__ */ isRef(volumeSlider) ? volumeSlider.value = $event : null),
@@ -90269,14 +90453,14 @@ const _sfc_main$1o = /* @__PURE__ */ defineComponent({
             class: "playlist-scrollbar"
           }, {
             default: withCtx(() => [
-              createBaseVNode("div", _hoisted_9$M, [
+              createBaseVNode("div", _hoisted_9$N, [
                 (openBlock(true), createElementBlock(Fragment, null, renderList(playList.value, (item) => {
                   return openBlock(), createElementBlock("div", {
                     key: item.id,
                     class: "music-play-list-content"
                   }, [
-                    createBaseVNode("div", _hoisted_10$L, [
-                      (openBlock(), createBlock(_sfc_main$1p, {
+                    createBaseVNode("div", _hoisted_10$M, [
+                      (openBlock(), createBlock(_sfc_main$1q, {
                         key: item.id,
                         class: "flex-1",
                         item,
@@ -90287,7 +90471,7 @@ const _sfc_main$1o = /* @__PURE__ */ defineComponent({
                         onClick: withModifiers(($event) => handleDeleteSong(item), ["stop"])
                       }, [..._cache[12] || (_cache[12] = [
                         createBaseVNode("i", { class: "iconfont ri-delete-bin-line text-gray-400 hover:text-red-500 transition-colors" }, null, -1)
-                      ])], 8, _hoisted_11$H)
+                      ])], 8, _hoisted_11$I)
                     ])
                   ]);
                 }), 128))
@@ -90302,9 +90486,9 @@ const _sfc_main$1o = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const MiniPlayBar = /* @__PURE__ */ _export_sfc(_sfc_main$1o, [["__scopeId", "data-v-1c76de4e"]]);
+const MiniPlayBar = /* @__PURE__ */ _export_sfc(_sfc_main$1p, [["__scopeId", "data-v-1c76de4e"]]);
 const _hoisted_1$1h = { class: "mini-layout" };
-const _sfc_main$1n = /* @__PURE__ */ defineComponent({
+const _sfc_main$1o = /* @__PURE__ */ defineComponent({
   __name: "MiniLayout",
   setup(__props) {
     return (_ctx, _cache) => {
@@ -90314,7 +90498,7 @@ const _sfc_main$1n = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const MiniLayout = /* @__PURE__ */ _export_sfc(_sfc_main$1n, [["__scopeId", "data-v-14411f01"]]);
+const MiniLayout = /* @__PURE__ */ _export_sfc(_sfc_main$1o, [["__scopeId", "data-v-14411f01"]]);
 function getUserId() {
   var _a2, _b2;
   const userStore = useUserStore();
@@ -90336,7 +90520,7 @@ const loginRouter = {
     icon: "icon-Home",
     back: true
   },
-  component: () => __vitePreload(() => Promise.resolve().then(() => index$e), true ? void 0 : void 0, import.meta.url)
+  component: () => __vitePreload(() => Promise.resolve().then(() => index$f), true ? void 0 : void 0, import.meta.url)
 };
 const routes = [
   {
@@ -90450,21 +90634,21 @@ const _hoisted_1$1g = {
   key: 0,
   class: "fixed inset-0 z-[999999] flex items-center justify-center bg-black/60 backdrop-blur-md"
 };
-const _hoisted_2$1d = { class: "w-full max-w-md mx-4 bg-white dark:bg-gray-900 rounded-3xl overflow-hidden shadow-2xl" };
-const _hoisted_3$1a = { class: "text-2xl font-bold text-center text-gray-900 dark:text-white px-6 mt-10" };
-const _hoisted_4$15 = { class: "px-6 py-6" };
-const _hoisted_5$_ = { class: "space-y-4 text-sm text-gray-600 dark:text-gray-300 leading-relaxed" };
-const _hoisted_6$U = { class: "p-4 rounded-2xl bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800" };
-const _hoisted_7$R = { class: "flex items-start gap-3" };
-const _hoisted_8$P = { class: "text-amber-700 dark:text-amber-300" };
-const _hoisted_9$L = { class: "space-y-3" };
-const _hoisted_10$K = { class: "flex items-start gap-3" };
-const _hoisted_11$G = { class: "flex items-start gap-3" };
-const _hoisted_12$D = { class: "flex items-start gap-3" };
-const _hoisted_13$C = { class: "px-6 pb-8 space-y-3" };
-const _hoisted_14$y = { class: "flex items-center justify-center gap-2" };
+const _hoisted_2$1e = { class: "w-full max-w-md mx-4 bg-white dark:bg-gray-900 rounded-3xl overflow-hidden shadow-2xl" };
+const _hoisted_3$1b = { class: "text-2xl font-bold text-center text-gray-900 dark:text-white px-6 mt-10" };
+const _hoisted_4$17 = { class: "px-6 py-6" };
+const _hoisted_5$$ = { class: "space-y-4 text-sm text-gray-600 dark:text-gray-300 leading-relaxed" };
+const _hoisted_6$V = { class: "p-4 rounded-2xl bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800" };
+const _hoisted_7$S = { class: "flex items-start gap-3" };
+const _hoisted_8$Q = { class: "text-amber-700 dark:text-amber-300" };
+const _hoisted_9$M = { class: "space-y-3" };
+const _hoisted_10$L = { class: "flex items-start gap-3" };
+const _hoisted_11$H = { class: "flex items-start gap-3" };
+const _hoisted_12$E = { class: "flex items-start gap-3" };
+const _hoisted_13$D = { class: "px-6 pb-8 space-y-3" };
+const _hoisted_14$B = { class: "flex items-center justify-center gap-2" };
 const DISCLAIMER_AGREED_KEY = "disclaimer_agreed_timestamp";
-const _sfc_main$1m = /* @__PURE__ */ defineComponent({
+const _sfc_main$1n = /* @__PURE__ */ defineComponent({
   __name: "DisclaimerModal",
   setup(__props) {
     const { t: t2 } = useI18n();
@@ -90502,31 +90686,31 @@ const _sfc_main$1m = /* @__PURE__ */ defineComponent({
         createVNode(Transition, { name: "disclaimer-modal" }, {
           default: withCtx(() => [
             showDisclaimer.value ? (openBlock(), createElementBlock("div", _hoisted_1$1g, [
-              createBaseVNode("div", _hoisted_2$1d, [
+              createBaseVNode("div", _hoisted_2$1e, [
                 _cache[5] || (_cache[5] = createBaseVNode("div", { class: "h-2 bg-gradient-to-r from-amber-400 via-orange-500 to-red-500" }, null, -1)),
-                createBaseVNode("h2", _hoisted_3$1a, toDisplayString$1(unref(t2)("comp.disclaimer.title")), 1),
-                createBaseVNode("div", _hoisted_4$15, [
-                  createBaseVNode("div", _hoisted_5$_, [
-                    createBaseVNode("div", _hoisted_6$U, [
-                      createBaseVNode("div", _hoisted_7$R, [
+                createBaseVNode("h2", _hoisted_3$1b, toDisplayString$1(unref(t2)("comp.disclaimer.title")), 1),
+                createBaseVNode("div", _hoisted_4$17, [
+                  createBaseVNode("div", _hoisted_5$$, [
+                    createBaseVNode("div", _hoisted_6$V, [
+                      createBaseVNode("div", _hoisted_7$S, [
                         _cache[0] || (_cache[0] = createBaseVNode("i", { class: "ri-alert-line text-amber-500 text-xl flex-shrink-0 mt-0.5" }, null, -1)),
-                        createBaseVNode("p", _hoisted_8$P, toDisplayString$1(unref(t2)("comp.disclaimer.warning")), 1)
+                        createBaseVNode("p", _hoisted_8$Q, toDisplayString$1(unref(t2)("comp.disclaimer.warning")), 1)
                       ])
                     ]),
-                    createBaseVNode("div", _hoisted_9$L, [
-                      createBaseVNode("div", _hoisted_10$K, [
+                    createBaseVNode("div", _hoisted_9$M, [
+                      createBaseVNode("div", _hoisted_10$L, [
                         _cache[1] || (_cache[1] = createBaseVNode("div", { class: "w-6 h-6 rounded-full bg-blue-100 dark:bg-blue-900/30 flex items-center justify-center flex-shrink-0" }, [
                           createBaseVNode("i", { class: "ri-book-2-line text-blue-500 text-sm" })
                         ], -1)),
                         createBaseVNode("p", null, toDisplayString$1(unref(t2)("comp.disclaimer.item1")), 1)
                       ]),
-                      createBaseVNode("div", _hoisted_11$G, [
+                      createBaseVNode("div", _hoisted_11$H, [
                         _cache[2] || (_cache[2] = createBaseVNode("div", { class: "w-6 h-6 rounded-full bg-green-100 dark:bg-green-900/30 flex items-center justify-center flex-shrink-0" }, [
                           createBaseVNode("i", { class: "ri-time-line text-green-500 text-sm" })
                         ], -1)),
                         createBaseVNode("p", null, toDisplayString$1(unref(t2)("comp.disclaimer.item2")), 1)
                       ]),
-                      createBaseVNode("div", _hoisted_12$D, [
+                      createBaseVNode("div", _hoisted_12$E, [
                         _cache[3] || (_cache[3] = createBaseVNode("div", { class: "w-6 h-6 rounded-full bg-purple-100 dark:bg-purple-900/30 flex items-center justify-center flex-shrink-0" }, [
                           createBaseVNode("i", { class: "ri-shield-check-line text-purple-500 text-sm" })
                         ], -1)),
@@ -90535,12 +90719,12 @@ const _sfc_main$1m = /* @__PURE__ */ defineComponent({
                     ])
                   ])
                 ]),
-                createBaseVNode("div", _hoisted_13$C, [
+                createBaseVNode("div", _hoisted_13$D, [
                   createBaseVNode("button", {
                     onClick: handleAgree,
                     class: "w-full py-4 rounded-2xl text-base font-medium text-white bg-gradient-to-r from-green-500 to-emerald-600 hover:from-green-600 hover:to-emerald-700 active:scale-[0.98] transition-all duration-200 shadow-lg shadow-green-500/25"
                   }, [
-                    createBaseVNode("span", _hoisted_14$y, [
+                    createBaseVNode("span", _hoisted_14$B, [
                       _cache[4] || (_cache[4] = createBaseVNode("i", { class: "ri-check-line text-lg" }, null, -1)),
                       createTextVNode(" " + toDisplayString$1(unref(t2)("comp.disclaimer.agree")), 1)
                     ])
@@ -90559,7 +90743,7 @@ const _sfc_main$1m = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const DisclaimerModal = /* @__PURE__ */ _export_sfc(_sfc_main$1m, [["__scopeId", "data-v-a84c8eba"]]);
+const DisclaimerModal = /* @__PURE__ */ _export_sfc(_sfc_main$1n, [["__scopeId", "data-v-a84c8eba"]]);
 const stack = [];
 const addBackHandler = (handler) => {
   stack.push(handler);
@@ -90578,12 +90762,12 @@ const consumeBack = () => {
   return false;
 };
 const _hoisted_1$1f = { class: "shortcut-toast-content" };
-const _hoisted_2$1c = {
+const _hoisted_2$1d = {
   key: 0,
   class: "shortcut-toast-icon"
 };
-const _hoisted_3$19 = { class: "shortcut-toast-text" };
-const _sfc_main$1l = /* @__PURE__ */ defineComponent({
+const _hoisted_3$1a = { class: "shortcut-toast-text" };
+const _sfc_main$1m = /* @__PURE__ */ defineComponent({
   __name: "ShortcutToast",
   props: {
     position: {
@@ -90633,12 +90817,12 @@ const _sfc_main$1l = /* @__PURE__ */ defineComponent({
             class: normalizeClass(["shortcut-toast", `shortcut-toast-${__props.position}`])
           }, [
             createBaseVNode("div", _hoisted_1$1f, [
-              __props.showIcon ? (openBlock(), createElementBlock("div", _hoisted_2$1c, [
+              __props.showIcon ? (openBlock(), createElementBlock("div", _hoisted_2$1d, [
                 createBaseVNode("i", {
                   class: normalizeClass(icon2.value)
                 }, null, 2)
               ])) : createCommentVNode("", true),
-              createBaseVNode("div", _hoisted_3$19, toDisplayString$1(text.value), 1)
+              createBaseVNode("div", _hoisted_3$1a, toDisplayString$1(text.value), 1)
             ])
           ], 2)) : createCommentVNode("", true)
         ]),
@@ -90647,7 +90831,7 @@ const _sfc_main$1l = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const ShortcutToast = /* @__PURE__ */ _export_sfc(_sfc_main$1l, [["__scopeId", "data-v-18998c51"]]);
+const ShortcutToast = /* @__PURE__ */ _export_sfc(_sfc_main$1m, [["__scopeId", "data-v-18998c51"]]);
 let container = null;
 let toastInstance = null;
 function showShortcutToast(message2, iconName = "", options = {}) {
@@ -90864,7 +91048,7 @@ function useAppShortcuts() {
     cleanupAppShortcuts();
   });
 }
-const _sfc_main$1k = /* @__PURE__ */ defineComponent({
+const _sfc_main$1l = /* @__PURE__ */ defineComponent({
   __name: "App",
   setup(__props) {
     const { locale } = useI18n();
@@ -91035,6 +91219,18 @@ const _sfc_main$1k = /* @__PURE__ */ defineComponent({
       }
       audioService.releaseOperationLock();
       if (isElectron) {
+        const { initRemoteControlBridge: initRemoteControlBridge2 } = await __vitePreload(async () => {
+          const { initRemoteControlBridge: initRemoteControlBridge3 } = await Promise.resolve().then(() => remoteControlBridge);
+          return { initRemoteControlBridge: initRemoteControlBridge3 };
+        }, true ? void 0 : void 0, import.meta.url);
+        initRemoteControlBridge2();
+      }
+      const { initWebdavAutoSync: initWebdavAutoSync2 } = await __vitePreload(async () => {
+        const { initWebdavAutoSync: initWebdavAutoSync3 } = await Promise.resolve().then(() => webdavSync);
+        return { initWebdavAutoSync: initWebdavAutoSync3 };
+      }, true ? void 0 : void 0, import.meta.url);
+      initWebdavAutoSync2();
+      if (isElectron) {
         const { useLocalMusicStore: useLocalMusicStore2 } = await __vitePreload(async () => {
           const { useLocalMusicStore: useLocalMusicStore3 } = await Promise.resolve().then(() => localMusic);
           return { useLocalMusicStore: useLocalMusicStore3 };
@@ -91046,11 +91242,6 @@ const _sfc_main$1k = /* @__PURE__ */ defineComponent({
             console.error("[App] 启动时自动扫描本地音乐失败:", error);
           });
         }
-        const { initWebdavAutoSync: initWebdavAutoSync2 } = await __vitePreload(async () => {
-          const { initWebdavAutoSync: initWebdavAutoSync3 } = await Promise.resolve().then(() => webdavSync);
-          return { initWebdavAutoSync: initWebdavAutoSync3 };
-        }, true ? void 0 : void 0, import.meta.url);
-        initWebdavAutoSync2();
         const openAudioFiles = async (paths, opts) => {
           if (!(paths == null ? void 0 : paths.length)) return;
           const { toSongResult: toSongResult2 } = await __vitePreload(async () => {
@@ -91107,7 +91298,16 @@ const _sfc_main$1k = /* @__PURE__ */ defineComponent({
         });
         try {
           const pending = await window.electron.ipcRenderer.invoke("take-open-file-args");
-          if (pending == null ? void 0 : pending.length) openAudioFiles(pending, { mini: true });
+          if (pending == null ? void 0 : pending.length) {
+            openAudioFiles(pending, { mini: true });
+          } else if (window.api.getStartMode) {
+            const startMode = await window.api.getStartMode();
+            if (startMode === "mini") {
+              setTimeout(() => {
+                window.api.miniWindow();
+              }, 600);
+            }
+          }
         } catch {
         }
       }
@@ -91143,13 +91343,13 @@ const _sfc_main$1k = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const App$1 = /* @__PURE__ */ _export_sfc(_sfc_main$1k, [["__scopeId", "data-v-68b85d25"]]);
+const App$1 = /* @__PURE__ */ _export_sfc(_sfc_main$1l, [["__scopeId", "data-v-c7f3c7da"]]);
 const _hoisted_1$1e = {
   key: 0,
   class: "loading-box"
 };
-const _hoisted_2$1b = { class: "loading-content-box" };
-const _sfc_main$1j = /* @__PURE__ */ defineComponent({
+const _hoisted_2$1c = { class: "loading-content-box" };
+const _sfc_main$1k = /* @__PURE__ */ defineComponent({
   __name: "index",
   props: {
     tip: {
@@ -91193,7 +91393,7 @@ const _sfc_main$1j = /* @__PURE__ */ defineComponent({
     return (_ctx, _cache) => {
       return isShow.value ? (openBlock(), createElementBlock("div", _hoisted_1$1e, [
         _cache[0] || (_cache[0] = createBaseVNode("div", { class: "mask" }, null, -1)),
-        createBaseVNode("div", _hoisted_2$1b, [
+        createBaseVNode("div", _hoisted_2$1c, [
           createVNode(unref(Spin_default), { size: "small" }),
           createBaseVNode("div", {
             style: normalizeStyle({ color: __props.textColor }),
@@ -91204,7 +91404,7 @@ const _sfc_main$1j = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const Loading = /* @__PURE__ */ _export_sfc(_sfc_main$1j, [["__scopeId", "data-v-41ef7f74"]]);
+const Loading = /* @__PURE__ */ _export_sfc(_sfc_main$1k, [["__scopeId", "data-v-41ef7f74"]]);
 const instanceMap = /* @__PURE__ */ new WeakMap();
 const setLoading = (el, visible) => {
   var _a2, _b2, _c, _d;
@@ -91287,18 +91487,18 @@ app.use(router);
 app.use(i18n);
 app.mount("#app");
 function getListByCat(params) {
-  return request.get("/top/playlist", {
+  return request$1.get("/top/playlist", {
     params
   });
 }
 function getListDetail(id) {
-  return request.get("/playlist/detail", { params: { id } });
+  return request$1.get("/playlist/detail", { params: { id } });
 }
 function getAlbum(id) {
-  return request.get("/album", { params: { id } });
+  return request$1.get("/album", { params: { id } });
 }
 function getToplist() {
-  return request.get("/toplist");
+  return request$1.get("/toplist");
 }
 function navigateToMusicList(router2, options) {
   const musicStore = useMusicStore();
@@ -91765,26 +91965,26 @@ const playbackController = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.
   setupUrlExpiredHandler
 }, Symbol.toStringTag, { value: "Module" }));
 const _hoisted_1$1d = { class: "relative aspect-square overflow-hidden rounded-2xl bg-neutral-100 shadow-sm transition-all duration-300 ease-out group-hover:shadow-xl dark:bg-neutral-800" };
-const _hoisted_2$1a = ["src", "alt"];
-const _hoisted_3$18 = { class: "flex w-full items-end justify-between gap-3 p-4" };
-const _hoisted_4$14 = { class: "min-w-0 flex-1 translate-y-3 space-y-1.5 transition-all duration-500 ease-out group-hover:translate-y-0" };
-const _hoisted_5$Z = { class: "w-5 flex-shrink-0 text-center text-xs font-bold text-white/40" };
-const _hoisted_6$T = { class: "truncate text-sm font-semibold tracking-wide" };
-const _hoisted_7$Q = {
+const _hoisted_2$1b = ["src", "alt"];
+const _hoisted_3$19 = { class: "flex w-full items-end justify-between gap-3 p-4" };
+const _hoisted_4$16 = { class: "min-w-0 flex-1 translate-y-3 space-y-1.5 transition-all duration-500 ease-out group-hover:translate-y-0" };
+const _hoisted_5$_ = { class: "w-5 flex-shrink-0 text-center text-xs font-bold text-white/40" };
+const _hoisted_6$U = { class: "truncate text-sm font-semibold tracking-wide" };
+const _hoisted_7$R = {
   key: 0,
   class: "py-4 text-center text-xs text-white/50"
 };
-const _hoisted_8$O = {
+const _hoisted_8$P = {
   key: 2,
   class: "absolute right-3 top-3 flex items-center gap-1.5 rounded-lg bg-black/40 px-2.5 py-1 text-[11px] font-semibold text-white backdrop-blur-md"
 };
-const _hoisted_9$K = { class: "mt-3 px-0.5" };
-const _hoisted_10$J = { class: "truncate text-base font-bold tracking-tight text-neutral-900 transition-colors duration-200 group-hover:text-primary dark:text-neutral-50 dark:group-hover:text-white" };
-const _hoisted_11$F = {
+const _hoisted_9$L = { class: "mt-3 px-0.5" };
+const _hoisted_10$K = { class: "truncate text-base font-bold tracking-tight text-neutral-900 transition-colors duration-200 group-hover:text-primary dark:text-neutral-50 dark:group-hover:text-white" };
+const _hoisted_11$G = {
   key: 0,
   class: "mt-1.5 truncate text-sm font-medium text-neutral-500 transition-colors duration-200 group-hover:text-neutral-600 dark:text-neutral-400 dark:group-hover:text-neutral-300"
 };
-const _sfc_main$1i = /* @__PURE__ */ defineComponent({
+const _sfc_main$1j = /* @__PURE__ */ defineComponent({
   __name: "HomeListItem",
   props: {
     cover: {},
@@ -91871,24 +92071,24 @@ const _sfc_main$1i = /* @__PURE__ */ defineComponent({
             alt: __props.title,
             crossorigin: "anonymous",
             onLoad: extractColor
-          }, null, 40, _hoisted_2$1a),
+          }, null, 40, _hoisted_2$1b),
           __props.showHoverTracks ? (openBlock(), createElementBlock("div", {
             key: 0,
             class: "absolute inset-0 flex items-end opacity-0 transition-all duration-500 ease-out group-hover:opacity-100",
             style: normalizeStyle(overlayStyle.value)
           }, [
-            createBaseVNode("div", _hoisted_3$18, [
-              createBaseVNode("div", _hoisted_4$14, [
+            createBaseVNode("div", _hoisted_3$19, [
+              createBaseVNode("div", _hoisted_4$16, [
                 (openBlock(true), createElementBlock(Fragment, null, renderList(displayTracks.value, (track2, idx) => {
                   return openBlock(), createElementBlock("div", {
                     key: idx,
                     class: "flex items-center gap-2.5 text-white/95"
                   }, [
-                    createBaseVNode("span", _hoisted_5$Z, toDisplayString$1(idx + 1), 1),
-                    createBaseVNode("span", _hoisted_6$T, toDisplayString$1(track2.name), 1)
+                    createBaseVNode("span", _hoisted_5$_, toDisplayString$1(idx + 1), 1),
+                    createBaseVNode("span", _hoisted_6$U, toDisplayString$1(track2.name), 1)
                   ]);
                 }), 128)),
-                __props.tracks.length === 0 ? (openBlock(), createElementBlock("div", _hoisted_7$Q, toDisplayString$1(unref(t2)("comp.homeListItem.loading")), 1)) : createCommentVNode("", true)
+                __props.tracks.length === 0 ? (openBlock(), createElementBlock("div", _hoisted_7$R, toDisplayString$1(unref(t2)("comp.homeListItem.loading")), 1)) : createCommentVNode("", true)
               ]),
               createBaseVNode("button", {
                 class: "flex h-12 w-12 flex-shrink-0 translate-y-2 items-center justify-center rounded-full bg-white text-neutral-900 shadow-2xl transition-all duration-500 ease-out hover:scale-110 group-hover:translate-y-0 active:scale-95",
@@ -91902,38 +92102,38 @@ const _sfc_main$1i = /* @__PURE__ */ defineComponent({
             key: 1,
             class: normalizeClass(["absolute left-3 top-3 rounded-lg px-2.5 py-1 text-[11px] font-bold text-white shadow-lg backdrop-blur-sm", badgeClass.value])
           }, toDisplayString$1(__props.badge), 3)) : createCommentVNode("", true),
-          __props.playCount ? (openBlock(), createElementBlock("div", _hoisted_8$O, [
+          __props.playCount ? (openBlock(), createElementBlock("div", _hoisted_8$P, [
             _cache[3] || (_cache[3] = createBaseVNode("i", { class: "ri-play-fill text-[10px]" }, null, -1)),
             createBaseVNode("span", null, toDisplayString$1(unref(formatNumber)(__props.playCount)), 1)
           ])) : createCommentVNode("", true)
         ]),
-        createBaseVNode("div", _hoisted_9$K, [
-          createBaseVNode("h3", _hoisted_10$J, toDisplayString$1(__props.title), 1),
-          __props.subtitle ? (openBlock(), createElementBlock("p", _hoisted_11$F, toDisplayString$1(__props.subtitle), 1)) : createCommentVNode("", true)
+        createBaseVNode("div", _hoisted_9$L, [
+          createBaseVNode("h3", _hoisted_10$K, toDisplayString$1(__props.title), 1),
+          __props.subtitle ? (openBlock(), createElementBlock("p", _hoisted_11$G, toDisplayString$1(__props.subtitle), 1)) : createCommentVNode("", true)
         ])
       ], 4);
     };
   }
 });
-const HomeListItem = /* @__PURE__ */ _export_sfc(_sfc_main$1i, [["__scopeId", "data-v-eb84e7b8"]]);
+const HomeListItem = /* @__PURE__ */ _export_sfc(_sfc_main$1j, [["__scopeId", "data-v-eb84e7b8"]]);
 const _hoisted_1$1c = { class: "album-section" };
-const _hoisted_2$19 = { class: "mb-6 flex items-center justify-between" };
-const _hoisted_3$17 = { class: "flex items-center gap-3" };
-const _hoisted_4$13 = { class: "text-xl font-bold tracking-tight text-neutral-900 md:text-2xl dark:text-white" };
-const _hoisted_5$Y = {
+const _hoisted_2$1a = { class: "mb-6 flex items-center justify-between" };
+const _hoisted_3$18 = { class: "flex items-center gap-3" };
+const _hoisted_4$15 = { class: "text-xl font-bold tracking-tight text-neutral-900 md:text-2xl dark:text-white" };
+const _hoisted_5$Z = {
   key: 0,
   class: "grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-6"
 };
-const _hoisted_6$S = {
+const _hoisted_6$T = {
   key: 1,
   class: "grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-6"
 };
-const _hoisted_7$P = {
+const _hoisted_7$Q = {
   key: 2,
   class: "flex flex-col items-center justify-center py-20 text-neutral-400"
 };
-const _hoisted_8$N = { class: "text-sm font-medium" };
-const _sfc_main$1h = /* @__PURE__ */ defineComponent({
+const _hoisted_8$O = { class: "text-sm font-medium" };
+const _sfc_main$1i = /* @__PURE__ */ defineComponent({
   __name: "HomeAlbumSection",
   props: {
     title: {},
@@ -92053,9 +92253,9 @@ const _sfc_main$1h = /* @__PURE__ */ defineComponent({
     });
     return (_ctx, _cache) => {
       return openBlock(), createElementBlock("section", _hoisted_1$1c, [
-        createBaseVNode("div", _hoisted_2$19, [
-          createBaseVNode("div", _hoisted_3$17, [
-            createBaseVNode("h2", _hoisted_4$13, toDisplayString$1(__props.title), 1),
+        createBaseVNode("div", _hoisted_2$1a, [
+          createBaseVNode("div", _hoisted_3$18, [
+            createBaseVNode("h2", _hoisted_4$15, toDisplayString$1(__props.title), 1),
             _cache[1] || (_cache[1] = createBaseVNode("div", { class: "h-1.5 w-1.5 rounded-full bg-primary" }, null, -1))
           ]),
           createBaseVNode("button", {
@@ -92066,7 +92266,7 @@ const _sfc_main$1h = /* @__PURE__ */ defineComponent({
             _cache[2] || (_cache[2] = createBaseVNode("i", { class: "ri-arrow-right-s-line text-base transition-transform group-hover:translate-x-1" }, null, -1))
           ])
         ]),
-        loading.value ? (openBlock(), createElementBlock("div", _hoisted_5$Y, [
+        loading.value ? (openBlock(), createElementBlock("div", _hoisted_5$Z, [
           (openBlock(true), createElementBlock(Fragment, null, renderList(displayCount.value, (i2) => {
             return openBlock(), createElementBlock("div", {
               key: i2,
@@ -92077,7 +92277,7 @@ const _sfc_main$1h = /* @__PURE__ */ defineComponent({
               createBaseVNode("div", { class: "h-3 w-1/2 skeleton-shimmer rounded-lg" }, null, -1)
             ])]);
           }), 128))
-        ])) : displayAlbums.value.length > 0 ? (openBlock(), createElementBlock("div", _hoisted_6$S, [
+        ])) : displayAlbums.value.length > 0 ? (openBlock(), createElementBlock("div", _hoisted_6$T, [
           (openBlock(true), createElementBlock(Fragment, null, renderList(displayAlbums.value, (album, index2) => {
             return openBlock(), createBlock(HomeListItem, {
               key: album.id,
@@ -92091,25 +92291,25 @@ const _sfc_main$1h = /* @__PURE__ */ defineComponent({
               onPlay: ($event) => playAlbum(album)
             }, null, 8, ["cover", "title", "subtitle", "tracks", "show-hover-tracks", "animation-delay", "onClick", "onPlay"]);
           }), 128))
-        ])) : (openBlock(), createElementBlock("div", _hoisted_7$P, [
+        ])) : (openBlock(), createElementBlock("div", _hoisted_7$Q, [
           _cache[4] || (_cache[4] = createBaseVNode("i", { class: "ri-album-line mb-4 text-5xl opacity-20" }, null, -1)),
-          createBaseVNode("p", _hoisted_8$N, toDisplayString$1(unref(t2)("comp.newAlbum.empty")), 1)
+          createBaseVNode("p", _hoisted_8$O, toDisplayString$1(unref(t2)("comp.newAlbum.empty")), 1)
         ]))
       ]);
     };
   }
 });
 const _hoisted_1$1b = { class: "artists-section" };
-const _hoisted_2$18 = {
+const _hoisted_2$19 = {
   key: 0,
   class: "artists-scroll flex gap-6 md:gap-8 overflow-x-hidden pb-4"
 };
-const _hoisted_3$16 = { class: "artists-track flex gap-6 md:gap-8 lg:gap-10" };
-const _hoisted_4$12 = ["onClick"];
-const _hoisted_5$X = { class: "artist-avatar relative h-20 w-20 sm:h-24 sm:w-24 md:h-28 md:w-28 lg:h-32 lg:w-32 overflow-hidden rounded-full bg-neutral-100 dark:bg-neutral-800 shadow-lg transition-all duration-500 group-hover:scale-110 group-hover:shadow-2xl group-hover:shadow-primary/20" };
-const _hoisted_6$R = ["src", "alt"];
-const _hoisted_7$O = { class: "artist-name text-xs sm:text-sm md:text-base font-semibold text-neutral-700 dark:text-neutral-300 transition-all duration-300 group-hover:text-primary dark:group-hover:text-white group-hover:scale-105" };
-const _sfc_main$1g = /* @__PURE__ */ defineComponent({
+const _hoisted_3$17 = { class: "artists-track flex gap-6 md:gap-8 lg:gap-10" };
+const _hoisted_4$14 = ["onClick"];
+const _hoisted_5$Y = { class: "artist-avatar relative h-20 w-20 sm:h-24 sm:w-24 md:h-28 md:w-28 lg:h-32 lg:w-32 overflow-hidden rounded-full bg-neutral-100 dark:bg-neutral-800 shadow-lg transition-all duration-500 group-hover:scale-110 group-hover:shadow-2xl group-hover:shadow-primary/20" };
+const _hoisted_6$S = ["src", "alt"];
+const _hoisted_7$P = { class: "artist-name text-xs sm:text-sm md:text-base font-semibold text-neutral-700 dark:text-neutral-300 transition-all duration-300 group-hover:text-primary dark:group-hover:text-white group-hover:scale-105" };
+const _sfc_main$1h = /* @__PURE__ */ defineComponent({
   __name: "HomeArtists",
   props: {
     title: {},
@@ -92163,7 +92363,7 @@ const _sfc_main$1g = /* @__PURE__ */ defineComponent({
     });
     return (_ctx, _cache) => {
       return openBlock(), createElementBlock("section", _hoisted_1$1b, [
-        loading.value ? (openBlock(), createElementBlock("div", _hoisted_2$18, [
+        loading.value ? (openBlock(), createElementBlock("div", _hoisted_2$19, [
           (openBlock(), createElementBlock(Fragment, null, renderList(8, (i2) => {
             return createBaseVNode("div", {
               key: i2,
@@ -92181,7 +92381,7 @@ const _sfc_main$1g = /* @__PURE__ */ defineComponent({
           style: { "margin-left": "calc(var(--page-pl) * -1)", "margin-right": "calc(var(--page-pr) * -1)", "padding-left": "var(--page-pl)", "padding-right": "var(--page-pr)" },
           onWheel: handleWheel
         }, [
-          createBaseVNode("div", _hoisted_3$16, [
+          createBaseVNode("div", _hoisted_3$17, [
             (openBlock(true), createElementBlock(Fragment, null, renderList(artists.value, (item, index2) => {
               return openBlock(), createElementBlock("div", {
                 key: item.id,
@@ -92189,17 +92389,17 @@ const _sfc_main$1g = /* @__PURE__ */ defineComponent({
                 style: normalizeStyle({ animationDelay: unref(calculateAnimationDelay)(index2, 0.04) }),
                 onClick: ($event) => unref(navigateToArtist)(item.id)
               }, [
-                createBaseVNode("div", _hoisted_5$X, [
+                createBaseVNode("div", _hoisted_5$Y, [
                   createBaseVNode("img", {
                     src: unref(getImgUrl)(item.picUrl, "300y300"),
                     class: "h-full w-full object-cover grayscale-[0.15] transition-all duration-700 group-hover:grayscale-0 group-hover:brightness-110",
                     loading: "lazy",
                     alt: item.name
-                  }, null, 8, _hoisted_6$R),
+                  }, null, 8, _hoisted_6$S),
                   _cache[1] || (_cache[1] = createBaseVNode("div", { class: "absolute inset-0 bg-gradient-to-tr from-primary/30 via-primary/10 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" }, null, -1))
                 ]),
-                createBaseVNode("span", _hoisted_7$O, toDisplayString$1(item.name), 1)
-              ], 12, _hoisted_4$12);
+                createBaseVNode("span", _hoisted_7$P, toDisplayString$1(item.name), 1)
+              ], 12, _hoisted_4$14);
             }), 128))
           ]),
           createBaseVNode("div", {
@@ -92213,65 +92413,65 @@ const _sfc_main$1g = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const HomeArtists = /* @__PURE__ */ _export_sfc(_sfc_main$1g, [["__scopeId", "data-v-3e59e352"]]);
+const HomeArtists = /* @__PURE__ */ _export_sfc(_sfc_main$1h, [["__scopeId", "data-v-3e59e352"]]);
 const _hoisted_1$1a = { class: "hero-section mb-6 md:mb-10" };
-const _hoisted_2$17 = {
+const _hoisted_2$18 = {
   key: 0,
   class: "space-y-4"
 };
-const _hoisted_3$15 = { class: "flex gap-1.5 overflow-hidden md:hidden" };
-const _hoisted_4$11 = {
+const _hoisted_3$16 = { class: "flex gap-1.5 overflow-hidden md:hidden" };
+const _hoisted_4$13 = {
   key: 1,
   class: "space-y-4"
 };
-const _hoisted_5$W = { class: "scrollbar-hide flex gap-1.5 overflow-x-auto pb-0.5 md:hidden" };
-const _hoisted_6$Q = ["onClick"];
-const _hoisted_7$N = { class: "whitespace-nowrap" };
-const _hoisted_8$M = {
+const _hoisted_5$X = { class: "scrollbar-hide flex gap-1.5 overflow-x-auto pb-0.5 md:hidden" };
+const _hoisted_6$R = ["onClick"];
+const _hoisted_7$O = { class: "whitespace-nowrap" };
+const _hoisted_8$N = {
   key: 0,
   class: "h-[5px] w-[5px] rounded-full bg-white/50"
 };
-const _hoisted_9$J = { class: "hero-grid grid gap-3" };
-const _hoisted_10$I = {
+const _hoisted_9$K = { class: "hero-grid grid gap-3" };
+const _hoisted_10$J = {
   class: "hero-card",
   style: { animationDelay: "0.12s" }
 };
-const _hoisted_11$E = ["src"];
-const _hoisted_12$C = { class: "relative flex h-full flex-col justify-between p-5 md:p-6" };
-const _hoisted_13$B = { class: "text-2xl font-black leading-tight tracking-wider text-white md:text-3xl" };
-const _hoisted_14$x = { class: "mt-1.5 inline-flex items-center gap-1 rounded-md bg-white/15 px-2 py-0.5 text-[11px] font-semibold text-white/80 backdrop-blur-sm" };
-const _hoisted_15$x = { class: "flex items-end justify-between gap-4" };
-const _hoisted_16$v = {
+const _hoisted_11$F = ["src"];
+const _hoisted_12$D = { class: "relative flex h-full flex-col justify-between p-5 md:p-6" };
+const _hoisted_13$C = { class: "text-2xl font-black leading-tight tracking-wider text-white md:text-3xl" };
+const _hoisted_14$A = { class: "mt-1.5 inline-flex items-center gap-1 rounded-md bg-white/15 px-2 py-0.5 text-[11px] font-semibold text-white/80 backdrop-blur-sm" };
+const _hoisted_15$y = { class: "flex items-end justify-between gap-4" };
+const _hoisted_16$w = {
   key: 0,
   class: "hidden min-w-0 flex-1 flex-col gap-0.5 md:flex"
 };
-const _hoisted_17$r = { class: "w-4 flex-shrink-0 text-center text-xs tabular-nums text-white/40" };
-const _hoisted_18$q = { class: "min-w-0 flex-1 truncate text-sm font-medium text-white/90" };
-const _hoisted_19$o = { class: "flex-shrink-0 truncate text-xs text-white/40" };
-const _hoisted_20$l = {
+const _hoisted_17$s = { class: "w-4 flex-shrink-0 text-center text-xs tabular-nums text-white/40" };
+const _hoisted_18$r = { class: "min-w-0 flex-1 truncate text-sm font-medium text-white/90" };
+const _hoisted_19$p = { class: "flex-shrink-0 truncate text-xs text-white/40" };
+const _hoisted_20$m = {
   key: 0,
   class: "hero-card",
   style: { animationDelay: "0.22s" }
 };
-const _hoisted_21$l = ["src"];
-const _hoisted_22$i = { class: "relative flex h-full items-center gap-4 p-5" };
-const _hoisted_23$g = { class: "fm-cover relative aspect-square flex-shrink-0 overflow-hidden rounded-xl shadow-lg transition-transform duration-500 group-hover:scale-[1.03]" };
-const _hoisted_24$f = ["src"];
-const _hoisted_25$f = {
+const _hoisted_21$m = ["src"];
+const _hoisted_22$j = { class: "relative flex h-full items-center gap-4 p-5" };
+const _hoisted_23$h = { class: "fm-cover relative aspect-square flex-shrink-0 overflow-hidden rounded-xl shadow-lg transition-transform duration-500 group-hover:scale-[1.03]" };
+const _hoisted_24$g = ["src"];
+const _hoisted_25$g = {
   key: 1,
   class: "flex h-full w-full items-center justify-center bg-white/10"
 };
-const _hoisted_26$f = {
+const _hoisted_26$g = {
   key: 2,
   class: "absolute bottom-2 right-2 flex items-end gap-[2px]"
 };
-const _hoisted_27$e = { class: "flex min-w-0 flex-1 flex-col justify-between self-stretch py-0.5" };
-const _hoisted_28$e = { class: "min-w-0" };
-const _hoisted_29$c = { class: "truncate text-base font-bold text-white md:text-lg" };
-const _hoisted_30$b = { class: "mt-0.5 truncate text-sm text-white/60" };
-const _hoisted_31$b = { class: "flex items-center justify-between" };
-const _hoisted_32$b = { class: "flex items-center gap-3" };
-const _hoisted_33$9 = ["title"];
+const _hoisted_27$f = { class: "flex min-w-0 flex-1 flex-col justify-between self-stretch py-0.5" };
+const _hoisted_28$f = { class: "min-w-0" };
+const _hoisted_29$d = { class: "truncate text-base font-bold text-white md:text-lg" };
+const _hoisted_30$c = { class: "mt-0.5 truncate text-sm text-white/60" };
+const _hoisted_31$c = { class: "flex items-center justify-between" };
+const _hoisted_32$c = { class: "flex items-center gap-3" };
+const _hoisted_33$a = ["title"];
 const _hoisted_34$8 = ["title"];
 const _hoisted_35$8 = { class: "flex items-center gap-1 text-xs font-semibold text-white/50" };
 const _hoisted_36$8 = { class: "fm-card relative overflow-hidden rounded-2xl bg-neutral-100 shadow-sm transition-all duration-300 ease-out group-hover:shadow-xl dark:bg-neutral-800" };
@@ -92282,7 +92482,7 @@ const _hoisted_40$8 = { class: "inline-flex w-fit items-center gap-1 rounded-md 
 const _hoisted_41$8 = { class: "flex items-end justify-between gap-4" };
 const _hoisted_42$8 = { class: "text-lg font-bold text-white" };
 const _hoisted_43$8 = { class: "mt-0.5 text-sm text-white/70" };
-const _sfc_main$1f = /* @__PURE__ */ defineComponent({
+const _sfc_main$1g = /* @__PURE__ */ defineComponent({
   __name: "HomeHero",
   setup(__props) {
     const { t: t2 } = useI18n();
@@ -92621,8 +92821,8 @@ const _sfc_main$1f = /* @__PURE__ */ defineComponent({
     return (_ctx, _cache) => {
       var _a2;
       return openBlock(), createElementBlock("div", _hoisted_1$1a, [
-        loading.value ? (openBlock(), createElementBlock("div", _hoisted_2$17, [
-          createBaseVNode("div", _hoisted_3$15, [
+        loading.value ? (openBlock(), createElementBlock("div", _hoisted_2$18, [
+          createBaseVNode("div", _hoisted_3$16, [
             (openBlock(), createElementBlock(Fragment, null, renderList(6, (i2) => {
               return createBaseVNode("div", {
                 key: i2,
@@ -92640,8 +92840,8 @@ const _sfc_main$1f = /* @__PURE__ */ defineComponent({
               style: { "height": "160px" }
             })
           ], -1))
-        ])) : (openBlock(), createElementBlock("div", _hoisted_4$11, [
-          createBaseVNode("nav", _hoisted_5$W, [
+        ])) : (openBlock(), createElementBlock("div", _hoisted_4$13, [
+          createBaseVNode("nav", _hoisted_5$X, [
             (openBlock(true), createElementBlock(Fragment, null, renderList(quickNavItems.value, (item, index2) => {
               return openBlock(), createElementBlock("button", {
                 key: item.key,
@@ -92654,13 +92854,13 @@ const _sfc_main$1f = /* @__PURE__ */ defineComponent({
                 createBaseVNode("i", {
                   class: normalizeClass([item.icon, "text-sm"])
                 }, null, 2),
-                createBaseVNode("span", _hoisted_7$N, toDisplayString$1(item.label), 1),
-                item.active ? (openBlock(), createElementBlock("span", _hoisted_8$M)) : createCommentVNode("", true)
-              ], 14, _hoisted_6$Q);
+                createBaseVNode("span", _hoisted_7$O, toDisplayString$1(item.label), 1),
+                item.active ? (openBlock(), createElementBlock("span", _hoisted_8$N)) : createCommentVNode("", true)
+              ], 14, _hoisted_6$R);
             }), 128))
           ]),
-          createBaseVNode("div", _hoisted_9$J, [
-            createBaseVNode("div", _hoisted_10$I, [
+          createBaseVNode("div", _hoisted_9$K, [
+            createBaseVNode("div", _hoisted_10$J, [
               createBaseVNode("div", {
                 class: "daily-card group relative cursor-pointer overflow-hidden rounded-2xl shadow-sm transition-all duration-300 ease-out hover:shadow-xl",
                 style: normalizeStyle({ background: dailyCardBg.value }),
@@ -92675,27 +92875,27 @@ const _sfc_main$1f = /* @__PURE__ */ defineComponent({
                   class: "absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105",
                   crossorigin: "anonymous",
                   onLoad: extractDailyColor
-                }, null, 40, _hoisted_11$E)) : createCommentVNode("", true),
+                }, null, 40, _hoisted_11$F)) : createCommentVNode("", true),
                 _cache[4] || (_cache[4] = createBaseVNode("div", { class: "absolute inset-0 bg-gradient-to-r from-black/70 via-black/40 to-black/20" }, null, -1)),
-                createBaseVNode("div", _hoisted_12$C, [
+                createBaseVNode("div", _hoisted_12$D, [
                   createBaseVNode("div", null, [
-                    createBaseVNode("h3", _hoisted_13$B, toDisplayString$1(unref(t2)("comp.homeHero.dailyRecommend")), 1),
-                    createBaseVNode("span", _hoisted_14$x, [
+                    createBaseVNode("h3", _hoisted_13$C, toDisplayString$1(unref(t2)("comp.homeHero.dailyRecommend")), 1),
+                    createBaseVNode("span", _hoisted_14$A, [
                       _cache[2] || (_cache[2] = createBaseVNode("i", { class: "ri-calendar-check-fill" }, null, -1)),
                       createTextVNode(" " + toDisplayString$1(dayRecommendSongs.value.length) + " " + toDisplayString$1(unref(t2)("comp.homeHero.songs")), 1)
                     ])
                   ]),
-                  createBaseVNode("div", _hoisted_15$x, [
-                    dayRecommendSongs.value.length > 0 ? (openBlock(), createElementBlock("div", _hoisted_16$v, [
+                  createBaseVNode("div", _hoisted_15$y, [
+                    dayRecommendSongs.value.length > 0 ? (openBlock(), createElementBlock("div", _hoisted_16$w, [
                       (openBlock(true), createElementBlock(Fragment, null, renderList(dayRecommendSongs.value.slice(0, 3), (song, idx) => {
                         var _a3, _b2;
                         return openBlock(), createElementBlock("div", {
                           key: song.id,
                           class: "flex items-center gap-2 py-0.5"
                         }, [
-                          createBaseVNode("span", _hoisted_17$r, toDisplayString$1(idx + 1), 1),
-                          createBaseVNode("span", _hoisted_18$q, toDisplayString$1(song.name), 1),
-                          createBaseVNode("span", _hoisted_19$o, toDisplayString$1((_b2 = (_a3 = song.ar) == null ? void 0 : _a3[0]) == null ? void 0 : _b2.name), 1)
+                          createBaseVNode("span", _hoisted_17$s, toDisplayString$1(idx + 1), 1),
+                          createBaseVNode("span", _hoisted_18$r, toDisplayString$1(song.name), 1),
+                          createBaseVNode("span", _hoisted_19$p, toDisplayString$1((_b2 = (_a3 = song.ar) == null ? void 0 : _a3[0]) == null ? void 0 : _b2.name), 1)
                         ]);
                       }), 128))
                     ])) : createCommentVNode("", true),
@@ -92709,7 +92909,7 @@ const _sfc_main$1f = /* @__PURE__ */ defineComponent({
                 ])
               ], 4)
             ]),
-            isLoggedIn.value ? (openBlock(), createElementBlock("div", _hoisted_20$l, [
+            isLoggedIn.value ? (openBlock(), createElementBlock("div", _hoisted_20$m, [
               createBaseVNode("div", {
                 class: "fm-card group relative cursor-pointer overflow-hidden rounded-2xl shadow-sm transition-all duration-300 ease-out hover:shadow-xl",
                 style: normalizeStyle({ background: fmCardBg.value }),
@@ -92724,19 +92924,19 @@ const _sfc_main$1f = /* @__PURE__ */ defineComponent({
                   class: normalizeClass(["absolute inset-0 h-full w-full scale-150 object-cover opacity-30 blur-2xl", isFmPlaying.value ? "fm-bg-flow" : ""]),
                   crossorigin: "anonymous",
                   onLoad: extractFmColor
-                }, null, 42, _hoisted_21$l)) : createCommentVNode("", true),
+                }, null, 42, _hoisted_21$m)) : createCommentVNode("", true),
                 _cache[9] || (_cache[9] = createBaseVNode("div", { class: "absolute inset-0 bg-gradient-to-br from-black/10 to-black/30" }, null, -1)),
-                createBaseVNode("div", _hoisted_22$i, [
-                  createBaseVNode("div", _hoisted_23$g, [
+                createBaseVNode("div", _hoisted_22$j, [
+                  createBaseVNode("div", _hoisted_23$h, [
                     fmCurrentCover.value ? (openBlock(), createElementBlock("img", {
                       key: 0,
                       src: unref(getImgUrl)(fmCurrentCover.value, "256y256"),
                       alt: "",
                       class: "h-full w-full object-cover"
-                    }, null, 8, _hoisted_24$f)) : (openBlock(), createElementBlock("div", _hoisted_25$f, [..._cache[5] || (_cache[5] = [
+                    }, null, 8, _hoisted_24$g)) : (openBlock(), createElementBlock("div", _hoisted_25$g, [..._cache[5] || (_cache[5] = [
                       createBaseVNode("i", { class: "ri-radio-fill text-3xl text-white/40" }, null, -1)
                     ])])),
-                    isFmPlaying.value ? (openBlock(), createElementBlock("div", _hoisted_26$f, [
+                    isFmPlaying.value ? (openBlock(), createElementBlock("div", _hoisted_26$g, [
                       (openBlock(), createElementBlock(Fragment, null, renderList(3, (i2) => {
                         return createBaseVNode("span", {
                           key: i2,
@@ -92746,20 +92946,20 @@ const _sfc_main$1f = /* @__PURE__ */ defineComponent({
                       }), 64))
                     ])) : createCommentVNode("", true)
                   ]),
-                  createBaseVNode("div", _hoisted_27$e, [
-                    createBaseVNode("div", _hoisted_28$e, [
-                      createBaseVNode("h3", _hoisted_29$c, toDisplayString$1(((_a2 = fmCurrentSong.value) == null ? void 0 : _a2.name) || unref(t2)("comp.homeHero.discoverMusic")), 1),
-                      createBaseVNode("p", _hoisted_30$b, toDisplayString$1(fmCurrentArtist.value), 1)
+                  createBaseVNode("div", _hoisted_27$f, [
+                    createBaseVNode("div", _hoisted_28$f, [
+                      createBaseVNode("h3", _hoisted_29$d, toDisplayString$1(((_a2 = fmCurrentSong.value) == null ? void 0 : _a2.name) || unref(t2)("comp.homeHero.discoverMusic")), 1),
+                      createBaseVNode("p", _hoisted_30$c, toDisplayString$1(fmCurrentArtist.value), 1)
                     ]),
-                    createBaseVNode("div", _hoisted_31$b, [
-                      createBaseVNode("div", _hoisted_32$b, [
+                    createBaseVNode("div", _hoisted_31$c, [
+                      createBaseVNode("div", _hoisted_32$c, [
                         createBaseVNode("button", {
                           class: "flex h-8 w-8 items-center justify-center rounded-full text-white/60 transition-colors hover:text-white",
                           title: unref(t2)("comp.homeHero.fmTrash"),
                           onClick: withModifiers(handleFmTrash, ["stop"])
                         }, [..._cache[6] || (_cache[6] = [
                           createBaseVNode("i", { class: "ri-thumb-down-line text-lg" }, null, -1)
-                        ])], 8, _hoisted_33$9),
+                        ])], 8, _hoisted_33$a),
                         createBaseVNode("button", {
                           class: "flex h-10 w-10 items-center justify-center rounded-full bg-white/20 text-white transition-all duration-300 hover:scale-110 hover:bg-white/30 active:scale-95",
                           onClick: withModifiers(handleFmPlay, ["stop"])
@@ -92837,12 +93037,12 @@ const _sfc_main$1f = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const HomeHero = /* @__PURE__ */ _export_sfc(_sfc_main$1f, [["__scopeId", "data-v-959981fa"]]);
+const HomeHero = /* @__PURE__ */ _export_sfc(_sfc_main$1g, [["__scopeId", "data-v-959981fa"]]);
 const _hoisted_1$19 = { class: "new-songs-section" };
-const _hoisted_2$16 = { class: "mb-6 flex items-center justify-between" };
-const _hoisted_3$14 = { class: "flex items-center gap-3" };
-const _hoisted_4$10 = { class: "text-xl font-bold tracking-tight text-neutral-900 md:text-2xl dark:text-white" };
-const _sfc_main$1e = /* @__PURE__ */ defineComponent({
+const _hoisted_2$17 = { class: "mb-6 flex items-center justify-between" };
+const _hoisted_3$15 = { class: "flex items-center gap-3" };
+const _hoisted_4$12 = { class: "text-xl font-bold tracking-tight text-neutral-900 md:text-2xl dark:text-white" };
+const _sfc_main$1f = /* @__PURE__ */ defineComponent({
   __name: "HomeNewSongs",
   props: {
     title: {},
@@ -92893,9 +93093,9 @@ const _sfc_main$1e = /* @__PURE__ */ defineComponent({
     });
     return (_ctx, _cache) => {
       return openBlock(), createElementBlock("section", _hoisted_1$19, [
-        createBaseVNode("div", _hoisted_2$16, [
-          createBaseVNode("div", _hoisted_3$14, [
-            createBaseVNode("h2", _hoisted_4$10, toDisplayString$1(__props.title), 1),
+        createBaseVNode("div", _hoisted_2$17, [
+          createBaseVNode("div", _hoisted_3$15, [
+            createBaseVNode("h2", _hoisted_4$12, toDisplayString$1(__props.title), 1),
             _cache[0] || (_cache[0] = createBaseVNode("div", { class: "h-1.5 w-1.5 rounded-full bg-primary" }, null, -1))
           ]),
           createBaseVNode("button", {
@@ -92921,7 +93121,7 @@ const _sfc_main$1e = /* @__PURE__ */ defineComponent({
           class: normalizeClass(["songs-grid grid gap-2 md:gap-3", gridClass.value])
         }, [
           (openBlock(true), createElementBlock(Fragment, null, renderList(songs.value, (song, index2) => {
-            return openBlock(), createBlock(_sfc_main$1p, {
+            return openBlock(), createBlock(_sfc_main$1q, {
               key: song.id,
               item: song,
               home: "",
@@ -92936,17 +93136,17 @@ const _sfc_main$1e = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const HomeNewSongs = /* @__PURE__ */ _export_sfc(_sfc_main$1e, [["__scopeId", "data-v-d499be99"]]);
+const HomeNewSongs = /* @__PURE__ */ _export_sfc(_sfc_main$1f, [["__scopeId", "data-v-d499be99"]]);
 const _hoisted_1$18 = { class: "playlist-section" };
-const _hoisted_2$15 = { class: "mb-6 flex items-center justify-between" };
-const _hoisted_3$13 = { class: "flex items-center gap-3" };
-const _hoisted_4$$ = { class: "text-xl font-bold tracking-tight text-neutral-900 md:text-2xl dark:text-white" };
-const _hoisted_5$V = {
+const _hoisted_2$16 = { class: "mb-6 flex items-center justify-between" };
+const _hoisted_3$14 = { class: "flex items-center gap-3" };
+const _hoisted_4$11 = { class: "text-xl font-bold tracking-tight text-neutral-900 md:text-2xl dark:text-white" };
+const _hoisted_5$W = {
   key: 2,
   class: "flex flex-col items-center justify-center py-20 text-neutral-400"
 };
-const _hoisted_6$P = { class: "text-sm font-medium" };
-const _sfc_main$1d = /* @__PURE__ */ defineComponent({
+const _hoisted_6$Q = { class: "text-sm font-medium" };
+const _sfc_main$1e = /* @__PURE__ */ defineComponent({
   __name: "HomePlaylistSection",
   props: {
     title: {},
@@ -93043,9 +93243,9 @@ const _sfc_main$1d = /* @__PURE__ */ defineComponent({
     });
     return (_ctx, _cache) => {
       return openBlock(), createElementBlock("section", _hoisted_1$18, [
-        createBaseVNode("div", _hoisted_2$15, [
-          createBaseVNode("div", _hoisted_3$13, [
-            createBaseVNode("h2", _hoisted_4$$, toDisplayString$1(__props.title), 1),
+        createBaseVNode("div", _hoisted_2$16, [
+          createBaseVNode("div", _hoisted_3$14, [
+            createBaseVNode("h2", _hoisted_4$11, toDisplayString$1(__props.title), 1),
             _cache[1] || (_cache[1] = createBaseVNode("div", { class: "h-1.5 w-1.5 rounded-full bg-primary" }, null, -1))
           ]),
           createBaseVNode("button", {
@@ -93091,18 +93291,18 @@ const _sfc_main$1d = /* @__PURE__ */ defineComponent({
               onMouseenter: ($event) => unref(isElectron) && loadTracksOnHover(item.id)
             }, null, 8, ["cover", "title", "subtitle", "tracks", "show-hover-tracks", "play-count", "animation-delay", "onClick", "onPlay", "onMouseenter"]);
           }), 128))
-        ], 4)) : (openBlock(), createElementBlock("div", _hoisted_5$V, [
+        ], 4)) : (openBlock(), createElementBlock("div", _hoisted_5$W, [
           _cache[4] || (_cache[4] = createBaseVNode("i", { class: "ri-play-list-2-line mb-4 text-5xl opacity-20" }, null, -1)),
-          createBaseVNode("p", _hoisted_6$P, toDisplayString$1(unref(t2)("comp.recommendSonglist.empty")), 1)
+          createBaseVNode("p", _hoisted_6$Q, toDisplayString$1(unref(t2)("comp.recommendSonglist.empty")), 1)
         ]))
       ]);
     };
   }
 });
 const _hoisted_1$17 = { class: "home-container h-full w-full bg-white dark:bg-black transition-colors duration-500" };
-const _hoisted_2$14 = { class: "home-content w-full pb-32 page-padding" };
-const _hoisted_3$12 = { class: "content-sections space-y-10 md:space-y-8 lg:space-y-12" };
-const _sfc_main$1c = /* @__PURE__ */ defineComponent({
+const _hoisted_2$15 = { class: "home-content w-full pb-32 page-padding" };
+const _hoisted_3$13 = { class: "content-sections space-y-10 md:space-y-8 lg:space-y-12" };
+const _sfc_main$1d = /* @__PURE__ */ defineComponent({
   ...{
     name: "Home"
   },
@@ -93114,10 +93314,10 @@ const _sfc_main$1c = /* @__PURE__ */ defineComponent({
       return openBlock(), createElementBlock("div", _hoisted_1$17, [
         createVNode(unref(Scrollbar), { class: "h-full" }, {
           default: withCtx(() => [
-            createBaseVNode("div", _hoisted_2$14, [
+            createBaseVNode("div", _hoisted_2$15, [
               createVNode(HomeHero),
-              createBaseVNode("div", _hoisted_3$12, [
-                createVNode(_sfc_main$1d, {
+              createBaseVNode("div", _hoisted_3$13, [
+                createVNode(_sfc_main$1e, {
                   title: unref(t2)("comp.recommendSonglist.title"),
                   limit: 18,
                   onMore: _cache[0] || (_cache[0] = ($event) => unref(router2).push("/list"))
@@ -93126,7 +93326,7 @@ const _sfc_main$1c = /* @__PURE__ */ defineComponent({
                   title: unref(t2)("comp.recommendSinger.title"),
                   limit: 15
                 }, null, 8, ["title"]),
-                createVNode(_sfc_main$1h, {
+                createVNode(_sfc_main$1i, {
                   title: unref(t2)("comp.newAlbum.title"),
                   limit: 6,
                   columns: 5,
@@ -93146,37 +93346,37 @@ const _sfc_main$1c = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const index$w = /* @__PURE__ */ _export_sfc(_sfc_main$1c, [["__scopeId", "data-v-cb706ac0"]]);
-const index$x = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+const index$x = /* @__PURE__ */ _export_sfc(_sfc_main$1d, [["__scopeId", "data-v-cb706ac0"]]);
+const index$y = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
-  default: index$w
+  default: index$x
 }, Symbol.toStringTag, { value: "Module" }));
 const _hoisted_1$16 = { class: "search-page-container h-full w-full bg-white dark:bg-black transition-colors duration-500" };
-const _hoisted_2$13 = { class: "search-content w-full pb-32 pt-6 page-padding" };
-const _hoisted_3$11 = { class: "mb-8 flex flex-col md:flex-row md:items-end justify-between gap-6" };
-const _hoisted_4$_ = { class: "text-3xl md:text-4xl font-bold tracking-tight text-neutral-900 dark:text-white mb-2" };
-const _hoisted_5$U = { class: "text-neutral-500 dark:text-neutral-400" };
-const _hoisted_6$O = { class: "space-y-12" };
-const _hoisted_7$M = { class: "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4" };
-const _hoisted_8$L = ["onClick"];
-const _hoisted_9$I = { class: "flex-1 min-w-0" };
-const _hoisted_10$H = { class: "text-sm font-semibold text-neutral-900 dark:text-white truncate group-hover:text-primary transition-colors" };
-const _hoisted_11$D = {
+const _hoisted_2$14 = { class: "search-content w-full pb-32 pt-6 page-padding" };
+const _hoisted_3$12 = { class: "mb-8 flex flex-col md:flex-row md:items-end justify-between gap-6" };
+const _hoisted_4$10 = { class: "text-3xl md:text-4xl font-bold tracking-tight text-neutral-900 dark:text-white mb-2" };
+const _hoisted_5$V = { class: "text-neutral-500 dark:text-neutral-400" };
+const _hoisted_6$P = { class: "space-y-12" };
+const _hoisted_7$N = { class: "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4" };
+const _hoisted_8$M = ["onClick"];
+const _hoisted_9$J = { class: "flex-1 min-w-0" };
+const _hoisted_10$I = { class: "text-sm font-semibold text-neutral-900 dark:text-white truncate group-hover:text-primary transition-colors" };
+const _hoisted_11$E = {
   key: 0,
   class: "text-xs text-neutral-400 truncate mt-0.5"
 };
-const _hoisted_12$B = {
+const _hoisted_12$C = {
   key: 0,
   class: "flex-shrink-0"
 };
-const _hoisted_13$A = ["src"];
-const _hoisted_14$w = { key: 0 };
-const _hoisted_15$w = { class: "mb-6 flex items-center justify-between" };
-const _hoisted_16$u = { class: "text-xl font-bold text-neutral-900 dark:text-white" };
-const _hoisted_17$q = { class: "flex flex-wrap gap-2" };
-const _hoisted_18$p = ["onClick"];
-const _hoisted_19$n = ["onClick"];
-const _sfc_main$1b = /* @__PURE__ */ defineComponent({
+const _hoisted_13$B = ["src"];
+const _hoisted_14$z = { key: 0 };
+const _hoisted_15$x = { class: "mb-6 flex items-center justify-between" };
+const _hoisted_16$v = { class: "text-xl font-bold text-neutral-900 dark:text-white" };
+const _hoisted_17$r = { class: "flex flex-wrap gap-2" };
+const _hoisted_18$q = ["onClick"];
+const _hoisted_19$o = ["onClick"];
+const _sfc_main$1c = /* @__PURE__ */ defineComponent({
   ...{
     name: "Search"
   },
@@ -93241,16 +93441,16 @@ const _sfc_main$1b = /* @__PURE__ */ defineComponent({
           default: withCtx(() => {
             var _a2;
             return [
-              createBaseVNode("div", _hoisted_2$13, [
-                createBaseVNode("div", _hoisted_3$11, [
+              createBaseVNode("div", _hoisted_2$14, [
+                createBaseVNode("div", _hoisted_3$12, [
                   createBaseVNode("div", null, [
-                    createBaseVNode("h1", _hoisted_4$_, toDisplayString$1(unref(t2)("search.title.hotSearch")), 1),
-                    createBaseVNode("p", _hoisted_5$U, toDisplayString$1(unref(t2)("comp.pages.search.desc")), 1)
+                    createBaseVNode("h1", _hoisted_4$10, toDisplayString$1(unref(t2)("search.title.hotSearch")), 1),
+                    createBaseVNode("p", _hoisted_5$V, toDisplayString$1(unref(t2)("comp.pages.search.desc")), 1)
                   ])
                 ]),
-                createBaseVNode("div", _hoisted_6$O, [
+                createBaseVNode("div", _hoisted_6$P, [
                   createBaseVNode("section", null, [
-                    createBaseVNode("div", _hoisted_7$M, [
+                    createBaseVNode("div", _hoisted_7$N, [
                       (openBlock(true), createElementBlock(Fragment, null, renderList((_a2 = hotSearchData.value) == null ? void 0 : _a2.data, (item, index2) => {
                         return openBlock(), createElementBlock("div", {
                           key: index2,
@@ -93261,29 +93461,29 @@ const _sfc_main$1b = /* @__PURE__ */ defineComponent({
                           createBaseVNode("span", {
                             class: normalizeClass(["flex-shrink-0 w-8 text-lg font-bold italic transition-colors duration-300", index2 < 3 ? "text-primary" : "text-neutral-300 dark:text-neutral-700"])
                           }, toDisplayString$1(String(index2 + 1).padStart(2, "0")), 3),
-                          createBaseVNode("div", _hoisted_9$I, [
-                            createBaseVNode("p", _hoisted_10$H, toDisplayString$1(item.searchWord), 1),
-                            item.content ? (openBlock(), createElementBlock("p", _hoisted_11$D, toDisplayString$1(item.content), 1)) : createCommentVNode("", true)
+                          createBaseVNode("div", _hoisted_9$J, [
+                            createBaseVNode("p", _hoisted_10$I, toDisplayString$1(item.searchWord), 1),
+                            item.content ? (openBlock(), createElementBlock("p", _hoisted_11$E, toDisplayString$1(item.content), 1)) : createCommentVNode("", true)
                           ]),
-                          item.iconUrl ? (openBlock(), createElementBlock("div", _hoisted_12$B, [
+                          item.iconUrl ? (openBlock(), createElementBlock("div", _hoisted_12$C, [
                             createBaseVNode("img", {
                               src: item.iconUrl,
                               class: "h-4 object-contain opacity-80"
-                            }, null, 8, _hoisted_13$A)
+                            }, null, 8, _hoisted_13$B)
                           ])) : createCommentVNode("", true)
-                        ], 12, _hoisted_8$L);
+                        ], 12, _hoisted_8$M);
                       }), 128))
                     ])
                   ]),
-                  searchHistory.value.length > 0 ? (openBlock(), createElementBlock("section", _hoisted_14$w, [
-                    createBaseVNode("div", _hoisted_15$w, [
-                      createBaseVNode("h2", _hoisted_16$u, toDisplayString$1(unref(t2)("search.title.searchHistory")), 1),
+                  searchHistory.value.length > 0 ? (openBlock(), createElementBlock("section", _hoisted_14$z, [
+                    createBaseVNode("div", _hoisted_15$x, [
+                      createBaseVNode("h2", _hoisted_16$v, toDisplayString$1(unref(t2)("search.title.searchHistory")), 1),
                       createBaseVNode("button", {
                         class: "text-xs text-neutral-400 hover:text-red-500 transition-colors",
                         onClick: clearSearchHistory
                       }, toDisplayString$1(unref(t2)("search.button.clear")), 1)
                     ]),
-                    createBaseVNode("div", _hoisted_17$q, [
+                    createBaseVNode("div", _hoisted_17$r, [
                       (openBlock(true), createElementBlock(Fragment, null, renderList(searchHistory.value, (item, index2) => {
                         return openBlock(), createElementBlock("div", {
                           key: index2,
@@ -93294,8 +93494,8 @@ const _sfc_main$1b = /* @__PURE__ */ defineComponent({
                           createBaseVNode("i", {
                             class: "ri-close-line text-neutral-400 hover:text-red-500 transition-colors",
                             onClick: withModifiers(($event) => handleCloseSearchHistory(item), ["stop"])
-                          }, null, 8, _hoisted_19$n)
-                        ], 8, _hoisted_18$p);
+                          }, null, 8, _hoisted_19$o)
+                        ], 8, _hoisted_18$q);
                       }), 128))
                     ])
                   ])) : createCommentVNode("", true)
@@ -93309,14 +93509,14 @@ const _sfc_main$1b = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const index$u = /* @__PURE__ */ _export_sfc(_sfc_main$1b, [["__scopeId", "data-v-aa1dfa7b"]]);
-const index$v = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+const index$v = /* @__PURE__ */ _export_sfc(_sfc_main$1c, [["__scopeId", "data-v-aa1dfa7b"]]);
+const index$w = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
-  default: index$u
+  default: index$v
 }, Symbol.toStringTag, { value: "Module" }));
 const _hoisted_1$15 = { class: "border-b border-gray-100 dark:border-gray-800 bg-white dark:bg-black z-10" };
-const _hoisted_2$12 = ["onClick"];
-const _sfc_main$1a = /* @__PURE__ */ defineComponent({
+const _hoisted_2$13 = ["onClick"];
+const _sfc_main$1b = /* @__PURE__ */ defineComponent({
   __name: "CategorySelector",
   props: {
     categories: {},
@@ -93396,7 +93596,7 @@ const _sfc_main$1a = /* @__PURE__ */ defineComponent({
                   ]]),
                   style: normalizeStyle(getAnimationDelay.value(index2)),
                   onClick: ($event) => handleClickCategory(category)
-                }, toDisplayString$1(getItemLabel(category)), 15, _hoisted_2$12);
+                }, toDisplayString$1(getItemLabel(category)), 15, _hoisted_2$13);
               }), 128))
             ], 32)
           ]),
@@ -93407,14 +93607,14 @@ const _sfc_main$1a = /* @__PURE__ */ defineComponent({
   }
 });
 const _hoisted_1$14 = { class: "h-full w-full bg-white transition-colors duration-500 dark:bg-black" };
-const _hoisted_2$11 = { class: "w-full pb-32" };
-const _hoisted_3$10 = { class: "mb-2 text-2xl font-bold tracking-tight text-neutral-900 md:text-3xl dark:text-white" };
-const _hoisted_4$Z = {
+const _hoisted_2$12 = { class: "w-full pb-32" };
+const _hoisted_3$11 = { class: "mb-2 text-2xl font-bold tracking-tight text-neutral-900 md:text-3xl dark:text-white" };
+const _hoisted_4$$ = {
   key: 0,
   class: "text-neutral-500 dark:text-neutral-400"
 };
-const _hoisted_5$T = { class: "page-padding pt-4" };
-const _sfc_main$19 = /* @__PURE__ */ defineComponent({
+const _hoisted_5$U = { class: "page-padding pt-4" };
+const _sfc_main$1a = /* @__PURE__ */ defineComponent({
   __name: "StickyTabPage",
   props: {
     title: {},
@@ -93453,19 +93653,19 @@ const _sfc_main$19 = /* @__PURE__ */ defineComponent({
           onScroll: handleScroll
         }, {
           default: withCtx(() => [
-            createBaseVNode("div", _hoisted_2$11, [
+            createBaseVNode("div", _hoisted_2$12, [
               createBaseVNode("div", {
                 ref_key: "headerRef",
                 ref: headerRef,
                 class: "page-padding pt-6 pb-2"
               }, [
-                createBaseVNode("h1", _hoisted_3$10, toDisplayString$1(__props.title), 1),
-                __props.description ? (openBlock(), createElementBlock("p", _hoisted_4$Z, toDisplayString$1(__props.description), 1)) : createCommentVNode("", true)
+                createBaseVNode("h1", _hoisted_3$11, toDisplayString$1(__props.title), 1),
+                __props.description ? (openBlock(), createElementBlock("p", _hoisted_4$$, toDisplayString$1(__props.description), 1)) : createCommentVNode("", true)
               ], 512),
               createBaseVNode("div", {
                 class: normalizeClass(["sticky-tabs z-10 transition-shadow duration-200", isSticky.value ? "sticky top-0 shadow-sm" : ""])
               }, [
-                createVNode(_sfc_main$1a, {
+                createVNode(_sfc_main$1b, {
                   "model-value": __props.modelValue,
                   categories: __props.categories,
                   "label-key": __props.labelKey,
@@ -93473,7 +93673,7 @@ const _sfc_main$19 = /* @__PURE__ */ defineComponent({
                   onChange: _cache[0] || (_cache[0] = (val) => emit2("change", val))
                 }, null, 8, ["model-value", "categories", "label-key", "value-key"])
               ], 2),
-              createBaseVNode("div", _hoisted_5$T, [
+              createBaseVNode("div", _hoisted_5$U, [
                 renderSlot(_ctx.$slots, "default", {}, void 0, true)
               ])
             ])
@@ -93484,26 +93684,26 @@ const _sfc_main$19 = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const StickyTabPage = /* @__PURE__ */ _export_sfc(_sfc_main$19, [["__scopeId", "data-v-62f0c3cc"]]);
+const StickyTabPage = /* @__PURE__ */ _export_sfc(_sfc_main$1a, [["__scopeId", "data-v-62f0c3cc"]]);
 const _hoisted_1$13 = { class: "grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6" };
-const _hoisted_2$10 = ["onClick", "onAnimationend"];
-const _hoisted_3$$ = { class: "relative aspect-square overflow-hidden rounded-2xl shadow-md group-hover:shadow-xl transition-all duration-500" };
-const _hoisted_4$Y = ["src", "alt"];
-const _hoisted_5$S = { class: "absolute top-3 right-3 px-2 py-1 rounded-lg bg-black/40 backdrop-blur-md text-white text-[10px] font-bold flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity duration-300" };
-const _hoisted_6$N = { class: "mt-3 space-y-1" };
-const _hoisted_7$L = { class: "text-sm md:text-base font-bold text-neutral-900 dark:text-white line-clamp-1 group-hover:text-primary transition-colors" };
-const _hoisted_8$K = {
+const _hoisted_2$11 = ["onClick", "onAnimationend"];
+const _hoisted_3$10 = { class: "relative aspect-square overflow-hidden rounded-2xl shadow-md group-hover:shadow-xl transition-all duration-500" };
+const _hoisted_4$_ = ["src", "alt"];
+const _hoisted_5$T = { class: "absolute top-3 right-3 px-2 py-1 rounded-lg bg-black/40 backdrop-blur-md text-white text-[10px] font-bold flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity duration-300" };
+const _hoisted_6$O = { class: "mt-3 space-y-1" };
+const _hoisted_7$M = { class: "text-sm md:text-base font-bold text-neutral-900 dark:text-white line-clamp-1 group-hover:text-primary transition-colors" };
+const _hoisted_8$L = {
   key: 0,
   class: "flex justify-center items-center py-8"
 };
-const _hoisted_9$H = { class: "ml-2 text-neutral-500" };
-const _hoisted_10$G = {
+const _hoisted_9$I = { class: "ml-2 text-neutral-500" };
+const _hoisted_10$H = {
   key: 1,
   class: "text-center py-8 text-neutral-500"
 };
 const TOTAL_ITEMS$1 = 42;
 const DEFAULT_CAT = "每日推荐";
-const _sfc_main$18 = /* @__PURE__ */ defineComponent({
+const _sfc_main$19 = /* @__PURE__ */ defineComponent({
   ...{
     name: "List"
   },
@@ -93645,75 +93845,75 @@ const _sfc_main$18 = /* @__PURE__ */ defineComponent({
                 onClick: withModifiers(($event) => openPlaylist(item), ["stop"]),
                 onAnimationend: ($event) => animatedIds.add(item.id)
               }, [
-                createBaseVNode("div", _hoisted_3$$, [
+                createBaseVNode("div", _hoisted_3$10, [
                   createBaseVNode("img", {
                     src: unref(getImgUrl)(item.picUrl || item.coverImgUrl, "400y400"),
                     alt: item.name,
                     class: "w-full h-full object-cover transition-transform duration-700 group-hover:scale-110",
                     loading: "lazy"
-                  }, null, 8, _hoisted_4$Y),
+                  }, null, 8, _hoisted_4$_),
                   _cache[2] || (_cache[2] = createBaseVNode("div", { class: "absolute inset-0 bg-transparent group-hover:bg-black/20 transition-colors duration-300 flex items-center justify-center" }, [
                     createBaseVNode("div", { class: "play-icon w-12 h-12 rounded-full bg-white/90 flex items-center justify-center opacity-0 scale-75 group-hover:opacity-100 group-hover:scale-100 transition-all duration-300 shadow-xl" }, [
                       createBaseVNode("i", { class: "ri-play-fill text-2xl text-neutral-900 ml-1" })
                     ])
                   ], -1)),
-                  createBaseVNode("div", _hoisted_5$S, [
+                  createBaseVNode("div", _hoisted_5$T, [
                     _cache[1] || (_cache[1] = createBaseVNode("i", { class: "ri-play-fill" }, null, -1)),
                     createTextVNode(" " + toDisplayString$1(unref(formatNumber)(item.playCount)), 1)
                   ])
                 ]),
-                createBaseVNode("div", _hoisted_6$N, [
-                  createBaseVNode("h3", _hoisted_7$L, toDisplayString$1(item.name), 1)
+                createBaseVNode("div", _hoisted_6$O, [
+                  createBaseVNode("h3", _hoisted_7$M, toDisplayString$1(item.name), 1)
                 ])
-              ], 46, _hoisted_2$10);
+              ], 46, _hoisted_2$11);
             }), 128))
           ]),
-          isLoadingMore.value ? (openBlock(), createElementBlock("div", _hoisted_8$K, [
+          isLoadingMore.value ? (openBlock(), createElementBlock("div", _hoisted_8$L, [
             createVNode(_component_n_spin, { size: "small" }),
-            createBaseVNode("span", _hoisted_9$H, toDisplayString$1(unref(t2)("common.loading")), 1)
+            createBaseVNode("span", _hoisted_9$I, toDisplayString$1(unref(t2)("common.loading")), 1)
           ])) : createCommentVNode("", true),
-          !hasMore.value && recommendList.value.length > 0 ? (openBlock(), createElementBlock("div", _hoisted_10$G, toDisplayString$1(unref(t2)("common.noMore")), 1)) : createCommentVNode("", true)
+          !hasMore.value && recommendList.value.length > 0 ? (openBlock(), createElementBlock("div", _hoisted_10$H, toDisplayString$1(unref(t2)("common.noMore")), 1)) : createCommentVNode("", true)
         ]),
         _: 1
       }, 8, ["title", "description", "model-value", "categories"]);
     };
   }
 });
-const index$s = /* @__PURE__ */ _export_sfc(_sfc_main$18, [["__scopeId", "data-v-f391c70a"]]);
-const index$t = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+const index$t = /* @__PURE__ */ _export_sfc(_sfc_main$19, [["__scopeId", "data-v-f391c70a"]]);
+const index$u = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
-  default: index$s
+  default: index$t
 }, Symbol.toStringTag, { value: "Module" }));
 const getNewAlbums = (params) => {
-  return request.get("/album/new", { params });
+  return request$1.get("/album/new", { params });
 };
 const _hoisted_1$12 = { class: "grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6" };
-const _hoisted_2$$ = ["onClick"];
-const _hoisted_3$_ = { class: "relative aspect-square overflow-hidden rounded-2xl shadow-md group-hover:shadow-xl transition-all duration-500" };
-const _hoisted_4$X = ["src", "alt"];
-const _hoisted_5$R = { class: "absolute inset-0 bg-transparent group-hover:bg-black/20 transition-colors duration-300 flex items-center justify-center" };
-const _hoisted_6$M = ["onClick"];
-const _hoisted_7$K = {
+const _hoisted_2$10 = ["onClick"];
+const _hoisted_3$$ = { class: "relative aspect-square overflow-hidden rounded-2xl shadow-md group-hover:shadow-xl transition-all duration-500" };
+const _hoisted_4$Z = ["src", "alt"];
+const _hoisted_5$S = { class: "absolute inset-0 bg-transparent group-hover:bg-black/20 transition-colors duration-300 flex items-center justify-center" };
+const _hoisted_6$N = ["onClick"];
+const _hoisted_7$L = {
   key: 0,
   class: "absolute top-3 left-3 px-2 py-1 rounded-lg bg-black/40 backdrop-blur-md text-white text-[10px] font-bold flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
 };
-const _hoisted_8$J = { class: "mt-3 space-y-1" };
-const _hoisted_9$G = { class: "text-sm md:text-base font-bold text-neutral-900 dark:text-white line-clamp-1 group-hover:text-primary transition-colors" };
-const _hoisted_10$F = {
+const _hoisted_8$K = { class: "mt-3 space-y-1" };
+const _hoisted_9$H = { class: "text-sm md:text-base font-bold text-neutral-900 dark:text-white line-clamp-1 group-hover:text-primary transition-colors" };
+const _hoisted_10$G = {
   key: 0,
   class: "text-xs text-neutral-500 dark:text-neutral-400 line-clamp-1"
 };
-const _hoisted_11$C = {
+const _hoisted_11$D = {
   key: 0,
   class: "flex justify-center items-center py-8"
 };
-const _hoisted_12$A = { class: "ml-2 text-neutral-500" };
-const _hoisted_13$z = {
+const _hoisted_12$B = { class: "ml-2 text-neutral-500" };
+const _hoisted_13$A = {
   key: 1,
   class: "text-center py-8 text-neutral-500"
 };
 const TOTAL_ITEMS = 30;
-const _sfc_main$17 = /* @__PURE__ */ defineComponent({
+const _sfc_main$18 = /* @__PURE__ */ defineComponent({
   ...{
     name: "Album"
   },
@@ -93879,76 +94079,76 @@ const _sfc_main$17 = /* @__PURE__ */ defineComponent({
                 style: normalizeStyle({ animationDelay: unref(calculateAnimationDelay)(index2 % TOTAL_ITEMS, 0.05) }),
                 onClick: withModifiers(($event) => openAlbum(album), ["stop"])
               }, [
-                createBaseVNode("div", _hoisted_3$_, [
+                createBaseVNode("div", _hoisted_3$$, [
                   createBaseVNode("img", {
                     src: unref(getImgUrl)(album.picUrl, "400y400"),
                     alt: album.name,
                     class: "w-full h-full object-cover transition-transform duration-700 group-hover:scale-110",
                     loading: "lazy",
                     crossorigin: "anonymous"
-                  }, null, 8, _hoisted_4$X),
-                  createBaseVNode("div", _hoisted_5$R, [
+                  }, null, 8, _hoisted_4$Z),
+                  createBaseVNode("div", _hoisted_5$S, [
                     createBaseVNode("div", {
                       class: "play-icon w-12 h-12 rounded-full bg-white/90 flex items-center justify-center opacity-0 scale-75 group-hover:opacity-100 group-hover:scale-100 transition-all duration-300 shadow-xl",
                       onClick: withModifiers(($event) => playAlbum(album), ["stop"])
                     }, [..._cache[1] || (_cache[1] = [
                       createBaseVNode("i", { class: "ri-play-fill text-2xl text-neutral-900 ml-1" }, null, -1)
-                    ])], 8, _hoisted_6$M)
+                    ])], 8, _hoisted_6$N)
                   ]),
-                  album.size ? (openBlock(), createElementBlock("div", _hoisted_7$K, [
+                  album.size ? (openBlock(), createElementBlock("div", _hoisted_7$L, [
                     _cache[2] || (_cache[2] = createBaseVNode("i", { class: "ri-music-2-fill" }, null, -1)),
                     createTextVNode(" " + toDisplayString$1(album.size) + " " + toDisplayString$1(unref(t2)("comp.playlistDrawer.count")), 1)
                   ])) : createCommentVNode("", true)
                 ]),
-                createBaseVNode("div", _hoisted_8$J, [
-                  createBaseVNode("h3", _hoisted_9$G, toDisplayString$1(album.name), 1),
-                  getArtistNames(album) ? (openBlock(), createElementBlock("p", _hoisted_10$F, toDisplayString$1(getArtistNames(album)), 1)) : createCommentVNode("", true)
+                createBaseVNode("div", _hoisted_8$K, [
+                  createBaseVNode("h3", _hoisted_9$H, toDisplayString$1(album.name), 1),
+                  getArtistNames(album) ? (openBlock(), createElementBlock("p", _hoisted_10$G, toDisplayString$1(getArtistNames(album)), 1)) : createCommentVNode("", true)
                 ])
-              ], 12, _hoisted_2$$);
+              ], 12, _hoisted_2$10);
             }), 128))
           ]),
-          isLoadingMore.value ? (openBlock(), createElementBlock("div", _hoisted_11$C, [
+          isLoadingMore.value ? (openBlock(), createElementBlock("div", _hoisted_11$D, [
             createVNode(_component_n_spin, { size: "small" }),
-            createBaseVNode("span", _hoisted_12$A, toDisplayString$1(unref(t2)("comp.homeListItem.loading")), 1)
+            createBaseVNode("span", _hoisted_12$B, toDisplayString$1(unref(t2)("comp.homeListItem.loading")), 1)
           ])) : createCommentVNode("", true),
-          !hasMore.value && albumList.value.length > 0 ? (openBlock(), createElementBlock("div", _hoisted_13$z, toDisplayString$1(unref(t2)("comp.recommendSonglist.empty")), 1)) : createCommentVNode("", true)
+          !hasMore.value && albumList.value.length > 0 ? (openBlock(), createElementBlock("div", _hoisted_13$A, toDisplayString$1(unref(t2)("comp.recommendSonglist.empty")), 1)) : createCommentVNode("", true)
         ]),
         _: 1
       }, 8, ["title", "description", "model-value", "categories"]);
     };
   }
 });
-const index$q = /* @__PURE__ */ _export_sfc(_sfc_main$17, [["__scopeId", "data-v-1f74ea99"]]);
-const index$r = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+const index$r = /* @__PURE__ */ _export_sfc(_sfc_main$18, [["__scopeId", "data-v-1f74ea99"]]);
+const index$s = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
-  default: index$q
+  default: index$r
 }, Symbol.toStringTag, { value: "Module" }));
 const _hoisted_1$11 = { class: "toplist-page h-full w-full bg-white dark:bg-black transition-colors duration-500" };
-const _hoisted_2$_ = { class: "toplist-content w-full pb-32 pt-6 page-padding" };
-const _hoisted_3$Z = { class: "mb-10" };
-const _hoisted_4$W = { class: "text-3xl md:text-4xl font-bold tracking-tight text-neutral-900 dark:text-white mb-2" };
-const _hoisted_5$Q = { class: "text-neutral-500 dark:text-neutral-400" };
-const _hoisted_6$L = { class: "toplist-grid-container" };
-const _hoisted_7$J = {
+const _hoisted_2$$ = { class: "toplist-content w-full pb-32 pt-6 page-padding" };
+const _hoisted_3$_ = { class: "mb-10" };
+const _hoisted_4$Y = { class: "text-3xl md:text-4xl font-bold tracking-tight text-neutral-900 dark:text-white mb-2" };
+const _hoisted_5$R = { class: "text-neutral-500 dark:text-neutral-400" };
+const _hoisted_6$M = { class: "toplist-grid-container" };
+const _hoisted_7$K = {
   key: 0,
   class: "grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6"
 };
-const _hoisted_8$I = {
+const _hoisted_8$J = {
   key: 1,
   class: "grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6"
 };
-const _hoisted_9$F = ["onClick"];
-const _hoisted_10$E = { class: "relative aspect-square overflow-hidden rounded-2xl shadow-md group-hover:shadow-xl transition-all duration-500" };
-const _hoisted_11$B = ["src", "alt"];
-const _hoisted_12$z = {
+const _hoisted_9$G = ["onClick"];
+const _hoisted_10$F = { class: "relative aspect-square overflow-hidden rounded-2xl shadow-md group-hover:shadow-xl transition-all duration-500" };
+const _hoisted_11$C = ["src", "alt"];
+const _hoisted_12$A = {
   key: 0,
   class: "absolute bottom-3 left-3 px-2 py-1 rounded-lg bg-black/40 backdrop-blur-md text-white text-[10px] font-bold flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
 };
-const _hoisted_13$y = { class: "absolute top-3 right-3 px-2 py-1 rounded-lg bg-black/40 backdrop-blur-md text-white text-[10px] font-bold flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity duration-300" };
-const _hoisted_14$v = { class: "mt-3 space-y-1" };
-const _hoisted_15$v = { class: "text-sm md:text-base font-bold text-neutral-900 dark:text-white line-clamp-1 group-hover:text-primary transition-colors" };
-const _hoisted_16$t = { class: "text-xs text-neutral-500 dark:text-neutral-400 line-clamp-1" };
-const _sfc_main$16 = /* @__PURE__ */ defineComponent({
+const _hoisted_13$z = { class: "absolute top-3 right-3 px-2 py-1 rounded-lg bg-black/40 backdrop-blur-md text-white text-[10px] font-bold flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity duration-300" };
+const _hoisted_14$y = { class: "mt-3 space-y-1" };
+const _hoisted_15$w = { class: "text-sm md:text-base font-bold text-neutral-900 dark:text-white line-clamp-1 group-hover:text-primary transition-colors" };
+const _hoisted_16$u = { class: "text-xs text-neutral-500 dark:text-neutral-400 line-clamp-1" };
+const _sfc_main$17 = /* @__PURE__ */ defineComponent({
   ...{
     name: "Toplist"
   },
@@ -93990,13 +94190,13 @@ const _sfc_main$16 = /* @__PURE__ */ defineComponent({
       return openBlock(), createElementBlock("div", _hoisted_1$11, [
         createVNode(_component_n_scrollbar, { class: "h-full" }, {
           default: withCtx(() => [
-            createBaseVNode("div", _hoisted_2$_, [
-              createBaseVNode("div", _hoisted_3$Z, [
-                createBaseVNode("h1", _hoisted_4$W, toDisplayString$1(unref(t2)("comp.toplist")), 1),
-                createBaseVNode("p", _hoisted_5$Q, toDisplayString$1(unref(t2)("comp.pages.toplist.desc")), 1)
+            createBaseVNode("div", _hoisted_2$$, [
+              createBaseVNode("div", _hoisted_3$_, [
+                createBaseVNode("h1", _hoisted_4$Y, toDisplayString$1(unref(t2)("comp.toplist")), 1),
+                createBaseVNode("p", _hoisted_5$R, toDisplayString$1(unref(t2)("comp.pages.toplist.desc")), 1)
               ]),
-              createBaseVNode("div", _hoisted_6$L, [
-                loading.value ? (openBlock(), createElementBlock("div", _hoisted_7$J, [
+              createBaseVNode("div", _hoisted_6$M, [
+                loading.value ? (openBlock(), createElementBlock("div", _hoisted_7$K, [
                   (openBlock(), createElementBlock(Fragment, null, renderList(15, (i2) => {
                     return createBaseVNode("div", {
                       key: i2,
@@ -94007,7 +94207,7 @@ const _sfc_main$16 = /* @__PURE__ */ defineComponent({
                       createBaseVNode("div", { class: "h-3 w-1/2 skeleton-shimmer rounded-lg" }, null, -1)
                     ])]);
                   }), 64))
-                ])) : (openBlock(), createElementBlock("div", _hoisted_8$I, [
+                ])) : (openBlock(), createElementBlock("div", _hoisted_8$J, [
                   (openBlock(true), createElementBlock(Fragment, null, renderList(topList.value, (item, index2) => {
                     return openBlock(), createElementBlock("div", {
                       key: item.id,
@@ -94015,29 +94215,29 @@ const _sfc_main$16 = /* @__PURE__ */ defineComponent({
                       style: normalizeStyle({ animationDelay: unref(calculateAnimationDelay)(index2, 0.05) }),
                       onClick: withModifiers(($event) => openToplist(item), ["stop"])
                     }, [
-                      createBaseVNode("div", _hoisted_10$E, [
+                      createBaseVNode("div", _hoisted_10$F, [
                         createBaseVNode("img", {
                           src: unref(getImgUrl)(item.coverImgUrl, "400y400"),
                           alt: item.name,
                           class: "w-full h-full object-cover transition-transform duration-700 group-hover:scale-110",
                           loading: "lazy"
-                        }, null, 8, _hoisted_11$B),
+                        }, null, 8, _hoisted_11$C),
                         _cache[2] || (_cache[2] = createBaseVNode("div", { class: "absolute inset-0 bg-transparent group-hover:bg-black/20 transition-colors duration-300 flex items-center justify-center" }, [
                           createBaseVNode("div", { class: "play-icon w-12 h-12 rounded-full bg-white/90 flex items-center justify-center opacity-0 scale-75 group-hover:opacity-100 group-hover:scale-100 transition-all duration-300 shadow-xl" }, [
                             createBaseVNode("i", { class: "ri-play-fill text-2xl text-neutral-900 ml-1" })
                           ])
                         ], -1)),
-                        item.updateFrequency ? (openBlock(), createElementBlock("div", _hoisted_12$z, toDisplayString$1(item.updateFrequency), 1)) : createCommentVNode("", true),
-                        createBaseVNode("div", _hoisted_13$y, [
+                        item.updateFrequency ? (openBlock(), createElementBlock("div", _hoisted_12$A, toDisplayString$1(item.updateFrequency), 1)) : createCommentVNode("", true),
+                        createBaseVNode("div", _hoisted_13$z, [
                           _cache[1] || (_cache[1] = createBaseVNode("i", { class: "ri-play-fill" }, null, -1)),
                           createTextVNode(" " + toDisplayString$1(unref(formatNumber)(item.playCount)), 1)
                         ])
                       ]),
-                      createBaseVNode("div", _hoisted_14$v, [
-                        createBaseVNode("h3", _hoisted_15$v, toDisplayString$1(item.name), 1),
-                        createBaseVNode("p", _hoisted_16$t, toDisplayString$1(item.updateFrequency), 1)
+                      createBaseVNode("div", _hoisted_14$y, [
+                        createBaseVNode("h3", _hoisted_15$w, toDisplayString$1(item.name), 1),
+                        createBaseVNode("p", _hoisted_16$u, toDisplayString$1(item.updateFrequency), 1)
                       ])
-                    ], 12, _hoisted_9$F);
+                    ], 12, _hoisted_9$G);
                   }), 128))
                 ]))
               ])
@@ -94049,78 +94249,78 @@ const _sfc_main$16 = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const index$o = /* @__PURE__ */ _export_sfc(_sfc_main$16, [["__scopeId", "data-v-8596ad19"]]);
-const index$p = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+const index$p = /* @__PURE__ */ _export_sfc(_sfc_main$17, [["__scopeId", "data-v-8596ad19"]]);
+const index$q = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
-  default: index$o
+  default: index$p
 }, Symbol.toStringTag, { value: "Module" }));
 const getTopMv = (params) => {
-  return request({
+  return request$1({
     url: "/mv/all",
     method: "get",
     params
   });
 };
 const getAllMv = (params) => {
-  return request({
+  return request$1({
     url: "/mv/all",
     method: "get",
     params
   });
 };
 const getMvUrl = (id) => {
-  return request.get("/mv/url", {
+  return request$1.get("/mv/url", {
     params: {
       id
     }
   });
 };
 const _hoisted_1$10 = ["src"];
-const _hoisted_2$Z = {
+const _hoisted_2$_ = {
   key: 0,
   class: "absolute inset-0 flex items-center justify-center pointer-events-none z-30"
 };
-const _hoisted_3$Y = {
+const _hoisted_3$Z = {
   key: 1,
   class: "absolute inset-0 flex items-center justify-center z-20 pointer-events-none"
 };
-const _hoisted_4$V = { class: "flex items-center justify-between" };
-const _hoisted_5$P = { class: "flex items-center gap-4 flex-1 min-w-0" };
-const _hoisted_6$K = { style: { "-webkit-app-region": "no-drag" } };
-const _hoisted_7$I = { class: "text-white truncate font-medium text-lg" };
-const _hoisted_8$H = {
+const _hoisted_4$X = { class: "flex items-center justify-between" };
+const _hoisted_5$Q = { class: "flex items-center gap-4 flex-1 min-w-0" };
+const _hoisted_6$L = { style: { "-webkit-app-region": "no-drag" } };
+const _hoisted_7$J = { class: "text-white truncate font-medium text-lg" };
+const _hoisted_8$I = {
   key: 0,
   class: "text-gray-300 text-sm truncate"
 };
-const _hoisted_9$E = { class: "group/slider relative h-6 w-full flex items-center mb-2 cursor-pointer" };
-const _hoisted_10$D = {
+const _hoisted_9$F = { class: "group/slider relative h-6 w-full flex items-center mb-2 cursor-pointer" };
+const _hoisted_10$E = {
   key: 0,
   class: "absolute -top-8 left-1/2 -translate-x-1/2 bg-black/80 text-white text-xs px-2 py-1 rounded"
 };
-const _hoisted_11$A = { class: "flex items-center justify-between" };
-const _hoisted_12$y = { class: "flex items-center gap-2 md:gap-4" };
-const _hoisted_13$x = {
+const _hoisted_11$B = { class: "flex items-center justify-between" };
+const _hoisted_12$z = { class: "flex items-center gap-2 md:gap-4" };
+const _hoisted_13$y = {
   key: 0,
   class: "text-xs text-gray-300 font-mono"
 };
-const _hoisted_14$u = { class: "text-xs text-gray-300 font-mono ml-2" };
-const _hoisted_15$u = { class: "flex items-center gap-2 md:gap-4" };
-const _hoisted_16$s = {
+const _hoisted_14$x = { class: "text-xs text-gray-300 font-mono ml-2" };
+const _hoisted_15$v = { class: "flex items-center gap-2 md:gap-4" };
+const _hoisted_16$t = {
   key: 0,
   class: "group/volume flex items-center relative"
 };
-const _hoisted_17$p = { class: "w-0 overflow-hidden group-hover/volume:w-24 transition-all duration-300 ease-in-out ml-2" };
-const _hoisted_18$o = {
+const _hoisted_17$q = { class: "w-0 overflow-hidden group-hover/volume:w-24 transition-all duration-300 ease-in-out ml-2" };
+const _hoisted_18$p = {
   key: 0,
   class: "absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-black/70 backdrop-blur px-6 py-4 rounded-xl flex flex-col items-center gap-2 pointer-events-none z-50"
 };
-const _hoisted_19$m = { class: "text-white text-sm font-medium" };
-const _hoisted_20$k = {
+const _hoisted_19$n = { class: "text-white text-sm font-medium" };
+const _hoisted_20$l = {
   key: 0,
   class: "absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-50 flex flex-col items-center text-white/90"
 };
-const _hoisted_21$k = { class: "text-sm font-bold" };
-const _sfc_main$15 = /* @__PURE__ */ defineComponent({
+const _hoisted_21$l = { class: "text-sm font-bold" };
+const _sfc_main$16 = /* @__PURE__ */ defineComponent({
   __name: "MvPlayer",
   props: {
     show: { type: Boolean, default: false },
@@ -94345,13 +94545,13 @@ const _sfc_main$15 = /* @__PURE__ */ defineComponent({
                 onWaiting: _cache[2] || (_cache[2] = ($event) => isBuffering.value = true),
                 onPlaying: _cache[3] || (_cache[3] = ($event) => isBuffering.value = false)
               }, null, 40, _hoisted_1$10),
-              playLoading.value || isBuffering.value ? (openBlock(), createElementBlock("div", _hoisted_2$Z, [
+              playLoading.value || isBuffering.value ? (openBlock(), createElementBlock("div", _hoisted_2$_, [
                 createVNode(unref(Spin_default), {
                   size: "large",
                   stroke: "#10b981"
                 })
               ])) : createCommentVNode("", true),
-              unref(isMobile2) && showControls.value && !playLoading.value && !isBuffering.value ? (openBlock(), createElementBlock("div", _hoisted_3$Y, [
+              unref(isMobile2) && showControls.value && !playLoading.value && !isBuffering.value ? (openBlock(), createElementBlock("div", _hoisted_3$Z, [
                 createBaseVNode("div", {
                   class: "bg-black/40 backdrop-blur-sm rounded-full p-4 pointer-events-auto transition-transform active:scale-95",
                   onClick: withModifiers(togglePlay, ["stop"])
@@ -94397,9 +94597,9 @@ const _sfc_main$15 = /* @__PURE__ */ defineComponent({
                 onClick: _cache[4] || (_cache[4] = withModifiers(() => {
                 }, ["stop"]))
               }, [
-                createBaseVNode("div", _hoisted_4$V, [
-                  createBaseVNode("div", _hoisted_5$P, [
-                    createBaseVNode("div", _hoisted_6$K, [
+                createBaseVNode("div", _hoisted_4$X, [
+                  createBaseVNode("div", _hoisted_5$Q, [
+                    createBaseVNode("div", _hoisted_6$L, [
                       createVNode(unref(Button), {
                         quaternary: "",
                         circle: "",
@@ -94417,8 +94617,8 @@ const _sfc_main$15 = /* @__PURE__ */ defineComponent({
                         _: 1
                       })
                     ]),
-                    createBaseVNode("div", _hoisted_7$I, toDisplayString$1((_a2 = __props.currentMv) == null ? void 0 : _a2.name), 1),
-                    ((_b2 = __props.currentMv) == null ? void 0 : _b2.artistName) ? (openBlock(), createElementBlock("div", _hoisted_8$H, " - " + toDisplayString$1(__props.currentMv.artistName), 1)) : createCommentVNode("", true)
+                    createBaseVNode("div", _hoisted_7$J, toDisplayString$1((_a2 = __props.currentMv) == null ? void 0 : _a2.name), 1),
+                    ((_b2 = __props.currentMv) == null ? void 0 : _b2.artistName) ? (openBlock(), createElementBlock("div", _hoisted_8$I, " - " + toDisplayString$1(__props.currentMv.artistName), 1)) : createCommentVNode("", true)
                   ]),
                   _cache[12] || (_cache[12] = createBaseVNode("div", { class: "flex items-center gap-2" }, null, -1))
                 ])
@@ -94428,7 +94628,7 @@ const _sfc_main$15 = /* @__PURE__ */ defineComponent({
                 onClick: _cache[9] || (_cache[9] = withModifiers(() => {
                 }, ["stop"]))
               }, [
-                createBaseVNode("div", _hoisted_9$E, [
+                createBaseVNode("div", _hoisted_9$F, [
                   createVNode(unref(Slider_default), {
                     value: progress.value,
                     "onUpdate:value": [
@@ -94448,11 +94648,11 @@ const _sfc_main$15 = /* @__PURE__ */ defineComponent({
                     ])]),
                     _: 1
                   }, 8, ["value"]),
-                  isDragging.value ? (openBlock(), createElementBlock("div", _hoisted_10$D, toDisplayString$1(formatTime(progress.value / 100 * duration2.value)), 1)) : createCommentVNode("", true)
+                  isDragging.value ? (openBlock(), createElementBlock("div", _hoisted_10$E, toDisplayString$1(formatTime(progress.value / 100 * duration2.value)), 1)) : createCommentVNode("", true)
                 ]),
-                createBaseVNode("div", _hoisted_11$A, [
-                  createBaseVNode("div", _hoisted_12$y, [
-                    unref(isMobile2) ? (openBlock(), createElementBlock("div", _hoisted_13$x, toDisplayString$1(formatTime(currentTime.value)) + " / " + toDisplayString$1(formatTime(duration2.value)), 1)) : (openBlock(), createElementBlock(Fragment, { key: 1 }, [
+                createBaseVNode("div", _hoisted_11$B, [
+                  createBaseVNode("div", _hoisted_12$z, [
+                    unref(isMobile2) ? (openBlock(), createElementBlock("div", _hoisted_13$y, toDisplayString$1(formatTime(currentTime.value)) + " / " + toDisplayString$1(formatTime(duration2.value)), 1)) : (openBlock(), createElementBlock(Fragment, { key: 1 }, [
                       createVNode(unref(Button), {
                         quaternary: "",
                         circle: "",
@@ -94505,10 +94705,10 @@ const _sfc_main$15 = /* @__PURE__ */ defineComponent({
                         ]),
                         _: 1
                       }, 8, ["disabled"]),
-                      createBaseVNode("div", _hoisted_14$u, toDisplayString$1(formatTime(currentTime.value)) + " / " + toDisplayString$1(formatTime(duration2.value)), 1)
+                      createBaseVNode("div", _hoisted_14$x, toDisplayString$1(formatTime(currentTime.value)) + " / " + toDisplayString$1(formatTime(duration2.value)), 1)
                     ], 64))
                   ]),
-                  createBaseVNode("div", _hoisted_15$u, [
+                  createBaseVNode("div", _hoisted_15$v, [
                     createVNode(unref(Tooltip_default), {
                       trigger: "hover",
                       placement: "top"
@@ -94538,7 +94738,7 @@ const _sfc_main$15 = /* @__PURE__ */ defineComponent({
                       ]),
                       _: 1
                     }),
-                    !unref(isMobile2) ? (openBlock(), createElementBlock("div", _hoisted_16$s, [
+                    !unref(isMobile2) ? (openBlock(), createElementBlock("div", _hoisted_16$t, [
                       createVNode(unref(Button), {
                         quaternary: "",
                         circle: "",
@@ -94557,7 +94757,7 @@ const _sfc_main$15 = /* @__PURE__ */ defineComponent({
                         ]),
                         _: 1
                       }),
-                      createBaseVNode("div", _hoisted_17$p, [
+                      createBaseVNode("div", _hoisted_17$q, [
                         createVNode(unref(Slider_default), {
                           value: volume.value,
                           "onUpdate:value": _cache[8] || (_cache[8] = ($event) => volume.value = $event),
@@ -94598,7 +94798,7 @@ const _sfc_main$15 = /* @__PURE__ */ defineComponent({
                 "leave-to-class": "opacity-0 scale-90"
               }, {
                 default: withCtx(() => [
-                  showModeHint.value ? (openBlock(), createElementBlock("div", _hoisted_18$o, [
+                  showModeHint.value ? (openBlock(), createElementBlock("div", _hoisted_18$p, [
                     createVNode(unref(NIcon), {
                       size: "32",
                       class: "text-green-500"
@@ -94610,7 +94810,7 @@ const _sfc_main$15 = /* @__PURE__ */ defineComponent({
                       ]),
                       _: 1
                     }),
-                    createBaseVNode("span", _hoisted_19$m, toDisplayString$1(playMode.value === "single" ? unref(t2)("player.modeHint.single") : unref(t2)("player.modeHint.list")), 1)
+                    createBaseVNode("span", _hoisted_19$n, toDisplayString$1(playMode.value === "single" ? unref(t2)("player.modeHint.single") : unref(t2)("player.modeHint.list")), 1)
                   ])) : createCommentVNode("", true)
                 ]),
                 _: 1
@@ -94624,7 +94824,7 @@ const _sfc_main$15 = /* @__PURE__ */ defineComponent({
                 "leave-to-class": "opacity-0 scale-50"
               }, {
                 default: withCtx(() => [
-                  doubleTapAction.value ? (openBlock(), createElementBlock("div", _hoisted_20$k, [
+                  doubleTapAction.value ? (openBlock(), createElementBlock("div", _hoisted_20$l, [
                     createVNode(unref(NIcon), { size: "48" }, {
                       default: withCtx(() => [
                         createBaseVNode("i", {
@@ -94633,7 +94833,7 @@ const _sfc_main$15 = /* @__PURE__ */ defineComponent({
                       ]),
                       _: 1
                     }),
-                    createBaseVNode("span", _hoisted_21$k, toDisplayString$1(doubleTapAction.value === "forward" ? "+10s" : "-10s"), 1)
+                    createBaseVNode("span", _hoisted_21$l, toDisplayString$1(doubleTapAction.value === "forward" ? "+10s" : "-10s"), 1)
                   ])) : createCommentVNode("", true)
                 ]),
                 _: 1
@@ -94646,35 +94846,35 @@ const _sfc_main$15 = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const MvPlayer = /* @__PURE__ */ _export_sfc(_sfc_main$15, [["__scopeId", "data-v-bbaed820"]]);
+const MvPlayer = /* @__PURE__ */ _export_sfc(_sfc_main$16, [["__scopeId", "data-v-bbaed820"]]);
 const _hoisted_1$$ = { class: "h-full w-full" };
-const _hoisted_2$Y = {
+const _hoisted_2$Z = {
   key: 0,
   class: "grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6"
 };
-const _hoisted_3$X = {
+const _hoisted_3$Y = {
   key: 1,
   class: "grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6"
 };
-const _hoisted_4$U = ["onClick"];
-const _hoisted_5$O = { class: "relative aspect-video overflow-hidden rounded-2xl shadow-md group-hover:shadow-xl transition-all duration-500" };
-const _hoisted_6$J = ["src", "alt"];
-const _hoisted_7$H = { class: "absolute top-3 right-3 px-2 py-1 rounded-lg bg-black/40 backdrop-blur-md text-white text-[10px] font-bold flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity duration-300" };
-const _hoisted_8$G = { class: "mt-3 space-y-1" };
-const _hoisted_9$D = { class: "text-sm md:text-base font-bold text-neutral-900 dark:text-white line-clamp-1 group-hover:text-primary transition-colors" };
-const _hoisted_10$C = { class: "text-xs text-neutral-500 dark:text-neutral-400 line-clamp-1" };
-const _hoisted_11$z = { class: "mt-12 py-8 border-t border-neutral-100 dark:border-neutral-800" };
-const _hoisted_12$x = {
+const _hoisted_4$W = ["onClick"];
+const _hoisted_5$P = { class: "relative aspect-video overflow-hidden rounded-2xl shadow-md group-hover:shadow-xl transition-all duration-500" };
+const _hoisted_6$K = ["src", "alt"];
+const _hoisted_7$I = { class: "absolute top-3 right-3 px-2 py-1 rounded-lg bg-black/40 backdrop-blur-md text-white text-[10px] font-bold flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity duration-300" };
+const _hoisted_8$H = { class: "mt-3 space-y-1" };
+const _hoisted_9$E = { class: "text-sm md:text-base font-bold text-neutral-900 dark:text-white line-clamp-1 group-hover:text-primary transition-colors" };
+const _hoisted_10$D = { class: "text-xs text-neutral-500 dark:text-neutral-400 line-clamp-1" };
+const _hoisted_11$A = { class: "mt-12 py-8 border-t border-neutral-100 dark:border-neutral-800" };
+const _hoisted_12$y = {
   key: 0,
   class: "flex flex-col items-center gap-4"
 };
-const _hoisted_13$w = { class: "text-xs text-neutral-400 font-medium tracking-widest uppercase" };
-const _hoisted_14$t = {
+const _hoisted_13$x = { class: "text-xs text-neutral-400 font-medium tracking-widest uppercase" };
+const _hoisted_14$w = {
   key: 1,
   class: "text-center"
 };
-const _hoisted_15$t = { class: "text-xs text-neutral-400 font-medium tracking-widest uppercase opacity-50" };
-const _sfc_main$14 = /* @__PURE__ */ defineComponent({
+const _hoisted_15$u = { class: "text-xs text-neutral-400 font-medium tracking-widest uppercase opacity-50" };
+const _sfc_main$15 = /* @__PURE__ */ defineComponent({
   ...{
     name: "Mv"
   },
@@ -94813,7 +95013,7 @@ const _sfc_main$14 = /* @__PURE__ */ defineComponent({
           onScroll: handleScroll
         }, {
           default: withCtx(() => [
-            initLoading.value ? (openBlock(), createElementBlock("div", _hoisted_2$Y, [
+            initLoading.value ? (openBlock(), createElementBlock("div", _hoisted_2$Z, [
               (openBlock(), createElementBlock(Fragment, null, renderList(12, (i2) => {
                 return createBaseVNode("div", {
                   key: i2,
@@ -94824,7 +95024,7 @@ const _sfc_main$14 = /* @__PURE__ */ defineComponent({
                   createBaseVNode("div", { class: "h-3 w-1/2 skeleton-shimmer rounded-lg" }, null, -1)
                 ])]);
               }), 64))
-            ])) : (openBlock(), createElementBlock("div", _hoisted_3$X, [
+            ])) : (openBlock(), createElementBlock("div", _hoisted_3$Y, [
               (openBlock(true), createElementBlock(Fragment, null, renderList(mvList.value, (item, index2) => {
                 return openBlock(), createElementBlock("div", {
                   key: item.id,
@@ -94832,37 +95032,37 @@ const _sfc_main$14 = /* @__PURE__ */ defineComponent({
                   style: normalizeStyle({ animationDelay: unref(calculateAnimationDelay)(index2, 0.05) }),
                   onClick: ($event) => handleShowMv(item, index2)
                 }, [
-                  createBaseVNode("div", _hoisted_5$O, [
+                  createBaseVNode("div", _hoisted_5$P, [
                     createBaseVNode("img", {
                       src: unref(getImgUrl)(item.cover, "400y225"),
                       alt: item.name,
                       class: "w-full h-full object-cover transition-transform duration-700 group-hover:scale-110",
                       loading: "lazy"
-                    }, null, 8, _hoisted_6$J),
+                    }, null, 8, _hoisted_6$K),
                     _cache[3] || (_cache[3] = createBaseVNode("div", { class: "absolute inset-0 bg-transparent group-hover:bg-black/40 transition-colors duration-300 flex items-center justify-center" }, [
                       createBaseVNode("div", { class: "play-icon w-12 h-12 rounded-full bg-white/90 flex items-center justify-center opacity-0 scale-75 group-hover:opacity-100 group-hover:scale-100 transition-all duration-300 shadow-xl" }, [
                         createBaseVNode("i", { class: "ri-play-fill text-2xl text-neutral-900 ml-1" })
                       ])
                     ], -1)),
-                    createBaseVNode("div", _hoisted_7$H, [
+                    createBaseVNode("div", _hoisted_7$I, [
                       _cache[2] || (_cache[2] = createBaseVNode("i", { class: "ri-play-fill" }, null, -1)),
                       createTextVNode(" " + toDisplayString$1(unref(formatNumber)(item.playCount)), 1)
                     ])
                   ]),
-                  createBaseVNode("div", _hoisted_8$G, [
-                    createBaseVNode("h3", _hoisted_9$D, toDisplayString$1(item.name), 1),
-                    createBaseVNode("p", _hoisted_10$C, toDisplayString$1(item.artistName), 1)
+                  createBaseVNode("div", _hoisted_8$H, [
+                    createBaseVNode("h3", _hoisted_9$E, toDisplayString$1(item.name), 1),
+                    createBaseVNode("p", _hoisted_10$D, toDisplayString$1(item.artistName), 1)
                   ])
-                ], 12, _hoisted_4$U);
+                ], 12, _hoisted_4$W);
               }), 128))
             ])),
-            createBaseVNode("div", _hoisted_11$z, [
-              loadingMore.value ? (openBlock(), createElementBlock("div", _hoisted_12$x, [
+            createBaseVNode("div", _hoisted_11$A, [
+              loadingMore.value ? (openBlock(), createElementBlock("div", _hoisted_12$y, [
                 createVNode(_component_n_spin, { size: "small" }),
-                createBaseVNode("span", _hoisted_13$w, toDisplayString$1(unref(t2)("comp.pages.mv.loadingMore")), 1)
+                createBaseVNode("span", _hoisted_13$x, toDisplayString$1(unref(t2)("comp.pages.mv.loadingMore")), 1)
               ])) : createCommentVNode("", true),
-              !hasMore.value && !initLoading.value ? (openBlock(), createElementBlock("div", _hoisted_14$t, [
-                createBaseVNode("span", _hoisted_15$t, toDisplayString$1(unref(t2)("comp.pages.mv.noMore")), 1)
+              !hasMore.value && !initLoading.value ? (openBlock(), createElementBlock("div", _hoisted_14$w, [
+                createBaseVNode("span", _hoisted_15$u, toDisplayString$1(unref(t2)("comp.pages.mv.noMore")), 1)
               ])) : createCommentVNode("", true)
             ])
           ]),
@@ -94880,56 +95080,56 @@ const _sfc_main$14 = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const index$m = /* @__PURE__ */ _export_sfc(_sfc_main$14, [["__scopeId", "data-v-2de36864"]]);
-const index$n = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+const index$n = /* @__PURE__ */ _export_sfc(_sfc_main$15, [["__scopeId", "data-v-2de36864"]]);
+const index$o = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
-  default: index$m
+  default: index$n
 }, Symbol.toStringTag, { value: "Module" }));
 const subscribeDj = (rid, t2) => {
-  return request.get("/dj/sub", { params: { rid, t: t2 } });
+  return request$1.get("/dj/sub", { params: { rid, t: t2 } });
 };
 const getDjSublist = () => {
-  return request.get("/dj/sublist");
+  return request$1.get("/dj/sublist");
 };
 const getDjDetail = (rid) => {
-  return request.get("/dj/detail", { params: { rid } });
+  return request$1.get("/dj/detail", { params: { rid } });
 };
 const getDjProgram = (rid, limit2 = 30, offset = 0, asc = false) => {
-  return request.get("/dj/program", {
+  return request$1.get("/dj/program", {
     params: { rid, limit: limit2, offset, asc }
   });
 };
 const getDjRecommend = () => {
-  return request.get("/dj/recommend");
+  return request$1.get("/dj/recommend");
 };
 const getDjCategoryList = () => {
-  return request.get("/dj/catelist");
+  return request$1.get("/dj/catelist");
 };
 const getDjTodayPerfered = () => {
-  return request.get("/dj/today/perfered");
+  return request$1.get("/dj/today/perfered");
 };
 const getDjRadioHot = (cateId, limit2 = 30, offset = 0) => {
-  return request.get("/dj/radio/hot", {
+  return request$1.get("/dj/radio/hot", {
     params: { cateId, limit: limit2, offset }
   });
 };
 const _hoisted_1$_ = { class: "relative aspect-square overflow-hidden rounded-2xl shadow-md group-hover:shadow-xl transition-all duration-500" };
-const _hoisted_2$X = ["src", "alt"];
-const _hoisted_3$W = {
+const _hoisted_2$Y = ["src", "alt"];
+const _hoisted_3$X = {
   key: 0,
   class: "absolute bottom-0 left-0 right-0 px-3 py-2 bg-gradient-to-t from-black/60 to-transparent text-white text-xs truncate"
 };
-const _hoisted_4$T = {
+const _hoisted_4$V = {
   key: 1,
   class: "absolute top-3 right-3 px-2 py-1 rounded-lg bg-black/40 backdrop-blur-md text-white text-[10px] font-bold flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
 };
-const _hoisted_5$N = { class: "mt-3 space-y-1" };
-const _hoisted_6$I = ["title"];
-const _hoisted_7$G = {
+const _hoisted_5$O = { class: "mt-3 space-y-1" };
+const _hoisted_6$J = ["title"];
+const _hoisted_7$H = {
   key: 0,
   class: "text-xs text-neutral-500 dark:text-neutral-400"
 };
-const _sfc_main$13 = /* @__PURE__ */ defineComponent({
+const _sfc_main$14 = /* @__PURE__ */ defineComponent({
   __name: "RadioCard",
   props: {
     radio: {},
@@ -94958,30 +95158,30 @@ const _sfc_main$13 = /* @__PURE__ */ defineComponent({
             alt: ((_c = __props.radio) == null ? void 0 : _c.name) || "",
             class: "h-full w-full object-cover transition-transform duration-700 group-hover:scale-110",
             loading: "lazy"
-          }, null, 8, _hoisted_2$X),
+          }, null, 8, _hoisted_2$Y),
           _cache[1] || (_cache[1] = createBaseVNode("div", { class: "absolute inset-0 bg-transparent group-hover:bg-black/20 transition-colors duration-300 flex items-center justify-center" }, [
             createBaseVNode("div", { class: "w-12 h-12 rounded-full bg-white/90 flex items-center justify-center opacity-0 scale-75 group-hover:opacity-100 group-hover:scale-100 transition-all duration-300 shadow-xl" }, [
               createBaseVNode("i", { class: "ri-play-fill text-2xl text-neutral-900 ml-0.5" })
             ])
           ], -1)),
-          __props.program ? (openBlock(), createElementBlock("div", _hoisted_3$W, toDisplayString$1(((_d = __props.program.mainSong) == null ? void 0 : _d.name) || __props.program.name), 1)) : createCommentVNode("", true),
-          ((_e = __props.radio) == null ? void 0 : _e.programCount) && !__props.program ? (openBlock(), createElementBlock("div", _hoisted_4$T, [
+          __props.program ? (openBlock(), createElementBlock("div", _hoisted_3$X, toDisplayString$1(((_d = __props.program.mainSong) == null ? void 0 : _d.name) || __props.program.name), 1)) : createCommentVNode("", true),
+          ((_e = __props.radio) == null ? void 0 : _e.programCount) && !__props.program ? (openBlock(), createElementBlock("div", _hoisted_4$V, [
             _cache[0] || (_cache[0] = createBaseVNode("i", { class: "ri-mic-fill" }, null, -1)),
             createTextVNode(" " + toDisplayString$1(__props.radio.programCount), 1)
           ])) : createCommentVNode("", true)
         ]),
-        createBaseVNode("div", _hoisted_5$N, [
+        createBaseVNode("div", _hoisted_5$O, [
           createBaseVNode("h3", {
             class: "text-sm md:text-base font-bold text-neutral-900 dark:text-white line-clamp-1 group-hover:text-primary transition-colors",
             title: ((_f = __props.radio) == null ? void 0 : _f.name) || ""
-          }, toDisplayString$1(((_g = __props.radio) == null ? void 0 : _g.name) || ((_h = __props.program) == null ? void 0 : _h.name) || ""), 9, _hoisted_6$I),
-          ((_i = __props.radio) == null ? void 0 : _i.subCount) !== void 0 ? (openBlock(), createElementBlock("p", _hoisted_7$G, toDisplayString$1(unref(formatNumber)(((_j = __props.radio) == null ? void 0 : _j.subCount) || 0)) + " subscribers ", 1)) : createCommentVNode("", true)
+          }, toDisplayString$1(((_g = __props.radio) == null ? void 0 : _g.name) || ((_h = __props.program) == null ? void 0 : _h.name) || ""), 9, _hoisted_6$J),
+          ((_i = __props.radio) == null ? void 0 : _i.subCount) !== void 0 ? (openBlock(), createElementBlock("p", _hoisted_7$H, toDisplayString$1(unref(formatNumber)(((_j = __props.radio) == null ? void 0 : _j.subCount) || 0)) + " subscribers ", 1)) : createCommentVNode("", true)
         ])
       ], 4);
     };
   }
 });
-const RadioCard = /* @__PURE__ */ _export_sfc(_sfc_main$13, [["__scopeId", "data-v-5944db8b"]]);
+const RadioCard = /* @__PURE__ */ _export_sfc(_sfc_main$14, [["__scopeId", "data-v-5944db8b"]]);
 const mapDjProgramToSongResult = (program) => {
   return {
     id: program.mainSong.id,
@@ -95054,49 +95254,49 @@ const _hoisted_1$Z = {
   key: 0,
   class: "space-y-10"
 };
-const _hoisted_2$W = { key: 0 };
-const _hoisted_3$V = { class: "mb-6 flex items-center gap-3" };
-const _hoisted_4$S = { class: "text-xl font-bold tracking-tight text-neutral-900 md:text-2xl dark:text-white" };
-const _hoisted_5$M = { class: "grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6" };
-const _hoisted_6$H = { key: 1 };
-const _hoisted_7$F = { class: "mb-6 flex items-center justify-between" };
-const _hoisted_8$F = { class: "flex items-center gap-3" };
-const _hoisted_9$C = { class: "text-xl font-bold tracking-tight text-neutral-900 md:text-2xl dark:text-white" };
-const _hoisted_10$B = { class: "space-y-3" };
-const _hoisted_11$y = ["onClick"];
-const _hoisted_12$w = { class: "relative flex-shrink-0 w-16 h-16 md:w-20 md:h-20" };
-const _hoisted_13$v = ["src", "alt"];
-const _hoisted_14$s = { class: "flex-1 min-w-0" };
-const _hoisted_15$s = { class: "text-sm md:text-base font-semibold text-neutral-900 dark:text-white truncate" };
-const _hoisted_16$r = { class: "text-xs md:text-sm text-neutral-500 dark:text-neutral-400 truncate mt-1" };
-const _hoisted_17$o = { class: "flex items-center gap-3 text-xs text-neutral-400 mt-2" };
-const _hoisted_18$n = { class: "mb-6 flex items-center gap-3" };
-const _hoisted_19$l = { class: "text-xl font-bold tracking-tight text-neutral-900 md:text-2xl dark:text-white" };
-const _hoisted_20$j = {
+const _hoisted_2$X = { key: 0 };
+const _hoisted_3$W = { class: "mb-6 flex items-center gap-3" };
+const _hoisted_4$U = { class: "text-xl font-bold tracking-tight text-neutral-900 md:text-2xl dark:text-white" };
+const _hoisted_5$N = { class: "grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6" };
+const _hoisted_6$I = { key: 1 };
+const _hoisted_7$G = { class: "mb-6 flex items-center justify-between" };
+const _hoisted_8$G = { class: "flex items-center gap-3" };
+const _hoisted_9$D = { class: "text-xl font-bold tracking-tight text-neutral-900 md:text-2xl dark:text-white" };
+const _hoisted_10$C = { class: "space-y-3" };
+const _hoisted_11$z = ["onClick"];
+const _hoisted_12$x = { class: "relative flex-shrink-0 w-16 h-16 md:w-20 md:h-20" };
+const _hoisted_13$w = ["src", "alt"];
+const _hoisted_14$v = { class: "flex-1 min-w-0" };
+const _hoisted_15$t = { class: "text-sm md:text-base font-semibold text-neutral-900 dark:text-white truncate" };
+const _hoisted_16$s = { class: "text-xs md:text-sm text-neutral-500 dark:text-neutral-400 truncate mt-1" };
+const _hoisted_17$p = { class: "flex items-center gap-3 text-xs text-neutral-400 mt-2" };
+const _hoisted_18$o = { class: "mb-6 flex items-center gap-3" };
+const _hoisted_19$m = { class: "text-xl font-bold tracking-tight text-neutral-900 md:text-2xl dark:text-white" };
+const _hoisted_20$k = {
   key: 0,
   class: "grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6"
 };
-const _hoisted_21$j = {
+const _hoisted_21$k = {
   key: 1,
   class: "grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6"
 };
-const _hoisted_22$h = { key: 1 };
-const _hoisted_23$f = { class: "grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6" };
-const _hoisted_24$e = {
+const _hoisted_22$i = { key: 1 };
+const _hoisted_23$g = { class: "grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6" };
+const _hoisted_24$f = {
   key: 0,
   class: "flex flex-col items-center justify-center py-20 text-neutral-400"
 };
-const _hoisted_25$e = { class: "text-sm font-medium" };
-const _hoisted_26$e = {
+const _hoisted_25$f = { class: "text-sm font-medium" };
+const _hoisted_26$f = {
   key: 1,
   class: "flex justify-center items-center py-8"
 };
-const _hoisted_27$d = { class: "ml-2 text-neutral-500" };
-const _hoisted_28$d = {
+const _hoisted_27$e = { class: "ml-2 text-neutral-500" };
+const _hoisted_28$e = {
   key: 2,
   class: "text-center py-8 text-neutral-500"
 };
-const _sfc_main$12 = /* @__PURE__ */ defineComponent({
+const _sfc_main$13 = /* @__PURE__ */ defineComponent({
   ...{ name: "Podcast" },
   __name: "index",
   setup(__props) {
@@ -95289,12 +95489,12 @@ const _sfc_main$12 = /* @__PURE__ */ defineComponent({
       }, {
         default: withCtx(() => [
           currentCategoryId.value === -1 ? (openBlock(), createElementBlock("div", _hoisted_1$Z, [
-            unref(userStore).user && subscribedRadios.value.length > 0 ? (openBlock(), createElementBlock("section", _hoisted_2$W, [
-              createBaseVNode("div", _hoisted_3$V, [
-                createBaseVNode("h2", _hoisted_4$S, toDisplayString$1(unref(t2)("podcast.mySubscriptions")), 1),
+            unref(userStore).user && subscribedRadios.value.length > 0 ? (openBlock(), createElementBlock("section", _hoisted_2$X, [
+              createBaseVNode("div", _hoisted_3$W, [
+                createBaseVNode("h2", _hoisted_4$U, toDisplayString$1(unref(t2)("podcast.mySubscriptions")), 1),
                 _cache[0] || (_cache[0] = createBaseVNode("div", { class: "h-1.5 w-1.5 rounded-full bg-primary" }, null, -1))
               ]),
-              createBaseVNode("div", _hoisted_5$M, [
+              createBaseVNode("div", _hoisted_5$N, [
                 (openBlock(true), createElementBlock(Fragment, null, renderList(subscribedRadios.value.slice(0, 10), (radio2, index2) => {
                   return openBlock(), createBlock(RadioCard, {
                     key: `sub-${radio2.id}`,
@@ -95304,10 +95504,10 @@ const _sfc_main$12 = /* @__PURE__ */ defineComponent({
                 }), 128))
               ])
             ])) : createCommentVNode("", true),
-            todayPerfered.value.length > 0 ? (openBlock(), createElementBlock("section", _hoisted_6$H, [
-              createBaseVNode("div", _hoisted_7$F, [
-                createBaseVNode("div", _hoisted_8$F, [
-                  createBaseVNode("h2", _hoisted_9$C, toDisplayString$1(unref(t2)("podcast.todayPerfered")), 1),
+            todayPerfered.value.length > 0 ? (openBlock(), createElementBlock("section", _hoisted_6$I, [
+              createBaseVNode("div", _hoisted_7$G, [
+                createBaseVNode("div", _hoisted_8$G, [
+                  createBaseVNode("h2", _hoisted_9$D, toDisplayString$1(unref(t2)("podcast.todayPerfered")), 1),
                   _cache[1] || (_cache[1] = createBaseVNode("div", { class: "h-1.5 w-1.5 rounded-full bg-primary" }, null, -1))
                 ]),
                 createVNode(_component_n_button, {
@@ -95326,7 +95526,7 @@ const _sfc_main$12 = /* @__PURE__ */ defineComponent({
                   _: 1
                 })
               ]),
-              createBaseVNode("div", _hoisted_10$B, [
+              createBaseVNode("div", _hoisted_10$C, [
                 (openBlock(true), createElementBlock(Fragment, null, renderList(todayPerfered.value.slice(0, 5), (program, index2) => {
                   var _a2, _b2, _c;
                   return openBlock(), createElementBlock("div", {
@@ -95335,35 +95535,35 @@ const _sfc_main$12 = /* @__PURE__ */ defineComponent({
                     style: normalizeStyle({ animationDelay: unref(calculateAnimationDelay)(index2, 0.04) }),
                     onClick: ($event) => playProgram(program)
                   }, [
-                    createBaseVNode("div", _hoisted_12$w, [
+                    createBaseVNode("div", _hoisted_12$x, [
                       createBaseVNode("img", {
                         src: unref(getImgUrl)(program.coverUrl, "100y100"),
                         alt: ((_a2 = program.mainSong) == null ? void 0 : _a2.name) || program.name,
                         class: "w-full h-full rounded-lg object-cover"
-                      }, null, 8, _hoisted_13$v),
+                      }, null, 8, _hoisted_13$w),
                       _cache[3] || (_cache[3] = createBaseVNode("div", { class: "absolute inset-0 bg-black/40 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center" }, [
                         createBaseVNode("i", { class: "ri-play-fill text-white text-2xl" })
                       ], -1))
                     ]),
-                    createBaseVNode("div", _hoisted_14$s, [
-                      createBaseVNode("h4", _hoisted_15$s, toDisplayString$1(((_b2 = program.mainSong) == null ? void 0 : _b2.name) || program.name), 1),
-                      createBaseVNode("p", _hoisted_16$r, toDisplayString$1(program.description), 1),
-                      createBaseVNode("div", _hoisted_17$o, [
+                    createBaseVNode("div", _hoisted_14$v, [
+                      createBaseVNode("h4", _hoisted_15$t, toDisplayString$1(((_b2 = program.mainSong) == null ? void 0 : _b2.name) || program.name), 1),
+                      createBaseVNode("p", _hoisted_16$s, toDisplayString$1(program.description), 1),
+                      createBaseVNode("div", _hoisted_17$p, [
                         createBaseVNode("span", null, toDisplayString$1(formatDate2(program.createTime)), 1),
                         createBaseVNode("span", null, toDisplayString$1(unref(secondToMinute)((((_c = program.mainSong) == null ? void 0 : _c.duration) || 0) / 1e3)), 1),
                         createBaseVNode("span", null, toDisplayString$1(unref(formatNumber)(program.listenerCount)) + " " + toDisplayString$1(unref(t2)("podcast.listeners")), 1)
                       ])
                     ])
-                  ], 12, _hoisted_11$y);
+                  ], 12, _hoisted_11$z);
                 }), 128))
               ])
             ])) : createCommentVNode("", true),
             createBaseVNode("section", null, [
-              createBaseVNode("div", _hoisted_18$n, [
-                createBaseVNode("h2", _hoisted_19$l, toDisplayString$1(unref(t2)("podcast.recommended")), 1),
+              createBaseVNode("div", _hoisted_18$o, [
+                createBaseVNode("h2", _hoisted_19$m, toDisplayString$1(unref(t2)("podcast.recommended")), 1),
                 _cache[4] || (_cache[4] = createBaseVNode("div", { class: "h-1.5 w-1.5 rounded-full bg-primary" }, null, -1))
               ]),
-              recommendLoading.value ? (openBlock(), createElementBlock("div", _hoisted_20$j, [
+              recommendLoading.value ? (openBlock(), createElementBlock("div", _hoisted_20$k, [
                 (openBlock(), createElementBlock(Fragment, null, renderList(10, (i2) => {
                   return createBaseVNode("div", {
                     key: `skeleton-${i2}`,
@@ -95373,7 +95573,7 @@ const _sfc_main$12 = /* @__PURE__ */ defineComponent({
                     createBaseVNode("div", { class: "h-4 w-3/4 skeleton-shimmer rounded-lg" }, null, -1)
                   ])]);
                 }), 64))
-              ])) : (openBlock(), createElementBlock("div", _hoisted_21$j, [
+              ])) : (openBlock(), createElementBlock("div", _hoisted_21$k, [
                 (openBlock(true), createElementBlock(Fragment, null, renderList(recommendRadios.value.slice(0, 10), (radio2, index2) => {
                   return openBlock(), createBlock(RadioCard, {
                     key: `recommend-${radio2.id}`,
@@ -95383,8 +95583,8 @@ const _sfc_main$12 = /* @__PURE__ */ defineComponent({
                 }), 128))
               ]))
             ])
-          ])) : (openBlock(), createElementBlock("div", _hoisted_22$h, [
-            createBaseVNode("div", _hoisted_23$f, [
+          ])) : (openBlock(), createElementBlock("div", _hoisted_22$i, [
+            createBaseVNode("div", _hoisted_23$g, [
               categoryLoading.value && categoryPage.value === 0 ? (openBlock(), createElementBlock(Fragment, { key: 0 }, renderList(15, (i2) => {
                 return createBaseVNode("div", {
                   key: `loading-${i2}`,
@@ -95401,15 +95601,15 @@ const _sfc_main$12 = /* @__PURE__ */ defineComponent({
                 }, null, 8, ["radio", "animation-delay"]);
               }), 128))
             ]),
-            !categoryLoading.value && categoryRadios.value.length === 0 ? (openBlock(), createElementBlock("div", _hoisted_24$e, [
+            !categoryLoading.value && categoryRadios.value.length === 0 ? (openBlock(), createElementBlock("div", _hoisted_24$f, [
               _cache[7] || (_cache[7] = createBaseVNode("i", { class: "ri-radio-line mb-4 text-5xl opacity-20" }, null, -1)),
-              createBaseVNode("p", _hoisted_25$e, toDisplayString$1(unref(t2)("podcast.noCategoryRadios")), 1)
+              createBaseVNode("p", _hoisted_25$f, toDisplayString$1(unref(t2)("podcast.noCategoryRadios")), 1)
             ])) : createCommentVNode("", true),
-            categoryLoadingMore.value ? (openBlock(), createElementBlock("div", _hoisted_26$e, [
+            categoryLoadingMore.value ? (openBlock(), createElementBlock("div", _hoisted_26$f, [
               createVNode(_component_n_spin, { size: "small" }),
-              createBaseVNode("span", _hoisted_27$d, toDisplayString$1(unref(t2)("common.loading")), 1)
+              createBaseVNode("span", _hoisted_27$e, toDisplayString$1(unref(t2)("common.loading")), 1)
             ])) : createCommentVNode("", true),
-            !categoryHasMore.value && categoryRadios.value.length > 0 ? (openBlock(), createElementBlock("div", _hoisted_28$d, toDisplayString$1(unref(t2)("common.noMore")), 1)) : createCommentVNode("", true)
+            !categoryHasMore.value && categoryRadios.value.length > 0 ? (openBlock(), createElementBlock("div", _hoisted_28$e, toDisplayString$1(unref(t2)("common.noMore")), 1)) : createCommentVNode("", true)
           ]))
         ]),
         _: 1
@@ -95417,10 +95617,10 @@ const _sfc_main$12 = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const index$k = /* @__PURE__ */ _export_sfc(_sfc_main$12, [["__scopeId", "data-v-a688f4a7"]]);
-const index$l = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+const index$l = /* @__PURE__ */ _export_sfc(_sfc_main$13, [["__scopeId", "data-v-a688f4a7"]]);
+const index$m = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
-  default: index$k
+  default: index$l
 }, Symbol.toStringTag, { value: "Module" }));
 const useProgressiveRender = (options) => {
   const { items, itemHeight, listSelector, initialCount = 40, onReachEnd } = options;
@@ -95477,41 +95677,41 @@ const _hoisted_1$Y = {
   key: 0,
   class: "favorite-page h-full flex flex-col"
 };
-const _hoisted_2$V = { class: "flex items-center gap-4" };
-const _hoisted_3$U = { class: "text-2xl font-bold text-gray-900 dark:text-white" };
-const _hoisted_4$R = { class: "text-sm text-gray-500 dark:text-gray-400 mt-0.5" };
-const _hoisted_5$L = {
+const _hoisted_2$W = { class: "flex items-center gap-4" };
+const _hoisted_3$V = { class: "text-2xl font-bold text-gray-900 dark:text-white" };
+const _hoisted_4$T = { class: "text-sm text-gray-500 dark:text-gray-400 mt-0.5" };
+const _hoisted_5$M = {
   key: 0,
   class: "flex items-center gap-3"
 };
-const _hoisted_6$G = { class: "flex items-center bg-gray-100 dark:bg-neutral-800 rounded-full p-1 h-9" };
-const _hoisted_7$E = ["onClick"];
-const _hoisted_8$E = {
+const _hoisted_6$H = { class: "flex items-center bg-gray-100 dark:bg-neutral-800 rounded-full p-1 h-9" };
+const _hoisted_7$F = ["onClick"];
+const _hoisted_8$F = {
   key: 1,
   class: "flex items-center gap-3 bg-white dark:bg-neutral-800 shadow-sm rounded-full px-4 py-1.5 border border-gray-100 dark:border-neutral-700 h-9"
 };
-const _hoisted_9$B = { class: "text-xs" };
-const _hoisted_10$A = { class: "flex items-center gap-2" };
-const _hoisted_11$x = ["disabled"];
-const _hoisted_12$v = {
+const _hoisted_9$C = { class: "text-xs" };
+const _hoisted_10$B = { class: "flex items-center gap-2" };
+const _hoisted_11$y = ["disabled"];
+const _hoisted_12$w = {
   key: 0,
   class: "h-full flex flex-col items-center justify-center text-gray-400"
 };
-const _hoisted_13$u = { class: "favorite-list-section" };
-const _hoisted_14$r = {
+const _hoisted_13$v = { class: "favorite-list-section" };
+const _hoisted_14$u = {
   key: 1,
   class: "pt-4 text-center"
 };
-const _hoisted_15$r = {
+const _hoisted_15$s = {
   key: 2,
   class: "space-y-2 pt-2"
 };
-const _hoisted_16$q = {
+const _hoisted_16$r = {
   key: 3,
   class: "text-center py-8 text-sm text-gray-400 dark:text-gray-500"
 };
 const pageSize$2 = 100;
-const _sfc_main$11 = /* @__PURE__ */ defineComponent({
+const _sfc_main$12 = /* @__PURE__ */ defineComponent({
   __name: "index",
   props: {
     isComponent: {
@@ -95689,15 +95889,15 @@ const _sfc_main$11 = /* @__PURE__ */ defineComponent({
         createBaseVNode("div", {
           class: normalizeClass(["flex items-center justify-between px-6 py-4 flex-shrink-0", unref(setAnimationClass)("animate__fadeInLeft")])
         }, [
-          createBaseVNode("div", _hoisted_2$V, [
+          createBaseVNode("div", _hoisted_2$W, [
             createBaseVNode("div", null, [
-              createBaseVNode("h2", _hoisted_3$U, toDisplayString$1(unref(t2)("favorite.title")), 1),
-              createBaseVNode("p", _hoisted_4$R, toDisplayString$1(unref(t2)("favorite.count", { count: favoriteList.value.length })), 1)
+              createBaseVNode("h2", _hoisted_3$V, toDisplayString$1(unref(t2)("favorite.title")), 1),
+              createBaseVNode("p", _hoisted_4$T, toDisplayString$1(unref(t2)("favorite.count", { count: favoriteList.value.length })), 1)
             ])
           ]),
-          !__props.isComponent && unref(isElectron) ? (openBlock(), createElementBlock("div", _hoisted_5$L, [
+          !__props.isComponent && unref(isElectron) ? (openBlock(), createElementBlock("div", _hoisted_5$M, [
             !isSelecting.value ? (openBlock(), createElementBlock(Fragment, { key: 0 }, [
-              createBaseVNode("div", _hoisted_6$G, [
+              createBaseVNode("div", _hoisted_6$H, [
                 (openBlock(), createElementBlock(Fragment, null, renderList([true, false], (isDesc) => {
                   return createBaseVNode("button", {
                     key: String(isDesc),
@@ -95711,7 +95911,7 @@ const _sfc_main$11 = /* @__PURE__ */ defineComponent({
                       class: normalizeClass(["text-sm", isDesc ? "ri-sort-desc" : "ri-sort-asc"])
                     }, null, 2),
                     createTextVNode(" " + toDisplayString$1(isDesc ? unref(t2)("favorite.descending") : unref(t2)("favorite.ascending")), 1)
-                  ], 10, _hoisted_7$E);
+                  ], 10, _hoisted_7$F);
                 }), 64))
               ]),
               createBaseVNode("button", {
@@ -95728,7 +95928,7 @@ const _sfc_main$11 = /* @__PURE__ */ defineComponent({
                 _cache[1] || (_cache[1] = createBaseVNode("i", { class: "ri-checkbox-multiple-line text-sm" }, null, -1)),
                 createTextVNode(" " + toDisplayString$1(unref(t2)("favorite.batchDownload")), 1)
               ])
-            ], 64)) : (openBlock(), createElementBlock("div", _hoisted_8$E, [
+            ], 64)) : (openBlock(), createElementBlock("div", _hoisted_8$F, [
               createVNode(_component_n_checkbox, {
                 checked: isAllSelected.value,
                 indeterminate: isIndeterminate.value,
@@ -95736,12 +95936,12 @@ const _sfc_main$11 = /* @__PURE__ */ defineComponent({
                 "onUpdate:checked": handleSelectAll
               }, {
                 default: withCtx(() => [
-                  createBaseVNode("span", _hoisted_9$B, toDisplayString$1(unref(t2)("common.selectAll")), 1)
+                  createBaseVNode("span", _hoisted_9$C, toDisplayString$1(unref(t2)("common.selectAll")), 1)
                 ]),
                 _: 1
               }, 8, ["checked", "indeterminate"]),
               _cache[3] || (_cache[3] = createBaseVNode("div", { class: "h-3 w-px bg-gray-200 dark:bg-neutral-700 mx-1" }, null, -1)),
-              createBaseVNode("div", _hoisted_10$A, [
+              createBaseVNode("div", _hoisted_10$B, [
                 createBaseVNode("button", {
                   class: "h-6 px-3 rounded-full bg-primary text-white text-xs font-medium hover:bg-primary-dark transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-1",
                   disabled: selectedSongs.value.length === 0,
@@ -95749,7 +95949,7 @@ const _sfc_main$11 = /* @__PURE__ */ defineComponent({
                 }, [
                   _cache[2] || (_cache[2] = createBaseVNode("i", { class: "ri-download-line" }, null, -1)),
                   createTextVNode(" " + toDisplayString$1(unref(t2)("favorite.download", { count: selectedSongs.value.length })), 1)
-                ], 8, _hoisted_11$x),
+                ], 8, _hoisted_11$y),
                 createBaseVNode("button", {
                   class: "h-6 px-3 rounded-full bg-gray-100 dark:bg-neutral-700 text-gray-600 dark:text-gray-300 text-xs font-medium hover:bg-gray-200 dark:hover:bg-neutral-600 transition-colors",
                   onClick: cancelSelect
@@ -95768,7 +95968,7 @@ const _sfc_main$11 = /* @__PURE__ */ defineComponent({
             onScroll: handleScroll
           }, {
             default: withCtx(() => [
-              favoriteList.value.length === 0 ? (openBlock(), createElementBlock("div", _hoisted_12$v, [
+              favoriteList.value.length === 0 ? (openBlock(), createElementBlock("div", _hoisted_12$w, [
                 _cache[4] || (_cache[4] = createBaseVNode("div", { class: "w-24 h-24 rounded-full bg-gray-100 dark:bg-neutral-800 flex items-center justify-center mb-4" }, [
                   createBaseVNode("i", { class: "ri-heart-line text-4xl text-gray-300 dark:text-gray-600" })
                 ], -1)),
@@ -95778,9 +95978,9 @@ const _sfc_main$11 = /* @__PURE__ */ defineComponent({
                 class: normalizeClass(["space-y-1", { "max-w-[400px]": __props.isComponent }]),
                 style: normalizeStyle({ paddingBottom: unref(contentPaddingBottom) })
               }, [
-                createBaseVNode("div", _hoisted_13$u, [
+                createBaseVNode("div", _hoisted_13$v, [
                   (openBlock(true), createElementBlock(Fragment, null, renderList(unref(renderedItems), (song, index2) => {
-                    return openBlock(), createBlock(_sfc_main$1p, {
+                    return openBlock(), createBlock(_sfc_main$1q, {
                       key: song.id,
                       item: song,
                       favorite: false,
@@ -95800,7 +96000,7 @@ const _sfc_main$11 = /* @__PURE__ */ defineComponent({
                   key: 0,
                   style: normalizeStyle({ height: unref(placeholderHeight) + "px" })
                 }, null, 4)) : createCommentVNode("", true),
-                __props.isComponent ? (openBlock(), createElementBlock("div", _hoisted_14$r, [
+                __props.isComponent ? (openBlock(), createElementBlock("div", _hoisted_14$u, [
                   createVNode(_component_n_button, {
                     text: "",
                     type: "primary",
@@ -95813,7 +96013,7 @@ const _sfc_main$11 = /* @__PURE__ */ defineComponent({
                     _: 1
                   })
                 ])) : createCommentVNode("", true),
-                loading.value ? (openBlock(), createElementBlock("div", _hoisted_15$r, [
+                loading.value ? (openBlock(), createElementBlock("div", _hoisted_15$s, [
                   (openBlock(), createElementBlock(Fragment, null, renderList(5, (i2) => {
                     return createBaseVNode("div", {
                       key: i2,
@@ -95827,7 +96027,7 @@ const _sfc_main$11 = /* @__PURE__ */ defineComponent({
                     ])]);
                   }), 64))
                 ])) : createCommentVNode("", true),
-                noMore.value ? (openBlock(), createElementBlock("div", _hoisted_16$q, toDisplayString$1(unref(t2)("common.noMore")), 1)) : createCommentVNode("", true)
+                noMore.value ? (openBlock(), createElementBlock("div", _hoisted_16$r, toDisplayString$1(unref(t2)("common.noMore")), 1)) : createCommentVNode("", true)
               ], 6))
             ]),
             _: 1
@@ -95837,19 +96037,19 @@ const _sfc_main$11 = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const Favorite = /* @__PURE__ */ _export_sfc(_sfc_main$11, [["__scopeId", "data-v-89f7bbd9"]]);
-const index$j = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+const Favorite = /* @__PURE__ */ _export_sfc(_sfc_main$12, [["__scopeId", "data-v-89f7bbd9"]]);
+const index$k = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
   default: Favorite
 }, Symbol.toStringTag, { value: "Module" }));
 const _hoisted_1$X = { class: "flex-1 min-w-0" };
-const _hoisted_2$U = { class: "text-base text-gray-900 dark:text-white mb-1" };
-const _hoisted_3$T = { class: "text-sm text-gray-500 dark:text-gray-400 truncate" };
-const _hoisted_4$Q = {
+const _hoisted_2$V = { class: "text-base text-gray-900 dark:text-white mb-1" };
+const _hoisted_3$U = { class: "text-sm text-gray-500 dark:text-gray-400 truncate" };
+const _hoisted_4$S = {
   key: 0,
   class: "px-4 text-lg text-center min-w-[60px] text-gray-600 dark:text-gray-400 flex-shrink-0"
 };
-const _sfc_main$10 = /* @__PURE__ */ defineComponent({
+const _sfc_main$11 = /* @__PURE__ */ defineComponent({
   __name: "HistoryItem",
   props: {
     imageUrl: {},
@@ -95875,7 +96075,7 @@ const _sfc_main$10 = /* @__PURE__ */ defineComponent({
           "preview-disabled": ""
         }, null, 8, ["src"]),
         createBaseVNode("div", _hoisted_1$X, [
-          createBaseVNode("div", _hoisted_2$U, [
+          createBaseVNode("div", _hoisted_2$V, [
             createVNode(_component_n_ellipsis, { "line-clamp": 1 }, {
               default: withCtx(() => [
                 createTextVNode(toDisplayString$1(__props.name), 1)
@@ -95883,9 +96083,9 @@ const _sfc_main$10 = /* @__PURE__ */ defineComponent({
               _: 1
             })
           ]),
-          createBaseVNode("div", _hoisted_3$T, toDisplayString$1(__props.description), 1)
+          createBaseVNode("div", _hoisted_3$U, toDisplayString$1(__props.description), 1)
         ]),
-        __props.showCount && __props.count ? (openBlock(), createElementBlock("div", _hoisted_4$Q, toDisplayString$1(__props.count), 1)) : createCommentVNode("", true),
+        __props.showCount && __props.count ? (openBlock(), createElementBlock("div", _hoisted_4$S, toDisplayString$1(__props.count), 1)) : createCommentVNode("", true),
         __props.showDelete ? (openBlock(), createElementBlock("div", {
           key: 1,
           class: "cursor-pointer rounded-full border-2 w-8 h-8 flex flex-shrink-0 justify-center items-center border-gray-400 dark:border-gray-600 text-gray-600 dark:text-gray-400 hover:border-red-500 hover:text-red-500 transition-colors duration-200",
@@ -95897,7 +96097,7 @@ const _sfc_main$10 = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _sfc_main$$ = /* @__PURE__ */ defineComponent({
+const _sfc_main$10 = /* @__PURE__ */ defineComponent({
   __name: "AlbumItem",
   props: {
     item: {},
@@ -95917,7 +96117,7 @@ const _sfc_main$$ = /* @__PURE__ */ defineComponent({
       return parts.join(" · ") || t2("history.noDescription");
     };
     return (_ctx, _cache) => {
-      return openBlock(), createBlock(_sfc_main$10, {
+      return openBlock(), createBlock(_sfc_main$11, {
         "image-url": unref(getImgUrl)(__props.item.picUrl || "", "100y100"),
         name: __props.item.name,
         description: getDescription(),
@@ -95930,7 +96130,7 @@ const _sfc_main$$ = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _sfc_main$_ = /* @__PURE__ */ defineComponent({
+const _sfc_main$$ = /* @__PURE__ */ defineComponent({
   __name: "PlaylistItem",
   props: {
     item: {},
@@ -95951,7 +96151,7 @@ const _sfc_main$_ = /* @__PURE__ */ defineComponent({
       return parts.join(" · ") || t2("history.noDescription");
     };
     return (_ctx, _cache) => {
-      return openBlock(), createBlock(_sfc_main$10, {
+      return openBlock(), createBlock(_sfc_main$11, {
         "image-url": unref(getImgUrl)(__props.item.coverImgUrl || __props.item.picUrl || "", "100y100"),
         name: __props.item.name,
         description: getDescription(),
@@ -95965,37 +96165,37 @@ const _sfc_main$_ = /* @__PURE__ */ defineComponent({
   }
 });
 const _hoisted_1$W = { class: "history-page h-full flex flex-col" };
-const _hoisted_2$T = { class: "flex items-center justify-between" };
-const _hoisted_3$S = { class: "text-2xl font-bold text-gray-900 dark:text-white" };
-const _hoisted_4$P = { class: "flex items-center justify-between gap-4" };
-const _hoisted_5$K = { class: "bg-gray-100 dark:bg-neutral-800 p-1 rounded-full inline-flex h-9 items-center overflow-x-auto no-scrollbar max-w-full" };
-const _hoisted_6$F = ["onClick"];
-const _hoisted_7$D = {
+const _hoisted_2$U = { class: "flex items-center justify-between" };
+const _hoisted_3$T = { class: "text-2xl font-bold text-gray-900 dark:text-white" };
+const _hoisted_4$R = { class: "flex items-center justify-between gap-4" };
+const _hoisted_5$L = { class: "bg-gray-100 dark:bg-neutral-800 p-1 rounded-full inline-flex h-9 items-center overflow-x-auto no-scrollbar max-w-full" };
+const _hoisted_6$G = ["onClick"];
+const _hoisted_7$E = {
   key: 0,
   class: "flex items-center bg-gray-100 dark:bg-neutral-800 rounded-full p-1 h-9 flex-shrink-0"
 };
-const _hoisted_8$D = { class: "pb-24 space-y-1" };
-const _hoisted_9$A = ["onClick"];
-const _hoisted_10$z = { class: "mb-4 px-2" };
-const _hoisted_11$w = { class: "flex items-center bg-gray-100 dark:bg-neutral-800 rounded-full p-1 w-fit h-8" };
-const _hoisted_12$u = { key: 0 };
-const _hoisted_13$t = ["onClick"];
-const _hoisted_14$q = { key: 1 };
-const _hoisted_15$q = ["onClick"];
-const _hoisted_16$p = {
+const _hoisted_8$E = { class: "pb-24 space-y-1" };
+const _hoisted_9$B = ["onClick"];
+const _hoisted_10$A = { class: "mb-4 px-2" };
+const _hoisted_11$x = { class: "flex items-center bg-gray-100 dark:bg-neutral-800 rounded-full p-1 w-fit h-8" };
+const _hoisted_12$v = { key: 0 };
+const _hoisted_13$u = ["onClick"];
+const _hoisted_14$t = { key: 1 };
+const _hoisted_15$r = ["onClick"];
+const _hoisted_16$q = {
   key: 4,
   class: "text-center py-12 text-gray-400"
 };
-const _hoisted_17$n = {
+const _hoisted_17$o = {
   key: 5,
   class: "space-y-2 pt-2"
 };
-const _hoisted_18$m = {
+const _hoisted_18$n = {
   key: 6,
   class: "text-center py-8 text-sm text-gray-400 dark:text-gray-500"
 };
 const pageSize$1 = 100;
-const _sfc_main$Z = /* @__PURE__ */ defineComponent({
+const _sfc_main$_ = /* @__PURE__ */ defineComponent({
   __name: "index",
   setup(__props) {
     const { t: t2 } = useI18n();
@@ -96366,8 +96566,8 @@ const _sfc_main$Z = /* @__PURE__ */ defineComponent({
           key: 0,
           class: normalizeClass(["flex flex-col gap-4 px-6 pt-4 pb-2 flex-shrink-0", unref(setAnimationClass)("animate__fadeInRight")])
         }, [
-          createBaseVNode("div", _hoisted_2$T, [
-            createBaseVNode("h2", _hoisted_3$S, toDisplayString$1(unref(t2)("history.title")), 1),
+          createBaseVNode("div", _hoisted_2$U, [
+            createBaseVNode("h2", _hoisted_3$T, toDisplayString$1(unref(t2)("history.title")), 1),
             createBaseVNode("button", {
               class: "h-8 px-3 rounded-full bg-gray-100 dark:bg-neutral-800 hover:bg-gray-200 dark:hover:bg-neutral-700 text-gray-600 dark:text-gray-300 text-xs font-medium transition-colors flex items-center gap-1.5",
               onClick: handleNavigateToHeatmap
@@ -96376,8 +96576,8 @@ const _sfc_main$Z = /* @__PURE__ */ defineComponent({
               createTextVNode(" " + toDisplayString$1(unref(t2)("history.heatmapTitle")), 1)
             ])
           ]),
-          createBaseVNode("div", _hoisted_4$P, [
-            createBaseVNode("div", _hoisted_5$K, [
+          createBaseVNode("div", _hoisted_4$R, [
+            createBaseVNode("div", _hoisted_5$L, [
               (openBlock(), createElementBlock(Fragment, null, renderList(["songs", "playlists", "albums", "podcasts"], (tab) => {
                 return createBaseVNode("div", {
                   key: tab,
@@ -96386,10 +96586,10 @@ const _sfc_main$Z = /* @__PURE__ */ defineComponent({
                     currentCategory.value === tab ? "bg-white dark:bg-neutral-700 text-gray-900 dark:text-white shadow-sm" : "text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300"
                   ]),
                   onClick: ($event) => handleCategoryChange(tab)
-                }, toDisplayString$1(unref(t2)(`history.categoryTabs.${tab}`)), 11, _hoisted_6$F);
+                }, toDisplayString$1(unref(t2)(`history.categoryTabs.${tab}`)), 11, _hoisted_6$G);
               }), 64))
             ]),
-            currentCategory.value !== "podcasts" ? (openBlock(), createElementBlock("div", _hoisted_7$D, [
+            currentCategory.value !== "podcasts" ? (openBlock(), createElementBlock("div", _hoisted_7$E, [
               createBaseVNode("button", {
                 class: normalizeClass([
                   "px-3 h-7 rounded-full text-xs font-medium transition-all duration-300",
@@ -96419,14 +96619,14 @@ const _sfc_main$Z = /* @__PURE__ */ defineComponent({
             onScroll: handleScroll
           }, {
             default: withCtx(() => [
-              createBaseVNode("div", _hoisted_8$D, [
+              createBaseVNode("div", _hoisted_8$E, [
                 currentCategory.value === "songs" ? (openBlock(true), createElementBlock(Fragment, { key: 0 }, renderList(displayList.value, (item, index2) => {
                   return openBlock(), createElementBlock("div", {
                     key: item.id,
                     class: normalizeClass(["group flex items-center justify-between rounded-xl hover:bg-gray-100 dark:hover:bg-neutral-800 transition-colors p-1", unref(setAnimationClass)("animate__bounceInRight")]),
                     style: normalizeStyle(unref(setAnimationDelay)(index2, 30))
                   }, [
-                    createVNode(_sfc_main$1p, {
+                    createVNode(_sfc_main$1q, {
                       class: "flex-1 !bg-transparent hover:!bg-transparent",
                       item,
                       onPlay: handlePlay
@@ -96440,14 +96640,14 @@ const _sfc_main$Z = /* @__PURE__ */ defineComponent({
                         onClick: ($event) => handleDelMusic(item)
                       }, [..._cache[5] || (_cache[5] = [
                         createBaseVNode("i", { class: "ri-close-line text-lg" }, null, -1)
-                      ])], 8, _hoisted_9$A), [
+                      ])], 8, _hoisted_9$B), [
                         [vShow, currentTab.value === "local"]
                       ])
                     ], 64)) : createCommentVNode("", true)
                   ], 6);
                 }), 128)) : createCommentVNode("", true),
                 currentCategory.value === "playlists" ? (openBlock(true), createElementBlock(Fragment, { key: 1 }, renderList(displayList.value, (item, index2) => {
-                  return openBlock(), createBlock(_sfc_main$_, {
+                  return openBlock(), createBlock(_sfc_main$$, {
                     key: item.id,
                     item,
                     "show-count": currentTab.value === "local",
@@ -96459,7 +96659,7 @@ const _sfc_main$Z = /* @__PURE__ */ defineComponent({
                   }, null, 8, ["item", "show-count", "show-delete", "class", "style", "onClick", "onDelete"]);
                 }), 128)) : createCommentVNode("", true),
                 currentCategory.value === "albums" ? (openBlock(true), createElementBlock(Fragment, { key: 2 }, renderList(displayList.value, (item, index2) => {
-                  return openBlock(), createBlock(_sfc_main$$, {
+                  return openBlock(), createBlock(_sfc_main$10, {
                     key: item.id,
                     item,
                     "show-count": currentTab.value === "local",
@@ -96471,8 +96671,8 @@ const _sfc_main$Z = /* @__PURE__ */ defineComponent({
                   }, null, 8, ["item", "show-count", "show-delete", "class", "style", "onClick", "onDelete"]);
                 }), 128)) : createCommentVNode("", true),
                 currentCategory.value === "podcasts" ? (openBlock(), createElementBlock(Fragment, { key: 3 }, [
-                  createBaseVNode("div", _hoisted_10$z, [
-                    createBaseVNode("div", _hoisted_11$w, [
+                  createBaseVNode("div", _hoisted_10$A, [
+                    createBaseVNode("div", _hoisted_11$x, [
                       createBaseVNode("button", {
                         class: normalizeClass([
                           "px-3 h-6 rounded-full text-xs font-medium transition-all duration-300",
@@ -96495,14 +96695,14 @@ const _sfc_main$Z = /* @__PURE__ */ defineComponent({
                       }, toDisplayString$1(unref(t2)("history.podcastTabs.radios")), 3)
                     ])
                   ]),
-                  currentPodcastSubTab.value === "episodes" ? (openBlock(), createElementBlock("div", _hoisted_12$u, [
+                  currentPodcastSubTab.value === "episodes" ? (openBlock(), createElementBlock("div", _hoisted_12$v, [
                     (openBlock(true), createElementBlock(Fragment, null, renderList(displayList.value, (item, index2) => {
                       return openBlock(), createElementBlock("div", {
                         key: item.id,
                         class: normalizeClass(["group flex items-center justify-between rounded-xl hover:bg-gray-100 dark:hover:bg-neutral-800 transition-colors p-1", unref(setAnimationClass)("animate__bounceInRight")]),
                         style: normalizeStyle(unref(setAnimationDelay)(index2, 30))
                       }, [
-                        createVNode(_sfc_main$1p, {
+                        createVNode(_sfc_main$1q, {
                           class: "flex-1 !bg-transparent hover:!bg-transparent",
                           item: mapDjProgramToSong(item),
                           onPlay: ($event) => handlePlayPodcast(item)
@@ -96512,17 +96712,17 @@ const _sfc_main$Z = /* @__PURE__ */ defineComponent({
                           onClick: ($event) => handleDelPodcast(item)
                         }, [..._cache[6] || (_cache[6] = [
                           createBaseVNode("i", { class: "ri-close-line text-lg" }, null, -1)
-                        ])], 8, _hoisted_13$t)
+                        ])], 8, _hoisted_13$u)
                       ], 6);
                     }), 128))
-                  ])) : (openBlock(), createElementBlock("div", _hoisted_14$q, [
+                  ])) : (openBlock(), createElementBlock("div", _hoisted_14$t, [
                     (openBlock(true), createElementBlock(Fragment, null, renderList(displayList.value, (item, index2) => {
                       return openBlock(), createElementBlock("div", {
                         key: item.id,
                         class: normalizeClass(["group flex items-center justify-between rounded-xl hover:bg-gray-100 dark:hover:bg-neutral-800 transition-colors", unref(setAnimationClass)("animate__bounceInRight")]),
                         style: normalizeStyle(unref(setAnimationDelay)(index2, 30))
                       }, [
-                        createVNode(_sfc_main$_, {
+                        createVNode(_sfc_main$$, {
                           class: "flex-1 !bg-transparent hover:!bg-transparent",
                           item: mapPodcastRadioToPlaylistItem(item),
                           onClick: ($event) => handlePodcastRadioClick(item)
@@ -96532,18 +96732,18 @@ const _sfc_main$Z = /* @__PURE__ */ defineComponent({
                           onClick: ($event) => handleDelPodcastRadio(item)
                         }, [..._cache[7] || (_cache[7] = [
                           createBaseVNode("i", { class: "ri-close-line text-lg" }, null, -1)
-                        ])], 8, _hoisted_15$q)
+                        ])], 8, _hoisted_15$r)
                       ], 6);
                     }), 128))
                   ]))
                 ], 64)) : createCommentVNode("", true),
-                displayList.value.length === 0 && !loading.value ? (openBlock(), createElementBlock("div", _hoisted_16$p, [
+                displayList.value.length === 0 && !loading.value ? (openBlock(), createElementBlock("div", _hoisted_16$q, [
                   _cache[8] || (_cache[8] = createBaseVNode("div", { class: "w-20 h-20 mx-auto rounded-full bg-gray-100 dark:bg-neutral-800 flex items-center justify-center mb-4" }, [
                     createBaseVNode("i", { class: "ri-history-line text-3xl text-gray-300 dark:text-gray-600" })
                   ], -1)),
                   createBaseVNode("p", null, toDisplayString$1(unref(t2)("history.noData")), 1)
                 ])) : createCommentVNode("", true),
-                loading.value ? (openBlock(), createElementBlock("div", _hoisted_17$n, [
+                loading.value ? (openBlock(), createElementBlock("div", _hoisted_17$o, [
                   (openBlock(), createElementBlock(Fragment, null, renderList(8, (i2) => {
                     return createBaseVNode("div", {
                       key: i2,
@@ -96557,7 +96757,7 @@ const _sfc_main$Z = /* @__PURE__ */ defineComponent({
                     ])]);
                   }), 64))
                 ])) : createCommentVNode("", true),
-                noMore.value && displayList.value.length > 0 ? (openBlock(), createElementBlock("div", _hoisted_18$m, toDisplayString$1(unref(t2)("common.noMore")), 1)) : createCommentVNode("", true)
+                noMore.value && displayList.value.length > 0 ? (openBlock(), createElementBlock("div", _hoisted_18$n, toDisplayString$1(unref(t2)("common.noMore")), 1)) : createCommentVNode("", true)
               ])
             ]),
             _: 1
@@ -96567,9 +96767,9 @@ const _sfc_main$Z = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const HistoryList = /* @__PURE__ */ _export_sfc(_sfc_main$Z, [["__scopeId", "data-v-41fcf697"]]);
+const HistoryList = /* @__PURE__ */ _export_sfc(_sfc_main$_, [["__scopeId", "data-v-41fcf697"]]);
 const _hoisted_1$V = { class: "flex gap-6 h-full pb-4 page-padding pt-6 bg-white dark:bg-black" };
-const _sfc_main$Y = /* @__PURE__ */ defineComponent({
+const _sfc_main$Z = /* @__PURE__ */ defineComponent({
   ...{
     name: "History"
   },
@@ -96586,10 +96786,10 @@ const _sfc_main$Y = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const index$h = /* @__PURE__ */ _export_sfc(_sfc_main$Y, [["__scopeId", "data-v-a7aa28bf"]]);
-const index$i = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+const index$i = /* @__PURE__ */ _export_sfc(_sfc_main$Z, [["__scopeId", "data-v-a7aa28bf"]]);
+const index$j = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
-  default: index$h
+  default: index$i
 }, Symbol.toStringTag, { value: "Module" }));
 const INDEX_KEY = "web-audio-cache-index";
 const MAX_ENTRIES = 100;
@@ -96926,188 +97126,180 @@ const localMusicCapacitor = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object
   scanAudioFiles
 }, Symbol.toStringTag, { value: "Module" }));
 const _hoisted_1$U = { class: "local-music-page h-full w-full bg-white dark:bg-black transition-colors duration-500" };
-const _hoisted_2$S = { class: "local-music-content pb-32" };
-const _hoisted_3$R = { class: "hero-section relative overflow-hidden rounded-tl-2xl" };
-const _hoisted_4$O = { class: "hero-content relative z-10 page-padding-x pt-6 pb-4" };
-const _hoisted_5$J = { class: "flex items-center gap-5" };
-const _hoisted_6$E = { class: "info-content min-w-0" };
-const _hoisted_7$C = { class: "text-2xl md:text-3xl font-bold text-neutral-900 dark:text-white tracking-tight" };
-const _hoisted_8$C = { class: "mt-1 text-sm text-neutral-500 dark:text-neutral-400" };
-const _hoisted_9$z = { class: "action-bar sticky top-0 z-20 page-padding-x py-3 md:py-4 bg-white/80 dark:bg-black/80 backdrop-blur-xl border-b border-neutral-100 dark:border-neutral-800/50" };
-const _hoisted_10$y = { class: "flex items-center justify-between gap-4" };
-const _hoisted_11$v = { class: "flex-1 max-w-xs" };
-const _hoisted_12$t = { class: "flex items-center gap-3" };
-const _hoisted_13$s = { class: "hidden md:inline" };
-const _hoisted_14$p = ["disabled"];
-const _hoisted_15$p = {
+const _hoisted_2$T = { class: "local-music-content pb-32" };
+const _hoisted_3$S = { class: "hero-section relative overflow-hidden rounded-tl-2xl" };
+const _hoisted_4$Q = { class: "hero-content relative z-10 page-padding-x pt-6 pb-4" };
+const _hoisted_5$K = { class: "flex items-center gap-5" };
+const _hoisted_6$F = { class: "info-content min-w-0" };
+const _hoisted_7$D = { class: "text-2xl md:text-3xl font-bold text-neutral-900 dark:text-white tracking-tight" };
+const _hoisted_8$D = { class: "mt-1 text-sm text-neutral-500 dark:text-neutral-400" };
+const _hoisted_9$A = { class: "action-bar sticky top-0 z-20 page-padding-x py-3 md:py-4 bg-white/80 dark:bg-black/80 backdrop-blur-xl border-b border-neutral-100 dark:border-neutral-800/50" };
+const _hoisted_10$z = { class: "flex items-center justify-between gap-4" };
+const _hoisted_11$w = { class: "flex-1 max-w-xs" };
+const _hoisted_12$u = { class: "flex items-center gap-3" };
+const _hoisted_13$t = { class: "hidden md:inline" };
+const _hoisted_14$s = ["disabled"];
+const _hoisted_15$q = {
   key: 0,
   class: "page-padding-x mt-6"
 };
-const _hoisted_16$o = { class: "flex items-center gap-4 p-4 rounded-2xl bg-primary/5 dark:bg-primary/10 border border-primary/20" };
-const _hoisted_17$m = { class: "text-sm font-medium text-neutral-900 dark:text-white" };
-const _hoisted_18$l = { class: "text-xs text-neutral-500 dark:text-neutral-400 mt-1" };
-const _hoisted_19$k = {
+const _hoisted_16$p = { class: "flex items-center gap-4 p-4 rounded-2xl bg-primary/5 dark:bg-primary/10 border border-primary/20" };
+const _hoisted_17$n = { class: "text-sm font-medium text-neutral-900 dark:text-white" };
+const _hoisted_18$m = { class: "text-xs text-neutral-500 dark:text-neutral-400 mt-1" };
+const _hoisted_19$l = {
   key: 1,
   class: "page-padding-x mt-4"
 };
-const _hoisted_20$i = { class: "rounded-xl border-2 border-neutral-800 dark:border-neutral-100 overflow-hidden bg-white dark:bg-transparent" };
-const _hoisted_21$i = { class: "flex items-center justify-between px-4 py-3 border-b-2 border-neutral-800 dark:border-neutral-100" };
-const _hoisted_22$g = { class: "flex items-center gap-2 min-w-0" };
-const _hoisted_23$e = { class: "text-base font-semibold text-neutral-900 dark:text-neutral-100 truncate" };
-const _hoisted_24$d = { class: "flex items-center gap-2 shrink-0 ml-2" };
-const _hoisted_25$d = { class: "max-h-72 overflow-y-auto divide-y-2 divide-neutral-300 dark:divide-neutral-600" };
-const _hoisted_26$d = {
+const _hoisted_20$j = { class: "rounded-xl border-2 border-neutral-800 dark:border-neutral-100 overflow-hidden bg-white dark:bg-transparent" };
+const _hoisted_21$j = { class: "flex items-center justify-between px-4 py-3 border-b-2 border-neutral-800 dark:border-neutral-100" };
+const _hoisted_22$h = { class: "flex items-center gap-2 min-w-0" };
+const _hoisted_23$f = { class: "text-base font-semibold text-neutral-900 dark:text-neutral-100 truncate" };
+const _hoisted_24$e = { class: "flex items-center gap-2 shrink-0 ml-2" };
+const _hoisted_25$e = { class: "max-h-72 overflow-y-auto divide-y-2 divide-neutral-300 dark:divide-neutral-600" };
+const _hoisted_26$e = {
   key: 0,
   class: "px-4 py-6 text-center text-sm text-neutral-500 dark:text-neutral-400"
 };
-const _hoisted_27$c = ["onClick"];
-const _hoisted_28$c = { class: "text-base font-medium text-neutral-900 dark:text-neutral-100 truncate" };
-const _hoisted_29$b = {
+const _hoisted_27$d = ["onClick"];
+const _hoisted_28$d = { class: "text-base font-medium text-neutral-900 dark:text-neutral-100 truncate" };
+const _hoisted_29$c = {
   key: 2,
   class: "page-padding-x mt-4"
 };
-const _hoisted_30$a = { class: "rounded-2xl border border-neutral-200 dark:border-neutral-800 overflow-hidden" };
-const _hoisted_31$a = { class: "flex items-center justify-between px-4 py-3 bg-neutral-50 dark:bg-neutral-900" };
-const _hoisted_32$a = { class: "text-sm font-medium text-neutral-700 dark:text-neutral-300" };
-const _hoisted_33$8 = { class: "divide-y divide-neutral-100 dark:divide-white/5" };
-const _hoisted_34$7 = { class: "flex items-center gap-3 min-w-0 flex-1" };
-const _hoisted_35$7 = { class: "text-sm text-neutral-700 dark:text-neutral-300 truncate" };
-const _hoisted_36$7 = ["onClick"];
-const _hoisted_37$7 = {
+const _hoisted_30$b = { class: "rounded-2xl border border-neutral-200 dark:border-neutral-800 overflow-hidden" };
+const _hoisted_31$b = { class: "flex items-center justify-between px-4 py-3 bg-neutral-50 dark:bg-neutral-900" };
+const _hoisted_32$b = { class: "text-sm font-medium text-neutral-700 dark:text-neutral-300" };
+const _hoisted_33$9 = { class: "text-sm font-medium" };
+const _hoisted_34$7 = { class: "divide-y divide-neutral-100 dark:divide-white/5" };
+const _hoisted_35$7 = { class: "flex items-center gap-3 min-w-0 flex-1" };
+const _hoisted_36$7 = { class: "text-sm text-neutral-700 dark:text-neutral-300 truncate" };
+const _hoisted_37$7 = ["onClick"];
+const _hoisted_38$7 = {
   key: 0,
   class: "text-center py-8 text-sm text-neutral-400"
 };
-const _hoisted_38$7 = { key: 0 };
-const _hoisted_39$7 = { class: "px-4 pt-3 pb-1 text-xs text-neutral-400" };
-const _hoisted_40$7 = { class: "divide-y divide-neutral-100 dark:divide-white/5" };
-const _hoisted_41$7 = { class: "flex items-center gap-3 min-w-0 flex-1" };
-const _hoisted_42$7 = { class: "text-sm text-neutral-400 truncate" };
-const _hoisted_43$7 = ["onClick"];
-const _hoisted_44$7 = {
+const _hoisted_39$7 = { key: 0 };
+const _hoisted_40$7 = { class: "px-4 pt-3 pb-1 text-xs text-neutral-400" };
+const _hoisted_41$7 = { class: "divide-y divide-neutral-100 dark:divide-white/5" };
+const _hoisted_42$7 = { class: "flex items-center gap-3 min-w-0 flex-1" };
+const _hoisted_43$7 = { class: "text-sm text-neutral-400 truncate" };
+const _hoisted_44$7 = ["onClick"];
+const _hoisted_45$6 = {
   key: 3,
   class: "page-padding-x mt-4"
 };
-const _hoisted_45$6 = { class: "rounded-2xl border border-neutral-200 dark:border-neutral-800 overflow-hidden" };
-const _hoisted_46$6 = { class: "flex items-center justify-between px-4 py-3 bg-neutral-50 dark:bg-neutral-900" };
-const _hoisted_47$6 = { class: "flex items-center gap-2" };
-const _hoisted_48$6 = {
-  key: 0,
-  class: "divide-y divide-neutral-100 dark:divide-white/5"
-};
-const _hoisted_49$6 = {
+const _hoisted_46$6 = { class: "rounded-2xl border border-neutral-200 dark:border-neutral-800 overflow-hidden" };
+const _hoisted_47$6 = { class: "flex items-center justify-between px-4 py-3 bg-neutral-50 dark:bg-neutral-900" };
+const _hoisted_48$6 = { class: "text-xs font-medium text-neutral-700 dark:text-neutral-300" };
+const _hoisted_49$6 = { class: "max-h-[45vh] overflow-y-auto" };
+const _hoisted_50$6 = { class: "divide-y divide-neutral-100 dark:divide-white/5" };
+const _hoisted_51$6 = {
   key: 0,
   class: "px-4 py-8 text-center text-xs text-neutral-400"
 };
-const _hoisted_50$6 = { class: "flex items-center justify-between gap-3" };
-const _hoisted_51$6 = { class: "min-w-0 flex-1" };
-const _hoisted_52$5 = { class: "text-sm truncate text-neutral-800 dark:text-neutral-200" };
-const _hoisted_53$4 = ["onClick"];
-const _hoisted_54$4 = {
-  key: 1,
-  class: "divide-y divide-neutral-100 dark:divide-white/5"
-};
-const _hoisted_55$4 = {
-  key: 0,
-  class: "px-4 py-8 text-center text-xs text-neutral-400"
-};
-const _hoisted_56$4 = {
-  key: 1,
-  class: "px-4 py-8 text-center text-xs text-neutral-400"
-};
-const _hoisted_57$4 = ["onClick"];
-const _hoisted_58$4 = { class: "flex-1 min-w-0" };
-const _hoisted_59$4 = { class: "text-sm truncate text-neutral-900 dark:text-white" };
-const _hoisted_60$4 = { class: "text-[11px] text-neutral-400 truncate" };
-const _hoisted_61$4 = { class: "flex items-center gap-1 shrink-0" };
-const _hoisted_62$3 = ["title", "onClick"];
-const _hoisted_63$3 = ["title", "onClick"];
-const _hoisted_64$3 = ["title", "onClick"];
-const _hoisted_65$3 = ["title", "onClick"];
-const _hoisted_66$3 = {
-  key: 0,
-  class: "px-4 py-3 text-[11px] text-neutral-400 leading-5"
-};
-const _hoisted_67$3 = {
-  key: 2,
-  class: "divide-y divide-neutral-100 dark:divide-white/5"
-};
-const _hoisted_68$3 = {
-  key: 0,
-  class: "flex items-center justify-between px-4 pt-3 pb-1"
-};
-const _hoisted_69$3 = { class: "text-[11px] text-neutral-400" };
-const _hoisted_70$3 = {
-  key: 1,
-  class: "px-4 py-8 text-center text-xs text-neutral-400"
-};
-const _hoisted_71$2 = ["onClick"];
-const _hoisted_72$2 = ["src"];
-const _hoisted_73$2 = {
-  key: 1,
-  class: "ri-music-2-line absolute inset-0 flex items-center justify-center text-neutral-400"
-};
-const _hoisted_74$2 = { class: "flex-1 min-w-0" };
-const _hoisted_75$2 = { class: "text-sm truncate text-neutral-900 dark:text-white" };
-const _hoisted_76$2 = { class: "text-[11px] text-neutral-400 truncate" };
-const _hoisted_77$2 = { class: "flex items-center gap-1 shrink-0" };
-const _hoisted_78$1 = ["onClick"];
-const _hoisted_79$1 = ["onClick"];
-const _hoisted_80$1 = {
+const _hoisted_52$5 = { class: "flex items-center justify-between gap-3" };
+const _hoisted_53$4 = { class: "min-w-0 flex-1" };
+const _hoisted_54$4 = { class: "text-sm truncate text-neutral-800 dark:text-neutral-200" };
+const _hoisted_55$4 = ["onClick"];
+const _hoisted_56$4 = { class: "page-padding-x mt-4" };
+const _hoisted_57$4 = { class: "flex items-center gap-2 flex-wrap" };
+const _hoisted_58$4 = ["onClick"];
+const _hoisted_59$4 = {
   key: 4,
-  class: "page-padding-x mt-4"
-};
-const _hoisted_81$1 = { class: "flex items-center gap-2 flex-wrap" };
-const _hoisted_82$1 = ["onClick"];
-const _hoisted_83$1 = {
-  key: 5,
   class: "page-padding-x mt-3"
 };
-const _hoisted_84$1 = { class: "rounded-2xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900/60 overflow-hidden" };
-const _hoisted_85$1 = { class: "flex items-center justify-between px-4 py-3 border-b border-neutral-100 dark:border-white/5" };
-const _hoisted_86$1 = { class: "text-sm font-bold text-neutral-900 dark:text-white" };
-const _hoisted_87$1 = { class: "px-4 py-3 flex items-center gap-2" };
-const _hoisted_88$1 = { class: "divide-y divide-neutral-100 dark:divide-white/5" };
-const _hoisted_89$1 = {
+const _hoisted_60$4 = { class: "rounded-2xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900/60 overflow-hidden" };
+const _hoisted_61$4 = { class: "flex items-center justify-between px-4 py-3 border-b border-neutral-100 dark:border-white/5" };
+const _hoisted_62$3 = { class: "text-sm font-bold text-neutral-900 dark:text-white" };
+const _hoisted_63$3 = { class: "px-4 py-3 flex items-center gap-2" };
+const _hoisted_64$3 = { class: "divide-y divide-neutral-100 dark:divide-white/5" };
+const _hoisted_65$3 = {
   key: 0,
   class: "px-4 py-6 text-center text-xs text-neutral-400"
 };
-const _hoisted_90$1 = ["onClick"];
-const _hoisted_91$1 = ["onClick"];
-const _hoisted_92$1 = { class: "text-sm truncate text-neutral-900 dark:text-white" };
-const _hoisted_93$1 = { class: "text-xs text-neutral-400 ml-2 shrink-0" };
-const _hoisted_94$1 = ["title", "onClick"];
-const _hoisted_95$1 = ["title", "onClick"];
-const _hoisted_96$1 = ["title", "onClick"];
-const _hoisted_97$1 = ["title", "onClick"];
-const _hoisted_98$1 = {
+const _hoisted_66$3 = ["onClick"];
+const _hoisted_67$3 = ["onClick"];
+const _hoisted_68$3 = { class: "text-sm truncate text-neutral-900 dark:text-white" };
+const _hoisted_69$3 = { class: "text-xs text-neutral-400 ml-2 shrink-0" };
+const _hoisted_70$3 = ["title", "onClick"];
+const _hoisted_71$2 = ["title", "onClick"];
+const _hoisted_72$2 = ["title", "onClick"];
+const _hoisted_73$2 = ["title", "onClick"];
+const _hoisted_74$2 = {
   key: 0,
   class: "px-4 py-3 border-t border-neutral-100 dark:border-white/5"
 };
-const _hoisted_99$1 = { class: "flex items-center justify-between mb-2" };
-const _hoisted_100$1 = { class: "text-xs text-neutral-500" };
-const _hoisted_101$1 = { class: "max-h-[280px] overflow-y-auto flex flex-col gap-1" };
-const _hoisted_102$1 = { class: "text-sm truncate flex-1 text-neutral-900 dark:text-white" };
-const _hoisted_103$1 = { class: "text-xs text-neutral-400 truncate max-w-[140px]" };
-const _hoisted_104$1 = {
+const _hoisted_75$2 = { class: "flex items-center justify-between mb-2" };
+const _hoisted_76$2 = { class: "text-xs text-neutral-500" };
+const _hoisted_77$2 = { class: "max-h-[280px] overflow-y-auto flex flex-col gap-1" };
+const _hoisted_78$1 = { class: "text-sm truncate flex-1 text-neutral-900 dark:text-white" };
+const _hoisted_79$1 = { class: "text-xs text-neutral-400 truncate max-w-[140px]" };
+const _hoisted_80$1 = {
   key: 0,
   class: "py-4 text-center text-xs text-neutral-400"
 };
-const _hoisted_105$1 = { class: "list-section page-padding-x mt-6" };
-const _hoisted_106$1 = {
+const _hoisted_81$1 = { class: "list-section page-padding-x mt-6" };
+const _hoisted_82$1 = {
+  key: 0,
+  class: "divide-y divide-neutral-100 dark:divide-white/5"
+};
+const _hoisted_83$1 = {
+  key: 0,
+  class: "py-16 text-center text-xs text-neutral-400"
+};
+const _hoisted_84$1 = ["onClick"];
+const _hoisted_85$1 = {
+  key: 0,
+  class: "ri-music-2-line text-lg text-neutral-400"
+};
+const _hoisted_86$1 = ["src"];
+const _hoisted_87$1 = { class: "flex-1 min-w-0" };
+const _hoisted_88$1 = { class: "text-sm truncate text-neutral-900 dark:text-white" };
+const _hoisted_89$1 = { class: "text-[11px] text-neutral-400 truncate" };
+const _hoisted_90$1 = { class: "flex items-center gap-1 shrink-0" };
+const _hoisted_91$1 = ["title", "onClick"];
+const _hoisted_92$1 = ["title", "onClick"];
+const _hoisted_93$1 = {
+  key: 1,
+  class: "py-3 text-[11px] text-neutral-400 leading-5 flex items-center justify-between gap-3"
+};
+const _hoisted_94$1 = {
+  key: 1,
+  class: "divide-y divide-neutral-100 dark:divide-white/5"
+};
+const _hoisted_95$1 = {
+  key: 0,
+  class: "py-16 text-center text-xs text-neutral-400"
+};
+const _hoisted_96$1 = {
+  key: 1,
+  class: "py-16 text-center text-xs text-neutral-400"
+};
+const _hoisted_97$1 = ["onClick"];
+const _hoisted_98$1 = { class: "flex-1 min-w-0" };
+const _hoisted_99$1 = { class: "text-sm truncate text-neutral-900 dark:text-white" };
+const _hoisted_100$1 = { class: "text-[11px] text-neutral-400 truncate" };
+const _hoisted_101$1 = { class: "flex items-center gap-1 shrink-0" };
+const _hoisted_102$1 = ["title", "onClick"];
+const _hoisted_103$1 = ["title", "onClick"];
+const _hoisted_104$1 = ["title", "onClick"];
+const _hoisted_105$1 = ["title", "onClick"];
+const _hoisted_106$1 = { class: "py-3 text-[11px] text-neutral-400 leading-5" };
+const _hoisted_107$1 = {
   key: 0,
   class: "empty-state py-20 text-center"
 };
-const _hoisted_107$1 = { class: "text-neutral-400" };
-const _hoisted_108$1 = {
+const _hoisted_108$1 = { class: "text-neutral-400" };
+const _hoisted_109$1 = {
   key: 1,
   class: "song-list-container"
 };
-const _hoisted_109$1 = { class: "flex items-center gap-2 w-full mt-3 mb-1 first:mt-0 bg-white dark:bg-transparent" };
-const _hoisted_110$1 = ["onClick"];
-const _hoisted_111$1 = { class: "text-base font-bold text-neutral-900 dark:text-neutral-100 truncate flex-1" };
-const _hoisted_112$1 = { class: "text-sm font-medium text-neutral-700 dark:text-neutral-300" };
-const _hoisted_113$1 = ["title", "onClick"];
-const _sfc_main$X = /* @__PURE__ */ defineComponent({
+const _hoisted_110$1 = { class: "flex items-center gap-2 w-full mt-3 mb-1 first:mt-0 bg-white dark:bg-transparent" };
+const _hoisted_111$1 = ["onClick"];
+const _hoisted_112$1 = { class: "text-base font-bold text-neutral-900 dark:text-neutral-100 truncate flex-1" };
+const _hoisted_113$1 = { class: "text-sm font-medium text-neutral-700 dark:text-neutral-300" };
+const _hoisted_114$1 = ["title", "onClick"];
+const _sfc_main$Y = /* @__PURE__ */ defineComponent({
   __name: "index",
   setup(__props) {
     const { t: t2 } = useI18n();
@@ -97122,17 +97314,53 @@ const _sfc_main$X = /* @__PURE__ */ defineComponent({
     const pickerPath = /* @__PURE__ */ ref(STORAGE_ROOT);
     const pickerDirs = /* @__PURE__ */ ref([]);
     const showDownloadPanel = /* @__PURE__ */ ref(false);
-    const downloadTab = /* @__PURE__ */ ref("tasks");
+    const activeSection = /* @__PURE__ */ ref("local");
     const cachedStats = /* @__PURE__ */ ref({
       enabled: false,
       directory: "",
       musicFiles: 0,
       musicSizeBytes: 0
     });
-    const switchToCached = () => {
-      downloadTab.value = "cached";
+    const isLocalAllActive = computed(
+      () => activeSection.value === "local" && activeGroupId.value === ""
+    );
+    const headerSummary = computed(() => {
+      if (activeSection.value === "downloaded") {
+        return `${t2("localMusic.downloaded")} · ${doneList.value.length}`;
+      }
+      if (activeSection.value === "cached") {
+        return `${t2("localMusic.cached")} · ${cachedSongs.value.length}`;
+      }
+      return t2("localMusic.songCount", { count: filteredList.value.length });
+    });
+    const toggleDownloadPanel = () => {
+      const next2 = !showDownloadPanel.value;
+      showDownloadPanel.value = next2;
+      if (next2) showFolderManager.value = false;
+    };
+    const selectLocalSection = () => {
+      activeSection.value = "local";
+      activeGroupId.value = "";
+    };
+    const toggleFolderManager = () => {
+      const next2 = !showFolderManager.value;
+      showFolderManager.value = next2;
+      if (next2) showDownloadPanel.value = false;
+    };
+    const selectDownloadedSection = () => {
+      activeSection.value = "downloaded";
+      activeGroupId.value = "";
+      downloadStore.refreshCompleted().catch(() => void 0);
+    };
+    const selectCachedSection = () => {
+      activeSection.value = "cached";
+      activeGroupId.value = "";
       refreshCachedStats();
       refreshCachedList();
+    };
+    const selectGroupSection = (id) => {
+      activeSection.value = "local";
+      activeGroupId.value = activeGroupId.value === id ? "" : id;
     };
     const refreshCachedStats = async () => {
       var _a2;
@@ -97290,6 +97518,10 @@ const _sfc_main$X = /* @__PURE__ */ defineComponent({
     };
     const handlePlayCached = async (song) => {
       try {
+        playerStore2.prepareSongPlayback(
+          song,
+          cachedSongs.value.map((s) => s.result).filter(Boolean)
+        );
         await playerStore2.setPlay(song);
         playerStore2.setPlayMusic(true);
         playerStore2.setIsPlay(true);
@@ -97565,7 +97797,7 @@ const _sfc_main$X = /* @__PURE__ */ defineComponent({
           };
         });
       }
-      return downloadStore.offlineList.map((r2) => ({
+      return downloadStore.offlineList.filter((r2) => !r2.isCache).map((r2) => ({
         key: `offline-${r2.filename}`,
         kind: "capacitor",
         id: r2.id,
@@ -97709,6 +97941,10 @@ const _sfc_main$X = /* @__PURE__ */ defineComponent({
       playerStore2.setPlayMusic(true);
       playerStore2.setIsPlay(true);
     };
+    watch([doneList, cachedCount], ([downloaded, cached]) => {
+      if (activeSection.value === "downloaded" && downloaded.length === 0) selectLocalSection();
+      else if (activeSection.value === "cached" && cached === 0) selectLocalSection();
+    });
     onMounted(async () => {
       if (isCapacitorNative) {
         const perm = await ensureStoragePermission();
@@ -97727,6 +97963,8 @@ const _sfc_main$X = /* @__PURE__ */ defineComponent({
       if (isElectron) {
         downloadStore.refreshCompleted().catch(() => void 0);
       }
+      refreshCachedStats();
+      refreshCachedList();
     });
     return (_ctx, _cache) => {
       const _component_n_input = Input_default;
@@ -97738,27 +97976,27 @@ const _sfc_main$X = /* @__PURE__ */ defineComponent({
       return openBlock(), createElementBlock("div", _hoisted_1$U, [
         createVNode(_component_n_scrollbar, { class: "h-full" }, {
           default: withCtx(() => [
-            createBaseVNode("div", _hoisted_2$S, [
-              createBaseVNode("section", _hoisted_3$R, [
-                _cache[17] || (_cache[17] = createBaseVNode("div", { class: "hero-bg absolute inset-0 -top-20" }, [
+            createBaseVNode("div", _hoisted_2$T, [
+              createBaseVNode("section", _hoisted_3$S, [
+                _cache[12] || (_cache[12] = createBaseVNode("div", { class: "hero-bg absolute inset-0 -top-20" }, [
                   createBaseVNode("div", { class: "absolute inset-0 bg-gradient-to-br from-primary/20 via-transparent to-primary/10 blur-3xl opacity-50 dark:opacity-30" }),
                   createBaseVNode("div", { class: "absolute inset-0 bg-gradient-to-b from-transparent via-white/80 to-white dark:via-black/80 dark:to-black" })
                 ], -1)),
-                createBaseVNode("div", _hoisted_4$O, [
-                  createBaseVNode("div", _hoisted_5$J, [
-                    _cache[16] || (_cache[16] = createBaseVNode("div", { class: "cover-container relative w-20 h-20 rounded-2xl bg-primary/10 flex items-center justify-center shadow-lg ring-2 ring-white/50 dark:ring-neutral-800/50 shrink-0" }, [
+                createBaseVNode("div", _hoisted_4$Q, [
+                  createBaseVNode("div", _hoisted_5$K, [
+                    _cache[11] || (_cache[11] = createBaseVNode("div", { class: "cover-container relative w-20 h-20 rounded-2xl bg-primary/10 flex items-center justify-center shadow-lg ring-2 ring-white/50 dark:ring-neutral-800/50 shrink-0" }, [
                       createBaseVNode("i", { class: "ri-folder-music-fill text-4xl text-primary opacity-80" })
                     ], -1)),
-                    createBaseVNode("div", _hoisted_6$E, [
-                      createBaseVNode("h1", _hoisted_7$C, toDisplayString$1(unref(t2)("localMusic.title")), 1),
-                      createBaseVNode("p", _hoisted_8$C, toDisplayString$1(unref(t2)("localMusic.songCount", { count: filteredList.value.length })), 1)
+                    createBaseVNode("div", _hoisted_6$F, [
+                      createBaseVNode("h1", _hoisted_7$D, toDisplayString$1(unref(t2)("localMusic.title")), 1),
+                      createBaseVNode("p", _hoisted_8$D, toDisplayString$1(headerSummary.value), 1)
                     ])
                   ])
                 ])
               ]),
-              createBaseVNode("section", _hoisted_9$z, [
-                createBaseVNode("div", _hoisted_10$y, [
-                  createBaseVNode("div", _hoisted_11$v, [
+              createBaseVNode("section", _hoisted_9$A, [
+                createBaseVNode("div", _hoisted_10$z, [
+                  createBaseVNode("div", _hoisted_11$w, [
                     createVNode(_component_n_input, {
                       value: searchKeyword.value,
                       "onUpdate:value": _cache[0] || (_cache[0] = ($event) => searchKeyword.value = $event),
@@ -97767,29 +98005,29 @@ const _sfc_main$X = /* @__PURE__ */ defineComponent({
                       size: "small",
                       round: ""
                     }, {
-                      prefix: withCtx(() => [..._cache[18] || (_cache[18] = [
+                      prefix: withCtx(() => [..._cache[13] || (_cache[13] = [
                         createBaseVNode("i", { class: "ri-search-line text-neutral-400" }, null, -1)
                       ])]),
                       _: 1
                     }, 8, ["value", "placeholder"])
                   ]),
-                  createBaseVNode("div", _hoisted_12$t, [
+                  createBaseVNode("div", _hoisted_12$u, [
                     createBaseVNode("button", {
                       class: normalizeClass([
                         "action-btn-icon w-10 h-10 rounded-full flex items-center justify-center transition-all",
                         showDownloadPanel.value ? "bg-primary/10 text-primary" : "bg-neutral-100 dark:bg-neutral-900 text-neutral-600 dark:text-neutral-400"
                       ]),
-                      onClick: _cache[1] || (_cache[1] = ($event) => showDownloadPanel.value = !showDownloadPanel.value)
-                    }, [..._cache[19] || (_cache[19] = [
+                      onClick: toggleDownloadPanel
+                    }, [..._cache[14] || (_cache[14] = [
                       createBaseVNode("i", { class: "ri-download-cloud-2-line text-lg" }, null, -1)
                     ])], 2),
-                    filteredList.value.length > 0 ? (openBlock(), createElementBlock("button", {
+                    activeSection.value === "local" && filteredList.value.length > 0 ? (openBlock(), createElementBlock("button", {
                       key: 0,
                       class: "action-btn-pill flex items-center gap-2 px-4 py-2 rounded-full font-semibold text-sm transition-all bg-primary text-white hover:bg-primary/90",
                       onClick: handlePlayAll
                     }, [
-                      _cache[20] || (_cache[20] = createBaseVNode("i", { class: "ri-play-fill text-lg" }, null, -1)),
-                      createBaseVNode("span", _hoisted_13$s, toDisplayString$1(unref(t2)("localMusic.playAll")), 1)
+                      _cache[15] || (_cache[15] = createBaseVNode("i", { class: "ri-play-fill text-lg" }, null, -1)),
+                      createBaseVNode("span", _hoisted_13$t, toDisplayString$1(unref(t2)("localMusic.playAll")), 1)
                     ])) : createCommentVNode("", true),
                     createBaseVNode("button", {
                       class: "action-btn-icon w-10 h-10 rounded-full flex items-center justify-center bg-neutral-100 dark:bg-neutral-900 text-neutral-600 dark:text-neutral-400 hover:bg-neutral-200 dark:hover:bg-neutral-800 transition-all",
@@ -97799,340 +98037,236 @@ const _sfc_main$X = /* @__PURE__ */ defineComponent({
                       createBaseVNode("i", {
                         class: normalizeClass(["ri-refresh-line text-lg", { "animate-spin": unref(localMusicStore).scanning }])
                       }, null, 2)
-                    ], 8, _hoisted_14$p),
+                    ], 8, _hoisted_14$s),
                     createBaseVNode("button", {
-                      class: "action-btn-icon w-10 h-10 rounded-full flex items-center justify-center bg-neutral-100 dark:bg-neutral-900 text-neutral-600 dark:text-neutral-400 hover:bg-neutral-200 dark:hover:bg-neutral-800 transition-all",
-                      onClick: handleAddFolder
-                    }, [..._cache[21] || (_cache[21] = [
-                      createBaseVNode("i", { class: "ri-folder-add-line text-lg" }, null, -1)
-                    ])]),
-                    unref(localMusicStore).folderPaths.length > 0 ? (openBlock(), createElementBlock("button", {
-                      key: 1,
-                      class: "action-btn-icon w-10 h-10 rounded-full flex items-center justify-center bg-neutral-100 dark:bg-neutral-900 text-neutral-600 dark:text-neutral-400 hover:bg-neutral-200 dark:hover:bg-neutral-800 transition-all",
-                      onClick: _cache[2] || (_cache[2] = ($event) => showFolderManager.value = !showFolderManager.value)
-                    }, [..._cache[22] || (_cache[22] = [
+                      class: normalizeClass([
+                        "action-btn-icon w-10 h-10 rounded-full flex items-center justify-center transition-all",
+                        showFolderManager.value ? "bg-primary/10 text-primary" : "bg-neutral-100 dark:bg-neutral-900 text-neutral-600 dark:text-neutral-400 hover:bg-neutral-200 dark:hover:bg-neutral-800"
+                      ]),
+                      onClick: toggleFolderManager
+                    }, [..._cache[16] || (_cache[16] = [
                       createBaseVNode("i", { class: "ri-folder-settings-line text-lg" }, null, -1)
-                    ])])) : createCommentVNode("", true)
+                    ])], 2)
                   ])
                 ])
               ]),
-              unref(localMusicStore).scanning ? (openBlock(), createElementBlock("section", _hoisted_15$p, [
-                createBaseVNode("div", _hoisted_16$o, [
+              unref(localMusicStore).scanning ? (openBlock(), createElementBlock("section", _hoisted_15$q, [
+                createBaseVNode("div", _hoisted_16$p, [
                   createVNode(_component_n_spin, { size: "small" }),
                   createBaseVNode("div", null, [
-                    createBaseVNode("p", _hoisted_17$m, toDisplayString$1(unref(t2)("localMusic.scanning")), 1),
-                    createBaseVNode("p", _hoisted_18$l, toDisplayString$1(unref(t2)("localMusic.songCount", { count: unref(localMusicStore).scanProgress })), 1)
+                    createBaseVNode("p", _hoisted_17$n, toDisplayString$1(unref(t2)("localMusic.scanning")), 1),
+                    createBaseVNode("p", _hoisted_18$m, toDisplayString$1(unref(t2)("localMusic.songCount", { count: unref(localMusicStore).scanProgress })), 1)
                   ])
                 ])
               ])) : createCommentVNode("", true),
-              folderPickerVisible.value ? (openBlock(), createElementBlock("section", _hoisted_19$k, [
-                createBaseVNode("div", _hoisted_20$i, [
-                  createBaseVNode("div", _hoisted_21$i, [
-                    createBaseVNode("div", _hoisted_22$g, [
+              folderPickerVisible.value ? (openBlock(), createElementBlock("section", _hoisted_19$l, [
+                createBaseVNode("div", _hoisted_20$j, [
+                  createBaseVNode("div", _hoisted_21$j, [
+                    createBaseVNode("div", _hoisted_22$h, [
                       pickerPath.value !== "/storage/emulated/0" ? (openBlock(), createElementBlock("button", {
                         key: 0,
                         class: "w-9 h-9 rounded-lg border-2 border-neutral-800 dark:border-neutral-100 flex items-center justify-center text-neutral-900 dark:text-neutral-100 font-bold active:bg-neutral-200 dark:active:bg-neutral-800",
-                        onClick: _cache[3] || (_cache[3] = ($event) => openPickerDir(parentPath(pickerPath.value)))
-                      }, [..._cache[23] || (_cache[23] = [
+                        onClick: _cache[1] || (_cache[1] = ($event) => openPickerDir(parentPath(pickerPath.value)))
+                      }, [..._cache[17] || (_cache[17] = [
                         createBaseVNode("i", { class: "ri-arrow-up-line text-lg" }, null, -1)
                       ])])) : createCommentVNode("", true),
-                      createBaseVNode("span", _hoisted_23$e, toDisplayString$1(pickerPath.value), 1)
+                      createBaseVNode("span", _hoisted_23$f, toDisplayString$1(pickerPath.value), 1)
                     ]),
-                    createBaseVNode("div", _hoisted_24$d, [
+                    createBaseVNode("div", _hoisted_24$e, [
                       createBaseVNode("button", {
                         class: "px-4 py-2 rounded-lg text-sm font-bold border-2 border-neutral-800 dark:border-neutral-100 bg-neutral-900 text-white dark:bg-neutral-100 dark:text-neutral-900 active:opacity-70",
                         onClick: confirmPickFolder
                       }, toDisplayString$1(unref(t2)("localMusic.chooseThisFolder")), 1),
                       createBaseVNode("button", {
                         class: "w-9 h-9 rounded-lg border-2 border-neutral-800 dark:border-neutral-100 flex items-center justify-center text-neutral-900 dark:text-neutral-100 font-bold active:bg-neutral-200 dark:active:bg-neutral-800",
-                        onClick: _cache[4] || (_cache[4] = ($event) => folderPickerVisible.value = false)
-                      }, [..._cache[24] || (_cache[24] = [
+                        onClick: _cache[2] || (_cache[2] = ($event) => folderPickerVisible.value = false)
+                      }, [..._cache[18] || (_cache[18] = [
                         createBaseVNode("i", { class: "ri-close-line text-lg" }, null, -1)
                       ])])
                     ])
                   ]),
-                  createBaseVNode("div", _hoisted_25$d, [
-                    pickerDirs.value.length === 0 ? (openBlock(), createElementBlock("p", _hoisted_26$d, toDisplayString$1(unref(t2)("localMusic.noSubFolder")), 1)) : createCommentVNode("", true),
+                  createBaseVNode("div", _hoisted_25$e, [
+                    pickerDirs.value.length === 0 ? (openBlock(), createElementBlock("p", _hoisted_26$e, toDisplayString$1(unref(t2)("localMusic.noSubFolder")), 1)) : createCommentVNode("", true),
                     (openBlock(true), createElementBlock(Fragment, null, renderList(pickerDirs.value, (dir) => {
                       return openBlock(), createElementBlock("button", {
                         key: dir.path,
                         class: "w-full flex items-center gap-3 px-4 py-3.5 text-left active:bg-neutral-200 dark:active:bg-neutral-800",
                         onClick: ($event) => openPickerDir(dir.path)
                       }, [
-                        _cache[25] || (_cache[25] = createBaseVNode("i", { class: "ri-folder-line text-lg text-neutral-900 dark:text-neutral-100" }, null, -1)),
-                        createBaseVNode("span", _hoisted_28$c, toDisplayString$1(dir.name), 1)
-                      ], 8, _hoisted_27$c);
+                        _cache[19] || (_cache[19] = createBaseVNode("i", { class: "ri-folder-line text-lg text-neutral-900 dark:text-neutral-100" }, null, -1)),
+                        createBaseVNode("span", _hoisted_28$d, toDisplayString$1(dir.name), 1)
+                      ], 8, _hoisted_27$d);
                     }), 128))
                   ])
                 ])
               ])) : createCommentVNode("", true),
-              showFolderManager.value ? (openBlock(), createElementBlock("section", _hoisted_29$b, [
-                createBaseVNode("div", _hoisted_30$a, [
-                  createBaseVNode("div", _hoisted_31$a, [
-                    createBaseVNode("span", _hoisted_32$a, toDisplayString$1(unref(t2)("localMusic.removeFolder")), 1),
+              showFolderManager.value ? (openBlock(), createElementBlock("section", _hoisted_29$c, [
+                createBaseVNode("div", _hoisted_30$b, [
+                  createBaseVNode("div", _hoisted_31$b, [
+                    createBaseVNode("span", _hoisted_32$b, toDisplayString$1(unref(t2)("localMusic.folderManage")), 1),
                     createBaseVNode("button", {
                       class: "w-8 h-8 rounded-full flex items-center justify-center text-neutral-400 hover:bg-neutral-200 dark:hover:bg-neutral-800",
-                      onClick: _cache[5] || (_cache[5] = ($event) => showFolderManager.value = false)
-                    }, [..._cache[26] || (_cache[26] = [
+                      onClick: _cache[3] || (_cache[3] = ($event) => showFolderManager.value = false)
+                    }, [..._cache[20] || (_cache[20] = [
                       createBaseVNode("i", { class: "ri-close-line" }, null, -1)
                     ])])
                   ]),
-                  createBaseVNode("div", _hoisted_33$8, [
+                  createBaseVNode("button", {
+                    class: "w-full flex items-center gap-3 px-4 py-3.5 text-left text-primary hover:bg-primary/5 transition-colors",
+                    onClick: handleAddFolder
+                  }, [
+                    _cache[21] || (_cache[21] = createBaseVNode("i", { class: "ri-folder-add-line text-lg flex-shrink-0" }, null, -1)),
+                    createBaseVNode("span", _hoisted_33$9, toDisplayString$1(unref(t2)("localMusic.addFolder")), 1)
+                  ]),
+                  createBaseVNode("div", _hoisted_34$7, [
                     (openBlock(true), createElementBlock(Fragment, null, renderList(unref(localMusicStore).folderPaths, (folder) => {
                       return openBlock(), createElementBlock("div", {
                         key: folder,
                         class: "flex items-center justify-between px-4 py-3"
                       }, [
-                        createBaseVNode("div", _hoisted_34$7, [
-                          _cache[27] || (_cache[27] = createBaseVNode("i", { class: "ri-folder-line text-lg text-primary flex-shrink-0" }, null, -1)),
-                          createBaseVNode("span", _hoisted_35$7, toDisplayString$1(folder), 1)
+                        createBaseVNode("div", _hoisted_35$7, [
+                          _cache[22] || (_cache[22] = createBaseVNode("i", { class: "ri-folder-line text-lg text-primary flex-shrink-0" }, null, -1)),
+                          createBaseVNode("span", _hoisted_36$7, toDisplayString$1(folder), 1)
                         ]),
                         createBaseVNode("button", {
                           class: "w-8 h-8 rounded-full flex items-center justify-center text-neutral-400 hover:text-red-500 hover:bg-red-500/10 transition-all flex-shrink-0 ml-2",
                           onClick: ($event) => handleRemoveFolder(folder)
-                        }, [..._cache[28] || (_cache[28] = [
+                        }, [..._cache[23] || (_cache[23] = [
                           createBaseVNode("i", { class: "ri-delete-bin-line" }, null, -1)
-                        ])], 8, _hoisted_36$7)
+                        ])], 8, _hoisted_37$7)
                       ]);
                     }), 128)),
-                    unref(localMusicStore).folderPaths.length === 0 ? (openBlock(), createElementBlock("div", _hoisted_37$7, toDisplayString$1(unref(t2)("localMusic.emptyState")), 1)) : createCommentVNode("", true)
+                    unref(localMusicStore).folderPaths.length === 0 ? (openBlock(), createElementBlock("div", _hoisted_38$7, toDisplayString$1(unref(t2)("localMusic.emptyState")), 1)) : createCommentVNode("", true)
                   ]),
-                  unref(localMusicStore).blockedFolders.length > 0 ? (openBlock(), createElementBlock("div", _hoisted_38$7, [
-                    createBaseVNode("div", _hoisted_39$7, toDisplayString$1(unref(t2)("localMusic.blockedFolders")), 1),
-                    createBaseVNode("div", _hoisted_40$7, [
+                  unref(localMusicStore).blockedFolders.length > 0 ? (openBlock(), createElementBlock("div", _hoisted_39$7, [
+                    createBaseVNode("div", _hoisted_40$7, toDisplayString$1(unref(t2)("localMusic.blockedFolders")), 1),
+                    createBaseVNode("div", _hoisted_41$7, [
                       (openBlock(true), createElementBlock(Fragment, null, renderList(unref(localMusicStore).blockedFolders, (folder) => {
                         return openBlock(), createElementBlock("div", {
                           key: `blocked-${folder}`,
                           class: "flex items-center justify-between px-4 py-3"
                         }, [
-                          createBaseVNode("div", _hoisted_41$7, [
-                            _cache[29] || (_cache[29] = createBaseVNode("i", { class: "ri-eye-off-line text-lg text-neutral-400 flex-shrink-0" }, null, -1)),
-                            createBaseVNode("span", _hoisted_42$7, toDisplayString$1(folder), 1)
+                          createBaseVNode("div", _hoisted_42$7, [
+                            _cache[24] || (_cache[24] = createBaseVNode("i", { class: "ri-eye-off-line text-lg text-neutral-400 flex-shrink-0" }, null, -1)),
+                            createBaseVNode("span", _hoisted_43$7, toDisplayString$1(folder), 1)
                           ]),
                           createBaseVNode("button", {
                             class: "px-3 py-1.5 rounded-full text-xs font-medium text-neutral-500 hover:text-primary hover:bg-primary/10 shrink-0 ml-2",
                             onClick: ($event) => unref(localMusicStore).unblockFolder(folder)
-                          }, toDisplayString$1(unref(t2)("localMusic.unblock")), 9, _hoisted_43$7)
+                          }, toDisplayString$1(unref(t2)("localMusic.unblock")), 9, _hoisted_44$7)
                         ]);
                       }), 128))
                     ])
                   ])) : createCommentVNode("", true)
                 ])
               ])) : createCommentVNode("", true),
-              showDownloadPanel.value ? (openBlock(), createElementBlock("section", _hoisted_44$7, [
-                createBaseVNode("div", _hoisted_45$6, [
-                  createBaseVNode("div", _hoisted_46$6, [
-                    createBaseVNode("div", _hoisted_47$6, [
-                      createBaseVNode("button", {
-                        class: normalizeClass([
-                          "px-3 py-1.5 rounded-full text-xs font-medium transition-colors",
-                          downloadTab.value === "tasks" ? "bg-primary text-white" : "text-neutral-500 hover:bg-neutral-200 dark:hover:bg-neutral-800"
-                        ]),
-                        onClick: _cache[6] || (_cache[6] = ($event) => downloadTab.value = "tasks")
-                      }, toDisplayString$1(unref(t2)("localMusic.downloading")) + "（" + toDisplayString$1(activeTasks.value.length) + "） ", 3),
-                      createBaseVNode("button", {
-                        class: normalizeClass([
-                          "px-3 py-1.5 rounded-full text-xs font-medium transition-colors",
-                          downloadTab.value === "done" ? "bg-primary text-white" : "text-neutral-500 hover:bg-neutral-200 dark:hover:bg-neutral-800"
-                        ]),
-                        onClick: _cache[7] || (_cache[7] = ($event) => downloadTab.value = "done")
-                      }, toDisplayString$1(unref(t2)("localMusic.downloaded")) + "（" + toDisplayString$1(doneList.value.length) + "） ", 3),
-                      createBaseVNode("button", {
-                        class: normalizeClass([
-                          "px-3 py-1.5 rounded-full text-xs font-medium transition-colors",
-                          downloadTab.value === "cached" ? "bg-primary text-white" : "text-neutral-500 hover:bg-neutral-200 dark:hover:bg-neutral-800"
-                        ]),
-                        onClick: switchToCached
-                      }, toDisplayString$1(unref(t2)("localMusic.cached")) + "（" + toDisplayString$1(cachedCount.value) + "） ", 3)
-                    ]),
+              showDownloadPanel.value ? (openBlock(), createElementBlock("section", _hoisted_45$6, [
+                createBaseVNode("div", _hoisted_46$6, [
+                  createBaseVNode("div", _hoisted_47$6, [
+                    createBaseVNode("span", _hoisted_48$6, toDisplayString$1(unref(t2)("localMusic.downloading")) + "（" + toDisplayString$1(activeTasks.value.length) + "） ", 1),
                     createBaseVNode("button", {
                       class: "w-8 h-8 rounded-full flex items-center justify-center text-neutral-400 hover:bg-neutral-200 dark:hover:bg-neutral-800",
-                      onClick: _cache[8] || (_cache[8] = ($event) => showDownloadPanel.value = false)
-                    }, [..._cache[30] || (_cache[30] = [
+                      onClick: _cache[4] || (_cache[4] = ($event) => showDownloadPanel.value = false)
+                    }, [..._cache[25] || (_cache[25] = [
                       createBaseVNode("i", { class: "ri-close-line" }, null, -1)
                     ])])
                   ]),
-                  downloadTab.value === "tasks" ? (openBlock(), createElementBlock("div", _hoisted_48$6, [
-                    activeTasks.value.length === 0 ? (openBlock(), createElementBlock("p", _hoisted_49$6, toDisplayString$1(unref(t2)("localMusic.noDownloading")), 1)) : createCommentVNode("", true),
-                    (openBlock(true), createElementBlock(Fragment, null, renderList(activeTasks.value, (task) => {
-                      return openBlock(), createElementBlock("div", {
-                        key: task.key,
-                        class: "px-4 py-3"
-                      }, [
-                        createBaseVNode("div", _hoisted_50$6, [
-                          createBaseVNode("div", _hoisted_51$6, [
-                            createBaseVNode("p", _hoisted_52$5, toDisplayString$1(task.name) + " - " + toDisplayString$1(task.artistNames), 1),
-                            createBaseVNode("p", {
-                              class: normalizeClass(["text-[11px] mt-0.5", taskStateColor(task.state)])
-                            }, toDisplayString$1(taskStateText(task)), 3)
-                          ]),
-                          createBaseVNode("button", {
-                            class: "w-8 h-8 rounded-full flex items-center justify-center text-neutral-400 hover:text-red-500 hover:bg-red-500/10 shrink-0",
-                            onClick: ($event) => unref(downloadStore).offlineCancel(task.songId)
-                          }, [..._cache[31] || (_cache[31] = [
-                            createBaseVNode("i", { class: "ri-close-circle-line text-sm" }, null, -1)
-                          ])], 8, _hoisted_53$4)
-                        ]),
-                        task.state === "downloading" || task.state === "queued" ? (openBlock(), createBlock(_component_n_progress, {
-                          key: 0,
-                          class: "mt-2",
-                          type: "line",
-                          percentage: Math.min(100, Math.round(task.progress)),
-                          height: 6,
-                          "border-radius": 3,
-                          "show-indicator": false
-                        }, null, 8, ["percentage"])) : createCommentVNode("", true)
-                      ]);
-                    }), 128))
-                  ])) : createCommentVNode("", true),
-                  downloadTab.value === "cached" ? (openBlock(), createElementBlock("div", _hoisted_54$4, [
-                    unref(isElectron) && !cachedStats.value.enabled ? (openBlock(), createElementBlock("p", _hoisted_55$4, toDisplayString$1(unref(t2)("localMusic.cachedDisabled")), 1)) : cachedSongs.value.length === 0 ? (openBlock(), createElementBlock("p", _hoisted_56$4, toDisplayString$1(unref(t2)("localMusic.cachedEmpty")), 1)) : (openBlock(), createElementBlock(Fragment, { key: 2 }, [
-                      (openBlock(true), createElementBlock(Fragment, null, renderList(cachedSongs.value, (song) => {
+                  createBaseVNode("div", _hoisted_49$6, [
+                    createBaseVNode("div", _hoisted_50$6, [
+                      activeTasks.value.length === 0 ? (openBlock(), createElementBlock("p", _hoisted_51$6, toDisplayString$1(unref(t2)("localMusic.noDownloading")), 1)) : createCommentVNode("", true),
+                      (openBlock(true), createElementBlock(Fragment, null, renderList(activeTasks.value, (task) => {
                         return openBlock(), createElementBlock("div", {
-                          key: song.entry.key,
-                          class: "group flex items-center gap-3 px-4 py-3"
+                          key: task.key,
+                          class: "px-4 py-3"
                         }, [
-                          createBaseVNode("div", {
-                            class: "relative w-11 h-11 rounded-xl overflow-hidden shrink-0 cursor-pointer bg-neutral-100 dark:bg-neutral-900 flex items-center justify-center",
-                            onClick: ($event) => handlePlayCached(song.result)
-                          }, [..._cache[32] || (_cache[32] = [
-                            createBaseVNode("i", { class: "ri-music-2-line text-lg text-neutral-400" }, null, -1)
-                          ])], 8, _hoisted_57$4),
-                          createBaseVNode("div", _hoisted_58$4, [
-                            createBaseVNode("p", _hoisted_59$4, toDisplayString$1(song.result.name), 1),
-                            createBaseVNode("p", _hoisted_60$4, toDisplayString$1(song.result.ar[0].name) + " · " + toDisplayString$1(formatBytes(song.entry.size)), 1)
+                          createBaseVNode("div", _hoisted_52$5, [
+                            createBaseVNode("div", _hoisted_53$4, [
+                              createBaseVNode("p", _hoisted_54$4, toDisplayString$1(task.name) + " - " + toDisplayString$1(task.artistNames), 1),
+                              createBaseVNode("p", {
+                                class: normalizeClass(["text-[11px] mt-0.5", taskStateColor(task.state)])
+                              }, toDisplayString$1(taskStateText(task)), 3)
+                            ]),
+                            createBaseVNode("button", {
+                              class: "w-8 h-8 rounded-full flex items-center justify-center text-neutral-400 hover:text-red-500 hover:bg-red-500/10 shrink-0",
+                              onClick: ($event) => unref(downloadStore).offlineCancel(task.songId)
+                            }, [..._cache[26] || (_cache[26] = [
+                              createBaseVNode("i", { class: "ri-close-circle-line text-sm" }, null, -1)
+                            ])], 8, _hoisted_55$4)
                           ]),
-                          createBaseVNode("div", _hoisted_61$4, [
-                            createBaseVNode("button", {
-                              class: normalizeClass([
-                                "w-8 h-8 rounded-full flex items-center justify-center transition-colors",
-                                isCachedFavorite(song.result) ? "text-red-500" : "text-neutral-400 hover:text-red-500 hover:bg-red-500/10"
-                              ]),
-                              title: unref(t2)("localMusic.cachedFavorite"),
-                              onClick: ($event) => handleToggleFavoriteCached(song.result)
-                            }, [..._cache[33] || (_cache[33] = [
-                              createBaseVNode("i", { class: "iconfont icon-likefill text-sm" }, null, -1)
-                            ])], 10, _hoisted_62$3),
-                            createBaseVNode("button", {
-                              class: "w-8 h-8 rounded-full flex items-center justify-center text-neutral-400 hover:text-primary hover:bg-neutral-100 dark:hover:bg-white/10",
-                              title: unref(t2)("localMusic.cachedAddToList"),
-                              onClick: ($event) => handleAddCachedToPlayList(song.result)
-                            }, [..._cache[34] || (_cache[34] = [
-                              createBaseVNode("i", { class: "ri-play-list-add-line text-base" }, null, -1)
-                            ])], 8, _hoisted_63$3),
-                            createBaseVNode("button", {
-                              class: "w-8 h-8 rounded-full flex items-center justify-center text-neutral-400 hover:text-primary hover:bg-neutral-100 dark:hover:bg-white/10",
-                              title: unref(t2)("localMusic.cachedDownload"),
-                              onClick: ($event) => handleDownloadCached(song.entry)
-                            }, [..._cache[35] || (_cache[35] = [
-                              createBaseVNode("i", { class: "ri-download-2-line text-sm" }, null, -1)
-                            ])], 8, _hoisted_64$3),
-                            createBaseVNode("button", {
-                              class: "w-8 h-8 rounded-full flex items-center justify-center bg-neutral-200 dark:bg-neutral-800 text-neutral-700 dark:text-neutral-200 hover:bg-primary hover:text-white transition-colors",
-                              title: unref(t2)("localMusic.cachedPlay"),
-                              onClick: ($event) => handlePlayCached(song.result)
-                            }, [..._cache[36] || (_cache[36] = [
-                              createBaseVNode("i", { class: "ri-play-fill" }, null, -1)
-                            ])], 8, _hoisted_65$3)
-                          ])
-                        ]);
-                      }), 128)),
-                      cachedSongs.value.length > 0 && !(unref(isElectron) && !cachedStats.value.enabled) ? (openBlock(), createElementBlock("p", _hoisted_66$3, toDisplayString$1(cachedHintText.value), 1)) : createCommentVNode("", true)
-                    ], 64))
-                  ])) : downloadTab.value === "done" ? (openBlock(), createElementBlock("div", _hoisted_67$3, [
-                    unref(isElectron) ? (openBlock(), createElementBlock("div", _hoisted_68$3, [
-                      createBaseVNode("span", _hoisted_69$3, toDisplayString$1(unref(t2)("localMusic.doneCountTip", { n: doneList.value.length })), 1),
-                      createBaseVNode("button", {
-                        class: "flex items-center gap-1 px-2 py-1 rounded-full text-[11px] text-neutral-400 hover:text-primary hover:bg-neutral-100 dark:hover:bg-white/10",
-                        onClick: openDownloadsFolder
-                      }, [
-                        _cache[37] || (_cache[37] = createBaseVNode("i", { class: "ri-folder-open-line text-sm" }, null, -1)),
-                        createTextVNode(" " + toDisplayString$1(unref(t2)("localMusic.openDownloadFolder")), 1)
-                      ])
-                    ])) : createCommentVNode("", true),
-                    doneList.value.length === 0 ? (openBlock(), createElementBlock("p", _hoisted_70$3, toDisplayString$1(unref(t2)("localMusic.noDownloaded")), 1)) : createCommentVNode("", true),
-                    (openBlock(true), createElementBlock(Fragment, null, renderList(doneList.value, (record) => {
-                      return openBlock(), createElementBlock("div", {
-                        key: record.key,
-                        class: "group flex items-center gap-3 px-4 py-3"
-                      }, [
-                        createBaseVNode("div", {
-                          class: "relative w-11 h-11 rounded-xl overflow-hidden shrink-0 cursor-pointer bg-neutral-100 dark:bg-neutral-900",
-                          onClick: ($event) => handlePlayDownloaded(record)
-                        }, [
-                          record.picUrl ? (openBlock(), createElementBlock("img", {
+                          task.state === "downloading" || task.state === "queued" ? (openBlock(), createBlock(_component_n_progress, {
                             key: 0,
-                            src: record.picUrl,
-                            class: "w-full h-full object-cover",
-                            onError: onImgError
-                          }, null, 40, _hoisted_72$2)) : (openBlock(), createElementBlock("i", _hoisted_73$2))
-                        ], 8, _hoisted_71$2),
-                        createBaseVNode("div", _hoisted_74$2, [
-                          createBaseVNode("p", _hoisted_75$2, toDisplayString$1(record.name), 1),
-                          createBaseVNode("p", _hoisted_76$2, toDisplayString$1(record.artistNames) + " · " + toDisplayString$1(formatBytes(record.size)) + " · " + toDisplayString$1(record.ext.toUpperCase()), 1)
-                        ]),
-                        createBaseVNode("div", _hoisted_77$2, [
-                          createBaseVNode("button", {
-                            class: "w-8 h-8 rounded-full flex items-center justify-center text-neutral-400 hover:text-primary hover:bg-neutral-100 dark:hover:bg-white/10",
-                            onClick: ($event) => handlePlayDownloaded(record)
-                          }, [..._cache[38] || (_cache[38] = [
-                            createBaseVNode("i", { class: "ri-play-fill" }, null, -1)
-                          ])], 8, _hoisted_78$1),
-                          createBaseVNode("button", {
-                            class: "w-8 h-8 rounded-full flex items-center justify-center text-neutral-400 hover:text-red-500 hover:bg-red-500/10",
-                            onClick: ($event) => handleDeleteDownloaded(record)
-                          }, [..._cache[39] || (_cache[39] = [
-                            createBaseVNode("i", { class: "ri-delete-bin-line text-sm" }, null, -1)
-                          ])], 8, _hoisted_79$1)
-                        ])
-                      ]);
-                    }), 128))
-                  ])) : createCommentVNode("", true)
+                            class: "mt-2",
+                            type: "line",
+                            percentage: Math.min(100, Math.round(task.progress)),
+                            height: 6,
+                            "border-radius": 3,
+                            "show-indicator": false
+                          }, null, 8, ["percentage"])) : createCommentVNode("", true)
+                        ]);
+                      }), 128))
+                    ])
+                  ])
                 ])
               ])) : createCommentVNode("", true),
-              unref(localMusicStore).customGroups.length > 0 || unref(localMusicStore).musicList.length > 0 ? (openBlock(), createElementBlock("section", _hoisted_80$1, [
-                createBaseVNode("div", _hoisted_81$1, [
+              createBaseVNode("section", _hoisted_56$4, [
+                createBaseVNode("div", _hoisted_57$4, [
                   createBaseVNode("button", {
                     class: normalizeClass([
                       "px-3 py-1.5 rounded-full text-xs font-medium transition-colors",
-                      activeGroupId.value === "" ? "bg-primary text-white" : "text-neutral-500 hover:bg-neutral-200 dark:hover:bg-neutral-800"
+                      isLocalAllActive.value ? "bg-primary text-white" : "text-neutral-500 hover:bg-neutral-200 dark:hover:bg-neutral-800"
                     ]),
-                    onClick: _cache[9] || (_cache[9] = ($event) => activeGroupId.value = "")
+                    onClick: selectLocalSection
                   }, toDisplayString$1(unref(t2)("localMusic.allSongs")), 3),
+                  doneList.value.length > 0 ? (openBlock(), createElementBlock("button", {
+                    key: 0,
+                    class: normalizeClass([
+                      "px-3 py-1.5 rounded-full text-xs font-medium transition-colors",
+                      activeSection.value === "downloaded" ? "bg-primary text-white" : "text-neutral-500 hover:bg-neutral-200 dark:hover:bg-neutral-800"
+                    ]),
+                    onClick: selectDownloadedSection
+                  }, toDisplayString$1(unref(t2)("localMusic.downloaded")) + "（" + toDisplayString$1(doneList.value.length) + "） ", 3)) : createCommentVNode("", true),
+                  cachedCount.value > 0 ? (openBlock(), createElementBlock("button", {
+                    key: 1,
+                    class: normalizeClass([
+                      "px-3 py-1.5 rounded-full text-xs font-medium transition-colors",
+                      activeSection.value === "cached" ? "bg-primary text-white" : "text-neutral-500 hover:bg-neutral-200 dark:hover:bg-neutral-800"
+                    ]),
+                    onClick: selectCachedSection
+                  }, toDisplayString$1(unref(t2)("localMusic.cached")) + "（" + toDisplayString$1(cachedCount.value) + "） ", 3)) : createCommentVNode("", true),
                   (openBlock(true), createElementBlock(Fragment, null, renderList(unref(localMusicStore).customGroups, (g2) => {
                     return openBlock(), createElementBlock("button", {
                       key: g2.id,
                       class: normalizeClass([
                         "px-3 py-1.5 rounded-full text-xs font-medium transition-colors max-w-[180px] truncate",
-                        activeGroupId.value === g2.id ? "bg-primary text-white" : "text-neutral-500 hover:bg-neutral-200 dark:hover:bg-neutral-800"
+                        activeSection.value === "local" && activeGroupId.value === g2.id ? "bg-primary text-white" : "text-neutral-500 hover:bg-neutral-200 dark:hover:bg-neutral-800"
                       ]),
-                      onClick: ($event) => activeGroupId.value = activeGroupId.value === g2.id ? "" : g2.id
-                    }, toDisplayString$1(g2.name) + "（" + toDisplayString$1(g2.songs.length) + "） ", 11, _hoisted_82$1);
+                      onClick: ($event) => selectGroupSection(g2.id)
+                    }, toDisplayString$1(g2.name) + "（" + toDisplayString$1(g2.songs.length) + "） ", 11, _hoisted_58$4);
                   }), 128)),
                   createBaseVNode("button", {
                     class: "px-3 py-1.5 rounded-full text-xs font-medium flex items-center gap-1 text-neutral-500 hover:bg-neutral-200 dark:hover:bg-neutral-800",
-                    onClick: _cache[10] || (_cache[10] = ($event) => showGroupManager.value = !showGroupManager.value)
+                    onClick: _cache[5] || (_cache[5] = ($event) => showGroupManager.value = !showGroupManager.value)
                   }, [
-                    _cache[40] || (_cache[40] = createBaseVNode("i", { class: "ri-list-settings-line text-sm" }, null, -1)),
+                    _cache[27] || (_cache[27] = createBaseVNode("i", { class: "ri-list-settings-line text-sm" }, null, -1)),
                     createTextVNode(" " + toDisplayString$1(unref(t2)("localMusic.groupManage")), 1)
                   ])
                 ])
-              ])) : createCommentVNode("", true),
-              showGroupManager.value ? (openBlock(), createElementBlock("section", _hoisted_83$1, [
-                createBaseVNode("div", _hoisted_84$1, [
-                  createBaseVNode("div", _hoisted_85$1, [
-                    createBaseVNode("h3", _hoisted_86$1, toDisplayString$1(unref(t2)("localMusic.groupManage")), 1),
+              ]),
+              showGroupManager.value ? (openBlock(), createElementBlock("section", _hoisted_59$4, [
+                createBaseVNode("div", _hoisted_60$4, [
+                  createBaseVNode("div", _hoisted_61$4, [
+                    createBaseVNode("h3", _hoisted_62$3, toDisplayString$1(unref(t2)("localMusic.groupManage")), 1),
                     createBaseVNode("button", {
                       class: "w-7 h-7 rounded-full flex items-center justify-center text-neutral-400 hover:bg-neutral-200 dark:hover:bg-neutral-800",
-                      onClick: _cache[11] || (_cache[11] = ($event) => showGroupManager.value = false)
-                    }, [..._cache[41] || (_cache[41] = [
+                      onClick: _cache[6] || (_cache[6] = ($event) => showGroupManager.value = false)
+                    }, [..._cache[28] || (_cache[28] = [
                       createBaseVNode("i", { class: "ri-close-line" }, null, -1)
                     ])])
                   ]),
-                  createBaseVNode("div", _hoisted_87$1, [
+                  createBaseVNode("div", _hoisted_63$3, [
                     createVNode(_component_n_input, {
                       value: newGroupName.value,
-                      "onUpdate:value": _cache[12] || (_cache[12] = ($event) => newGroupName.value = $event),
+                      "onUpdate:value": _cache[7] || (_cache[7] = ($event) => newGroupName.value = $event),
                       size: "small",
                       placeholder: unref(t2)("localMusic.groupNamePlaceholder"),
                       clearable: "",
@@ -98148,8 +98282,8 @@ const _sfc_main$X = /* @__PURE__ */ defineComponent({
                       _: 1
                     })
                   ]),
-                  createBaseVNode("div", _hoisted_88$1, [
-                    unref(localMusicStore).customGroups.length === 0 ? (openBlock(), createElementBlock("p", _hoisted_89$1, toDisplayString$1(unref(t2)("localMusic.groupEmpty")), 1)) : createCommentVNode("", true),
+                  createBaseVNode("div", _hoisted_64$3, [
+                    unref(localMusicStore).customGroups.length === 0 ? (openBlock(), createElementBlock("p", _hoisted_65$3, toDisplayString$1(unref(t2)("localMusic.groupEmpty")), 1)) : createCommentVNode("", true),
                     (openBlock(true), createElementBlock(Fragment, null, renderList(unref(localMusicStore).customGroups, (g2) => {
                       return openBlock(), createElementBlock("div", {
                         key: g2.id,
@@ -98158,7 +98292,7 @@ const _sfc_main$X = /* @__PURE__ */ defineComponent({
                         editingGroupId.value === g2.id ? (openBlock(), createElementBlock(Fragment, { key: 0 }, [
                           createVNode(_component_n_input, {
                             value: editingGroupName.value,
-                            "onUpdate:value": _cache[13] || (_cache[13] = ($event) => editingGroupName.value = $event),
+                            "onUpdate:value": _cache[8] || (_cache[8] = ($event) => editingGroupName.value = $event),
                             size: "small",
                             class: "flex-1",
                             onKeyup: withKeys(($event) => saveGroupName(g2.id), ["enter"])
@@ -98166,75 +98300,75 @@ const _sfc_main$X = /* @__PURE__ */ defineComponent({
                           createBaseVNode("button", {
                             class: "w-7 h-7 rounded-full flex items-center justify-center text-primary hover:bg-neutral-100 dark:hover:bg-white/10",
                             onClick: ($event) => saveGroupName(g2.id)
-                          }, [..._cache[42] || (_cache[42] = [
+                          }, [..._cache[29] || (_cache[29] = [
                             createBaseVNode("i", { class: "ri-check-line" }, null, -1)
-                          ])], 8, _hoisted_90$1),
+                          ])], 8, _hoisted_66$3),
                           createBaseVNode("button", {
                             class: "w-7 h-7 rounded-full flex items-center justify-center text-neutral-400 hover:bg-neutral-100 dark:hover:bg-white/10",
-                            onClick: _cache[14] || (_cache[14] = ($event) => editingGroupId.value = "")
-                          }, [..._cache[43] || (_cache[43] = [
+                            onClick: _cache[9] || (_cache[9] = ($event) => editingGroupId.value = "")
+                          }, [..._cache[30] || (_cache[30] = [
                             createBaseVNode("i", { class: "ri-close-line" }, null, -1)
                           ])])
                         ], 64)) : (openBlock(), createElementBlock(Fragment, { key: 1 }, [
                           createBaseVNode("button", {
                             class: "flex-1 min-w-0 text-left flex items-center",
-                            onClick: ($event) => activeGroupId.value = activeGroupId.value === g2.id ? "" : g2.id
+                            onClick: ($event) => selectGroupSection(g2.id)
                           }, [
-                            _cache[44] || (_cache[44] = createBaseVNode("i", { class: "ri-file-list-3-line text-neutral-400 mr-2" }, null, -1)),
-                            createBaseVNode("span", _hoisted_92$1, toDisplayString$1(g2.name), 1),
-                            createBaseVNode("span", _hoisted_93$1, "(" + toDisplayString$1(g2.songs.length) + ")", 1)
-                          ], 8, _hoisted_91$1),
+                            _cache[31] || (_cache[31] = createBaseVNode("i", { class: "ri-file-list-3-line text-neutral-400 mr-2" }, null, -1)),
+                            createBaseVNode("span", _hoisted_68$3, toDisplayString$1(g2.name), 1),
+                            createBaseVNode("span", _hoisted_69$3, "(" + toDisplayString$1(g2.songs.length) + ")", 1)
+                          ], 8, _hoisted_67$3),
                           createBaseVNode("button", {
                             class: "w-7 h-7 rounded-full flex items-center justify-center text-neutral-400 hover:text-primary hover:bg-neutral-100 dark:hover:bg-white/10",
                             title: unref(t2)("localMusic.groupPickSongs"),
                             onClick: ($event) => openSongPicker(g2)
-                          }, [..._cache[45] || (_cache[45] = [
+                          }, [..._cache[32] || (_cache[32] = [
                             createBaseVNode("i", { class: "ri-play-list-add-line text-sm" }, null, -1)
-                          ])], 8, _hoisted_94$1),
+                          ])], 8, _hoisted_70$3),
                           createBaseVNode("button", {
                             class: "w-7 h-7 rounded-full flex items-center justify-center text-neutral-400 hover:text-primary hover:bg-neutral-100 dark:hover:bg-white/10",
                             title: unref(t2)("localMusic.groupPlay"),
                             onClick: ($event) => playGroup(g2)
-                          }, [..._cache[46] || (_cache[46] = [
+                          }, [..._cache[33] || (_cache[33] = [
                             createBaseVNode("i", { class: "ri-play-fill text-sm" }, null, -1)
-                          ])], 8, _hoisted_95$1),
+                          ])], 8, _hoisted_71$2),
                           createBaseVNode("button", {
                             class: "w-7 h-7 rounded-full flex items-center justify-center text-neutral-400 hover:text-primary hover:bg-neutral-100 dark:hover:bg-white/10",
                             title: unref(t2)("localMusic.groupRename"),
                             onClick: ($event) => startRenameGroup(g2)
-                          }, [..._cache[47] || (_cache[47] = [
+                          }, [..._cache[34] || (_cache[34] = [
                             createBaseVNode("i", { class: "ri-edit-line text-sm" }, null, -1)
-                          ])], 8, _hoisted_96$1),
+                          ])], 8, _hoisted_72$2),
                           createBaseVNode("button", {
                             class: "w-7 h-7 rounded-full flex items-center justify-center text-neutral-400 hover:text-red-500 hover:bg-red-500/10",
                             title: unref(t2)("common.delete"),
                             onClick: ($event) => removeGroup(g2.id)
-                          }, [..._cache[48] || (_cache[48] = [
+                          }, [..._cache[35] || (_cache[35] = [
                             createBaseVNode("i", { class: "ri-delete-bin-line text-sm" }, null, -1)
-                          ])], 8, _hoisted_97$1)
+                          ])], 8, _hoisted_73$2)
                         ], 64))
                       ]);
                     }), 128))
                   ]),
-                  pickerGroup.value ? (openBlock(), createElementBlock("div", _hoisted_98$1, [
-                    createBaseVNode("div", _hoisted_99$1, [
-                      createBaseVNode("span", _hoisted_100$1, toDisplayString$1(unref(t2)("localMusic.groupPickSongs")) + " · " + toDisplayString$1(pickerGroup.value.name), 1),
+                  pickerGroup.value ? (openBlock(), createElementBlock("div", _hoisted_74$2, [
+                    createBaseVNode("div", _hoisted_75$2, [
+                      createBaseVNode("span", _hoisted_76$2, toDisplayString$1(unref(t2)("localMusic.groupPickSongs")) + " · " + toDisplayString$1(pickerGroup.value.name), 1),
                       createBaseVNode("button", {
                         class: "w-6 h-6 rounded-full flex items-center justify-center text-neutral-400 hover:bg-neutral-100 dark:hover:bg-white/10",
                         onClick: closeSongPicker
-                      }, [..._cache[49] || (_cache[49] = [
+                      }, [..._cache[36] || (_cache[36] = [
                         createBaseVNode("i", { class: "ri-close-line text-sm" }, null, -1)
                       ])])
                     ]),
                     createVNode(_component_n_input, {
                       value: pickerSearch.value,
-                      "onUpdate:value": _cache[15] || (_cache[15] = ($event) => pickerSearch.value = $event),
+                      "onUpdate:value": _cache[10] || (_cache[10] = ($event) => pickerSearch.value = $event),
                       size: "small",
                       placeholder: unref(t2)("localMusic.search"),
                       clearable: "",
                       class: "mb-2"
                     }, null, 8, ["value", "placeholder"]),
-                    createBaseVNode("div", _hoisted_101$1, [
+                    createBaseVNode("div", _hoisted_77$2, [
                       (openBlock(true), createElementBlock(Fragment, null, renderList(pickerEntries.value, (entry) => {
                         return openBlock(), createElementBlock("label", {
                           key: entry.id,
@@ -98244,68 +98378,175 @@ const _sfc_main$X = /* @__PURE__ */ defineComponent({
                             checked: pickerSelected.value.includes(entry.filePath),
                             "onUpdate:checked": (v) => togglePickerSong(entry.filePath, v)
                           }, null, 8, ["checked", "onUpdate:checked"]),
-                          createBaseVNode("span", _hoisted_102$1, toDisplayString$1(entry.title), 1),
-                          createBaseVNode("span", _hoisted_103$1, toDisplayString$1(entry.artist), 1)
+                          createBaseVNode("span", _hoisted_78$1, toDisplayString$1(entry.title), 1),
+                          createBaseVNode("span", _hoisted_79$1, toDisplayString$1(entry.artist), 1)
                         ]);
                       }), 128)),
-                      pickerEntries.value.length === 0 ? (openBlock(), createElementBlock("p", _hoisted_104$1, toDisplayString$1(unref(t2)("localMusic.emptyState")), 1)) : createCommentVNode("", true)
+                      pickerEntries.value.length === 0 ? (openBlock(), createElementBlock("p", _hoisted_80$1, toDisplayString$1(unref(t2)("localMusic.emptyState")), 1)) : createCommentVNode("", true)
                     ])
                   ])) : createCommentVNode("", true)
                 ])
               ])) : createCommentVNode("", true),
-              createBaseVNode("section", _hoisted_105$1, [
-                !unref(localMusicStore).scanning && filteredList.value.length === 0 ? (openBlock(), createElementBlock("div", _hoisted_106$1, [
-                  _cache[51] || (_cache[51] = createBaseVNode("i", { class: "ri-folder-music-fill text-5xl mb-4 text-neutral-200 dark:text-neutral-800" }, null, -1)),
-                  createBaseVNode("p", _hoisted_107$1, toDisplayString$1(unref(t2)("localMusic.emptyState")), 1),
-                  createBaseVNode("button", {
-                    class: "mt-6 px-6 py-2 rounded-full bg-primary text-white text-sm font-medium hover:bg-primary/90 transition-all",
-                    onClick: handleAddFolder
-                  }, [
-                    _cache[50] || (_cache[50] = createBaseVNode("i", { class: "ri-folder-add-line mr-2" }, null, -1)),
-                    createTextVNode(" " + toDisplayString$1(unref(t2)("localMusic.scanFolder")), 1)
-                  ])
-                ])) : filteredList.value.length > 0 ? (openBlock(), createElementBlock("div", _hoisted_108$1, [
-                  (openBlock(true), createElementBlock(Fragment, null, renderList(groupedSongs.value, (group) => {
-                    return openBlock(), createElementBlock(Fragment, {
-                      key: group.folder
+              createBaseVNode("section", _hoisted_81$1, [
+                activeSection.value === "downloaded" ? (openBlock(), createElementBlock("div", _hoisted_82$1, [
+                  doneList.value.length === 0 ? (openBlock(), createElementBlock("p", _hoisted_83$1, toDisplayString$1(unref(t2)("localMusic.noDownloaded")), 1)) : createCommentVNode("", true),
+                  (openBlock(true), createElementBlock(Fragment, null, renderList(doneList.value, (record) => {
+                    return openBlock(), createElementBlock("div", {
+                      key: record.key,
+                      class: "group flex items-center gap-3 px-1 py-3"
                     }, [
-                      createBaseVNode("div", _hoisted_109$1, [
-                        createBaseVNode("button", {
-                          class: "flex items-center gap-2.5 flex-1 min-w-0 text-left py-3.5 bg-white dark:bg-transparent",
-                          onClick: ($event) => toggleFolderGroup(group.folder)
-                        }, [
-                          createBaseVNode("i", {
-                            class: normalizeClass([
-                              "text-xl text-neutral-800 dark:text-neutral-200 transition-transform duration-200",
-                              collapsedFolders.value.has(group.folder) ? "ri-arrow-right-s-line" : "ri-arrow-down-s-line"
-                            ])
-                          }, null, 2),
-                          _cache[52] || (_cache[52] = createBaseVNode("i", { class: "ri-folder-line text-lg text-neutral-900 dark:text-neutral-100" }, null, -1)),
-                          createBaseVNode("span", _hoisted_111$1, toDisplayString$1(folderDisplayName(group.folder)), 1),
-                          createBaseVNode("span", _hoisted_112$1, toDisplayString$1(group.songs.length), 1)
-                        ], 8, _hoisted_110$1),
-                        group.folder !== unref(t2)("localMusic.otherFolder") && activeGroupId.value === "" ? (openBlock(), createElementBlock("button", {
-                          key: 0,
-                          class: "w-9 h-9 rounded-lg flex items-center justify-center text-neutral-700 dark:text-neutral-300 shrink-0 bg-white dark:bg-transparent",
-                          title: unref(t2)("localMusic.blockFolder"),
-                          onClick: ($event) => handleBlockFolder(group.folder)
-                        }, [..._cache[53] || (_cache[53] = [
-                          createBaseVNode("i", { class: "ri-eye-off-line text-lg" }, null, -1)
-                        ])], 8, _hoisted_113$1)) : createCommentVNode("", true)
+                      createBaseVNode("div", {
+                        class: "relative w-11 h-11 rounded-xl overflow-hidden shrink-0 cursor-pointer bg-neutral-100 dark:bg-neutral-900 flex items-center justify-center",
+                        onClick: ($event) => handlePlayDownloaded(record)
+                      }, [
+                        !record.picUrl ? (openBlock(), createElementBlock("i", _hoisted_85$1)) : (openBlock(), createElementBlock("img", {
+                          key: 1,
+                          src: record.picUrl,
+                          class: "absolute inset-0 w-full h-full object-cover",
+                          onError: onImgError
+                        }, null, 40, _hoisted_86$1))
+                      ], 8, _hoisted_84$1),
+                      createBaseVNode("div", _hoisted_87$1, [
+                        createBaseVNode("p", _hoisted_88$1, toDisplayString$1(record.name), 1),
+                        createBaseVNode("p", _hoisted_89$1, toDisplayString$1(record.artistNames) + " · " + toDisplayString$1(formatBytes(record.size)) + " · " + toDisplayString$1(record.ext.toUpperCase()), 1)
                       ]),
-                      !collapsedFolders.value.has(group.folder) ? (openBlock(true), createElementBlock(Fragment, { key: 0 }, renderList(group.songs, (item, index2) => {
-                        return openBlock(), createBlock(_sfc_main$1p, {
-                          key: item.id,
-                          index: index2,
-                          item,
-                          "can-remove": true,
-                          onPlay: handlePlaySong,
-                          onRemoveSong: handleRemoveSong
-                        }, null, 8, ["index", "item"]);
-                      }), 128)) : createCommentVNode("", true)
-                    ], 64);
-                  }), 128))
-                ])) : createCommentVNode("", true)
+                      createBaseVNode("div", _hoisted_90$1, [
+                        createBaseVNode("button", {
+                          class: "w-8 h-8 rounded-full flex items-center justify-center text-neutral-400 hover:text-red-500 hover:bg-red-500/10 transition-colors",
+                          title: unref(t2)("common.delete"),
+                          onClick: ($event) => handleDeleteDownloaded(record)
+                        }, [..._cache[37] || (_cache[37] = [
+                          createBaseVNode("i", { class: "ri-delete-bin-line text-sm" }, null, -1)
+                        ])], 8, _hoisted_91$1),
+                        createBaseVNode("button", {
+                          class: "w-8 h-8 rounded-full flex items-center justify-center bg-neutral-200 dark:bg-neutral-800 text-neutral-700 dark:text-neutral-200 hover:bg-primary hover:text-white transition-colors",
+                          title: unref(t2)("localMusic.cachedPlay"),
+                          onClick: ($event) => handlePlayDownloaded(record)
+                        }, [..._cache[38] || (_cache[38] = [
+                          createBaseVNode("i", { class: "ri-play-fill" }, null, -1)
+                        ])], 8, _hoisted_92$1)
+                      ])
+                    ]);
+                  }), 128)),
+                  doneList.value.length > 0 ? (openBlock(), createElementBlock("p", _hoisted_93$1, [
+                    createBaseVNode("span", null, toDisplayString$1(unref(t2)("localMusic.doneCountTip", { n: doneList.value.length })), 1),
+                    unref(isElectron) ? (openBlock(), createElementBlock("button", {
+                      key: 0,
+                      class: "flex items-center gap-1 shrink-0 px-2 py-1 rounded-full text-[11px] text-neutral-400 hover:text-primary hover:bg-neutral-100 dark:hover:bg-white/10",
+                      onClick: openDownloadsFolder
+                    }, [
+                      _cache[39] || (_cache[39] = createBaseVNode("i", { class: "ri-folder-open-line text-sm" }, null, -1)),
+                      createTextVNode(" " + toDisplayString$1(unref(t2)("localMusic.openDownloadFolder")), 1)
+                    ])) : createCommentVNode("", true)
+                  ])) : createCommentVNode("", true)
+                ])) : activeSection.value === "cached" ? (openBlock(), createElementBlock("div", _hoisted_94$1, [
+                  unref(isElectron) && !cachedStats.value.enabled ? (openBlock(), createElementBlock("p", _hoisted_95$1, toDisplayString$1(unref(t2)("localMusic.cachedDisabled")), 1)) : cachedSongs.value.length === 0 ? (openBlock(), createElementBlock("p", _hoisted_96$1, toDisplayString$1(unref(t2)("localMusic.cachedEmpty")), 1)) : (openBlock(), createElementBlock(Fragment, { key: 2 }, [
+                    (openBlock(true), createElementBlock(Fragment, null, renderList(cachedSongs.value, (song) => {
+                      return openBlock(), createElementBlock("div", {
+                        key: song.entry.key,
+                        class: "group flex items-center gap-3 px-1 py-3"
+                      }, [
+                        createBaseVNode("div", {
+                          class: "relative w-11 h-11 rounded-xl overflow-hidden shrink-0 cursor-pointer bg-neutral-100 dark:bg-neutral-900 flex items-center justify-center",
+                          onClick: ($event) => handlePlayCached(song.result)
+                        }, [..._cache[40] || (_cache[40] = [
+                          createBaseVNode("i", { class: "ri-music-2-line text-lg text-neutral-400" }, null, -1)
+                        ])], 8, _hoisted_97$1),
+                        createBaseVNode("div", _hoisted_98$1, [
+                          createBaseVNode("p", _hoisted_99$1, toDisplayString$1(song.result.name), 1),
+                          createBaseVNode("p", _hoisted_100$1, toDisplayString$1(song.result.ar[0].name) + " · " + toDisplayString$1(formatBytes(song.entry.size)), 1)
+                        ]),
+                        createBaseVNode("div", _hoisted_101$1, [
+                          createBaseVNode("button", {
+                            class: normalizeClass([
+                              "w-8 h-8 rounded-full flex items-center justify-center transition-colors",
+                              isCachedFavorite(song.result) ? "text-red-500" : "text-neutral-400 hover:text-red-500 hover:bg-red-500/10"
+                            ]),
+                            title: unref(t2)("localMusic.cachedFavorite"),
+                            onClick: ($event) => handleToggleFavoriteCached(song.result)
+                          }, [..._cache[41] || (_cache[41] = [
+                            createBaseVNode("i", { class: "iconfont icon-likefill text-sm" }, null, -1)
+                          ])], 10, _hoisted_102$1),
+                          createBaseVNode("button", {
+                            class: "w-8 h-8 rounded-full flex items-center justify-center text-neutral-400 hover:text-primary hover:bg-neutral-100 dark:hover:bg-white/10",
+                            title: unref(t2)("localMusic.cachedAddToList"),
+                            onClick: ($event) => handleAddCachedToPlayList(song.result)
+                          }, [..._cache[42] || (_cache[42] = [
+                            createBaseVNode("i", { class: "ri-play-list-add-line text-base" }, null, -1)
+                          ])], 8, _hoisted_103$1),
+                          createBaseVNode("button", {
+                            class: "w-8 h-8 rounded-full flex items-center justify-center text-neutral-400 hover:text-primary hover:bg-neutral-100 dark:hover:bg-white/10",
+                            title: unref(t2)("localMusic.cachedDownload"),
+                            onClick: ($event) => handleDownloadCached(song.entry)
+                          }, [..._cache[43] || (_cache[43] = [
+                            createBaseVNode("i", { class: "ri-download-2-line text-sm" }, null, -1)
+                          ])], 8, _hoisted_104$1),
+                          createBaseVNode("button", {
+                            class: "w-8 h-8 rounded-full flex items-center justify-center bg-neutral-200 dark:bg-neutral-800 text-neutral-700 dark:text-neutral-200 hover:bg-primary hover:text-white transition-colors",
+                            title: unref(t2)("localMusic.cachedPlay"),
+                            onClick: ($event) => handlePlayCached(song.result)
+                          }, [..._cache[44] || (_cache[44] = [
+                            createBaseVNode("i", { class: "ri-play-fill" }, null, -1)
+                          ])], 8, _hoisted_105$1)
+                        ])
+                      ]);
+                    }), 128)),
+                    createBaseVNode("p", _hoisted_106$1, toDisplayString$1(cachedHintText.value), 1)
+                  ], 64))
+                ])) : (openBlock(), createElementBlock(Fragment, { key: 2 }, [
+                  !unref(localMusicStore).scanning && filteredList.value.length === 0 ? (openBlock(), createElementBlock("div", _hoisted_107$1, [
+                    _cache[46] || (_cache[46] = createBaseVNode("i", { class: "ri-folder-music-fill text-5xl mb-4 text-neutral-200 dark:text-neutral-800" }, null, -1)),
+                    createBaseVNode("p", _hoisted_108$1, toDisplayString$1(unref(t2)("localMusic.emptyState")), 1),
+                    createBaseVNode("button", {
+                      class: "mt-6 px-6 py-2 rounded-full bg-primary text-white text-sm font-medium hover:bg-primary/90 transition-all",
+                      onClick: handleAddFolder
+                    }, [
+                      _cache[45] || (_cache[45] = createBaseVNode("i", { class: "ri-folder-add-line mr-2" }, null, -1)),
+                      createTextVNode(" " + toDisplayString$1(unref(t2)("localMusic.scanFolder")), 1)
+                    ])
+                  ])) : filteredList.value.length > 0 ? (openBlock(), createElementBlock("div", _hoisted_109$1, [
+                    (openBlock(true), createElementBlock(Fragment, null, renderList(groupedSongs.value, (group) => {
+                      return openBlock(), createElementBlock(Fragment, {
+                        key: group.folder
+                      }, [
+                        createBaseVNode("div", _hoisted_110$1, [
+                          createBaseVNode("button", {
+                            class: "flex items-center gap-2.5 flex-1 min-w-0 text-left py-3.5 bg-white dark:bg-transparent",
+                            onClick: ($event) => toggleFolderGroup(group.folder)
+                          }, [
+                            createBaseVNode("i", {
+                              class: normalizeClass([
+                                "text-xl text-neutral-800 dark:text-neutral-200 transition-transform duration-200",
+                                collapsedFolders.value.has(group.folder) ? "ri-arrow-right-s-line" : "ri-arrow-down-s-line"
+                              ])
+                            }, null, 2),
+                            _cache[47] || (_cache[47] = createBaseVNode("i", { class: "ri-folder-line text-lg text-neutral-900 dark:text-neutral-100" }, null, -1)),
+                            createBaseVNode("span", _hoisted_112$1, toDisplayString$1(folderDisplayName(group.folder)), 1),
+                            createBaseVNode("span", _hoisted_113$1, toDisplayString$1(group.songs.length), 1)
+                          ], 8, _hoisted_111$1),
+                          group.folder !== unref(t2)("localMusic.otherFolder") && activeGroupId.value === "" ? (openBlock(), createElementBlock("button", {
+                            key: 0,
+                            class: "w-9 h-9 rounded-lg flex items-center justify-center text-neutral-700 dark:text-neutral-300 shrink-0 bg-white dark:bg-transparent",
+                            title: unref(t2)("localMusic.blockFolder"),
+                            onClick: ($event) => handleBlockFolder(group.folder)
+                          }, [..._cache[48] || (_cache[48] = [
+                            createBaseVNode("i", { class: "ri-eye-off-line text-lg" }, null, -1)
+                          ])], 8, _hoisted_114$1)) : createCommentVNode("", true)
+                        ]),
+                        !collapsedFolders.value.has(group.folder) ? (openBlock(true), createElementBlock(Fragment, { key: 0 }, renderList(group.songs, (item, index2) => {
+                          return openBlock(), createBlock(_sfc_main$1q, {
+                            key: item.id,
+                            index: index2,
+                            item,
+                            "can-remove": true,
+                            onPlay: handlePlaySong,
+                            onRemoveSong: handleRemoveSong
+                          }, null, 8, ["index", "item"]);
+                        }), 128)) : createCommentVNode("", true)
+                      ], 64);
+                    }), 128))
+                  ])) : createCommentVNode("", true)
+                ], 64))
               ])
             ])
           ]),
@@ -98315,16 +98556,16 @@ const _sfc_main$X = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const index$f = /* @__PURE__ */ _export_sfc(_sfc_main$X, [["__scopeId", "data-v-7d8e4936"]]);
-const index$g = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+const index$g = /* @__PURE__ */ _export_sfc(_sfc_main$Y, [["__scopeId", "data-v-3dbcd501"]]);
+const index$h = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
-  default: index$f
+  default: index$g
 }, Symbol.toStringTag, { value: "Module" }));
 const _hoisted_1$T = { class: "login-title" };
-const _hoisted_2$R = { class: "phone-page" };
-const _hoisted_3$Q = ["placeholder"];
-const _hoisted_4$N = { class: "text" };
-const _sfc_main$W = /* @__PURE__ */ defineComponent({
+const _hoisted_2$S = { class: "phone-page" };
+const _hoisted_3$R = ["placeholder"];
+const _hoisted_4$P = { class: "text" };
+const _sfc_main$X = /* @__PURE__ */ defineComponent({
   ...{
     name: "CookieLogin"
   },
@@ -98409,17 +98650,17 @@ const _sfc_main$W = /* @__PURE__ */ defineComponent({
         class: normalizeClass(["cookie-login", unref(setAnimationClass)("animate__fadeInUp")])
       }, [
         createBaseVNode("div", _hoisted_1$T, toDisplayString$1(unref(t2)("login.title.cookie")), 1),
-        createBaseVNode("div", _hoisted_2$R, [
+        createBaseVNode("div", _hoisted_2$S, [
           withDirectives(createBaseVNode("textarea", {
             "onUpdate:modelValue": _cache[0] || (_cache[0] = ($event) => /* @__PURE__ */ isRef(token) ? token.value = $event : null),
             class: "token-input",
             placeholder: unref(t2)("login.placeholder.cookie"),
             rows: "4"
-          }, null, 8, _hoisted_3$Q), [
+          }, null, 8, _hoisted_3$R), [
             [vModelText, unref(token)]
           ])
         ]),
-        createBaseVNode("div", _hoisted_4$N, toDisplayString$1(unref(t2)("login.tokenTip")), 1),
+        createBaseVNode("div", _hoisted_4$P, toDisplayString$1(unref(t2)("login.tokenTip")), 1),
         createVNode(_component_n_button, {
           class: "btn-login",
           onClick: _cache[1] || (_cache[1] = ($event) => loginByToken())
@@ -98444,14 +98685,14 @@ const _sfc_main$W = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const CookieLogin = /* @__PURE__ */ _export_sfc(_sfc_main$W, [["__scopeId", "data-v-8ca5048b"]]);
+const CookieLogin = /* @__PURE__ */ _export_sfc(_sfc_main$X, [["__scopeId", "data-v-8ca5048b"]]);
 const _hoisted_1$S = { class: "uid-login" };
-const _hoisted_2$Q = { class: "login-title" };
-const _hoisted_3$P = { class: "uid-page" };
-const _hoisted_4$M = ["placeholder"];
-const _hoisted_5$I = { class: "text" };
-const _hoisted_6$D = { class: "warning-text" };
-const _sfc_main$V = /* @__PURE__ */ defineComponent({
+const _hoisted_2$R = { class: "login-title" };
+const _hoisted_3$Q = { class: "uid-page" };
+const _hoisted_4$O = ["placeholder"];
+const _hoisted_5$J = { class: "text" };
+const _hoisted_6$E = { class: "warning-text" };
+const _sfc_main$W = /* @__PURE__ */ defineComponent({
   ...{
     name: "UidLogin"
   },
@@ -98510,20 +98751,20 @@ const _sfc_main$V = /* @__PURE__ */ defineComponent({
     return (_ctx, _cache) => {
       const _component_n_button = Button;
       return openBlock(), createElementBlock("div", _hoisted_1$S, [
-        createBaseVNode("div", _hoisted_2$Q, toDisplayString$1(unref(t2)("login.title.uid")), 1),
-        createBaseVNode("div", _hoisted_3$P, [
+        createBaseVNode("div", _hoisted_2$R, toDisplayString$1(unref(t2)("login.title.uid")), 1),
+        createBaseVNode("div", _hoisted_3$Q, [
           withDirectives(createBaseVNode("input", {
             "onUpdate:modelValue": _cache[0] || (_cache[0] = ($event) => /* @__PURE__ */ isRef(uid2) ? uid2.value = $event : null),
             class: "uid-input",
             type: "text",
             placeholder: unref(t2)("login.placeholder.uid"),
             onKeyup: withKeys(handleLogin, ["enter"])
-          }, null, 40, _hoisted_4$M), [
+          }, null, 40, _hoisted_4$O), [
             [vModelText, unref(uid2)]
           ])
         ]),
-        createBaseVNode("div", _hoisted_5$I, toDisplayString$1(unref(t2)("login.uidTip")), 1),
-        createBaseVNode("div", _hoisted_6$D, toDisplayString$1(unref(t2)("login.uidWarning")), 1),
+        createBaseVNode("div", _hoisted_5$J, toDisplayString$1(unref(t2)("login.uidTip")), 1),
+        createBaseVNode("div", _hoisted_6$E, toDisplayString$1(unref(t2)("login.uidWarning")), 1),
         createVNode(_component_n_button, {
           class: "btn-login",
           loading: unref(loading),
@@ -98538,20 +98779,20 @@ const _sfc_main$V = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const UidLogin = /* @__PURE__ */ _export_sfc(_sfc_main$V, [["__scopeId", "data-v-9de0ff54"]]);
+const UidLogin = /* @__PURE__ */ _export_sfc(_sfc_main$W, [["__scopeId", "data-v-9de0ff54"]]);
 const _hoisted_1$R = { class: "login-page" };
-const _hoisted_2$P = { class: "content" };
-const _hoisted_3$O = ["onClick"];
-const _hoisted_4$L = { class: "login-content" };
-const _hoisted_5$H = {
+const _hoisted_2$Q = { class: "content" };
+const _hoisted_3$P = ["onClick"];
+const _hoisted_4$N = { class: "login-content" };
+const _hoisted_5$I = {
   key: "token",
   class: "phone"
 };
-const _hoisted_6$C = {
+const _hoisted_6$D = {
   key: "uid",
   class: "phone"
 };
-const _sfc_main$U = /* @__PURE__ */ defineComponent({
+const _sfc_main$V = /* @__PURE__ */ defineComponent({
   ...{
     name: "Login"
   },
@@ -98602,7 +98843,7 @@ const _sfc_main$U = /* @__PURE__ */ defineComponent({
           class: normalizeClass(["phone-login", unref(setAnimationClass)("animate__fadeInDown")])
         }, [
           _cache[0] || (_cache[0] = createBaseVNode("div", { class: "bg" }, null, -1)),
-          createBaseVNode("div", _hoisted_2$P, [
+          createBaseVNode("div", _hoisted_2$Q, [
             createBaseVNode("div", {
               class: normalizeClass(["login-tabs", unref(setAnimationClass)("animate__fadeInUp")])
             }, [
@@ -98611,10 +98852,10 @@ const _sfc_main$U = /* @__PURE__ */ defineComponent({
                   key: tab.key,
                   class: normalizeClass(["tab-item", { active: unref(activeMode) === tab.key }]),
                   onClick: ($event) => switchToMode(tab.key)
-                }, toDisplayString$1(tab.label), 11, _hoisted_3$O);
+                }, toDisplayString$1(tab.label), 11, _hoisted_3$P);
               }), 128))
             ], 2),
-            createBaseVNode("div", _hoisted_4$L, [
+            createBaseVNode("div", _hoisted_4$N, [
               createVNode(Transition, {
                 name: "login-content",
                 mode: "out-in",
@@ -98622,12 +98863,12 @@ const _sfc_main$U = /* @__PURE__ */ defineComponent({
                 "leave-active-class": "animate__animated animate__fadeOut"
               }, {
                 default: withCtx(() => [
-                  unref(activeMode) === "cookie" && !unref(isTransitioning) ? (openBlock(), createElementBlock("div", _hoisted_5$H, [
+                  unref(activeMode) === "cookie" && !unref(isTransitioning) ? (openBlock(), createElementBlock("div", _hoisted_5$I, [
                     createVNode(CookieLogin, {
                       onLoginSuccess: handleLoginSuccess,
                       onLoginError: handleLoginError
                     })
-                  ])) : unref(activeMode) === "uid" && !unref(isTransitioning) ? (openBlock(), createElementBlock("div", _hoisted_6$C, [
+                  ])) : unref(activeMode) === "uid" && !unref(isTransitioning) ? (openBlock(), createElementBlock("div", _hoisted_6$D, [
                     createVNode(UidLogin, {
                       onLoginSuccess: handleLoginSuccess,
                       onLoginError: handleLoginError
@@ -98643,54 +98884,54 @@ const _sfc_main$U = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const LoginComponent = /* @__PURE__ */ _export_sfc(_sfc_main$U, [["__scopeId", "data-v-0964e470"]]);
-const index$e = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+const LoginComponent = /* @__PURE__ */ _export_sfc(_sfc_main$V, [["__scopeId", "data-v-0964e470"]]);
+const index$f = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
   default: LoginComponent
 }, Symbol.toStringTag, { value: "Module" }));
 const _hoisted_1$Q = { class: "user-page" };
-const _hoisted_2$O = { class: "left-skeleton flex-1 max-w-[600px] rounded-2xl overflow-hidden p-4 bg-light-200 dark:bg-dark-100" };
-const _hoisted_3$N = { class: "flex flex-col gap-6" };
-const _hoisted_4$K = { class: "flex items-center gap-4" };
-const _hoisted_5$G = { class: "flex w-2/5 justify-around" };
-const _hoisted_6$B = { class: "mt-4 rounded-xl bg-light p-4 dark:bg-black" };
-const _hoisted_7$B = { class: "space-y-4" };
-const _hoisted_8$B = {
+const _hoisted_2$P = { class: "left-skeleton flex-1 max-w-[600px] rounded-2xl overflow-hidden p-4 bg-light-200 dark:bg-dark-100" };
+const _hoisted_3$O = { class: "flex flex-col gap-6" };
+const _hoisted_4$M = { class: "flex items-center gap-4" };
+const _hoisted_5$H = { class: "flex w-2/5 justify-around" };
+const _hoisted_6$C = { class: "mt-4 rounded-xl bg-light p-4 dark:bg-black" };
+const _hoisted_7$C = { class: "space-y-4" };
+const _hoisted_8$C = {
   key: 0,
   class: "right"
 };
-const _hoisted_9$y = { class: "rounded-2xl bg-light p-4 dark:bg-black" };
-const _hoisted_10$x = { class: "space-y-2" };
-const _hoisted_11$u = { class: "page" };
-const _hoisted_12$s = { class: "user-name" };
-const _hoisted_13$r = {
+const _hoisted_9$z = { class: "rounded-2xl bg-light p-4 dark:bg-black" };
+const _hoisted_10$y = { class: "space-y-2" };
+const _hoisted_11$v = { class: "page" };
+const _hoisted_12$t = { class: "user-name" };
+const _hoisted_13$s = {
   key: 0,
   class: "login-type"
 };
-const _hoisted_14$o = { class: "user-info" };
-const _hoisted_15$o = { class: "user-info-list" };
-const _hoisted_16$n = { class: "user-info-item" };
-const _hoisted_17$l = { class: "label" };
-const _hoisted_18$k = { class: "label" };
-const _hoisted_19$j = { class: "user-info-item" };
-const _hoisted_20$h = { class: "label" };
-const _hoisted_21$h = { class: "uesr-signature" };
-const _hoisted_22$f = { class: "tab-container" };
-const _hoisted_23$d = { class: "mt-4" };
-const _hoisted_24$c = {
+const _hoisted_14$r = { class: "user-info" };
+const _hoisted_15$p = { class: "user-info-list" };
+const _hoisted_16$o = { class: "user-info-item" };
+const _hoisted_17$m = { class: "label" };
+const _hoisted_18$l = { class: "label" };
+const _hoisted_19$k = { class: "user-info-item" };
+const _hoisted_20$i = { class: "label" };
+const _hoisted_21$i = { class: "uesr-signature" };
+const _hoisted_22$g = { class: "tab-container" };
+const _hoisted_23$e = { class: "mt-4" };
+const _hoisted_24$d = {
   key: 0,
   class: "flex h-32 items-center justify-center"
 };
-const _hoisted_25$c = { class: "play-list-item-info" };
-const _hoisted_26$c = { class: "play-list-item-name" };
-const _hoisted_27$b = ["onClick"];
-const _hoisted_28$b = { class: "play-list-item-info" };
-const _hoisted_29$a = { class: "play-list-item-name" };
-const _hoisted_30$9 = { class: "play-list-item-count" };
-const _hoisted_31$9 = { class: "title" };
-const _hoisted_32$9 = { class: "record-list" };
-const _hoisted_33$7 = { class: "play-score" };
-const _sfc_main$T = /* @__PURE__ */ defineComponent({
+const _hoisted_25$d = { class: "play-list-item-info" };
+const _hoisted_26$d = { class: "play-list-item-name" };
+const _hoisted_27$c = ["onClick"];
+const _hoisted_28$c = { class: "play-list-item-info" };
+const _hoisted_29$b = { class: "play-list-item-name" };
+const _hoisted_30$a = { class: "play-list-item-count" };
+const _hoisted_31$a = { class: "title" };
+const _hoisted_32$a = { class: "record-list" };
+const _hoisted_33$8 = { class: "play-score" };
+const _sfc_main$U = /* @__PURE__ */ defineComponent({
   ...{
     name: "User"
   },
@@ -98909,15 +99150,15 @@ const _sfc_main$T = /* @__PURE__ */ defineComponent({
       const _component_n_scrollbar = Scrollbar;
       return openBlock(), createElementBlock("div", _hoisted_1$Q, [
         infoLoading.value ? (openBlock(), createElementBlock(Fragment, { key: 0 }, [
-          createBaseVNode("div", _hoisted_2$O, [
-            createBaseVNode("div", _hoisted_3$N, [
+          createBaseVNode("div", _hoisted_2$P, [
+            createBaseVNode("div", _hoisted_3$O, [
               _cache[5] || (_cache[5] = createBaseVNode("div", { class: "flex justify-between" }, [
                 createBaseVNode("div", { class: "h-8 w-32 skeleton-shimmer rounded-lg" }),
                 createBaseVNode("div", { class: "h-6 w-20 skeleton-shimmer rounded-lg" })
               ], -1)),
-              createBaseVNode("div", _hoisted_4$K, [
+              createBaseVNode("div", _hoisted_4$M, [
                 _cache[2] || (_cache[2] = createBaseVNode("div", { class: "h-[50px] w-[50px] skeleton-shimmer rounded-full" }, null, -1)),
-                createBaseVNode("div", _hoisted_5$G, [
+                createBaseVNode("div", _hoisted_5$H, [
                   (openBlock(), createElementBlock(Fragment, null, renderList(3, (i2) => {
                     return createBaseVNode("div", {
                       key: i2,
@@ -98930,9 +99171,9 @@ const _sfc_main$T = /* @__PURE__ */ defineComponent({
                 ])
               ]),
               _cache[6] || (_cache[6] = createBaseVNode("div", { class: "h-4 w-3/4 skeleton-shimmer rounded-lg" }, null, -1)),
-              createBaseVNode("div", _hoisted_6$B, [
+              createBaseVNode("div", _hoisted_6$C, [
                 _cache[4] || (_cache[4] = createBaseVNode("div", { class: "mb-4 h-8 w-full skeleton-shimmer rounded-xl" }, null, -1)),
-                createBaseVNode("div", _hoisted_7$B, [
+                createBaseVNode("div", _hoisted_7$C, [
                   (openBlock(), createElementBlock(Fragment, null, renderList(5, (i2) => {
                     return createBaseVNode("div", {
                       key: i2,
@@ -98949,12 +99190,12 @@ const _sfc_main$T = /* @__PURE__ */ defineComponent({
               ])
             ])
           ]),
-          !unref(isMobile) ? (openBlock(), createElementBlock("div", _hoisted_8$B, [
+          !unref(isMobile) ? (openBlock(), createElementBlock("div", _hoisted_8$C, [
             _cache[8] || (_cache[8] = createBaseVNode("div", { class: "title" }, [
               createBaseVNode("div", { class: "h-8 w-32 skeleton-shimmer rounded-lg" })
             ], -1)),
-            createBaseVNode("div", _hoisted_9$y, [
-              createBaseVNode("div", _hoisted_10$x, [
+            createBaseVNode("div", _hoisted_9$z, [
+              createBaseVNode("div", _hoisted_10$y, [
                 (openBlock(), createElementBlock(Fragment, null, renderList(10, (i2) => {
                   return createBaseVNode("div", {
                     key: i2,
@@ -98972,40 +99213,40 @@ const _sfc_main$T = /* @__PURE__ */ defineComponent({
             class: normalizeClass(["left", unref(setAnimationClass)("animate__fadeIn")]),
             style: normalizeStyle({ backgroundImage: `url(${unref(getImgUrl)(user2.value.backgroundUrl)})` })
           }, [
-            createBaseVNode("div", _hoisted_11$u, [
-              createBaseVNode("div", _hoisted_12$s, [
+            createBaseVNode("div", _hoisted_11$v, [
+              createBaseVNode("div", _hoisted_12$t, [
                 createBaseVNode("span", null, toDisplayString$1(user2.value.nickname), 1),
-                currentLoginType.value ? (openBlock(), createElementBlock("span", _hoisted_13$r, toDisplayString$1(unref(t2)("login.title." + currentLoginType.value)), 1)) : createCommentVNode("", true)
+                currentLoginType.value ? (openBlock(), createElementBlock("span", _hoisted_13$s, toDisplayString$1(unref(t2)("login.title." + currentLoginType.value)), 1)) : createCommentVNode("", true)
               ]),
-              createBaseVNode("div", _hoisted_14$o, [
+              createBaseVNode("div", _hoisted_14$r, [
                 createVNode(_component_n_avatar, {
                   round: "",
                   size: 50,
                   src: unref(getImgUrl)(user2.value.avatarUrl, "50y50")
                 }, null, 8, ["src"]),
-                createBaseVNode("div", _hoisted_15$o, [
-                  createBaseVNode("div", _hoisted_16$n, [
-                    createBaseVNode("div", _hoisted_17$l, toDisplayString$1(unref(userDetail).profile.followeds), 1),
+                createBaseVNode("div", _hoisted_15$p, [
+                  createBaseVNode("div", _hoisted_16$o, [
+                    createBaseVNode("div", _hoisted_17$m, toDisplayString$1(unref(userDetail).profile.followeds), 1),
                     createBaseVNode("div", null, toDisplayString$1(unref(t2)("user.profile.followers")), 1)
                   ]),
                   createBaseVNode("div", {
                     class: "user-info-item",
                     onClick: showFollowList
                   }, [
-                    createBaseVNode("div", _hoisted_18$k, toDisplayString$1(unref(userDetail).profile.follows), 1),
+                    createBaseVNode("div", _hoisted_18$l, toDisplayString$1(unref(userDetail).profile.follows), 1),
                     createBaseVNode("div", null, toDisplayString$1(unref(t2)("user.profile.following")), 1)
                   ]),
-                  createBaseVNode("div", _hoisted_19$j, [
-                    createBaseVNode("div", _hoisted_20$h, toDisplayString$1(unref(userDetail).level), 1),
+                  createBaseVNode("div", _hoisted_19$k, [
+                    createBaseVNode("div", _hoisted_20$i, toDisplayString$1(unref(userDetail).level), 1),
                     createBaseVNode("div", null, toDisplayString$1(unref(t2)("user.profile.level")), 1)
                   ])
                 ])
               ]),
-              createBaseVNode("div", _hoisted_21$h, toDisplayString$1(unref(userDetail).profile.signature), 1),
+              createBaseVNode("div", _hoisted_21$i, toDisplayString$1(unref(userDetail).profile.signature), 1),
               createBaseVNode("div", {
                 class: normalizeClass(["play-list", unref(setAnimationClass)("animate__fadeIn")])
               }, [
-                createBaseVNode("div", _hoisted_22$f, [
+                createBaseVNode("div", _hoisted_22$g, [
                   createVNode(_component_n_tabs, {
                     value: currentTab.value,
                     "onUpdate:value": _cache[0] || (_cache[0] = ($event) => currentTab.value = $event),
@@ -99026,8 +99267,8 @@ const _sfc_main$T = /* @__PURE__ */ defineComponent({
                 ]),
                 createVNode(_component_n_scrollbar, null, {
                   default: withCtx(() => [
-                    createBaseVNode("div", _hoisted_23$d, [
-                      albumLoading.value && currentTab.value === "album" ? (openBlock(), createElementBlock("div", _hoisted_24$c, [
+                    createBaseVNode("div", _hoisted_23$e, [
+                      albumLoading.value && currentTab.value === "album" ? (openBlock(), createElementBlock("div", _hoisted_24$d, [
                         createVNode(_component_n_spin, { size: "medium" })
                       ])) : (openBlock(), createElementBlock(Fragment, { key: 1 }, [
                         unref(isElectron) && currentTab.value === "created" ? (openBlock(), createElementBlock("button", {
@@ -99038,8 +99279,8 @@ const _sfc_main$T = /* @__PURE__ */ defineComponent({
                           _cache[9] || (_cache[9] = createBaseVNode("div", { class: "play-list-item-img" }, [
                             createBaseVNode("i", { class: "icon iconfont ri-add-line" })
                           ], -1)),
-                          createBaseVNode("div", _hoisted_25$c, [
-                            createBaseVNode("div", _hoisted_26$c, toDisplayString$1(unref(t2)("comp.playlist.import.button")), 1)
+                          createBaseVNode("div", _hoisted_25$d, [
+                            createBaseVNode("div", _hoisted_26$d, toDisplayString$1(unref(t2)("comp.playlist.import.button")), 1)
                           ])
                         ])) : createCommentVNode("", true),
                         (openBlock(true), createElementBlock(Fragment, null, renderList(currentList.value, (item, index2) => {
@@ -99054,8 +99295,8 @@ const _sfc_main$T = /* @__PURE__ */ defineComponent({
                               lazy: "",
                               "preview-disabled": ""
                             }, null, 8, ["src"]),
-                            createBaseVNode("div", _hoisted_28$b, [
-                              createBaseVNode("div", _hoisted_29$a, [
+                            createBaseVNode("div", _hoisted_28$c, [
+                              createBaseVNode("div", _hoisted_29$b, [
                                 createVNode(_component_n_ellipsis, { "line-clamp": 1 }, {
                                   default: withCtx(() => [
                                     createTextVNode(toDisplayString$1(item.name), 1)
@@ -99063,9 +99304,9 @@ const _sfc_main$T = /* @__PURE__ */ defineComponent({
                                   _: 2
                                 }, 1024)
                               ]),
-                              createBaseVNode("div", _hoisted_30$9, toDisplayString$1(getItemDescription(item)), 1)
+                              createBaseVNode("div", _hoisted_30$a, toDisplayString$1(getItemDescription(item)), 1)
                             ])
-                          ], 8, _hoisted_27$b);
+                          ], 8, _hoisted_27$c);
                         }), 128)),
                         _cache[10] || (_cache[10] = createBaseVNode("div", { class: "pb-20" }, null, -1)),
                         createVNode(PlayBottom)
@@ -99081,8 +99322,8 @@ const _sfc_main$T = /* @__PURE__ */ defineComponent({
             key: 1,
             class: normalizeClass(["right", unref(setAnimationClass)("animate__fadeIn")])
           }, [
-            createBaseVNode("div", _hoisted_31$9, toDisplayString$1(unref(t2)("user.ranking.title")), 1),
-            createBaseVNode("div", _hoisted_32$9, [
+            createBaseVNode("div", _hoisted_31$a, toDisplayString$1(unref(t2)("user.ranking.title")), 1),
+            createBaseVNode("div", _hoisted_32$a, [
               createVNode(_component_n_scrollbar, null, {
                 default: withCtx(() => [
                   (openBlock(true), createElementBlock(Fragment, null, renderList(unref(recordList), (item, index2) => {
@@ -99091,8 +99332,8 @@ const _sfc_main$T = /* @__PURE__ */ defineComponent({
                       class: normalizeClass(["record-item", unref(setAnimationClass)("animate__bounceInUp")]),
                       style: normalizeStyle(unref(setAnimationDelay)(index2, 25))
                     }, [
-                      createBaseVNode("div", _hoisted_33$7, toDisplayString$1(index2 + 1), 1),
-                      createVNode(_sfc_main$1p, {
+                      createBaseVNode("div", _hoisted_33$8, toDisplayString$1(index2 + 1), 1),
+                      createVNode(_sfc_main$1q, {
                         class: "song-item",
                         item,
                         mini: "",
@@ -99117,33 +99358,33 @@ const _sfc_main$T = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const index$c = /* @__PURE__ */ _export_sfc(_sfc_main$T, [["__scopeId", "data-v-b6389360"]]);
-const index$d = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+const index$d = /* @__PURE__ */ _export_sfc(_sfc_main$U, [["__scopeId", "data-v-b6389360"]]);
+const index$e = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
-  default: index$c
+  default: index$d
 }, Symbol.toStringTag, { value: "Module" }));
 const SETTINGS_DATA_KEY = Symbol("settings-data");
 const SETTINGS_MESSAGE_KEY = Symbol("settings-message");
 const SETTINGS_DIALOG_KEY = Symbol("settings-dialog");
 const _hoisted_1$P = { class: "shortcut-panel" };
-const _hoisted_2$N = { class: "shortcut-panel__header" };
-const _hoisted_3$M = { class: "shortcut-panel__summary" };
-const _hoisted_4$J = { class: "shortcut-panel__toolbar" };
-const _hoisted_5$F = { class: "shortcut-panel__tips" };
-const _hoisted_6$A = { class: "shortcut-warning-list" };
-const _hoisted_7$A = { class: "shortcut-panel__content" };
-const _hoisted_8$A = { class: "shortcut-section__title" };
-const _hoisted_9$x = { class: "shortcut-row__info" };
-const _hoisted_10$w = { class: "shortcut-row__name" };
-const _hoisted_11$t = { class: "shortcut-row__desc" };
-const _hoisted_12$r = { class: "shortcut-row__editor" };
-const _hoisted_13$q = ["onClick", "onKeydown", "onBlur"];
-const _hoisted_14$n = { class: "shortcut-recorder__value" };
-const _hoisted_15$n = { class: "shortcut-recorder__hint" };
-const _hoisted_16$m = { class: "shortcut-row__controls" };
-const _hoisted_17$k = { class: "shortcut-row__status" };
-const _hoisted_18$j = { class: "shortcut-panel__footer" };
-const _sfc_main$S = /* @__PURE__ */ defineComponent({
+const _hoisted_2$O = { class: "shortcut-panel__header" };
+const _hoisted_3$N = { class: "shortcut-panel__summary" };
+const _hoisted_4$L = { class: "shortcut-panel__toolbar" };
+const _hoisted_5$G = { class: "shortcut-panel__tips" };
+const _hoisted_6$B = { class: "shortcut-warning-list" };
+const _hoisted_7$B = { class: "shortcut-panel__content" };
+const _hoisted_8$B = { class: "shortcut-section__title" };
+const _hoisted_9$y = { class: "shortcut-row__info" };
+const _hoisted_10$x = { class: "shortcut-row__name" };
+const _hoisted_11$u = { class: "shortcut-row__desc" };
+const _hoisted_12$s = { class: "shortcut-row__editor" };
+const _hoisted_13$r = ["onClick", "onKeydown", "onBlur"];
+const _hoisted_14$q = { class: "shortcut-recorder__value" };
+const _hoisted_15$o = { class: "shortcut-recorder__hint" };
+const _hoisted_16$n = { class: "shortcut-row__controls" };
+const _hoisted_17$l = { class: "shortcut-row__status" };
+const _hoisted_18$k = { class: "shortcut-panel__footer" };
+const _sfc_main$T = /* @__PURE__ */ defineComponent({
   __name: "ShortcutSettings",
   props: {
     show: { type: Boolean }
@@ -99545,9 +99786,9 @@ const _sfc_main$S = /* @__PURE__ */ defineComponent({
       }, {
         default: withCtx(() => [
           createBaseVNode("div", _hoisted_1$P, [
-            createBaseVNode("div", _hoisted_2$N, [
+            createBaseVNode("div", _hoisted_2$O, [
               createBaseVNode("div", null, [
-                createBaseVNode("p", _hoisted_3$M, toDisplayString$1(summaryText.value), 1)
+                createBaseVNode("p", _hoisted_3$N, toDisplayString$1(summaryText.value), 1)
               ]),
               createVNode(_component_n_tag, {
                 type: "info",
@@ -99560,7 +99801,7 @@ const _sfc_main$S = /* @__PURE__ */ defineComponent({
                 _: 1
               })
             ]),
-            createBaseVNode("div", _hoisted_4$J, [
+            createBaseVNode("div", _hoisted_4$L, [
               createVNode(_component_n_space, null, {
                 default: withCtx(() => [
                   createVNode(_component_n_button, {
@@ -99599,7 +99840,7 @@ const _sfc_main$S = /* @__PURE__ */ defineComponent({
                 ]),
                 _: 1
               }),
-              createBaseVNode("span", _hoisted_5$F, toDisplayString$1(unref(t2)("settings.shortcutSettings.recordingTip")), 1)
+              createBaseVNode("span", _hoisted_5$G, toDisplayString$1(unref(t2)("settings.shortcutSettings.recordingTip")), 1)
             ]),
             registrationFailures.value.length ? (openBlock(), createBlock(_component_n_alert, {
               key: 0,
@@ -99608,7 +99849,7 @@ const _sfc_main$S = /* @__PURE__ */ defineComponent({
               title: unref(t2)("settings.shortcutSettings.registrationWarningTitle")
             }, {
               default: withCtx(() => [
-                createBaseVNode("div", _hoisted_6$A, [
+                createBaseVNode("div", _hoisted_6$B, [
                   (openBlock(true), createElementBlock(Fragment, null, renderList(registrationFailures.value, (item) => {
                     return openBlock(), createElementBlock("div", {
                       key: `failure-${item.action}-${item.key}`
@@ -99618,7 +99859,7 @@ const _sfc_main$S = /* @__PURE__ */ defineComponent({
               ]),
               _: 1
             }, 8, ["title"])) : createCommentVNode("", true),
-            createBaseVNode("div", _hoisted_7$A, [
+            createBaseVNode("div", _hoisted_7$B, [
               createVNode(_component_n_scrollbar, { class: "shortcut-scrollbar" }, {
                 default: withCtx(() => [
                   (openBlock(true), createElementBlock(Fragment, null, renderList(shortcutSections.value, (section) => {
@@ -99626,17 +99867,17 @@ const _sfc_main$S = /* @__PURE__ */ defineComponent({
                       key: section.key,
                       class: "shortcut-section"
                     }, [
-                      createBaseVNode("div", _hoisted_8$A, toDisplayString$1(section.title), 1),
+                      createBaseVNode("div", _hoisted_8$B, toDisplayString$1(section.title), 1),
                       (openBlock(true), createElementBlock(Fragment, null, renderList(section.actions, (action) => {
                         return openBlock(), createElementBlock("div", {
                           key: action,
                           class: normalizeClass(["shortcut-row", { "shortcut-row--error": shortcutIssueMap.value.has(action) }])
                         }, [
-                          createBaseVNode("div", _hoisted_9$x, [
-                            createBaseVNode("div", _hoisted_10$w, toDisplayString$1(getShortcutLabel(action)), 1),
-                            createBaseVNode("div", _hoisted_11$t, toDisplayString$1(getShortcutDescription(action)), 1)
+                          createBaseVNode("div", _hoisted_9$y, [
+                            createBaseVNode("div", _hoisted_10$x, toDisplayString$1(getShortcutLabel(action)), 1),
+                            createBaseVNode("div", _hoisted_11$u, toDisplayString$1(getShortcutDescription(action)), 1)
                           ]),
-                          createBaseVNode("div", _hoisted_12$r, [
+                          createBaseVNode("div", _hoisted_12$s, [
                             createBaseVNode("button", {
                               ref_for: true,
                               ref: (el) => setRecorderRef(action, el),
@@ -99646,9 +99887,9 @@ const _sfc_main$S = /* @__PURE__ */ defineComponent({
                               onKeydown: (event) => handleRecorderKeydown(event, action),
                               onBlur: () => handleRecorderBlur(action)
                             }, [
-                              createBaseVNode("span", _hoisted_14$n, toDisplayString$1(formatShortcut(draftShortcuts.value[action].key)), 1),
-                              createBaseVNode("span", _hoisted_15$n, toDisplayString$1(recordingAction.value === action ? unref(t2)("settings.shortcutSettings.recording") : unref(t2)("settings.shortcutSettings.clickToRecord")), 1)
-                            ], 42, _hoisted_13$q),
+                              createBaseVNode("span", _hoisted_14$q, toDisplayString$1(formatShortcut(draftShortcuts.value[action].key)), 1),
+                              createBaseVNode("span", _hoisted_15$o, toDisplayString$1(recordingAction.value === action ? unref(t2)("settings.shortcutSettings.recording") : unref(t2)("settings.shortcutSettings.clickToRecord")), 1)
+                            ], 42, _hoisted_13$r),
                             createVNode(_component_n_button, {
                               size: "tiny",
                               quaternary: "",
@@ -99660,7 +99901,7 @@ const _sfc_main$S = /* @__PURE__ */ defineComponent({
                               _: 1
                             }, 8, ["onClick"])
                           ]),
-                          createBaseVNode("div", _hoisted_16$m, [
+                          createBaseVNode("div", _hoisted_16$n, [
                             createVNode(_component_n_switch, {
                               value: draftShortcuts.value[action].enabled,
                               "onUpdate:value": ($event) => draftShortcuts.value[action].enabled = $event,
@@ -99675,7 +99916,7 @@ const _sfc_main$S = /* @__PURE__ */ defineComponent({
                               class: "w-28"
                             }, null, 8, ["value", "onUpdate:value", "options", "disabled"])
                           ]),
-                          createBaseVNode("div", _hoisted_17$k, [
+                          createBaseVNode("div", _hoisted_17$l, [
                             shortcutIssueMap.value.has(action) ? (openBlock(), createBlock(_component_n_tag, {
                               key: 0,
                               type: "error",
@@ -99695,7 +99936,7 @@ const _sfc_main$S = /* @__PURE__ */ defineComponent({
                 _: 1
               })
             ]),
-            createBaseVNode("div", _hoisted_18$j, [
+            createBaseVNode("div", _hoisted_18$k, [
               createVNode(_component_n_space, { justify: "end" }, {
                 default: withCtx(() => [
                   createVNode(_component_n_button, {
@@ -99731,712 +99972,7 @@ const _sfc_main$S = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const ShortcutSettings = /* @__PURE__ */ _export_sfc(_sfc_main$S, [["__scopeId", "data-v-72ff7fd4"]]);
-const useWebdavSyncStore = /* @__PURE__ */ defineStore(
-  "webdavSync",
-  () => {
-    const categories = /* @__PURE__ */ ref({
-      settings: true,
-      plugins: true,
-      history: true,
-      favorites: true,
-      login: false
-    });
-    const syncOnStartup = /* @__PURE__ */ ref(false);
-    const intervalMinutes = /* @__PURE__ */ ref(0);
-    const syncedHashes = /* @__PURE__ */ ref({});
-    const lastSyncAt = /* @__PURE__ */ ref(0);
-    const lastStatus = /* @__PURE__ */ ref("");
-    const lastError = /* @__PURE__ */ ref("");
-    const syncing = /* @__PURE__ */ ref(false);
-    return {
-      categories,
-      syncOnStartup,
-      intervalMinutes,
-      syncedHashes,
-      lastSyncAt,
-      lastStatus,
-      lastError,
-      syncing
-    };
-  },
-  {
-    persist: {
-      key: "webdav-sync-store",
-      storage: localStorage,
-      pick: [
-        "categories",
-        "syncOnStartup",
-        "intervalMinutes",
-        "syncedHashes",
-        "lastSyncAt",
-        "lastStatus",
-        "lastError"
-      ]
-    }
-  }
-);
-const BACKUP_CATEGORIES = ["settings", "plugins", "history", "favorites", "login"];
-const BACKUP_APP = "AlgerMusicPlayer";
-const BACKUP_VERSION = 1;
-const MAX_HISTORY_SIZE = 500;
-const DEVICE_SET_KEYS = {
-  downloadPath: true,
-  enableDiskCache: true,
-  diskCacheDir: true,
-  diskCacheMaxSizeMB: true,
-  diskCacheCleanupPolicy: true,
-  isProxy: true,
-  proxyConfig: true,
-  enableRealIP: true,
-  realIP: true,
-  musicApiPort: true,
-  enableGpuAcceleration: true,
-  author: true,
-  authorUrl: true
-};
-const PLUGIN_SET_KEYS = {
-  musicSourcePlugins: true,
-  musicSourceOrder: true,
-  musicSourceUnifiedMigrated: true,
-  enableMusicUnblock: true,
-  enabledMusicSources: true,
-  customApiPlugin: true,
-  customApiPluginName: true,
-  lxMusicScripts: true,
-  activeLxMusicApiId: true
-};
-const SETTINGS_LOCAL_KEYS = [
-  "music-full-config",
-  "lyricData",
-  "lyricFontSize",
-  "eqSettings",
-  "currentPreset",
-  "eqBypass",
-  "musicListLayout"
-];
-const LOGIN_LOCAL_KEYS = ["token", "user", "loginType", "uidLogin"];
-const HISTORY_KEYS = [
-  "musicHistory",
-  "podcastHistory",
-  "playlistHistory",
-  "albumHistory",
-  "podcastRadioHistory"
-];
-const pickSet = (set2, predicate) => Object.fromEntries(Object.entries(set2).filter(([key]) => predicate(key)));
-const pickSettingsSet = (set2) => pickSet(set2, (key) => !DEVICE_SET_KEYS[key] && !PLUGIN_SET_KEYS[key]);
-const pickPluginSet = (set2) => pickSet(set2, (key) => PLUGIN_SET_KEYS[key] === true);
-const stableStringify = (value) => {
-  var _a2;
-  if (Array.isArray(value)) return `[${value.map(stableStringify).join(",")}]`;
-  if (value && typeof value === "object") {
-    const record = value;
-    return `{${Object.keys(record).filter((key) => record[key] !== void 0).sort().map((key) => `${JSON.stringify(key)}:${stableStringify(record[key])}`).join(",")}}`;
-  }
-  return (_a2 = JSON.stringify(value)) != null ? _a2 : "null";
-};
-const hashBackupData = (data) => {
-  const text = stableStringify(data);
-  let h1 = 3735928559;
-  let h2 = 1103547991;
-  for (let i2 = 0; i2 < text.length; i2++) {
-    const code = text.charCodeAt(i2);
-    h1 = Math.imul(h1 ^ code, 2654435761);
-    h2 = Math.imul(h2 ^ code, 1597334677);
-  }
-  h1 = Math.imul(h1 ^ h1 >>> 16, 2246822507) ^ Math.imul(h2 ^ h2 >>> 13, 3266489909);
-  h2 = Math.imul(h2 ^ h2 >>> 16, 2246822507) ^ Math.imul(h1 ^ h1 >>> 13, 3266489909);
-  return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(36);
-};
-const planCategorySync = (input2) => {
-  const { category, mode, localHash, remoteHash, baseHash } = input2;
-  if (mode === "restore") return remoteHash && remoteHash !== localHash ? "download" : "none";
-  if (localHash === remoteHash) return "none";
-  if (mode === "upload" || !remoteHash || remoteHash === baseHash) return "upload";
-  if (localHash === baseHash) return "download";
-  return category === "history" ? "merge" : "conflict";
-};
-const mergeHistoryList = (local, remote) => {
-  var _a2, _b2, _c, _d;
-  const merged = /* @__PURE__ */ new Map();
-  for (const item of [...local, ...remote]) {
-    const existing = merged.get(item.id);
-    if (!existing) {
-      merged.set(item.id, item);
-      continue;
-    }
-    const newer = ((_a2 = item.lastPlayTime) != null ? _a2 : 0) > ((_b2 = existing.lastPlayTime) != null ? _b2 : 0) ? item : existing;
-    const count = Math.max((_c = item.count) != null ? _c : 0, (_d = existing.count) != null ? _d : 0);
-    merged.set(item.id, count ? { ...newer, count } : newer);
-  }
-  return [...merged.values()].sort((a2, b) => {
-    var _a3, _b3;
-    return ((_a3 = b.lastPlayTime) != null ? _a3 : 0) - ((_b3 = a2.lastPlayTime) != null ? _b3 : 0);
-  }).slice(0, MAX_HISTORY_SIZE);
-};
-const mergeHistory = (local, remote) => Object.fromEntries(
-  HISTORY_KEYS.map((key) => {
-    var _a2, _b2;
-    return [key, mergeHistoryList((_a2 = local[key]) != null ? _a2 : [], (_b2 = remote[key]) != null ? _b2 : [])];
-  })
-);
-const createBackupFile = (categories, appVersion, updatedAt) => ({ app: BACKUP_APP, version: BACKUP_VERSION, updatedAt, appVersion, categories });
-const parseBackupFile = (text) => {
-  const parsed = JSON.parse(text);
-  if (!parsed || parsed.app !== BACKUP_APP || typeof parsed.version !== "number" || parsed.version > BACKUP_VERSION || typeof parsed.categories !== "object" || parsed.categories === null) {
-    throw new Error("无效的同步文件");
-  }
-  return parsed;
-};
-const RESTART_CATEGORIES = ["settings", "login"];
-const readLocalItems = (keys2) => {
-  const items = {};
-  for (const key of keys2) {
-    const value = localStorage.getItem(key);
-    if (value !== null) items[key] = value;
-  }
-  return items;
-};
-const writeLocalItems = (keys2, items = {}) => {
-  for (const key of keys2) {
-    if (typeof items[key] === "string") {
-      localStorage.setItem(key, items[key]);
-    } else {
-      localStorage.removeItem(key);
-    }
-  }
-};
-const collectors = {
-  settings: async () => ({
-    set: pickSettingsSet(lodashExports.cloneDeep(useSettingsStore().setData)),
-    shortcuts: await window.electron.ipcRenderer.invoke("shortcuts:get-config"),
-    local: readLocalItems(SETTINGS_LOCAL_KEYS)
-  }),
-  plugins: () => ({ set: pickPluginSet(lodashExports.cloneDeep(useSettingsStore().setData)) }),
-  history: () => {
-    const store = usePlayHistoryStore();
-    return Object.fromEntries(
-      HISTORY_KEYS.map((key) => [key, JSON.parse(JSON.stringify(store[key]))])
-    );
-  },
-  favorites: () => {
-    const store = useFavoriteStore();
-    return { favoriteList: [...store.favoriteList], dislikeList: [...store.dislikeList] };
-  },
-  login: () => ({ local: readLocalItems(LOGIN_LOCAL_KEYS) })
-};
-const appliers = {
-  settings: async (data) => {
-    var _a2;
-    useSettingsStore().setSetData(pickSettingsSet((_a2 = data.set) != null ? _a2 : {}));
-    if (data.shortcuts) {
-      await window.electron.ipcRenderer.invoke("shortcuts:save", data.shortcuts);
-    }
-    writeLocalItems(SETTINGS_LOCAL_KEYS, data.local);
-  },
-  plugins: (data) => {
-    var _a2;
-    useSettingsStore().setSetData(pickPluginSet((_a2 = data.set) != null ? _a2 : {}));
-  },
-  history: (data) => {
-    usePlayHistoryStore().$patch(
-      Object.fromEntries(HISTORY_KEYS.map((key) => {
-        var _a2;
-        return [key, (_a2 = data[key]) != null ? _a2 : []];
-      }))
-    );
-  },
-  favorites: (data) => {
-    var _a2, _b2;
-    const store = useFavoriteStore();
-    store.favoriteList = (_a2 = data.favoriteList) != null ? _a2 : [];
-    store.dislikeList = (_b2 = data.dislikeList) != null ? _b2 : [];
-    setLocalStorageItem("favoriteList", store.favoriteList);
-    setLocalStorageItem("dislikeList", store.dislikeList);
-  },
-  login: (data) => writeLocalItems(LOGIN_LOCAL_KEYS, data.local)
-};
-const performSync = async (mode, resolveConflicts) => {
-  var _a2;
-  const store = useWebdavSyncStore();
-  const fetched = await window.api.webdavDownload();
-  if (!fetched.ok) return fetched;
-  let remote = null;
-  if (fetched.data !== null) {
-    try {
-      remote = parseBackupFile(fetched.data);
-    } catch {
-      if (mode !== "upload") return { ok: false, error: "invalidFile" };
-    }
-  }
-  if (mode === "restore" && !remote) return { ok: false, error: "noBackup" };
-  const plans = [];
-  for (const category of BACKUP_CATEGORIES) {
-    if (!store.categories[category]) continue;
-    const data = await collectors[category]();
-    const hash = hashBackupData(data);
-    const action = planCategorySync({
-      category,
-      mode,
-      localHash: hash,
-      remoteHash: (_a2 = remote == null ? void 0 : remote.categories[category]) == null ? void 0 : _a2.hash,
-      baseHash: store.syncedHashes[category]
-    });
-    plans.push({ category, data, hash, action });
-  }
-  const conflicted = plans.filter((plan) => plan.action === "conflict");
-  if (conflicted.length && resolveConflicts) {
-    const choice = await resolveConflicts(conflicted.map((plan) => plan.category));
-    if (choice) {
-      for (const plan of conflicted) plan.action = choice === "local" ? "upload" : "download";
-    }
-  }
-  const now2 = Date.now();
-  const categories = { ...remote == null ? void 0 : remote.categories };
-  const syncedHashes = { ...store.syncedHashes };
-  const pendingApply = [];
-  for (const plan of plans) {
-    const remoteEntry = remote == null ? void 0 : remote.categories[plan.category];
-    if (plan.action === "upload") {
-      categories[plan.category] = { hash: plan.hash, updatedAt: now2, data: plan.data };
-      syncedHashes[plan.category] = plan.hash;
-    } else if (plan.action === "merge") {
-      const merged = mergeHistory(plan.data, remoteEntry.data);
-      const hash = hashBackupData(merged);
-      categories[plan.category] = { hash, updatedAt: now2, data: merged };
-      syncedHashes[plan.category] = hash;
-      pendingApply.push({ category: plan.category, data: merged });
-    } else if (plan.action === "download") {
-      syncedHashes[plan.category] = remoteEntry.hash;
-      pendingApply.push({ category: plan.category, data: remoteEntry.data });
-    } else if (plan.action === "none" && plan.hash === (remoteEntry == null ? void 0 : remoteEntry.hash)) {
-      syncedHashes[plan.category] = plan.hash;
-    }
-  }
-  const uploaded = plans.filter((plan) => plan.action === "upload" || plan.action === "merge").map((plan) => plan.category);
-  if (uploaded.length) {
-    const file = createBackupFile(categories, config.version, now2);
-    const sent = await window.api.webdavUpload(JSON.stringify(file));
-    if (!sent.ok) return sent;
-  }
-  for (const item of pendingApply) {
-    await appliers[item.category](item.data);
-  }
-  store.syncedHashes = syncedHashes;
-  const downloaded = plans.filter((plan) => plan.action === "download").map((plan) => plan.category);
-  return {
-    ok: true,
-    uploaded,
-    downloaded,
-    conflicts: plans.filter((plan) => plan.action === "conflict").map((plan) => plan.category),
-    needsRestart: downloaded.some((category) => RESTART_CATEGORIES.includes(category))
-  };
-};
-const runWebdavSync = async (mode, resolveConflicts) => {
-  const store = useWebdavSyncStore();
-  if (store.syncing) return { ok: false, error: "busy" };
-  store.syncing = true;
-  let result;
-  try {
-    result = await performSync(mode, resolveConflicts);
-  } catch (error) {
-    console.error("[webdavSync] 同步失败:", error);
-    result = { ok: false, error: "network" };
-  } finally {
-    store.syncing = false;
-  }
-  if (result.ok) {
-    store.lastSyncAt = Date.now();
-    store.lastStatus = result.conflicts.length ? "conflict" : "success";
-    store.lastError = "";
-  } else {
-    store.lastStatus = "error";
-    store.lastError = result.status ? `${result.error}:${result.status}` : result.error;
-  }
-  return result;
-};
-let autoSyncTimer = null;
-const runAutoSync = async () => {
-  const config2 = await window.api.webdavGetConfig();
-  if (!config2.url) return;
-  const result = await runWebdavSync("sync");
-  if (!result.ok) return;
-  const { message: message2 } = createDiscreteApi(["message"]);
-  if (result.conflicts.length) {
-    message2.warning(i18n.global.t("webdav.result.conflictSkipped"), { duration: 6e3 });
-  }
-  if (result.needsRestart) {
-    message2.info(i18n.global.t("webdav.result.restartRequired"), { duration: 6e3 });
-  }
-};
-const initWebdavAutoSync = () => {
-  const store = useWebdavSyncStore();
-  const safeAutoSync = () => {
-    runAutoSync().catch((error) => console.error("[webdavSync] 自动同步失败:", error));
-  };
-  watch(
-    () => store.intervalMinutes,
-    (minutes) => {
-      clearInterval(autoSyncTimer != null ? autoSyncTimer : void 0);
-      autoSyncTimer = minutes > 0 ? setInterval(safeAutoSync, minutes * 60 * 1e3) : null;
-    },
-    { immediate: true }
-  );
-  if (store.syncOnStartup) safeAutoSync();
-};
-const webdavSync = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
-  __proto__: null,
-  initWebdavAutoSync,
-  runWebdavSync
-}, Symbol.toStringTag, { value: "Module" }));
-const createDefaultWebdavConfig = () => ({
-  url: "",
-  username: "",
-  password: ""
-});
-const _hoisted_1$O = { class: "px-5" };
-const _hoisted_2$M = { class: "flex flex-col gap-3" };
-const _hoisted_3$L = { class: "min-w-0" };
-const _hoisted_4$I = { class: "text-sm" };
-const _hoisted_5$E = {
-  key: 0,
-  class: "text-xs text-red-500"
-};
-const _hoisted_6$z = { class: "flex flex-col gap-3" };
-const _hoisted_7$z = { class: "flex items-center justify-between gap-4" };
-const _hoisted_8$z = { class: "text-sm" };
-const _hoisted_9$w = { class: "flex items-center justify-between gap-4" };
-const _hoisted_10$v = { class: "text-sm" };
-const _sfc_main$R = /* @__PURE__ */ defineComponent({
-  __name: "WebdavSyncSetting",
-  props: {
-    "visible": { default: false },
-    "visibleModifiers": {}
-  },
-  emits: ["update:visible"],
-  setup(__props) {
-    const visible = useModel(__props, "visible");
-    const { t: t2 } = useI18n();
-    const message2 = useMessage();
-    const dialog = useDialog();
-    const syncStore = useWebdavSyncStore();
-    const config2 = /* @__PURE__ */ ref(createDefaultWebdavConfig());
-    const testing = /* @__PURE__ */ ref(false);
-    const intervalOptions = computed(() => [
-      { label: t2("webdav.intervalOptions.off"), value: 0 },
-      { label: t2("webdav.intervalOptions.m15"), value: 15 },
-      { label: t2("webdav.intervalOptions.m30"), value: 30 },
-      { label: t2("webdav.intervalOptions.h1"), value: 60 },
-      { label: t2("webdav.intervalOptions.h6"), value: 360 },
-      { label: t2("webdav.intervalOptions.h24"), value: 1440 }
-    ]);
-    const statusText = computed(() => {
-      const time2 = syncStore.lastSyncAt ? t2("webdav.status.lastSync", { time: new Date(syncStore.lastSyncAt).toLocaleString() }) : t2("webdav.status.never");
-      if (syncStore.lastStatus === "error") {
-        const [kind, status] = syncStore.lastError.split(":");
-        return `${time2} · ${errorText(kind, Number(status) || void 0)}`;
-      }
-      if (syncStore.lastStatus === "conflict") return `${time2} · ${t2("webdav.status.conflict")}`;
-      return time2;
-    });
-    const errorText = (kind, status) => t2(`webdav.errors.${kind}`, { status: status != null ? status : "" });
-    const saveConfig = async () => {
-      await window.api.webdavSaveConfig({ ...config2.value });
-    };
-    const handleSave = async () => {
-      await saveConfig();
-      message2.success(t2("webdav.configSaved"));
-    };
-    const handleTest = async () => {
-      testing.value = true;
-      try {
-        await saveConfig();
-        const result = await window.api.webdavTest();
-        if (result.ok) {
-          message2.success(t2("webdav.testSuccess"));
-        } else {
-          message2.error(errorText(result.error, result.status));
-        }
-      } finally {
-        testing.value = false;
-      }
-    };
-    const handleCategoryToggle = (category, value) => {
-      if (category !== "login" || !value) {
-        syncStore.categories[category] = value;
-        return;
-      }
-      dialog.warning({
-        title: t2("webdav.loginConfirmTitle"),
-        content: t2("webdav.loginConfirmContent"),
-        positiveText: t2("webdav.loginConfirmPositive"),
-        negativeText: t2("common.cancel"),
-        onPositiveClick: () => {
-          syncStore.categories.login = true;
-        }
-      });
-    };
-    const askConflict = (categories) => new Promise((resolve2) => {
-      dialog.warning({
-        title: t2("webdav.conflictTitle"),
-        content: t2("webdav.conflictContent", {
-          categories: categories.map((category) => t2(`webdav.categories.${category}`)).join("、")
-        }),
-        positiveText: t2("webdav.keepLocal"),
-        negativeText: t2("webdav.useRemote"),
-        onPositiveClick: () => resolve2("local"),
-        onNegativeClick: () => resolve2("remote"),
-        onClose: () => resolve2(null),
-        onMaskClick: () => resolve2(null),
-        onEsc: () => resolve2(null)
-      });
-    });
-    const handleSync = async (mode) => {
-      await saveConfig();
-      const result = await runWebdavSync(mode, askConflict);
-      if (!result.ok) {
-        message2.error(errorText(result.error, result.status));
-        return;
-      }
-      if (result.conflicts.length) {
-        message2.warning(t2("webdav.result.conflictSkipped"));
-      } else if (result.uploaded.length || result.downloaded.length) {
-        message2.success(t2("webdav.result.synced"));
-      } else {
-        message2.success(t2("webdav.result.upToDate"));
-      }
-      if (result.needsRestart) {
-        dialog.info({
-          title: t2("webdav.title"),
-          content: t2("webdav.result.restartRequired"),
-          positiveText: t2("webdav.result.restartNow"),
-          negativeText: t2("webdav.result.later"),
-          onPositiveClick: () => window.api.restart()
-        });
-      }
-    };
-    const confirmOverwrite = (mode) => {
-      dialog.warning({
-        title: t2(`webdav.actions.${mode}`),
-        content: mode === "upload" ? t2("webdav.uploadConfirm") : t2("webdav.restoreConfirm"),
-        positiveText: t2("common.confirm"),
-        negativeText: t2("common.cancel"),
-        onPositiveClick: () => {
-          handleSync(mode);
-        }
-      });
-    };
-    onMounted(async () => {
-      try {
-        config2.value = await window.api.webdavGetConfig();
-      } catch (error) {
-        console.error("获取 WebDAV 配置失败:", error);
-      }
-    });
-    return (_ctx, _cache) => {
-      const _component_n_input = Input_default;
-      const _component_n_form_item = FormItem_default;
-      const _component_n_button = Button;
-      const _component_n_space = Space_default;
-      const _component_n_form = Form_default;
-      const _component_n_divider = Divider_default;
-      const _component_n_text = text_default;
-      const _component_n_switch = Switch_default;
-      const _component_n_select = Select_default;
-      const _component_n_scrollbar = Scrollbar;
-      const _component_n_modal = Modal_default;
-      return openBlock(), createBlock(_component_n_modal, {
-        show: visible.value,
-        "onUpdate:show": _cache[8] || (_cache[8] = ($event) => visible.value = $event),
-        preset: "card",
-        title: unref(t2)("webdav.title"),
-        style: { "max-width": "650px", "width": "100%" }
-      }, {
-        default: withCtx(() => [
-          createVNode(_component_n_scrollbar, { style: { "max-height": "70vh" } }, {
-            default: withCtx(() => [
-              createBaseVNode("div", _hoisted_1$O, [
-                createVNode(_component_n_form, {
-                  "label-placement": "left",
-                  "label-width": "auto"
-                }, {
-                  default: withCtx(() => [
-                    createVNode(_component_n_form_item, {
-                      label: unref(t2)("webdav.url")
-                    }, {
-                      default: withCtx(() => [
-                        createVNode(_component_n_input, {
-                          value: config2.value.url,
-                          "onUpdate:value": _cache[0] || (_cache[0] = ($event) => config2.value.url = $event),
-                          placeholder: unref(t2)("webdav.urlPlaceholder")
-                        }, null, 8, ["value", "placeholder"])
-                      ]),
-                      _: 1
-                    }, 8, ["label"]),
-                    createVNode(_component_n_form_item, {
-                      label: unref(t2)("webdav.username")
-                    }, {
-                      default: withCtx(() => [
-                        createVNode(_component_n_input, {
-                          value: config2.value.username,
-                          "onUpdate:value": _cache[1] || (_cache[1] = ($event) => config2.value.username = $event)
-                        }, null, 8, ["value"])
-                      ]),
-                      _: 1
-                    }, 8, ["label"]),
-                    createVNode(_component_n_form_item, {
-                      label: unref(t2)("webdav.password")
-                    }, {
-                      default: withCtx(() => [
-                        createVNode(_component_n_input, {
-                          value: config2.value.password,
-                          "onUpdate:value": _cache[2] || (_cache[2] = ($event) => config2.value.password = $event),
-                          type: "password",
-                          "show-password-on": "click"
-                        }, null, 8, ["value"])
-                      ]),
-                      _: 1
-                    }, 8, ["label"]),
-                    createVNode(_component_n_form_item, null, {
-                      default: withCtx(() => [
-                        createVNode(_component_n_space, null, {
-                          default: withCtx(() => [
-                            createVNode(_component_n_button, {
-                              type: "primary",
-                              onClick: handleSave
-                            }, {
-                              default: withCtx(() => [
-                                createTextVNode(toDisplayString$1(unref(t2)("common.save")), 1)
-                              ]),
-                              _: 1
-                            }),
-                            createVNode(_component_n_button, {
-                              loading: testing.value,
-                              onClick: handleTest
-                            }, {
-                              default: withCtx(() => [
-                                createTextVNode(toDisplayString$1(unref(t2)("webdav.test")), 1)
-                              ]),
-                              _: 1
-                            }, 8, ["loading"])
-                          ]),
-                          _: 1
-                        })
-                      ]),
-                      _: 1
-                    })
-                  ]),
-                  _: 1
-                }),
-                createVNode(_component_n_divider, { "title-placement": "left" }, {
-                  default: withCtx(() => [
-                    createTextVNode(toDisplayString$1(unref(t2)("webdav.categoriesTitle")), 1)
-                  ]),
-                  _: 1
-                }),
-                createBaseVNode("div", _hoisted_2$M, [
-                  (openBlock(true), createElementBlock(Fragment, null, renderList(unref(BACKUP_CATEGORIES), (category) => {
-                    return openBlock(), createElementBlock("div", {
-                      key: category,
-                      class: "flex items-center justify-between gap-4"
-                    }, [
-                      createBaseVNode("div", _hoisted_3$L, [
-                        createBaseVNode("div", _hoisted_4$I, toDisplayString$1(unref(t2)(`webdav.categories.${category}`)), 1),
-                        createVNode(_component_n_text, {
-                          depth: "3",
-                          class: "text-xs"
-                        }, {
-                          default: withCtx(() => [
-                            createTextVNode(toDisplayString$1(unref(t2)(`webdav.categoryDesc.${category}`)), 1)
-                          ]),
-                          _: 2
-                        }, 1024),
-                        category === "login" ? (openBlock(), createElementBlock("div", _hoisted_5$E, toDisplayString$1(unref(t2)("webdav.loginWarning")), 1)) : createCommentVNode("", true)
-                      ]),
-                      createVNode(_component_n_switch, {
-                        value: unref(syncStore).categories[category],
-                        "onUpdate:value": (value) => handleCategoryToggle(category, value)
-                      }, null, 8, ["value", "onUpdate:value"])
-                    ]);
-                  }), 128))
-                ]),
-                createVNode(_component_n_divider, { "title-placement": "left" }, {
-                  default: withCtx(() => [
-                    createTextVNode(toDisplayString$1(unref(t2)("webdav.scheduleTitle")), 1)
-                  ]),
-                  _: 1
-                }),
-                createBaseVNode("div", _hoisted_6$z, [
-                  createBaseVNode("div", _hoisted_7$z, [
-                    createBaseVNode("span", _hoisted_8$z, toDisplayString$1(unref(t2)("webdav.syncOnStartup")), 1),
-                    createVNode(_component_n_switch, {
-                      value: unref(syncStore).syncOnStartup,
-                      "onUpdate:value": _cache[3] || (_cache[3] = ($event) => unref(syncStore).syncOnStartup = $event)
-                    }, null, 8, ["value"])
-                  ]),
-                  createBaseVNode("div", _hoisted_9$w, [
-                    createBaseVNode("span", _hoisted_10$v, toDisplayString$1(unref(t2)("webdav.interval")), 1),
-                    createVNode(_component_n_select, {
-                      value: unref(syncStore).intervalMinutes,
-                      "onUpdate:value": _cache[4] || (_cache[4] = ($event) => unref(syncStore).intervalMinutes = $event),
-                      options: intervalOptions.value,
-                      class: "w-40"
-                    }, null, 8, ["value", "options"])
-                  ])
-                ]),
-                createVNode(_component_n_divider),
-                createVNode(_component_n_space, null, {
-                  default: withCtx(() => [
-                    createVNode(_component_n_button, {
-                      type: "primary",
-                      loading: unref(syncStore).syncing,
-                      onClick: _cache[5] || (_cache[5] = ($event) => handleSync("sync"))
-                    }, {
-                      default: withCtx(() => [
-                        createTextVNode(toDisplayString$1(unref(t2)("webdav.actions.sync")), 1)
-                      ]),
-                      _: 1
-                    }, 8, ["loading"]),
-                    createVNode(_component_n_button, {
-                      disabled: unref(syncStore).syncing,
-                      onClick: _cache[6] || (_cache[6] = ($event) => confirmOverwrite("upload"))
-                    }, {
-                      default: withCtx(() => [
-                        createTextVNode(toDisplayString$1(unref(t2)("webdav.actions.upload")), 1)
-                      ]),
-                      _: 1
-                    }, 8, ["disabled"]),
-                    createVNode(_component_n_button, {
-                      disabled: unref(syncStore).syncing,
-                      onClick: _cache[7] || (_cache[7] = ($event) => confirmOverwrite("restore"))
-                    }, {
-                      default: withCtx(() => [
-                        createTextVNode(toDisplayString$1(unref(t2)("webdav.actions.restore")), 1)
-                      ]),
-                      _: 1
-                    }, 8, ["disabled"])
-                  ]),
-                  _: 1
-                }),
-                createVNode(_component_n_text, {
-                  depth: "3",
-                  class: "mt-3 block text-xs"
-                }, {
-                  default: withCtx(() => [
-                    createTextVNode(toDisplayString$1(statusText.value), 1)
-                  ]),
-                  _: 1
-                })
-              ])
-            ]),
-            _: 1
-          })
-        ]),
-        _: 1
-      }, 8, ["show", "title"]);
-    };
-  }
-});
+const ShortcutSettings = /* @__PURE__ */ _export_sfc(_sfc_main$T, [["__scopeId", "data-v-72ff7fd4"]]);
 const selectDirectory = async (message2) => {
   var _a2;
   try {
@@ -100457,12 +99993,12 @@ const openDirectory = (path, message2, showTip = true) => {
     message2.info("目录不存在");
   }
 };
-const _hoisted_1$N = ["disabled"];
-const _hoisted_2$L = {
+const _hoisted_1$O = ["disabled"];
+const _hoisted_2$N = {
   key: 0,
   class: "ri-loader-4-line animate-spin text-sm"
 };
-const _sfc_main$Q = /* @__PURE__ */ defineComponent({
+const _sfc_main$S = /* @__PURE__ */ defineComponent({
   ...{ name: "SBtn" },
   __name: "SBtn",
   props: {
@@ -100491,23 +100027,23 @@ const _sfc_main$Q = /* @__PURE__ */ defineComponent({
         class: normalizeClass(["inline-flex items-center justify-center gap-1.5 rounded-[10px] px-3.5 py-1.5 text-sm font-medium transition-all duration-200 select-none disabled:opacity-50 disabled:cursor-not-allowed active:scale-95", variantClass.value]),
         onClick: _cache[0] || (_cache[0] = ($event) => _ctx.$emit("click", $event))
       }, [
-        __props.loading ? (openBlock(), createElementBlock("i", _hoisted_2$L)) : createCommentVNode("", true),
+        __props.loading ? (openBlock(), createElementBlock("i", _hoisted_2$N)) : createCommentVNode("", true),
         renderSlot(_ctx.$slots, "default")
-      ], 10, _hoisted_1$N);
+      ], 10, _hoisted_1$O);
     };
   }
 });
-const _hoisted_1$M = { class: "flex-1 min-w-0 mr-4" };
-const _hoisted_2$K = { class: "text-base font-medium mb-0.5" };
-const _hoisted_3$K = {
+const _hoisted_1$N = { class: "flex-1 min-w-0 mr-4" };
+const _hoisted_2$M = { class: "text-base font-medium mb-0.5" };
+const _hoisted_3$M = {
   key: 0,
   class: "text-sm text-gray-500 dark:text-gray-400 leading-normal"
 };
-const _hoisted_4$H = {
+const _hoisted_4$K = {
   key: 1,
   class: "mt-2"
 };
-const _sfc_main$P = /* @__PURE__ */ defineComponent({
+const _sfc_main$R = /* @__PURE__ */ defineComponent({
   ...{
     name: "SettingItem"
   },
@@ -100541,18 +100077,18 @@ const _sfc_main$P = /* @__PURE__ */ defineComponent({
         ]]),
         onClick: handleClick2
       }, [
-        createBaseVNode("div", _hoisted_1$M, [
-          createBaseVNode("div", _hoisted_2$K, [
+        createBaseVNode("div", _hoisted_1$N, [
+          createBaseVNode("div", _hoisted_2$M, [
             renderSlot(_ctx.$slots, "title", {}, () => [
               createTextVNode(toDisplayString$1(__props.title), 1)
             ])
           ]),
-          __props.description || _ctx.$slots.description ? (openBlock(), createElementBlock("div", _hoisted_3$K, [
+          __props.description || _ctx.$slots.description ? (openBlock(), createElementBlock("div", _hoisted_3$M, [
             renderSlot(_ctx.$slots, "description", {}, () => [
               createTextVNode(toDisplayString$1(__props.description), 1)
             ])
           ])) : createCommentVNode("", true),
-          _ctx.$slots.extra ? (openBlock(), createElementBlock("div", _hoisted_4$H, [
+          _ctx.$slots.extra ? (openBlock(), createElementBlock("div", _hoisted_4$K, [
             renderSlot(_ctx.$slots, "extra")
           ])) : createCommentVNode("", true)
         ]),
@@ -100568,10 +100104,10 @@ const _sfc_main$P = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _hoisted_1$L = ["id"];
-const _hoisted_2$J = { class: "text-xl font-bold mb-4 text-gray-900 dark:text-white px-1" };
-const _hoisted_3$J = { class: "bg-white dark:bg-neutral-900 rounded-2xl overflow-hidden border border-gray-100 dark:border-gray-800 shadow-sm" };
-const _sfc_main$O = /* @__PURE__ */ defineComponent({
+const _hoisted_1$M = ["id"];
+const _hoisted_2$L = { class: "text-xl font-bold mb-4 text-gray-900 dark:text-white px-1" };
+const _hoisted_3$L = { class: "bg-white dark:bg-neutral-900 rounded-2xl overflow-hidden border border-gray-100 dark:border-gray-800 shadow-sm" };
+const _sfc_main$Q = /* @__PURE__ */ defineComponent({
   ...{
     name: "SettingSection"
   },
@@ -100592,27 +100128,27 @@ const _sfc_main$O = /* @__PURE__ */ defineComponent({
         ref: setRef2,
         class: "mb-8 scroll-mt-20"
       }, [
-        createBaseVNode("div", _hoisted_2$J, [
+        createBaseVNode("div", _hoisted_2$L, [
           renderSlot(_ctx.$slots, "title", {}, () => [
             createTextVNode(toDisplayString$1(__props.title), 1)
           ])
         ]),
-        createBaseVNode("div", _hoisted_3$J, [
+        createBaseVNode("div", _hoisted_3$L, [
           renderSlot(_ctx.$slots, "default")
         ])
-      ], 8, _hoisted_1$L);
+      ], 8, _hoisted_1$M);
     };
   }
 });
-const _hoisted_1$K = ["disabled"];
-const _hoisted_2$I = { class: "max-h-[240px] overflow-y-auto py-1" };
-const _hoisted_3$I = ["onClick"];
-const _hoisted_4$G = { class: "truncate flex-1" };
-const _hoisted_5$D = {
+const _hoisted_1$L = ["disabled"];
+const _hoisted_2$K = { class: "max-h-[240px] overflow-y-auto py-1" };
+const _hoisted_3$K = ["onClick"];
+const _hoisted_4$J = { class: "truncate flex-1" };
+const _hoisted_5$F = {
   key: 0,
   class: "ri-check-line text-primary text-base flex-shrink-0"
 };
-const _sfc_main$N = /* @__PURE__ */ defineComponent({
+const _sfc_main$P = /* @__PURE__ */ defineComponent({
   ...{ name: "SSelect" },
   __name: "SSelect",
   props: {
@@ -100679,7 +100215,7 @@ const _sfc_main$N = /* @__PURE__ */ defineComponent({
           createBaseVNode("i", {
             class: normalizeClass(["ri-arrow-down-s-line text-base text-neutral-400 transition-transform duration-200 flex-shrink-0", { "rotate-180": isOpen.value }])
           }, null, 2)
-        ], 10, _hoisted_1$K),
+        ], 10, _hoisted_1$L),
         createVNode(Transition, {
           "enter-active-class": "transition duration-150 ease-out",
           "enter-from-class": "opacity-0 -translate-y-1 scale-[0.98]",
@@ -100693,7 +100229,7 @@ const _sfc_main$N = /* @__PURE__ */ defineComponent({
               key: 0,
               class: normalizeClass(["absolute z-50 mt-1.5 w-full min-w-[160px] overflow-hidden rounded-xl border border-neutral-200 bg-white shadow-lg dark:border-neutral-700 dark:bg-neutral-900", dropdownPosition.value === "top" ? "bottom-full mb-1.5 mt-0" : ""])
             }, [
-              createBaseVNode("div", _hoisted_2$I, [
+              createBaseVNode("div", _hoisted_2$K, [
                 (openBlock(true), createElementBlock(Fragment, null, renderList(__props.options, (opt) => {
                   return openBlock(), createElementBlock("div", {
                     key: String(opt.value),
@@ -100703,9 +100239,9 @@ const _sfc_main$N = /* @__PURE__ */ defineComponent({
                     ]),
                     onClick: ($event) => select(opt.value)
                   }, [
-                    createBaseVNode("span", _hoisted_4$G, toDisplayString$1(opt.label), 1),
-                    opt.value === __props.modelValue ? (openBlock(), createElementBlock("i", _hoisted_5$D)) : createCommentVNode("", true)
-                  ], 10, _hoisted_3$I);
+                    createBaseVNode("span", _hoisted_4$J, toDisplayString$1(opt.label), 1),
+                    opt.value === __props.modelValue ? (openBlock(), createElementBlock("i", _hoisted_5$F)) : createCommentVNode("", true)
+                  ], 10, _hoisted_3$K);
                 }), 128))
               ])
             ], 2)) : createCommentVNode("", true)
@@ -100716,10 +100252,11 @@ const _sfc_main$N = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _hoisted_1$J = { class: "break-all" };
-const _hoisted_2$H = { class: "flex items-center gap-2" };
-const _hoisted_3$H = { class: "flex items-center gap-2" };
-const _sfc_main$M = /* @__PURE__ */ defineComponent({
+const _hoisted_1$K = { class: "flex items-center gap-3 max-md:flex-wrap" };
+const _hoisted_2$J = { class: "break-all" };
+const _hoisted_3$J = { class: "flex items-center gap-2" };
+const _hoisted_4$I = { class: "flex items-center gap-2" };
+const _sfc_main$O = /* @__PURE__ */ defineComponent({
   __name: "ApplicationTab",
   setup(__props) {
     const { t: t2 } = useI18n();
@@ -100727,11 +100264,15 @@ const _sfc_main$M = /* @__PURE__ */ defineComponent({
     const setData2 = inject(SETTINGS_DATA_KEY);
     const message2 = inject(SETTINGS_MESSAGE_KEY);
     const showShortcutModal = /* @__PURE__ */ ref(false);
-    const showWebdavModal = /* @__PURE__ */ ref(false);
     const closeActionOptions = computed(() => [
       { label: t2("settings.application.closeOptions.ask"), value: "ask" },
       { label: t2("settings.application.closeOptions.minimize"), value: "minimize" },
       { label: t2("settings.application.closeOptions.close"), value: "close" }
+    ]);
+    const autoLaunchModeOptions = computed(() => [
+      { label: t2("settings.application.autoLaunchModes.normal"), value: "normal" },
+      { label: t2("settings.application.autoLaunchModes.hidden"), value: "hidden" },
+      { label: t2("settings.application.autoLaunchModes.mini"), value: "mini" }
     ]);
     const selectDownloadPath = async () => {
       const path = await selectDirectory(message2);
@@ -100783,17 +100324,17 @@ const _sfc_main$M = /* @__PURE__ */ defineComponent({
     };
     return (_ctx, _cache) => {
       const _component_n_switch = Switch_default;
-      return unref(isElectron) ? (openBlock(), createBlock(_sfc_main$O, {
+      return unref(isElectron) ? (openBlock(), createBlock(_sfc_main$Q, {
         key: 0,
         title: unref(t2)("settings.sections.application")
       }, {
         default: withCtx(() => [
-          createVNode(_sfc_main$P, {
+          createVNode(_sfc_main$R, {
             title: unref(t2)("settings.application.closeAction"),
             description: unref(t2)("settings.application.closeActionDesc")
           }, {
             default: withCtx(() => [
-              createVNode(_sfc_main$N, {
+              createVNode(_sfc_main$P, {
                 modelValue: unref(setData2).closeAction,
                 "onUpdate:modelValue": _cache[0] || (_cache[0] = ($event) => unref(setData2).closeAction = $event),
                 options: closeActionOptions.value,
@@ -100802,13 +100343,34 @@ const _sfc_main$M = /* @__PURE__ */ defineComponent({
             ]),
             _: 1
           }, 8, ["title", "description"]),
-          createVNode(_sfc_main$P, {
+          createVNode(_sfc_main$R, {
+            title: unref(t2)("settings.application.autoLaunch"),
+            description: unref(t2)("settings.application.autoLaunchDesc")
+          }, {
+            action: withCtx(() => [
+              createBaseVNode("div", _hoisted_1$K, [
+                unref(setData2).autoLaunchEnabled ? (openBlock(), createBlock(_sfc_main$P, {
+                  key: 0,
+                  modelValue: unref(setData2).autoLaunchMode,
+                  "onUpdate:modelValue": _cache[1] || (_cache[1] = ($event) => unref(setData2).autoLaunchMode = $event),
+                  options: autoLaunchModeOptions.value,
+                  width: "w-44 max-md:w-full"
+                }, null, 8, ["modelValue", "options"])) : createCommentVNode("", true),
+                createVNode(_component_n_switch, {
+                  value: unref(setData2).autoLaunchEnabled,
+                  "onUpdate:value": _cache[2] || (_cache[2] = ($event) => unref(setData2).autoLaunchEnabled = $event)
+                }, null, 8, ["value"])
+              ])
+            ]),
+            _: 1
+          }, 8, ["title", "description"]),
+          createVNode(_sfc_main$R, {
             title: unref(t2)("settings.application.shortcut"),
             description: unref(t2)("settings.application.shortcutDesc")
           }, {
             default: withCtx(() => [
-              createVNode(_sfc_main$Q, {
-                onClick: _cache[1] || (_cache[1] = ($event) => showShortcutModal.value = true)
+              createVNode(_sfc_main$S, {
+                onClick: _cache[3] || (_cache[3] = ($event) => showShortcutModal.value = true)
               }, {
                 default: withCtx(() => [
                   createTextVNode(toDisplayString$1(unref(t2)("common.configure")), 1)
@@ -100818,14 +100380,14 @@ const _sfc_main$M = /* @__PURE__ */ defineComponent({
             ]),
             _: 1
           }, 8, ["title", "description"]),
-          unref(isElectron) ? (openBlock(), createBlock(_sfc_main$P, {
+          unref(isElectron) ? (openBlock(), createBlock(_sfc_main$R, {
             key: 0,
             title: unref(t2)("settings.application.download")
           }, {
             description: withCtx(() => [
               createVNode(_component_n_switch, {
                 value: unref(setData2).alwaysShowDownloadButton,
-                "onUpdate:value": _cache[2] || (_cache[2] = ($event) => unref(setData2).alwaysShowDownloadButton = $event),
+                "onUpdate:value": _cache[4] || (_cache[4] = ($event) => unref(setData2).alwaysShowDownloadButton = $event),
                 class: "mr-2"
               }, {
                 checked: withCtx(() => [
@@ -100839,8 +100401,8 @@ const _sfc_main$M = /* @__PURE__ */ defineComponent({
               createTextVNode(" " + toDisplayString$1(unref(t2)("settings.application.downloadDesc")), 1)
             ]),
             default: withCtx(() => [
-              createVNode(_sfc_main$Q, {
-                onClick: _cache[3] || (_cache[3] = ($event) => unref(router2).push("/downloads"))
+              createVNode(_sfc_main$S, {
+                onClick: _cache[5] || (_cache[5] = ($event) => unref(router2).push("/downloads"))
               }, {
                 default: withCtx(() => [
                   createTextVNode(toDisplayString$1(unref(t2)("settings.application.download")), 1)
@@ -100850,13 +100412,13 @@ const _sfc_main$M = /* @__PURE__ */ defineComponent({
             ]),
             _: 1
           }, 8, ["title"])) : createCommentVNode("", true),
-          createVNode(_sfc_main$P, {
+          createVNode(_sfc_main$R, {
             title: unref(t2)("settings.application.unlimitedDownload")
           }, {
             description: withCtx(() => [
               createVNode(_component_n_switch, {
                 value: unref(setData2).unlimitedDownload,
-                "onUpdate:value": _cache[4] || (_cache[4] = ($event) => unref(setData2).unlimitedDownload = $event),
+                "onUpdate:value": _cache[6] || (_cache[6] = ($event) => unref(setData2).unlimitedDownload = $event),
                 class: "mr-2"
               }, {
                 checked: withCtx(() => [
@@ -100871,21 +100433,21 @@ const _sfc_main$M = /* @__PURE__ */ defineComponent({
             ]),
             _: 1
           }, 8, ["title"]),
-          createVNode(_sfc_main$P, {
+          createVNode(_sfc_main$R, {
             title: unref(t2)("settings.application.downloadPath")
           }, {
             description: withCtx(() => [
-              createBaseVNode("span", _hoisted_1$J, toDisplayString$1(unref(setData2).downloadPath || unref(t2)("settings.application.downloadPathDesc")), 1)
+              createBaseVNode("span", _hoisted_2$J, toDisplayString$1(unref(setData2).downloadPath || unref(t2)("settings.application.downloadPathDesc")), 1)
             ]),
             action: withCtx(() => [
-              createBaseVNode("div", _hoisted_2$H, [
-                createVNode(_sfc_main$Q, { onClick: openDownloadPath }, {
+              createBaseVNode("div", _hoisted_3$J, [
+                createVNode(_sfc_main$S, { onClick: openDownloadPath }, {
                   default: withCtx(() => [
                     createTextVNode(toDisplayString$1(unref(t2)("common.open")), 1)
                   ]),
                   _: 1
                 }),
-                createVNode(_sfc_main$Q, { onClick: selectDownloadPath }, {
+                createVNode(_sfc_main$S, { onClick: selectDownloadPath }, {
                   default: withCtx(() => [
                     createTextVNode(toDisplayString$1(unref(t2)("common.modify")), 1)
                   ]),
@@ -100895,13 +100457,13 @@ const _sfc_main$M = /* @__PURE__ */ defineComponent({
             ]),
             _: 1
           }, 8, ["title"]),
-          createVNode(_sfc_main$P, {
+          createVNode(_sfc_main$R, {
             title: unref(t2)("settings.application.fileAssociation"),
             description: unref(t2)("settings.application.fileAssociationDesc")
           }, {
             action: withCtx(() => [
-              createBaseVNode("div", _hoisted_3$H, [
-                createVNode(_sfc_main$Q, {
+              createBaseVNode("div", _hoisted_4$I, [
+                createVNode(_sfc_main$S, {
                   loading: associating.value,
                   onClick: associateAudioFiles
                 }, {
@@ -100910,7 +100472,7 @@ const _sfc_main$M = /* @__PURE__ */ defineComponent({
                   ]),
                   _: 1
                 }, 8, ["loading"]),
-                createVNode(_sfc_main$Q, {
+                createVNode(_sfc_main$S, {
                   loading: unassociating.value,
                   variant: "ghost",
                   onClick: unassociateAudioFiles
@@ -100924,38 +100486,18 @@ const _sfc_main$M = /* @__PURE__ */ defineComponent({
             ]),
             _: 1
           }, 8, ["title", "description"]),
-          createVNode(_sfc_main$P, {
-            title: unref(t2)("webdav.title"),
-            description: unref(t2)("webdav.entryDesc")
-          }, {
-            default: withCtx(() => [
-              createVNode(_sfc_main$Q, {
-                onClick: _cache[5] || (_cache[5] = ($event) => showWebdavModal.value = true)
-              }, {
-                default: withCtx(() => [
-                  createTextVNode(toDisplayString$1(unref(t2)("common.configure")), 1)
-                ]),
-                _: 1
-              })
-            ]),
-            _: 1
-          }, 8, ["title", "description"]),
           createVNode(ShortcutSettings, {
             show: showShortcutModal.value,
-            "onUpdate:show": _cache[6] || (_cache[6] = ($event) => showShortcutModal.value = $event),
+            "onUpdate:show": _cache[7] || (_cache[7] = ($event) => showShortcutModal.value = $event),
             onChange: handleShortcutsChange
-          }, null, 8, ["show"]),
-          createVNode(_sfc_main$R, {
-            visible: showWebdavModal.value,
-            "onUpdate:visible": _cache[7] || (_cache[7] = ($event) => showWebdavModal.value = $event)
-          }, null, 8, ["visible"])
+          }, null, 8, ["show"])
         ]),
         _: 1
       }, 8, ["title"])) : createCommentVNode("", true);
     };
   }
 });
-const _sfc_main$L = /* @__PURE__ */ defineComponent({
+const _sfc_main$N = /* @__PURE__ */ defineComponent({
   __name: "LanguageSwitcher",
   setup(__props) {
     const settingsStore = useSettingsStore();
@@ -100979,18 +100521,18 @@ const _sfc_main$L = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _hoisted_1$I = { class: "flex items-center gap-2" };
-const _hoisted_2$G = { class: "space-y-4" };
-const _hoisted_3$G = { class: "text-sm text-gray-600 dark:text-gray-400 mb-2" };
-const _hoisted_4$F = { class: "relative" };
-const _hoisted_5$C = { class: "absolute top-2 right-2 flex gap-1" };
-const _hoisted_6$y = { class: "text-xs text-gray-500 space-y-1" };
-const _hoisted_7$y = {
+const _hoisted_1$J = { class: "flex items-center gap-2" };
+const _hoisted_2$I = { class: "space-y-4" };
+const _hoisted_3$I = { class: "text-sm text-gray-600 dark:text-gray-400 mb-2" };
+const _hoisted_4$H = { class: "relative" };
+const _hoisted_5$E = { class: "absolute top-2 right-2 flex gap-1" };
+const _hoisted_6$A = { class: "text-xs text-gray-500 space-y-1" };
+const _hoisted_7$A = {
   key: 0,
   class: "text-xs text-gray-400"
 };
-const _hoisted_8$y = { class: "flex gap-2" };
-const _sfc_main$K = /* @__PURE__ */ defineComponent({
+const _hoisted_8$A = { class: "flex gap-2" };
+const _sfc_main$M = /* @__PURE__ */ defineComponent({
   ...{
     name: "CookieSettingsModal"
   },
@@ -101073,13 +100615,13 @@ const _sfc_main$K = /* @__PURE__ */ defineComponent({
         "onUpdate:show": _cache[1] || (_cache[1] = ($event) => emit2("update:show", $event))
       }, {
         header: withCtx(() => [
-          createBaseVNode("div", _hoisted_1$I, [
+          createBaseVNode("div", _hoisted_1$J, [
             _cache[2] || (_cache[2] = createBaseVNode("i", { class: "ri-key-line" }, null, -1)),
             createBaseVNode("span", null, toDisplayString$1(unref(t2)("settings.cookie.title")), 1)
           ])
         ]),
         action: withCtx(() => [
-          createBaseVNode("div", _hoisted_8$y, [
+          createBaseVNode("div", _hoisted_8$A, [
             createVNode(_component_n_button, { onClick: handleClose }, {
               default: withCtx(() => [
                 createTextVNode(toDisplayString$1(unref(t2)("common.cancel")), 1)
@@ -101100,10 +100642,10 @@ const _sfc_main$K = /* @__PURE__ */ defineComponent({
           ])
         ]),
         default: withCtx(() => [
-          createBaseVNode("div", _hoisted_2$G, [
+          createBaseVNode("div", _hoisted_2$I, [
             createBaseVNode("div", null, [
-              createBaseVNode("div", _hoisted_3$G, toDisplayString$1(unref(t2)("settings.cookie.description")), 1),
-              createBaseVNode("div", _hoisted_4$F, [
+              createBaseVNode("div", _hoisted_3$I, toDisplayString$1(unref(t2)("settings.cookie.description")), 1),
+              createBaseVNode("div", _hoisted_4$H, [
                 createVNode(_component_n_input, {
                   value: tokenInput.value,
                   "onUpdate:value": _cache[0] || (_cache[0] = ($event) => tokenInput.value = $event),
@@ -101114,7 +100656,7 @@ const _sfc_main$K = /* @__PURE__ */ defineComponent({
                   style: { "font-family": "monospace", "font-size": "12px" },
                   class: "cookie-input"
                 }, null, 8, ["value", "placeholder"]),
-                createBaseVNode("div", _hoisted_5$C, [
+                createBaseVNode("div", _hoisted_5$E, [
                   createVNode(_component_n_button, {
                     size: "tiny",
                     quaternary: "",
@@ -101140,12 +100682,12 @@ const _sfc_main$K = /* @__PURE__ */ defineComponent({
                 ])
               ])
             ]),
-            createBaseVNode("div", _hoisted_6$y, [
+            createBaseVNode("div", _hoisted_6$A, [
               createBaseVNode("p", null, "• " + toDisplayString$1(unref(t2)("settings.cookie.help.format")), 1),
               createBaseVNode("p", null, "• " + toDisplayString$1(unref(t2)("settings.cookie.help.source")), 1),
               createBaseVNode("p", null, "• " + toDisplayString$1(unref(t2)("settings.cookie.help.storage")), 1)
             ]),
-            tokenInput.value ? (openBlock(), createElementBlock("div", _hoisted_7$y, toDisplayString$1(unref(t2)("settings.cookie.info.length", { length: tokenInput.value.length })), 1)) : createCommentVNode("", true)
+            tokenInput.value ? (openBlock(), createElementBlock("div", _hoisted_7$A, toDisplayString$1(unref(t2)("settings.cookie.info.length", { length: tokenInput.value.length })), 1)) : createCommentVNode("", true)
           ])
         ]),
         _: 1
@@ -101153,16 +100695,16 @@ const _sfc_main$K = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const CookieSettingsModal = /* @__PURE__ */ _export_sfc(_sfc_main$K, [["__scopeId", "data-v-2abc69c7"]]);
-const _hoisted_1$H = ["disabled"];
-const _hoisted_2$F = { class: "relative flex-1 min-w-0" };
-const _hoisted_3$F = ["type", "value", "placeholder", "disabled"];
-const _hoisted_4$E = {
+const CookieSettingsModal = /* @__PURE__ */ _export_sfc(_sfc_main$M, [["__scopeId", "data-v-2abc69c7"]]);
+const _hoisted_1$I = ["disabled"];
+const _hoisted_2$H = { class: "relative flex-1 min-w-0" };
+const _hoisted_3$H = ["type", "value", "placeholder", "disabled"];
+const _hoisted_4$G = {
   key: 0,
   class: "pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-xs text-neutral-400"
 };
-const _hoisted_5$B = ["disabled"];
-const _sfc_main$J = /* @__PURE__ */ defineComponent({
+const _hoisted_5$D = ["disabled"];
+const _sfc_main$L = /* @__PURE__ */ defineComponent({
   ...{ name: "SInput" },
   __name: "SInput",
   props: {
@@ -101196,7 +100738,7 @@ const _sfc_main$J = /* @__PURE__ */ defineComponent({
     const atMin = computed(() => numericValue.value <= props.min);
     const atMax = computed(() => numericValue.value >= props.max);
     const widthClass = computed(() => props.width);
-    const clamp = (n2) => Math.min(props.max, Math.max(props.min, n2));
+    const clamp2 = (n2) => Math.min(props.max, Math.max(props.min, n2));
     const handleInput = (e2) => {
       const val = e2.target.value;
       if (props.type === "text") {
@@ -101214,16 +100756,16 @@ const _sfc_main$J = /* @__PURE__ */ defineComponent({
     };
     const handleBlur = () => {
       if (props.type === "number") {
-        const clamped = clamp(numericValue.value);
+        const clamped = clamp2(numericValue.value);
         emit2("update:modelValue", clamped);
       }
       emit2("blur");
     };
     const increment = () => {
-      emit2("update:modelValue", clamp(numericValue.value + props.step));
+      emit2("update:modelValue", clamp2(numericValue.value + props.step));
     };
     const decrement = () => {
-      emit2("update:modelValue", clamp(numericValue.value - props.step));
+      emit2("update:modelValue", clamp2(numericValue.value - props.step));
     };
     const handleKeydown = (e2) => {
       if (props.type !== "number") return;
@@ -101246,8 +100788,8 @@ const _sfc_main$J = /* @__PURE__ */ defineComponent({
           onClick: decrement
         }, [..._cache[0] || (_cache[0] = [
           createBaseVNode("i", { class: "ri-subtract-line text-sm" }, null, -1)
-        ])], 8, _hoisted_1$H)) : createCommentVNode("", true),
-        createBaseVNode("div", _hoisted_2$F, [
+        ])], 8, _hoisted_1$I)) : createCommentVNode("", true),
+        createBaseVNode("div", _hoisted_2$H, [
           createBaseVNode("input", {
             ref_key: "inputRef",
             ref: inputRef,
@@ -101260,8 +100802,8 @@ const _sfc_main$J = /* @__PURE__ */ defineComponent({
             onInput: handleInput,
             onBlur: handleBlur,
             onKeydown: handleKeydown
-          }, null, 42, _hoisted_3$F),
-          __props.suffix ? (openBlock(), createElementBlock("span", _hoisted_4$E, toDisplayString$1(__props.suffix), 1)) : createCommentVNode("", true)
+          }, null, 42, _hoisted_3$H),
+          __props.suffix ? (openBlock(), createElementBlock("span", _hoisted_4$G, toDisplayString$1(__props.suffix), 1)) : createCommentVNode("", true)
         ]),
         __props.type === "number" && __props.showButtons ? (openBlock(), createElementBlock("button", {
           key: 1,
@@ -101270,41 +100812,41 @@ const _sfc_main$J = /* @__PURE__ */ defineComponent({
           onClick: increment
         }, [..._cache[1] || (_cache[1] = [
           createBaseVNode("i", { class: "ri-add-line text-sm" }, null, -1)
-        ])], 8, _hoisted_5$B)) : createCommentVNode("", true)
+        ])], 8, _hoisted_5$D)) : createCommentVNode("", true)
       ], 2);
     };
   }
 });
-const _hoisted_1$G = { class: "flex items-center gap-3 max-md:flex-wrap" };
-const _hoisted_2$E = { class: "flex items-center gap-2" };
-const _hoisted_3$E = { class: "text-sm text-gray-500 max-md:hidden" };
-const _hoisted_4$D = { class: "flex gap-2 max-md:flex-col max-md:w-full" };
-const _hoisted_5$A = {
+const _hoisted_1$H = { class: "flex items-center gap-3 max-md:flex-wrap" };
+const _hoisted_2$G = { class: "flex items-center gap-2" };
+const _hoisted_3$G = { class: "text-sm text-gray-500 max-md:hidden" };
+const _hoisted_4$F = { class: "flex gap-2 max-md:flex-col max-md:w-full" };
+const _hoisted_5$C = {
   key: 3,
   class: "p-4 border-b border-gray-100 dark:border-gray-800"
 };
-const _hoisted_6$x = { class: "text-base font-bold mb-4 text-gray-900 dark:text-white" };
-const _hoisted_7$x = { class: "text-xs font-medium text-gray-500 dark:text-gray-400 uppercase" };
-const _hoisted_8$x = { class: "text-lg text-gray-900 dark:text-gray-100 p-3 rounded-xl bg-gray-50 dark:bg-black/20" };
-const _hoisted_9$v = { class: "text-sm text-gray-500 mb-2" };
-const _hoisted_10$u = {
+const _hoisted_6$z = { class: "text-base font-bold mb-4 text-gray-900 dark:text-white" };
+const _hoisted_7$z = { class: "text-xs font-medium text-gray-500 dark:text-gray-400 uppercase" };
+const _hoisted_8$z = { class: "text-lg text-gray-900 dark:text-gray-100 p-3 rounded-xl bg-gray-50 dark:bg-black/20" };
+const _hoisted_9$x = { class: "text-sm text-gray-500 mb-2" };
+const _hoisted_10$w = {
   key: 0,
   class: "text-xs text-gray-400 mb-2 font-mono break-all"
 };
-const _hoisted_11$s = { class: "flex gap-2" };
-const _hoisted_12$q = { class: "flex items-center gap-2" };
-const _hoisted_13$p = { class: "flex items-center gap-2" };
-const _hoisted_14$m = {
+const _hoisted_11$t = { class: "flex gap-2" };
+const _hoisted_12$r = { class: "flex items-center gap-2" };
+const _hoisted_13$q = { class: "flex items-center gap-2" };
+const _hoisted_14$p = {
   key: 0,
   class: "text-sm text-gray-400"
 };
-const _hoisted_15$m = { class: "w-40 max-md:w-auto flex justify-end" };
-const _hoisted_16$l = { class: "text-sm text-gray-500 mb-2" };
-const _hoisted_17$j = {
+const _hoisted_15$n = { class: "w-40 max-md:w-auto flex justify-end" };
+const _hoisted_16$m = { class: "text-sm text-gray-500 mb-2" };
+const _hoisted_17$k = {
   key: 0,
   class: "text-xs text-amber-500"
 };
-const _sfc_main$I = /* @__PURE__ */ defineComponent({
+const _sfc_main$K = /* @__PURE__ */ defineComponent({
   __name: "BasicTab",
   setup(__props) {
     const fontPreviews = [
@@ -101439,17 +100981,17 @@ const _sfc_main$I = /* @__PURE__ */ defineComponent({
       const _component_n_radio_group = RadioGroup_default;
       const _component_n_select = Select_default;
       const _component_n_slider = Slider_default;
-      return openBlock(), createBlock(_sfc_main$O, {
+      return openBlock(), createBlock(_sfc_main$Q, {
         title: unref(t2)("settings.sections.basic")
       }, {
         default: withCtx(() => [
-          createVNode(_sfc_main$P, {
+          createVNode(_sfc_main$R, {
             title: unref(t2)("settings.basic.themeMode"),
             description: unref(t2)("settings.basic.themeModeDesc")
           }, {
             action: withCtx(() => [
-              createBaseVNode("div", _hoisted_1$G, [
-                createBaseVNode("div", _hoisted_2$E, [
+              createBaseVNode("div", _hoisted_1$H, [
+                createBaseVNode("div", _hoisted_2$G, [
                   createVNode(_component_n_switch, {
                     value: unref(setData2).autoTheme,
                     "onUpdate:value": [
@@ -101465,7 +101007,7 @@ const _sfc_main$I = /* @__PURE__ */ defineComponent({
                     ])]),
                     _: 1
                   }, 8, ["value"]),
-                  createBaseVNode("span", _hoisted_3$E, toDisplayString$1(unref(setData2).autoTheme ? unref(t2)("settings.basic.autoTheme") : unref(t2)("settings.basic.manualTheme")), 1)
+                  createBaseVNode("span", _hoisted_3$G, toDisplayString$1(unref(setData2).autoTheme ? unref(t2)("settings.basic.autoTheme") : unref(t2)("settings.basic.manualTheme")), 1)
                 ]),
                 createVNode(_component_n_switch, {
                   value: isDarkTheme.value,
@@ -101485,7 +101027,7 @@ const _sfc_main$I = /* @__PURE__ */ defineComponent({
             ]),
             _: 1
           }, 8, ["title", "description"]),
-          !unref(isElectron) ? (openBlock(), createBlock(_sfc_main$P, {
+          !unref(isElectron) ? (openBlock(), createBlock(_sfc_main$R, {
             key: 0,
             title: unref(t2)("settings.basic.eInkMode"),
             description: unref(t2)("settings.basic.eInkModeDesc")
@@ -101506,16 +101048,16 @@ const _sfc_main$I = /* @__PURE__ */ defineComponent({
             ]),
             _: 1
           }, 8, ["title", "description"])) : createCommentVNode("", true),
-          createVNode(_sfc_main$P, {
+          createVNode(_sfc_main$R, {
             title: unref(t2)("settings.basic.language"),
             description: unref(t2)("settings.basic.languageDesc")
           }, {
             default: withCtx(() => [
-              createVNode(_sfc_main$L)
+              createVNode(_sfc_main$N)
             ]),
             _: 1
           }, 8, ["title", "description"]),
-          !unref(isElectron) ? (openBlock(), createBlock(_sfc_main$P, {
+          !unref(isElectron) ? (openBlock(), createBlock(_sfc_main$R, {
             key: 1,
             title: unref(t2)("settings.basic.tabletMode"),
             description: unref(t2)("settings.basic.tabletModeDesc")
@@ -101536,12 +101078,12 @@ const _sfc_main$I = /* @__PURE__ */ defineComponent({
             ]),
             _: 1
           }, 8, ["title", "description"])) : createCommentVNode("", true),
-          createVNode(_sfc_main$P, {
+          createVNode(_sfc_main$R, {
             title: unref(t2)("settings.translationEngine"),
             description: unref(t2)("settings.translationEngine")
           }, {
             default: withCtx(() => [
-              createVNode(_sfc_main$N, {
+              createVNode(_sfc_main$P, {
                 modelValue: unref(setData2).lyricTranslationEngine,
                 "onUpdate:modelValue": _cache[3] || (_cache[3] = ($event) => unref(setData2).lyricTranslationEngine = $event),
                 options: translationEngineOptions.value,
@@ -101550,13 +101092,13 @@ const _sfc_main$I = /* @__PURE__ */ defineComponent({
             ]),
             _: 1
           }, 8, ["title", "description"]),
-          unref(isElectron) ? (openBlock(), createBlock(_sfc_main$P, {
+          unref(isElectron) ? (openBlock(), createBlock(_sfc_main$R, {
             key: 2,
             title: unref(t2)("settings.basic.font"),
             description: unref(t2)("settings.basic.fontDesc")
           }, {
             action: withCtx(() => [
-              createBaseVNode("div", _hoisted_4$D, [
+              createBaseVNode("div", _hoisted_4$F, [
                 createVNode(_component_n_radio_group, {
                   value: unref(setData2).fontScope,
                   "onUpdate:value": _cache[4] || (_cache[4] = ($event) => unref(setData2).fontScope = $event),
@@ -101598,8 +101140,8 @@ const _sfc_main$I = /* @__PURE__ */ defineComponent({
             ]),
             _: 1
           }, 8, ["title", "description"])) : createCommentVNode("", true),
-          unref(isElectron) && selectedFonts.value.length > 0 ? (openBlock(), createElementBlock("div", _hoisted_5$A, [
-            createBaseVNode("div", _hoisted_6$x, toDisplayString$1(unref(t2)("settings.basic.fontPreview.title")), 1),
+          unref(isElectron) && selectedFonts.value.length > 0 ? (openBlock(), createElementBlock("div", _hoisted_5$C, [
+            createBaseVNode("div", _hoisted_6$z, toDisplayString$1(unref(t2)("settings.basic.fontPreview.title")), 1),
             createBaseVNode("div", {
               class: "space-y-4",
               style: normalizeStyle({ fontFamily: unref(setData2).fontFamily })
@@ -101609,22 +101151,22 @@ const _sfc_main$I = /* @__PURE__ */ defineComponent({
                   key: preview.key,
                   class: "flex flex-col gap-2"
                 }, [
-                  createBaseVNode("div", _hoisted_7$x, toDisplayString$1(unref(t2)(`settings.basic.fontPreview.${preview.key}`)), 1),
-                  createBaseVNode("div", _hoisted_8$x, toDisplayString$1(unref(t2)(`settings.basic.fontPreview.${preview.key}Text`)), 1)
+                  createBaseVNode("div", _hoisted_7$z, toDisplayString$1(unref(t2)(`settings.basic.fontPreview.${preview.key}`)), 1),
+                  createBaseVNode("div", _hoisted_8$z, toDisplayString$1(unref(t2)(`settings.basic.fontPreview.${preview.key}Text`)), 1)
                 ]);
               }), 64))
             ], 4)
           ])) : createCommentVNode("", true),
-          createVNode(_sfc_main$P, {
+          createVNode(_sfc_main$R, {
             title: unref(t2)("settings.basic.tokenManagement")
           }, {
             description: withCtx(() => [
-              createBaseVNode("div", _hoisted_9$v, toDisplayString$1(unref(t2)("settings.basic.tokenStatus")) + ": " + toDisplayString$1(currentToken.value ? unref(t2)("settings.basic.tokenSet") : unref(t2)("settings.basic.tokenNotSet")), 1),
-              currentToken.value ? (openBlock(), createElementBlock("div", _hoisted_10$u, toDisplayString$1(currentToken.value.substring(0, 50)) + "... ", 1)) : createCommentVNode("", true)
+              createBaseVNode("div", _hoisted_9$x, toDisplayString$1(unref(t2)("settings.basic.tokenStatus")) + ": " + toDisplayString$1(currentToken.value ? unref(t2)("settings.basic.tokenSet") : unref(t2)("settings.basic.tokenNotSet")), 1),
+              currentToken.value ? (openBlock(), createElementBlock("div", _hoisted_10$w, toDisplayString$1(currentToken.value.substring(0, 50)) + "... ", 1)) : createCommentVNode("", true)
             ]),
             action: withCtx(() => [
-              createBaseVNode("div", _hoisted_11$s, [
-                createVNode(_sfc_main$Q, {
+              createBaseVNode("div", _hoisted_11$t, [
+                createVNode(_sfc_main$S, {
                   onClick: _cache[6] || (_cache[6] = ($event) => showTokenModal.value = true)
                 }, {
                   default: withCtx(() => [
@@ -101632,7 +101174,7 @@ const _sfc_main$I = /* @__PURE__ */ defineComponent({
                   ]),
                   _: 1
                 }),
-                currentToken.value ? (openBlock(), createBlock(_sfc_main$Q, {
+                currentToken.value ? (openBlock(), createBlock(_sfc_main$S, {
                   key: 0,
                   variant: "danger",
                   onClick: clearToken
@@ -101646,11 +101188,11 @@ const _sfc_main$I = /* @__PURE__ */ defineComponent({
             ]),
             _: 1
           }, 8, ["title"]),
-          createVNode(_sfc_main$P, {
+          createVNode(_sfc_main$R, {
             title: unref(t2)("settings.basic.animation")
           }, {
             description: withCtx(() => [
-              createBaseVNode("div", _hoisted_12$q, [
+              createBaseVNode("div", _hoisted_12$r, [
                 createVNode(_component_n_switch, {
                   value: unref(setData2).noAnimate,
                   "onUpdate:value": _cache[7] || (_cache[7] = ($event) => unref(setData2).noAnimate = $event)
@@ -101667,9 +101209,9 @@ const _sfc_main$I = /* @__PURE__ */ defineComponent({
               ])
             ]),
             action: withCtx(() => [
-              createBaseVNode("div", _hoisted_13$p, [
-                !unref(isMobile) ? (openBlock(), createElementBlock("span", _hoisted_14$m, toDisplayString$1(unref(setData2).animationSpeed) + "x", 1)) : createCommentVNode("", true),
-                createBaseVNode("div", _hoisted_15$m, [
+              createBaseVNode("div", _hoisted_13$q, [
+                !unref(isMobile) ? (openBlock(), createElementBlock("span", _hoisted_14$p, toDisplayString$1(unref(setData2).animationSpeed) + "x", 1)) : createCommentVNode("", true),
+                createBaseVNode("div", _hoisted_15$n, [
                   !unref(isMobile) ? (openBlock(), createBlock(_component_n_slider, {
                     key: 0,
                     value: unref(setData2).animationSpeed,
@@ -101679,7 +101221,7 @@ const _sfc_main$I = /* @__PURE__ */ defineComponent({
                     step: 0.1,
                     marks: animationSpeedMarks.value,
                     disabled: unref(setData2).noAnimate
-                  }, null, 8, ["value", "marks", "disabled"])) : (openBlock(), createBlock(_sfc_main$J, {
+                  }, null, 8, ["value", "marks", "disabled"])) : (openBlock(), createBlock(_sfc_main$L, {
                     key: 1,
                     modelValue: unref(setData2).animationSpeed,
                     "onUpdate:modelValue": _cache[9] || (_cache[9] = ($event) => unref(setData2).animationSpeed = $event),
@@ -101695,13 +101237,13 @@ const _sfc_main$I = /* @__PURE__ */ defineComponent({
             ]),
             _: 1
           }, 8, ["title"]),
-          unref(isElectron) ? (openBlock(), createBlock(_sfc_main$P, {
+          unref(isElectron) ? (openBlock(), createBlock(_sfc_main$R, {
             key: 4,
             title: unref(t2)("settings.basic.gpuAcceleration")
           }, {
             description: withCtx(() => [
-              createBaseVNode("div", _hoisted_16$l, toDisplayString$1(unref(t2)("settings.basic.gpuAccelerationDesc")), 1),
-              gpuAccelerationChanged.value ? (openBlock(), createElementBlock("div", _hoisted_17$j, [
+              createBaseVNode("div", _hoisted_16$m, toDisplayString$1(unref(t2)("settings.basic.gpuAccelerationDesc")), 1),
+              gpuAccelerationChanged.value ? (openBlock(), createElementBlock("div", _hoisted_17$k, [
                 _cache[18] || (_cache[18] = createBaseVNode("i", { class: "ri-information-line mr-1" }, null, -1)),
                 createTextVNode(" " + toDisplayString$1(unref(t2)("settings.basic.gpuAccelerationRestart")), 1)
               ])) : createCommentVNode("", true)
@@ -101737,7 +101279,7 @@ const _sfc_main$I = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _sfc_main$H = /* @__PURE__ */ defineComponent({
+const _sfc_main$J = /* @__PURE__ */ defineComponent({
   __name: "ProxySettings",
   props: {
     show: {
@@ -101912,15 +101454,15 @@ const _sfc_main$H = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _hoisted_1$F = { class: "remote-control-setting" };
-const _hoisted_2$D = { class: "allowed-ips-container" };
-const _hoisted_3$D = { class: "remote-info" };
-const _hoisted_4$C = { class: "access-url" };
-const _hoisted_5$z = {
+const _hoisted_1$G = { class: "remote-control-setting" };
+const _hoisted_2$F = { class: "allowed-ips-container" };
+const _hoisted_3$F = { class: "remote-info" };
+const _hoisted_4$E = { class: "access-url" };
+const _hoisted_5$B = {
   key: 0,
   class: "local-ips"
 };
-const _sfc_main$G = /* @__PURE__ */ defineComponent({
+const _sfc_main$I = /* @__PURE__ */ defineComponent({
   __name: "ServerSetting",
   props: {
     "visible": { default: false },
@@ -102013,7 +101555,7 @@ const _sfc_main$G = /* @__PURE__ */ defineComponent({
         default: withCtx(() => [
           createVNode(_component_n_scrollbar, null, {
             default: withCtx(() => [
-              createBaseVNode("div", _hoisted_1$F, [
+              createBaseVNode("div", _hoisted_1$G, [
                 createVNode(_component_n_form, {
                   "label-placement": "left",
                   "label-width": "auto",
@@ -102049,7 +101591,7 @@ const _sfc_main$G = /* @__PURE__ */ defineComponent({
                       label: unref(t2)("settings.remoteControl.allowedIps")
                     }, {
                       default: withCtx(() => [
-                        createBaseVNode("div", _hoisted_2$D, [
+                        createBaseVNode("div", _hoisted_2$F, [
                           (openBlock(true), createElementBlock(Fragment, null, renderList(remoteControlConfig.value.allowedIps, (_, index2) => {
                             return openBlock(), createElementBlock("div", {
                               key: index2,
@@ -102141,7 +101683,7 @@ const _sfc_main$G = /* @__PURE__ */ defineComponent({
                       show: remoteControlConfig.value.enabled
                     }, {
                       default: withCtx(() => [
-                        createBaseVNode("div", _hoisted_3$D, [
+                        createBaseVNode("div", _hoisted_3$F, [
                           createVNode(_component_n_alert, { type: "info" }, {
                             icon: withCtx(() => [
                               createVNode(_component_n_icon, null, {
@@ -102153,7 +101695,7 @@ const _sfc_main$G = /* @__PURE__ */ defineComponent({
                             ]),
                             default: withCtx(() => [
                               createBaseVNode("p", null, toDisplayString$1(unref(t2)("settings.remoteControl.accessInfo")), 1),
-                              createBaseVNode("div", _hoisted_4$C, [
+                              createBaseVNode("div", _hoisted_4$E, [
                                 createVNode(_component_n_tag, { type: "success" }, {
                                   default: withCtx(() => [
                                     createTextVNode(" http://localhost:" + toDisplayString$1(remoteControlConfig.value.port) + "/ ", 1)
@@ -102161,7 +101703,7 @@ const _sfc_main$G = /* @__PURE__ */ defineComponent({
                                   _: 1
                                 })
                               ]),
-                              localIpAddresses.value.length ? (openBlock(), createElementBlock("div", _hoisted_5$z, [
+                              localIpAddresses.value.length ? (openBlock(), createElementBlock("div", _hoisted_5$B, [
                                 (openBlock(true), createElementBlock(Fragment, null, renderList(localIpAddresses.value, (ip) => {
                                   return openBlock(), createElementBlock("div", {
                                     key: ip,
@@ -102196,23 +101738,23 @@ const _sfc_main$G = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const RemoteControlSetting = /* @__PURE__ */ _export_sfc(_sfc_main$G, [["__scopeId", "data-v-97858c0a"]]);
-const _hoisted_1$E = { class: "flex items-center gap-2" };
-const _hoisted_2$C = { class: "flex items-center gap-2 max-md:flex-wrap" };
-const _hoisted_3$C = { class: "flex items-center gap-2" };
-const _hoisted_4$B = { class: "flex flex-col gap-4" };
-const _hoisted_5$y = { class: "text-sm" };
-const _hoisted_6$w = { class: "text-xs text-neutral-500 ml-2 break-all" };
-const _hoisted_7$w = {
+const RemoteControlSetting = /* @__PURE__ */ _export_sfc(_sfc_main$I, [["__scopeId", "data-v-97858c0a"]]);
+const _hoisted_1$F = { class: "flex items-center gap-2" };
+const _hoisted_2$E = { class: "flex items-center gap-2 max-md:flex-wrap" };
+const _hoisted_3$E = { class: "flex items-center gap-2" };
+const _hoisted_4$D = { class: "flex flex-col gap-4" };
+const _hoisted_5$A = { class: "text-sm" };
+const _hoisted_6$y = { class: "text-xs text-neutral-500 ml-2 break-all" };
+const _hoisted_7$y = {
   key: 0,
   class: "text-xs text-neutral-500"
 };
-const _hoisted_8$w = {
+const _hoisted_8$y = {
   key: 0,
   class: "text-neutral-500"
 };
-const _hoisted_9$u = { class: "flex items-center justify-end gap-2" };
-const _sfc_main$F = /* @__PURE__ */ defineComponent({
+const _hoisted_9$w = { class: "flex items-center justify-end gap-2" };
+const _sfc_main$H = /* @__PURE__ */ defineComponent({
   __name: "NetworkTab",
   setup(__props) {
     const { t: t2 } = useI18n();
@@ -102338,17 +101880,17 @@ const _sfc_main$F = /* @__PURE__ */ defineComponent({
       const _component_n_checkbox = Checkbox_default;
       const _component_n_checkbox_group = CheckboxGroup_default;
       const _component_n_modal = Modal_default;
-      return unref(isElectron) ? (openBlock(), createBlock(_sfc_main$O, {
+      return unref(isElectron) ? (openBlock(), createBlock(_sfc_main$Q, {
         key: 0,
         title: unref(t2)("settings.sections.network")
       }, {
         default: withCtx(() => [
-          createVNode(_sfc_main$P, {
+          createVNode(_sfc_main$R, {
             title: unref(t2)("settings.network.proxy"),
             description: unref(t2)("settings.network.proxyDesc")
           }, {
             action: withCtx(() => [
-              createBaseVNode("div", _hoisted_1$E, [
+              createBaseVNode("div", _hoisted_1$F, [
                 createVNode(_component_n_switch, {
                   value: unref(setData2).proxyConfig.enable,
                   "onUpdate:value": _cache[0] || (_cache[0] = ($event) => unref(setData2).proxyConfig.enable = $event)
@@ -102361,7 +101903,7 @@ const _sfc_main$F = /* @__PURE__ */ defineComponent({
                   ]),
                   _: 1
                 }, 8, ["value"]),
-                createVNode(_sfc_main$Q, {
+                createVNode(_sfc_main$S, {
                   onClick: _cache[1] || (_cache[1] = ($event) => showProxyModal.value = true)
                 }, {
                   default: withCtx(() => [
@@ -102373,12 +101915,12 @@ const _sfc_main$F = /* @__PURE__ */ defineComponent({
             ]),
             _: 1
           }, 8, ["title", "description"]),
-          createVNode(_sfc_main$P, {
+          createVNode(_sfc_main$R, {
             title: unref(t2)("settings.network.realIP"),
             description: unref(t2)("settings.network.realIPDesc")
           }, {
             action: withCtx(() => [
-              createBaseVNode("div", _hoisted_2$C, [
+              createBaseVNode("div", _hoisted_2$E, [
                 createVNode(_component_n_switch, {
                   value: unref(setData2).enableRealIP,
                   "onUpdate:value": _cache[2] || (_cache[2] = ($event) => unref(setData2).enableRealIP = $event)
@@ -102391,7 +101933,7 @@ const _sfc_main$F = /* @__PURE__ */ defineComponent({
                   ]),
                   _: 1
                 }, 8, ["value"]),
-                unref(setData2).enableRealIP ? (openBlock(), createBlock(_sfc_main$J, {
+                unref(setData2).enableRealIP ? (openBlock(), createBlock(_sfc_main$L, {
                   key: 0,
                   modelValue: unref(setData2).realIP,
                   "onUpdate:modelValue": _cache[3] || (_cache[3] = ($event) => unref(setData2).realIP = $event),
@@ -102403,12 +101945,12 @@ const _sfc_main$F = /* @__PURE__ */ defineComponent({
             ]),
             _: 1
           }, 8, ["title", "description"]),
-          createVNode(_sfc_main$P, {
+          createVNode(_sfc_main$R, {
             title: "局域网 API",
             description: "勾选网卡即启用：本机始终可用，同一局域网内的设备访问所选地址即可调用接口；全部不勾选 = 不启用，仅本机可用。网卡 / IP / 端口在「配置」里调整"
           }, {
             action: withCtx(() => [
-              createBaseVNode("div", _hoisted_3$C, [
+              createBaseVNode("div", _hoisted_3$E, [
                 createVNode(_component_n_switch, {
                   value: lanApi.value.lanApiEnabled,
                   disabled: lanApiLoading.value,
@@ -102422,7 +101964,7 @@ const _sfc_main$F = /* @__PURE__ */ defineComponent({
                   ])]),
                   _: 1
                 }, 8, ["value", "disabled"]),
-                createVNode(_sfc_main$Q, {
+                createVNode(_sfc_main$S, {
                   onClick: _cache[4] || (_cache[4] = ($event) => showLanApiModal.value = true)
                 }, {
                   default: withCtx(() => [..._cache[16] || (_cache[16] = [
@@ -102442,7 +101984,7 @@ const _sfc_main$F = /* @__PURE__ */ defineComponent({
             class: "w-[560px] max-md:w-[92vw]"
           }, {
             default: withCtx(() => [
-              createBaseVNode("div", _hoisted_4$B, [
+              createBaseVNode("div", _hoisted_4$D, [
                 createBaseVNode("div", null, [
                   _cache[17] || (_cache[17] = createBaseVNode("p", { class: "text-sm font-medium mb-2" }, "音乐 API 端口（1024 ~ 65535）", -1)),
                   createVNode(_component_n_input_number, {
@@ -102474,15 +102016,15 @@ const _sfc_main$F = /* @__PURE__ */ defineComponent({
                             disabled: lanApiLoading.value
                           }, {
                             default: withCtx(() => [
-                              createBaseVNode("span", _hoisted_5$y, toDisplayString$1(opt.name), 1),
-                              createBaseVNode("span", _hoisted_6$w, toDisplayString$1(opt.address) + "（" + toDisplayString$1(opt.family) + "） ", 1)
+                              createBaseVNode("span", _hoisted_5$A, toDisplayString$1(opt.name), 1),
+                              createBaseVNode("span", _hoisted_6$y, toDisplayString$1(opt.address) + "（" + toDisplayString$1(opt.family) + "） ", 1)
                             ]),
                             _: 2
                           }, 1032, ["value", "disabled"]);
                         }), 128)),
-                        !lanApi.value.adapters.length ? (openBlock(), createElementBlock("span", _hoisted_7$w, " 未检测到可用网卡 ")) : createCommentVNode("", true)
+                        !lanApi.value.adapters.length ? (openBlock(), createElementBlock("span", _hoisted_7$y, " 未检测到可用网卡 ")) : createCommentVNode("", true)
                       ], 2),
-                      lanApi.value.adapters.length > 3 ? (openBlock(), createBlock(_sfc_main$Q, {
+                      lanApi.value.adapters.length > 3 ? (openBlock(), createBlock(_sfc_main$S, {
                         key: 0,
                         variant: "ghost",
                         class: "!px-2 !py-0.5 !text-xs mt-1",
@@ -102502,7 +102044,7 @@ const _sfc_main$F = /* @__PURE__ */ defineComponent({
                   createBaseVNode("div", {
                     class: normalizeClass(["flex flex-col gap-1 text-xs leading-5 overflow-y-auto", addressesExpanded.value ? "max-h-[240px]" : "max-h-[64px]"])
                   }, [
-                    !lanApi.value.lanAddresses.length ? (openBlock(), createElementBlock("span", _hoisted_8$w, " 未检测到可用地址 ")) : createCommentVNode("", true),
+                    !lanApi.value.lanAddresses.length ? (openBlock(), createElementBlock("span", _hoisted_8$y, " 未检测到可用地址 ")) : createCommentVNode("", true),
                     (openBlock(true), createElementBlock(Fragment, null, renderList(lanApi.value.lanAddresses, (addr) => {
                       return openBlock(), createElementBlock("span", {
                         key: addr,
@@ -102510,7 +102052,7 @@ const _sfc_main$F = /* @__PURE__ */ defineComponent({
                       }, toDisplayString$1(addr), 1);
                     }), 128))
                   ], 2),
-                  lanApi.value.lanAddresses.length > 3 ? (openBlock(), createBlock(_sfc_main$Q, {
+                  lanApi.value.lanAddresses.length > 3 ? (openBlock(), createBlock(_sfc_main$S, {
                     key: 0,
                     variant: "ghost",
                     class: "!px-2 !py-0.5 !text-xs mt-1",
@@ -102524,8 +102066,8 @@ const _sfc_main$F = /* @__PURE__ */ defineComponent({
                   _cache[20] || (_cache[20] = createBaseVNode("p", { class: "text-[11px] text-neutral-400 mt-1" }, " 以上为当前实际生效状态；修改端口 / 网卡后需点击「保存」应用 ", -1))
                 ]),
                 _cache[23] || (_cache[23] = createBaseVNode("p", { class: "text-xs text-neutral-400 leading-5" }, " 安全提示：API 带网易云登录态，开启局域网等于共享账号接口给同一网络内的设备。只建议在可信网络开启，切勿暴露到公网。 ", -1)),
-                createBaseVNode("div", _hoisted_9$u, [
-                  createVNode(_sfc_main$Q, {
+                createBaseVNode("div", _hoisted_9$w, [
+                  createVNode(_sfc_main$S, {
                     disabled: lanApiLoading.value,
                     onClick: _cache[9] || (_cache[9] = ($event) => showLanApiModal.value = false)
                   }, {
@@ -102534,7 +102076,7 @@ const _sfc_main$F = /* @__PURE__ */ defineComponent({
                     ])]),
                     _: 1
                   }, 8, ["disabled"]),
-                  createVNode(_sfc_main$Q, {
+                  createVNode(_sfc_main$S, {
                     variant: "primary",
                     loading: lanApiLoading.value,
                     onClick: saveLanApiConfig
@@ -102549,12 +102091,12 @@ const _sfc_main$F = /* @__PURE__ */ defineComponent({
             ]),
             _: 1
           }, 8, ["show"]),
-          createVNode(_sfc_main$P, {
+          createVNode(_sfc_main$R, {
             title: unref(t2)("settings.application.remoteControl"),
             description: unref(t2)("settings.application.remoteControlDesc")
           }, {
             default: withCtx(() => [
-              createVNode(_sfc_main$Q, {
+              createVNode(_sfc_main$S, {
                 onClick: _cache[11] || (_cache[11] = ($event) => showRemoteControlModal.value = true)
               }, {
                 default: withCtx(() => [
@@ -102565,7 +102107,7 @@ const _sfc_main$F = /* @__PURE__ */ defineComponent({
             ]),
             _: 1
           }, 8, ["title", "description"]),
-          createVNode(_sfc_main$H, {
+          createVNode(_sfc_main$J, {
             show: showProxyModal.value,
             "onUpdate:show": _cache[12] || (_cache[12] = ($event) => showProxyModal.value = $event),
             config: proxyForm.value,
@@ -102581,10 +102123,1001 @@ const _sfc_main$F = /* @__PURE__ */ defineComponent({
     };
   }
 });
+const useWebdavSyncStore = /* @__PURE__ */ defineStore(
+  "webdavSync",
+  () => {
+    const categories = /* @__PURE__ */ ref({
+      settings: true,
+      plugins: true,
+      history: true,
+      favorites: true,
+      login: false
+    });
+    const syncOnStartup = /* @__PURE__ */ ref(false);
+    const intervalMinutes = /* @__PURE__ */ ref(0);
+    const syncedHashes = /* @__PURE__ */ ref({});
+    const lastSyncAt = /* @__PURE__ */ ref(0);
+    const lastStatus = /* @__PURE__ */ ref("");
+    const lastError = /* @__PURE__ */ ref("");
+    const syncing = /* @__PURE__ */ ref(false);
+    return {
+      categories,
+      syncOnStartup,
+      intervalMinutes,
+      syncedHashes,
+      lastSyncAt,
+      lastStatus,
+      lastError,
+      syncing
+    };
+  },
+  {
+    persist: {
+      key: "webdav-sync-store",
+      storage: localStorage,
+      pick: [
+        "categories",
+        "syncOnStartup",
+        "intervalMinutes",
+        "syncedHashes",
+        "lastSyncAt",
+        "lastStatus",
+        "lastError"
+      ]
+    }
+  }
+);
+const BACKUP_CATEGORIES = ["settings", "plugins", "history", "favorites", "login"];
+const BACKUP_APP = "AlgerMusicPlayer";
+const BACKUP_VERSION = 1;
+const MAX_HISTORY_SIZE = 500;
+const DEVICE_SET_KEYS = {
+  downloadPath: true,
+  enableDiskCache: true,
+  diskCacheDir: true,
+  diskCacheMaxSizeMB: true,
+  diskCacheCleanupPolicy: true,
+  isProxy: true,
+  proxyConfig: true,
+  enableRealIP: true,
+  realIP: true,
+  musicApiPort: true,
+  enableGpuAcceleration: true,
+  author: true,
+  authorUrl: true
+};
+const PLUGIN_SET_KEYS = {
+  musicSourcePlugins: true,
+  musicSourceOrder: true,
+  musicSourceUnifiedMigrated: true,
+  enableMusicUnblock: true,
+  enabledMusicSources: true,
+  customApiPlugin: true,
+  customApiPluginName: true,
+  lxMusicScripts: true,
+  activeLxMusicApiId: true
+};
+const SETTINGS_LOCAL_KEYS = [
+  "music-full-config",
+  "lyricData",
+  "lyricFontSize",
+  "eqSettings",
+  "currentPreset",
+  "eqBypass",
+  "musicListLayout"
+];
+const LOGIN_LOCAL_KEYS = ["token", "user", "loginType", "uidLogin"];
+const HISTORY_KEYS = [
+  "musicHistory",
+  "podcastHistory",
+  "playlistHistory",
+  "albumHistory",
+  "podcastRadioHistory"
+];
+const pickSet = (set2, predicate) => Object.fromEntries(Object.entries(set2).filter(([key]) => predicate(key)));
+const pickSettingsSet = (set2) => pickSet(set2, (key) => !DEVICE_SET_KEYS[key] && !PLUGIN_SET_KEYS[key]);
+const pickPluginSet = (set2) => pickSet(set2, (key) => PLUGIN_SET_KEYS[key] === true);
+const stableStringify = (value) => {
+  var _a2;
+  if (Array.isArray(value)) return `[${value.map(stableStringify).join(",")}]`;
+  if (value && typeof value === "object") {
+    const record = value;
+    return `{${Object.keys(record).filter((key) => record[key] !== void 0).sort().map((key) => `${JSON.stringify(key)}:${stableStringify(record[key])}`).join(",")}}`;
+  }
+  return (_a2 = JSON.stringify(value)) != null ? _a2 : "null";
+};
+const hashableBackupData = (category, data) => {
+  if (category === "settings" && data && typeof data === "object") {
+    const { shortcuts: _shortcuts, ...rest } = data;
+    return rest;
+  }
+  return data;
+};
+const hashBackupData = (data) => {
+  const text = stableStringify(data);
+  let h1 = 3735928559;
+  let h2 = 1103547991;
+  for (let i2 = 0; i2 < text.length; i2++) {
+    const code = text.charCodeAt(i2);
+    h1 = Math.imul(h1 ^ code, 2654435761);
+    h2 = Math.imul(h2 ^ code, 1597334677);
+  }
+  h1 = Math.imul(h1 ^ h1 >>> 16, 2246822507) ^ Math.imul(h2 ^ h2 >>> 13, 3266489909);
+  h2 = Math.imul(h2 ^ h2 >>> 16, 2246822507) ^ Math.imul(h1 ^ h1 >>> 13, 3266489909);
+  return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(36);
+};
+const planCategorySync = (input2) => {
+  const { category, mode, localHash, remoteHash, baseHash } = input2;
+  if (mode === "restore") return remoteHash && remoteHash !== localHash ? "download" : "none";
+  if (localHash === remoteHash) return "none";
+  if (mode === "upload" || !remoteHash || remoteHash === baseHash) return "upload";
+  if (localHash === baseHash) return "download";
+  return category === "history" ? "merge" : "conflict";
+};
+const mergeHistoryList = (local, remote2) => {
+  var _a2, _b2, _c, _d;
+  const merged = /* @__PURE__ */ new Map();
+  for (const item of [...local, ...remote2]) {
+    const existing = merged.get(item.id);
+    if (!existing) {
+      merged.set(item.id, item);
+      continue;
+    }
+    const newer = ((_a2 = item.lastPlayTime) != null ? _a2 : 0) > ((_b2 = existing.lastPlayTime) != null ? _b2 : 0) ? item : existing;
+    const count = Math.max((_c = item.count) != null ? _c : 0, (_d = existing.count) != null ? _d : 0);
+    merged.set(item.id, count ? { ...newer, count } : newer);
+  }
+  return [...merged.values()].sort((a2, b) => {
+    var _a3, _b3;
+    return ((_a3 = b.lastPlayTime) != null ? _a3 : 0) - ((_b3 = a2.lastPlayTime) != null ? _b3 : 0);
+  }).slice(0, MAX_HISTORY_SIZE);
+};
+const mergeHistory = (local, remote2) => Object.fromEntries(
+  HISTORY_KEYS.map((key) => {
+    var _a2, _b2;
+    return [key, mergeHistoryList((_a2 = local[key]) != null ? _a2 : [], (_b2 = remote2[key]) != null ? _b2 : [])];
+  })
+);
+const createBackupFile = (categories, appVersion, updatedAt) => ({ app: BACKUP_APP, version: BACKUP_VERSION, updatedAt, appVersion, categories });
+const parseBackupFile = (text) => {
+  const parsed = JSON.parse(text);
+  if (!parsed || parsed.app !== BACKUP_APP || typeof parsed.version !== "number" || parsed.version > BACKUP_VERSION || typeof parsed.categories !== "object" || parsed.categories === null) {
+    throw new Error("无效的同步文件");
+  }
+  return parsed;
+};
+const createDefaultWebdavConfig = () => ({
+  url: "",
+  username: "",
+  password: ""
+});
+const LOCAL_KEY = "amp_webdav_config";
+const BACKUP_DIR = "AlgerMusicPlayer";
+const BACKUP_FILE = "backup.json";
+const TIMEOUT_MS = 3e4;
+const isNativeHttp = () => {
+  var _a2;
+  if (isElectron) return false;
+  try {
+    return Boolean((_a2 = Capacitor == null ? void 0 : Capacitor.isNativePlatform) == null ? void 0 : _a2.call(Capacitor));
+  } catch {
+    return false;
+  }
+};
+const encodePassword = (password) => {
+  try {
+    const bytes = new TextEncoder().encode(password);
+    let binary = "";
+    bytes.forEach((byte) => {
+      binary += String.fromCharCode(byte);
+    });
+    return btoa(binary);
+  } catch {
+    return password;
+  }
+};
+const decodePassword = (value) => {
+  if (!value) return "";
+  try {
+    const binary = atob(value);
+    const bytes = Uint8Array.from(binary, (char) => char.charCodeAt(0));
+    return new TextDecoder().decode(bytes);
+  } catch {
+    return value;
+  }
+};
+const readWebdavConfig = async () => {
+  var _a2;
+  if (isElectron && ((_a2 = window.api) == null ? void 0 : _a2.webdavGetConfig)) {
+    return window.api.webdavGetConfig();
+  }
+  try {
+    const raw = localStorage.getItem(LOCAL_KEY);
+    if (!raw) return createDefaultWebdavConfig();
+    const parsed = JSON.parse(raw);
+    return {
+      url: String((parsed == null ? void 0 : parsed.url) || ""),
+      username: String((parsed == null ? void 0 : parsed.username) || ""),
+      password: decodePassword(String((parsed == null ? void 0 : parsed.password) || ""))
+    };
+  } catch {
+    return createDefaultWebdavConfig();
+  }
+};
+const saveWebdavConfig = async (config2) => {
+  var _a2;
+  if (isElectron && ((_a2 = window.api) == null ? void 0 : _a2.webdavSaveConfig)) {
+    await window.api.webdavSaveConfig(config2);
+    return;
+  }
+  const stored = {
+    url: String(config2.url || "").trim(),
+    username: String(config2.username || "").trim(),
+    password: encodePassword(String(config2.password || ""))
+  };
+  localStorage.setItem(LOCAL_KEY, JSON.stringify(stored));
+};
+class WebdavFailure extends Error {
+  constructor(kind, status) {
+    super(status ? `WebDAV ${kind} (${status})` : `WebDAV ${kind}`);
+    this.kind = kind;
+    this.status = status;
+  }
+}
+const getBaseUrl = (config2) => {
+  let parsed;
+  try {
+    parsed = new URL(String(config2.url || "").trim());
+  } catch {
+    throw new WebdavFailure("invalidUrl");
+  }
+  if (parsed.protocol !== "http:" && parsed.protocol !== "https:") {
+    throw new WebdavFailure("invalidUrl");
+  }
+  return parsed.href.replace(/\/+$/, "");
+};
+const toBase64 = (text) => {
+  try {
+    const bytes = new TextEncoder().encode(text);
+    let binary = "";
+    bytes.forEach((byte) => {
+      binary += String.fromCharCode(byte);
+    });
+    return btoa(binary);
+  } catch {
+    return "";
+  }
+};
+const nativeRequest = async (url2, method4, headers, body) => {
+  const response = await CapacitorHttp.request({
+    url: url2,
+    method: method4,
+    headers,
+    data: body,
+    responseType: "text",
+    connectTimeout: TIMEOUT_MS,
+    readTimeout: TIMEOUT_MS
+  });
+  const data = response.data;
+  const text = typeof data === "string" ? data : data == null ? "" : JSON.stringify(data);
+  return { status: Number(response.status) || 0, text: async () => text };
+};
+const webRequest = async (url2, method4, headers, body) => {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
+  try {
+    const response = await fetch(url2, {
+      method: method4,
+      headers,
+      body,
+      signal: controller.signal
+    });
+    return { status: response.status, text: () => response.text() };
+  } catch (error) {
+    console.error(`[webdav] ${method4} 请求失败:`, error);
+    throw new WebdavFailure("network");
+  } finally {
+    clearTimeout(timer);
+  }
+};
+const request = async (config2, method4, url2, options = {}) => {
+  const headers = { ...options.headers };
+  if (config2.username) {
+    headers.Authorization = `Basic ${toBase64(`${config2.username}:${config2.password}`)}`;
+  }
+  let response;
+  try {
+    response = isNativeHttp() ? await nativeRequest(url2, method4, headers, options.body) : await webRequest(url2, method4, headers, options.body);
+  } catch (error) {
+    if (error instanceof WebdavFailure) throw error;
+    console.error(`[webdav] ${method4} 请求异常:`, error);
+    throw new WebdavFailure("network");
+  }
+  if (response.status === 401 || response.status === 403) {
+    throw new WebdavFailure("auth", response.status);
+  }
+  return response;
+};
+const testWebdavConnection = async () => {
+  try {
+    const config2 = await readWebdavConfig();
+    const response = await request(config2, "PROPFIND", `${getBaseUrl(config2)}/`, {
+      headers: { Depth: "0" }
+    });
+    if (response.status < 200 || response.status >= 300) {
+      throw new WebdavFailure("http", response.status);
+    }
+    return { ok: true, data: void 0 };
+  } catch (error) {
+    return toFailure(error);
+  }
+};
+const uploadWebdavBackup = async (content) => {
+  try {
+    const config2 = await readWebdavConfig();
+    const dirUrl = `${getBaseUrl(config2)}/${BACKUP_DIR}`;
+    try {
+      await request(config2, "MKCOL", `${dirUrl}/`);
+    } catch (error) {
+      if (error instanceof WebdavFailure && error.kind === "auth") throw error;
+    }
+    const response = await request(config2, "PUT", `${dirUrl}/${BACKUP_FILE}`, {
+      // 用 octet-stream 而不是 application/json：CapacitorHttp 对 json 类型的 data
+      // 会再序列化一次，字符串会被包成带转义的 JSON，备份内容就坏了
+      headers: { "Content-Type": "application/octet-stream" },
+      body: content
+    });
+    if (response.status < 200 || response.status >= 300) {
+      throw new WebdavFailure("http", response.status);
+    }
+    return { ok: true, data: void 0 };
+  } catch (error) {
+    return toFailure(error);
+  }
+};
+const downloadWebdavBackup = async () => {
+  try {
+    const config2 = await readWebdavConfig();
+    const response = await request(
+      config2,
+      "GET",
+      `${getBaseUrl(config2)}/${BACKUP_DIR}/${BACKUP_FILE}`
+    );
+    if (response.status === 404) return { ok: true, data: null };
+    if (response.status < 200 || response.status >= 300) {
+      throw new WebdavFailure("http", response.status);
+    }
+    return { ok: true, data: await response.text() };
+  } catch (error) {
+    return toFailure(error);
+  }
+};
+const toFailure = (error) => {
+  if (error instanceof WebdavFailure) {
+    return { ok: false, error: error.kind, status: error.status };
+  }
+  console.error("[webdav] 操作失败:", error);
+  return { ok: false, error: "network" };
+};
+const RESTART_CATEGORIES = ["settings", "login"];
+const readLocalItems = (keys2) => {
+  const items = {};
+  for (const key of keys2) {
+    const value = localStorage.getItem(key);
+    if (value !== null) items[key] = value;
+  }
+  return items;
+};
+const writeLocalItems = (keys2, items = {}) => {
+  for (const key of keys2) {
+    if (typeof items[key] === "string") {
+      localStorage.setItem(key, items[key]);
+    } else {
+      localStorage.removeItem(key);
+    }
+  }
+};
+const collectors = {
+  settings: async () => ({
+    set: pickSettingsSet(lodashExports.cloneDeep(useSettingsStore().setData)),
+    // 全局快捷键只有桌面端存在，安卓/网页端不带这一项
+    shortcuts: isElectron ? await window.electron.ipcRenderer.invoke("shortcuts:get-config") : void 0,
+    local: readLocalItems(SETTINGS_LOCAL_KEYS)
+  }),
+  plugins: () => ({ set: pickPluginSet(lodashExports.cloneDeep(useSettingsStore().setData)) }),
+  history: () => {
+    const store = usePlayHistoryStore();
+    return Object.fromEntries(
+      HISTORY_KEYS.map((key) => [key, JSON.parse(JSON.stringify(store[key]))])
+    );
+  },
+  favorites: () => {
+    const store = useFavoriteStore();
+    return { favoriteList: [...store.favoriteList], dislikeList: [...store.dislikeList] };
+  },
+  login: () => ({ local: readLocalItems(LOGIN_LOCAL_KEYS) })
+};
+const appliers = {
+  settings: async (data) => {
+    var _a2;
+    useSettingsStore().setSetData(pickSettingsSet((_a2 = data.set) != null ? _a2 : {}));
+    if (data.shortcuts && isElectron) {
+      await window.electron.ipcRenderer.invoke("shortcuts:save", data.shortcuts);
+    }
+    writeLocalItems(SETTINGS_LOCAL_KEYS, data.local);
+  },
+  plugins: (data) => {
+    var _a2;
+    useSettingsStore().setSetData(pickPluginSet((_a2 = data.set) != null ? _a2 : {}));
+  },
+  history: (data) => {
+    usePlayHistoryStore().$patch(
+      Object.fromEntries(HISTORY_KEYS.map((key) => {
+        var _a2;
+        return [key, (_a2 = data[key]) != null ? _a2 : []];
+      }))
+    );
+  },
+  favorites: (data) => {
+    var _a2, _b2;
+    const store = useFavoriteStore();
+    store.favoriteList = (_a2 = data.favoriteList) != null ? _a2 : [];
+    store.dislikeList = (_b2 = data.dislikeList) != null ? _b2 : [];
+    setLocalStorageItem("favoriteList", store.favoriteList);
+    setLocalStorageItem("dislikeList", store.dislikeList);
+  },
+  login: (data) => writeLocalItems(LOGIN_LOCAL_KEYS, data.local)
+};
+const performSync = async (mode, resolveConflicts) => {
+  var _a2;
+  const store = useWebdavSyncStore();
+  const fetched = await downloadWebdavBackup();
+  if (!fetched.ok) return fetched;
+  let remote2 = null;
+  if (fetched.data !== null) {
+    try {
+      remote2 = parseBackupFile(fetched.data);
+    } catch {
+      if (mode !== "upload") return { ok: false, error: "invalidFile" };
+    }
+  }
+  if (mode === "restore" && !remote2) return { ok: false, error: "noBackup" };
+  const plans = [];
+  for (const category of BACKUP_CATEGORIES) {
+    if (!store.categories[category]) continue;
+    const data = await collectors[category]();
+    const hash = hashBackupData(hashableBackupData(category, data));
+    const action = planCategorySync({
+      category,
+      mode,
+      localHash: hash,
+      remoteHash: (_a2 = remote2 == null ? void 0 : remote2.categories[category]) == null ? void 0 : _a2.hash,
+      baseHash: store.syncedHashes[category]
+    });
+    plans.push({ category, data, hash, action });
+  }
+  const conflicted = plans.filter((plan) => plan.action === "conflict");
+  if (conflicted.length && resolveConflicts) {
+    const choice = await resolveConflicts(conflicted.map((plan) => plan.category));
+    if (choice) {
+      for (const plan of conflicted) plan.action = choice === "local" ? "upload" : "download";
+    }
+  }
+  const now2 = Date.now();
+  const categories = { ...remote2 == null ? void 0 : remote2.categories };
+  const syncedHashes = { ...store.syncedHashes };
+  const pendingApply = [];
+  for (const plan of plans) {
+    const remoteEntry = remote2 == null ? void 0 : remote2.categories[plan.category];
+    if (plan.action === "upload") {
+      categories[plan.category] = { hash: plan.hash, updatedAt: now2, data: plan.data };
+      syncedHashes[plan.category] = plan.hash;
+    } else if (plan.action === "merge") {
+      const merged = mergeHistory(plan.data, remoteEntry.data);
+      const hash = hashBackupData(hashableBackupData(plan.category, merged));
+      categories[plan.category] = { hash, updatedAt: now2, data: merged };
+      syncedHashes[plan.category] = hash;
+      pendingApply.push({ category: plan.category, data: merged });
+    } else if (plan.action === "download") {
+      syncedHashes[plan.category] = remoteEntry.hash;
+      pendingApply.push({ category: plan.category, data: remoteEntry.data });
+    } else if (plan.action === "none" && plan.hash === (remoteEntry == null ? void 0 : remoteEntry.hash)) {
+      syncedHashes[plan.category] = plan.hash;
+    }
+  }
+  const uploaded = plans.filter((plan) => plan.action === "upload" || plan.action === "merge").map((plan) => plan.category);
+  if (uploaded.length) {
+    const file = createBackupFile(categories, config.version, now2);
+    const sent = await uploadWebdavBackup(JSON.stringify(file));
+    if (!sent.ok) return sent;
+  }
+  for (const item of pendingApply) {
+    await appliers[item.category](item.data);
+  }
+  store.syncedHashes = syncedHashes;
+  const downloaded = plans.filter((plan) => plan.action === "download").map((plan) => plan.category);
+  return {
+    ok: true,
+    uploaded,
+    downloaded,
+    conflicts: plans.filter((plan) => plan.action === "conflict").map((plan) => plan.category),
+    needsRestart: downloaded.some((category) => RESTART_CATEGORIES.includes(category))
+  };
+};
+const runWebdavSync = async (mode, resolveConflicts) => {
+  const store = useWebdavSyncStore();
+  if (store.syncing) return { ok: false, error: "busy" };
+  store.syncing = true;
+  let result;
+  try {
+    result = await performSync(mode, resolveConflicts);
+  } catch (error) {
+    console.error("[webdavSync] 同步失败:", error);
+    result = { ok: false, error: "network" };
+  } finally {
+    store.syncing = false;
+  }
+  if (result.ok) {
+    store.lastSyncAt = Date.now();
+    store.lastStatus = result.conflicts.length ? "conflict" : "success";
+    store.lastError = "";
+  } else {
+    store.lastStatus = "error";
+    store.lastError = result.status ? `${result.error}:${result.status}` : result.error;
+  }
+  return result;
+};
+let autoSyncTimer = null;
+const runAutoSync = async () => {
+  const config2 = await readWebdavConfig();
+  if (!config2.url) return;
+  const result = await runWebdavSync("sync");
+  if (!result.ok) return;
+  const { message: message2 } = createDiscreteApi(["message"]);
+  if (result.conflicts.length) {
+    message2.warning(i18n.global.t("webdav.result.conflictSkipped"), { duration: 6e3 });
+  }
+  if (result.needsRestart) {
+    message2.info(i18n.global.t("webdav.result.restartRequired"), { duration: 6e3 });
+  }
+};
+const initWebdavAutoSync = () => {
+  const store = useWebdavSyncStore();
+  const safeAutoSync = () => {
+    runAutoSync().catch((error) => console.error("[webdavSync] 自动同步失败:", error));
+  };
+  watch(
+    () => store.intervalMinutes,
+    (minutes) => {
+      clearInterval(autoSyncTimer != null ? autoSyncTimer : void 0);
+      autoSyncTimer = minutes > 0 ? setInterval(safeAutoSync, minutes * 60 * 1e3) : null;
+    },
+    { immediate: true }
+  );
+  if (store.syncOnStartup) safeAutoSync();
+};
+const webdavSync = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+  __proto__: null,
+  initWebdavAutoSync,
+  runWebdavSync
+}, Symbol.toStringTag, { value: "Module" }));
+const _hoisted_1$E = { class: "px-5" };
+const _hoisted_2$D = { class: "flex flex-col gap-3" };
+const _hoisted_3$D = { class: "min-w-0" };
+const _hoisted_4$C = { class: "text-sm" };
+const _hoisted_5$z = {
+  key: 0,
+  class: "text-xs text-red-500"
+};
+const _hoisted_6$x = { class: "flex flex-col gap-3" };
+const _hoisted_7$x = { class: "flex items-center justify-between gap-4" };
+const _hoisted_8$x = { class: "text-sm" };
+const _hoisted_9$v = { class: "flex items-center justify-between gap-4" };
+const _hoisted_10$v = { class: "text-sm" };
+const _sfc_main$G = /* @__PURE__ */ defineComponent({
+  __name: "WebdavSyncSetting",
+  props: {
+    "visible": { default: false },
+    "visibleModifiers": {}
+  },
+  emits: ["update:visible"],
+  setup(__props) {
+    const visible = useModel(__props, "visible");
+    const { t: t2 } = useI18n();
+    const message2 = useMessage();
+    const dialog = useDialog();
+    const syncStore = useWebdavSyncStore();
+    const config2 = /* @__PURE__ */ ref(createDefaultWebdavConfig());
+    const testing = /* @__PURE__ */ ref(false);
+    const intervalOptions = computed(() => [
+      { label: t2("webdav.intervalOptions.off"), value: 0 },
+      { label: t2("webdav.intervalOptions.m15"), value: 15 },
+      { label: t2("webdav.intervalOptions.m30"), value: 30 },
+      { label: t2("webdav.intervalOptions.h1"), value: 60 },
+      { label: t2("webdav.intervalOptions.h6"), value: 360 },
+      { label: t2("webdav.intervalOptions.h24"), value: 1440 }
+    ]);
+    const statusText = computed(() => {
+      const time2 = syncStore.lastSyncAt ? t2("webdav.status.lastSync", { time: new Date(syncStore.lastSyncAt).toLocaleString() }) : t2("webdav.status.never");
+      if (syncStore.lastStatus === "error") {
+        const [kind, status] = syncStore.lastError.split(":");
+        return `${time2} · ${errorText(kind, Number(status) || void 0)}`;
+      }
+      if (syncStore.lastStatus === "conflict") return `${time2} · ${t2("webdav.status.conflict")}`;
+      return time2;
+    });
+    const errorText = (kind, status) => t2(`webdav.errors.${kind}`, { status: status != null ? status : "" });
+    const saveConfig = async () => {
+      await saveWebdavConfig({ ...config2.value });
+    };
+    const handleSave = async () => {
+      await saveConfig();
+      message2.success(t2("webdav.configSaved"));
+    };
+    const handleTest = async () => {
+      testing.value = true;
+      try {
+        await saveConfig();
+        const result = await testWebdavConnection();
+        if (result.ok) {
+          message2.success(t2("webdav.testSuccess"));
+        } else {
+          message2.error(errorText(result.error, result.status));
+        }
+      } finally {
+        testing.value = false;
+      }
+    };
+    const handleCategoryToggle = (category, value) => {
+      if (category !== "login" || !value) {
+        syncStore.categories[category] = value;
+        return;
+      }
+      dialog.warning({
+        title: t2("webdav.loginConfirmTitle"),
+        content: t2("webdav.loginConfirmContent"),
+        positiveText: t2("webdav.loginConfirmPositive"),
+        negativeText: t2("common.cancel"),
+        onPositiveClick: () => {
+          syncStore.categories.login = true;
+        }
+      });
+    };
+    const askConflict = (categories) => new Promise((resolve2) => {
+      dialog.warning({
+        title: t2("webdav.conflictTitle"),
+        content: t2("webdav.conflictContent", {
+          categories: categories.map((category) => t2(`webdav.categories.${category}`)).join("、")
+        }),
+        positiveText: t2("webdav.keepLocal"),
+        negativeText: t2("webdav.useRemote"),
+        onPositiveClick: () => resolve2("local"),
+        onNegativeClick: () => resolve2("remote"),
+        onClose: () => resolve2(null),
+        onMaskClick: () => resolve2(null),
+        onEsc: () => resolve2(null)
+      });
+    });
+    const handleSync = async (mode) => {
+      await saveConfig();
+      const result = await runWebdavSync(mode, askConflict);
+      if (!result.ok) {
+        message2.error(errorText(result.error, result.status));
+        return;
+      }
+      if (result.conflicts.length) {
+        message2.warning(t2("webdav.result.conflictSkipped"));
+      } else if (result.uploaded.length || result.downloaded.length) {
+        message2.success(t2("webdav.result.synced"));
+      } else {
+        message2.success(t2("webdav.result.upToDate"));
+      }
+      if (result.needsRestart) {
+        dialog.info({
+          title: t2("webdav.title"),
+          content: t2("webdav.result.restartRequired"),
+          positiveText: t2("webdav.result.restartNow"),
+          negativeText: t2("webdav.result.later"),
+          onPositiveClick: () => {
+            if (isElectron) {
+              window.api.restart();
+            } else {
+              window.location.reload();
+            }
+          }
+        });
+      }
+    };
+    const confirmOverwrite = (mode) => {
+      dialog.warning({
+        title: t2(`webdav.actions.${mode}`),
+        content: mode === "upload" ? t2("webdav.uploadConfirm") : t2("webdav.restoreConfirm"),
+        positiveText: t2("common.confirm"),
+        negativeText: t2("common.cancel"),
+        onPositiveClick: () => {
+          handleSync(mode);
+        }
+      });
+    };
+    onMounted(async () => {
+      try {
+        config2.value = await readWebdavConfig();
+      } catch (error) {
+        console.error("获取 WebDAV 配置失败:", error);
+      }
+    });
+    return (_ctx, _cache) => {
+      const _component_n_input = Input_default;
+      const _component_n_form_item = FormItem_default;
+      const _component_n_button = Button;
+      const _component_n_space = Space_default;
+      const _component_n_form = Form_default;
+      const _component_n_divider = Divider_default;
+      const _component_n_text = text_default;
+      const _component_n_switch = Switch_default;
+      const _component_n_select = Select_default;
+      const _component_n_scrollbar = Scrollbar;
+      const _component_n_modal = Modal_default;
+      return openBlock(), createBlock(_component_n_modal, {
+        show: visible.value,
+        "onUpdate:show": _cache[8] || (_cache[8] = ($event) => visible.value = $event),
+        preset: "card",
+        title: unref(t2)("webdav.title"),
+        style: { "max-width": "650px", "width": "100%" }
+      }, {
+        default: withCtx(() => [
+          createVNode(_component_n_scrollbar, { style: { "max-height": "70vh" } }, {
+            default: withCtx(() => [
+              createBaseVNode("div", _hoisted_1$E, [
+                createVNode(_component_n_form, {
+                  "label-placement": "left",
+                  "label-width": "auto"
+                }, {
+                  default: withCtx(() => [
+                    createVNode(_component_n_form_item, {
+                      label: unref(t2)("webdav.url")
+                    }, {
+                      default: withCtx(() => [
+                        createVNode(_component_n_input, {
+                          value: config2.value.url,
+                          "onUpdate:value": _cache[0] || (_cache[0] = ($event) => config2.value.url = $event),
+                          placeholder: unref(t2)("webdav.urlPlaceholder")
+                        }, null, 8, ["value", "placeholder"])
+                      ]),
+                      _: 1
+                    }, 8, ["label"]),
+                    createVNode(_component_n_form_item, {
+                      label: unref(t2)("webdav.username")
+                    }, {
+                      default: withCtx(() => [
+                        createVNode(_component_n_input, {
+                          value: config2.value.username,
+                          "onUpdate:value": _cache[1] || (_cache[1] = ($event) => config2.value.username = $event)
+                        }, null, 8, ["value"])
+                      ]),
+                      _: 1
+                    }, 8, ["label"]),
+                    createVNode(_component_n_form_item, {
+                      label: unref(t2)("webdav.password")
+                    }, {
+                      default: withCtx(() => [
+                        createVNode(_component_n_input, {
+                          value: config2.value.password,
+                          "onUpdate:value": _cache[2] || (_cache[2] = ($event) => config2.value.password = $event),
+                          type: "password",
+                          "show-password-on": "click"
+                        }, null, 8, ["value"])
+                      ]),
+                      _: 1
+                    }, 8, ["label"]),
+                    createVNode(_component_n_form_item, null, {
+                      default: withCtx(() => [
+                        createVNode(_component_n_space, null, {
+                          default: withCtx(() => [
+                            createVNode(_component_n_button, {
+                              type: "primary",
+                              onClick: handleSave
+                            }, {
+                              default: withCtx(() => [
+                                createTextVNode(toDisplayString$1(unref(t2)("common.save")), 1)
+                              ]),
+                              _: 1
+                            }),
+                            createVNode(_component_n_button, {
+                              loading: testing.value,
+                              onClick: handleTest
+                            }, {
+                              default: withCtx(() => [
+                                createTextVNode(toDisplayString$1(unref(t2)("webdav.test")), 1)
+                              ]),
+                              _: 1
+                            }, 8, ["loading"])
+                          ]),
+                          _: 1
+                        })
+                      ]),
+                      _: 1
+                    })
+                  ]),
+                  _: 1
+                }),
+                createVNode(_component_n_divider, { "title-placement": "left" }, {
+                  default: withCtx(() => [
+                    createTextVNode(toDisplayString$1(unref(t2)("webdav.categoriesTitle")), 1)
+                  ]),
+                  _: 1
+                }),
+                createBaseVNode("div", _hoisted_2$D, [
+                  (openBlock(true), createElementBlock(Fragment, null, renderList(unref(BACKUP_CATEGORIES), (category) => {
+                    return openBlock(), createElementBlock("div", {
+                      key: category,
+                      class: "flex items-center justify-between gap-4"
+                    }, [
+                      createBaseVNode("div", _hoisted_3$D, [
+                        createBaseVNode("div", _hoisted_4$C, toDisplayString$1(unref(t2)(`webdav.categories.${category}`)), 1),
+                        createVNode(_component_n_text, {
+                          depth: "3",
+                          class: "text-xs"
+                        }, {
+                          default: withCtx(() => [
+                            createTextVNode(toDisplayString$1(unref(t2)(`webdav.categoryDesc.${category}`)), 1)
+                          ]),
+                          _: 2
+                        }, 1024),
+                        category === "login" ? (openBlock(), createElementBlock("div", _hoisted_5$z, toDisplayString$1(unref(t2)("webdav.loginWarning")), 1)) : createCommentVNode("", true)
+                      ]),
+                      createVNode(_component_n_switch, {
+                        value: unref(syncStore).categories[category],
+                        "onUpdate:value": (value) => handleCategoryToggle(category, value)
+                      }, null, 8, ["value", "onUpdate:value"])
+                    ]);
+                  }), 128))
+                ]),
+                createVNode(_component_n_divider, { "title-placement": "left" }, {
+                  default: withCtx(() => [
+                    createTextVNode(toDisplayString$1(unref(t2)("webdav.scheduleTitle")), 1)
+                  ]),
+                  _: 1
+                }),
+                createBaseVNode("div", _hoisted_6$x, [
+                  createBaseVNode("div", _hoisted_7$x, [
+                    createBaseVNode("span", _hoisted_8$x, toDisplayString$1(unref(t2)("webdav.syncOnStartup")), 1),
+                    createVNode(_component_n_switch, {
+                      value: unref(syncStore).syncOnStartup,
+                      "onUpdate:value": _cache[3] || (_cache[3] = ($event) => unref(syncStore).syncOnStartup = $event)
+                    }, null, 8, ["value"])
+                  ]),
+                  createBaseVNode("div", _hoisted_9$v, [
+                    createBaseVNode("span", _hoisted_10$v, toDisplayString$1(unref(t2)("webdav.interval")), 1),
+                    createVNode(_component_n_select, {
+                      value: unref(syncStore).intervalMinutes,
+                      "onUpdate:value": _cache[4] || (_cache[4] = ($event) => unref(syncStore).intervalMinutes = $event),
+                      options: intervalOptions.value,
+                      class: "w-40"
+                    }, null, 8, ["value", "options"])
+                  ])
+                ]),
+                createVNode(_component_n_divider),
+                createVNode(_component_n_space, null, {
+                  default: withCtx(() => [
+                    createVNode(_component_n_button, {
+                      type: "primary",
+                      loading: unref(syncStore).syncing,
+                      onClick: _cache[5] || (_cache[5] = ($event) => handleSync("sync"))
+                    }, {
+                      default: withCtx(() => [
+                        createTextVNode(toDisplayString$1(unref(t2)("webdav.actions.sync")), 1)
+                      ]),
+                      _: 1
+                    }, 8, ["loading"]),
+                    createVNode(_component_n_button, {
+                      disabled: unref(syncStore).syncing,
+                      onClick: _cache[6] || (_cache[6] = ($event) => confirmOverwrite("upload"))
+                    }, {
+                      default: withCtx(() => [
+                        createTextVNode(toDisplayString$1(unref(t2)("webdav.actions.upload")), 1)
+                      ]),
+                      _: 1
+                    }, 8, ["disabled"]),
+                    createVNode(_component_n_button, {
+                      disabled: unref(syncStore).syncing,
+                      onClick: _cache[7] || (_cache[7] = ($event) => confirmOverwrite("restore"))
+                    }, {
+                      default: withCtx(() => [
+                        createTextVNode(toDisplayString$1(unref(t2)("webdav.actions.restore")), 1)
+                      ]),
+                      _: 1
+                    }, 8, ["disabled"])
+                  ]),
+                  _: 1
+                }),
+                createVNode(_component_n_text, {
+                  depth: "3",
+                  class: "mt-3 block text-xs"
+                }, {
+                  default: withCtx(() => [
+                    createTextVNode(toDisplayString$1(statusText.value), 1)
+                  ]),
+                  _: 1
+                })
+              ])
+            ]),
+            _: 1
+          })
+        ]),
+        _: 1
+      }, 8, ["show", "title"]);
+    };
+  }
+});
+const _sfc_main$F = /* @__PURE__ */ defineComponent({
+  __name: "OtherTab",
+  setup(__props) {
+    const { t: t2 } = useI18n();
+    const router2 = useRouter();
+    const showWebdavModal = /* @__PURE__ */ ref(false);
+    return (_ctx, _cache) => {
+      return openBlock(), createElementBlock("div", null, [
+        createVNode(_sfc_main$Q, {
+          title: unref(t2)("settings.sections.sync")
+        }, {
+          default: withCtx(() => [
+            createVNode(_sfc_main$R, {
+              title: unref(t2)("webdav.title"),
+              description: unref(t2)("webdav.entryDesc")
+            }, {
+              action: withCtx(() => [
+                createVNode(_sfc_main$S, {
+                  onClick: _cache[0] || (_cache[0] = ($event) => showWebdavModal.value = true)
+                }, {
+                  default: withCtx(() => [
+                    createTextVNode(toDisplayString$1(unref(t2)("common.configure")), 1)
+                  ]),
+                  _: 1
+                })
+              ]),
+              _: 1
+            }, 8, ["title", "description"])
+          ]),
+          _: 1
+        }, 8, ["title"]),
+        createVNode(_sfc_main$Q, {
+          title: unref(t2)("settings.sections.remote")
+        }, {
+          default: withCtx(() => [
+            createVNode(_sfc_main$R, {
+              title: unref(t2)("settings.remote.entryTitle"),
+              description: unref(t2)("settings.remote.entryDesc")
+            }, {
+              action: withCtx(() => [
+                createVNode(_sfc_main$S, {
+                  variant: "primary",
+                  onClick: _cache[1] || (_cache[1] = ($event) => unref(router2).push("/remote"))
+                }, {
+                  default: withCtx(() => [
+                    _cache[3] || (_cache[3] = createBaseVNode("i", { class: "ri-remote-control-line mr-1" }, null, -1)),
+                    createTextVNode(" " + toDisplayString$1(unref(t2)("settings.remote.entryBtn")), 1)
+                  ]),
+                  _: 1
+                })
+              ]),
+              _: 1
+            }, 8, ["title", "description"])
+          ]),
+          _: 1
+        }, 8, ["title"]),
+        createVNode(_sfc_main$G, {
+          visible: showWebdavModal.value,
+          "onUpdate:visible": _cache[2] || (_cache[2] = ($event) => showWebdavModal.value = $event)
+        }, null, 8, ["visible"])
+      ]);
+    };
+  }
+});
 const _hoisted_1$D = { class: "space-y-3" };
-const _hoisted_2$B = { class: "flex items-center justify-between" };
-const _hoisted_3$B = { class: "text-sm text-gray-700 dark:text-gray-300" };
-const _hoisted_4$A = { class: "flex items-center gap-2" };
+const _hoisted_2$C = { class: "flex items-center justify-between" };
+const _hoisted_3$C = { class: "text-sm text-gray-700 dark:text-gray-300" };
+const _hoisted_4$B = { class: "flex items-center gap-2" };
 const _sfc_main$E = /* @__PURE__ */ defineComponent({
   __name: "AudioDeviceSettings",
   setup(__props) {
@@ -102634,9 +103167,9 @@ const _sfc_main$E = /* @__PURE__ */ defineComponent({
       const _component_n_button = Button;
       const _component_n_select = Select_default;
       return openBlock(), createElementBlock("div", _hoisted_1$D, [
-        createBaseVNode("div", _hoisted_2$B, [
-          createBaseVNode("span", _hoisted_3$B, toDisplayString$1(unref(t2)("settings.playback.audioDevice")), 1),
-          createBaseVNode("div", _hoisted_4$A, [
+        createBaseVNode("div", _hoisted_2$C, [
+          createBaseVNode("span", _hoisted_3$C, toDisplayString$1(unref(t2)("settings.playback.audioDevice")), 1),
+          createBaseVNode("div", _hoisted_4$B, [
             createVNode(_component_n_button, {
               size: "tiny",
               loading: isLoading.value,
@@ -102731,9 +103264,12 @@ const writeLyricConfig = (config2) => {
   localStorage.setItem(LYRIC_CONFIG_STORAGE_KEY, JSON.stringify(config2));
   window.dispatchEvent(new CustomEvent(LYRIC_CONFIG_CHANGE_EVENT));
 };
-const _hoisted_1$C = { class: "mt-6 p-4 rounded-2xl bg-white dark:bg-neutral-900 border border-gray-100 dark:border-gray-800" };
-const _hoisted_2$A = { class: "flex gap-3 flex-wrap" };
-const _hoisted_3$A = ["href"];
+const _hoisted_1$C = {
+  key: 0,
+  class: "mt-6 p-4 rounded-2xl bg-white dark:bg-neutral-900 border border-gray-100 dark:border-gray-800"
+};
+const _hoisted_2$B = { class: "flex gap-3 flex-wrap" };
+const _hoisted_3$B = ["href"];
 const _sfc_main$D = /* @__PURE__ */ defineComponent({
   __name: "PlaybackTab",
   setup(__props) {
@@ -102778,6 +103314,10 @@ const _sfc_main$D = /* @__PURE__ */ defineComponent({
         disableBackgroundAudio();
       }
     };
+    const handleMediaCardKeepAliveChange = (value) => {
+      setData2.value.mediaCardKeepAlive = value;
+      setMediaCardKeepAlive(value);
+    };
     const singleSongPlayModeOptions = computed(() => [
       { label: t2("settings.playback.singleSongPlayModeOptions.replace"), value: "replace" },
       { label: t2("settings.playback.singleSongPlayModeOptions.add"), value: "add" }
@@ -102785,16 +103325,16 @@ const _sfc_main$D = /* @__PURE__ */ defineComponent({
     return (_ctx, _cache) => {
       const _component_n_switch = Switch_default;
       return openBlock(), createElementBlock("div", null, [
-        createVNode(_sfc_main$O, {
+        createVNode(_sfc_main$Q, {
           title: unref(t2)("settings.sections.playback")
         }, {
           default: withCtx(() => [
-            createVNode(_sfc_main$P, {
+            createVNode(_sfc_main$R, {
               title: unref(t2)("settings.playback.quality"),
               description: unref(t2)("settings.playback.qualityDesc")
             }, {
               default: withCtx(() => [
-                createVNode(_sfc_main$N, {
+                createVNode(_sfc_main$P, {
                   modelValue: unref(setData2).musicQuality,
                   "onUpdate:modelValue": _cache[0] || (_cache[0] = ($event) => unref(setData2).musicQuality = $event),
                   options: qualityOptions.value,
@@ -102803,7 +103343,7 @@ const _sfc_main$D = /* @__PURE__ */ defineComponent({
               ]),
               _: 1
             }, 8, ["title", "description"]),
-            unref(platform2) === "darwin" ? (openBlock(), createBlock(_sfc_main$P, {
+            unref(platform2) === "darwin" ? (openBlock(), createBlock(_sfc_main$R, {
               key: 0,
               title: unref(t2)("settings.playback.showStatusBar"),
               description: unref(t2)("settings.playback.showStatusBarContent")
@@ -102824,7 +103364,7 @@ const _sfc_main$D = /* @__PURE__ */ defineComponent({
               ]),
               _: 1
             }, 8, ["title", "description"])) : createCommentVNode("", true),
-            createVNode(_sfc_main$P, {
+            createVNode(_sfc_main$R, {
               title: unref(t2)("settings.playback.autoPlay"),
               description: unref(t2)("settings.playback.autoPlayDesc")
             }, {
@@ -102844,11 +103384,11 @@ const _sfc_main$D = /* @__PURE__ */ defineComponent({
               ]),
               _: 1
             }, 8, ["title", "description"]),
-            createVNode(_sfc_main$P, {
+            createVNode(_sfc_main$R, {
               title: unref(t2)("settings.playback.singleSongPlayMode")
             }, {
               default: withCtx(() => [
-                createVNode(_sfc_main$N, {
+                createVNode(_sfc_main$P, {
                   modelValue: unref(setData2).singleSongPlayMode,
                   "onUpdate:modelValue": _cache[3] || (_cache[3] = ($event) => unref(setData2).singleSongPlayMode = $event),
                   options: singleSongPlayModeOptions.value,
@@ -102857,7 +103397,7 @@ const _sfc_main$D = /* @__PURE__ */ defineComponent({
               ]),
               _: 1
             }, 8, ["title"]),
-            createVNode(_sfc_main$P, {
+            createVNode(_sfc_main$R, {
               title: unref(t2)("settings.playback.localMusicPlaylistByGroup"),
               description: unref(t2)("settings.playback.localMusicPlaylistByGroupDesc")
             }, {
@@ -102877,7 +103417,7 @@ const _sfc_main$D = /* @__PURE__ */ defineComponent({
               ]),
               _: 1
             }, 8, ["title", "description"]),
-            createVNode(_sfc_main$P, {
+            createVNode(_sfc_main$R, {
               title: unref(t2)("settings.playback.pureMode"),
               description: unref(t2)("settings.playback.pureModeDesc")
             }, {
@@ -102897,7 +103437,7 @@ const _sfc_main$D = /* @__PURE__ */ defineComponent({
               ]),
               _: 1
             }, 8, ["title", "description"]),
-            !unref(isElectron) ? (openBlock(), createBlock(_sfc_main$P, {
+            !unref(isElectron) ? (openBlock(), createBlock(_sfc_main$R, {
               key: 1,
               title: unref(t2)("settings.playback.offlineDownload"),
               description: unref(t2)("settings.playback.offlineDownloadDesc")
@@ -102918,7 +103458,7 @@ const _sfc_main$D = /* @__PURE__ */ defineComponent({
               ]),
               _: 1
             }, 8, ["title", "description"])) : createCommentVNode("", true),
-            unref(isBackgroundAudioSupported)() ? (openBlock(), createBlock(_sfc_main$P, {
+            unref(isBackgroundAudioSupported)() ? (openBlock(), createBlock(_sfc_main$R, {
               key: 2,
               title: unref(t2)("settings.playback.backgroundPlay"),
               description: unref(t2)("settings.playback.backgroundPlayDesc")
@@ -102939,8 +103479,29 @@ const _sfc_main$D = /* @__PURE__ */ defineComponent({
               ]),
               _: 1
             }, 8, ["title", "description"])) : createCommentVNode("", true),
-            unref(isElectron) ? (openBlock(), createBlock(_sfc_main$P, {
+            unref(isBackgroundAudioSupported)() ? (openBlock(), createBlock(_sfc_main$R, {
               key: 3,
+              title: unref(t2)("settings.playback.mediaCardKeepAlive"),
+              description: unref(t2)("settings.playback.mediaCardKeepAliveDesc")
+            }, {
+              default: withCtx(() => [
+                createVNode(_component_n_switch, {
+                  value: unref(setData2).mediaCardKeepAlive === true,
+                  "onUpdate:value": handleMediaCardKeepAliveChange
+                }, {
+                  checked: withCtx(() => [
+                    createTextVNode(toDisplayString$1(unref(t2)("common.on")), 1)
+                  ]),
+                  unchecked: withCtx(() => [
+                    createTextVNode(toDisplayString$1(unref(t2)("common.off")), 1)
+                  ]),
+                  _: 1
+                }, 8, ["value"])
+              ]),
+              _: 1
+            }, 8, ["title", "description"])) : createCommentVNode("", true),
+            unref(isElectron) ? (openBlock(), createBlock(_sfc_main$R, {
+              key: 4,
               title: unref(t2)("settings.playback.audioDevice"),
               description: unref(t2)("settings.playback.audioDeviceDesc")
             }, {
@@ -102952,10 +103513,10 @@ const _sfc_main$D = /* @__PURE__ */ defineComponent({
           ]),
           _: 1
         }, 8, ["title"]),
-        createBaseVNode("div", _hoisted_1$C, [
+        unref(isElectron) ? (openBlock(), createElementBlock("div", _hoisted_1$C, [
           _cache[8] || (_cache[8] = createBaseVNode("div", { class: "text-sm font-medium text-gray-500 mb-3" }, "支持正版", -1)),
           _cache[9] || (_cache[9] = createBaseVNode("div", { class: "text-base text-gray-900 dark:text-white mb-4" }, " 大家还是需要支持正版，本软件只做开源探讨。各大音乐会员购买链接： ", -1)),
-          createBaseVNode("div", _hoisted_2$A, [
+          createBaseVNode("div", _hoisted_2$B, [
             (openBlock(), createElementBlock(Fragment, null, renderList(memberLinks, (link2) => {
               return createBaseVNode("a", {
                 key: link2.url,
@@ -102965,10 +103526,10 @@ const _sfc_main$D = /* @__PURE__ */ defineComponent({
               }, [
                 createTextVNode(toDisplayString$1(link2.name) + " ", 1),
                 _cache[7] || (_cache[7] = createBaseVNode("i", { class: "ri-external-link-line ml-1" }, null, -1))
-              ], 8, _hoisted_3$A);
+              ], 8, _hoisted_3$B);
             }), 64))
           ])
-        ])
+        ])) : createCommentVNode("", true)
       ]);
     };
   }
@@ -102977,10 +103538,10 @@ const _hoisted_1$B = {
   key: 0,
   class: "w-full"
 };
-const _hoisted_2$z = { class: "flex items-center justify-between px-4 py-3 border-b border-gray-100 dark:border-white/5 shrink-0" };
-const _hoisted_3$z = { class: "text-[15px] font-semibold text-gray-900 dark:text-white truncate" };
-const _hoisted_4$z = { class: "flex-1 overflow-y-auto overscroll-contain px-4 py-3" };
-const _hoisted_5$x = {
+const _hoisted_2$A = { class: "flex items-center justify-between px-4 py-3 border-b border-gray-100 dark:border-white/5 shrink-0" };
+const _hoisted_3$A = { class: "text-[15px] font-semibold text-gray-900 dark:text-white truncate" };
+const _hoisted_4$A = { class: "flex-1 overflow-y-auto overscroll-contain px-4 py-3" };
+const _hoisted_5$y = {
   key: 0,
   class: "px-4 py-3 border-t border-gray-100 dark:border-white/5 shrink-0 bg-gray-50/50 dark:bg-white/5 backdrop-blur-xl"
 };
@@ -103049,8 +103610,8 @@ const _sfc_main$C = /* @__PURE__ */ defineComponent({
                     onClick: _cache[0] || (_cache[0] = withModifiers(() => {
                     }, ["stop"]))
                   }, [
-                    createBaseVNode("div", _hoisted_2$z, [
-                      createBaseVNode("h3", _hoisted_3$z, toDisplayString$1(__props.title), 1),
+                    createBaseVNode("div", _hoisted_2$A, [
+                      createBaseVNode("h3", _hoisted_3$A, toDisplayString$1(__props.title), 1),
                       createBaseVNode("button", {
                         class: "p-1 -mr-1 rounded-full text-gray-400 hover:bg-gray-100 dark:hover:bg-white/10 transition-colors",
                         onClick: close
@@ -103058,10 +103619,10 @@ const _sfc_main$C = /* @__PURE__ */ defineComponent({
                         createBaseVNode("i", { class: "ri-close-line text-lg" }, null, -1)
                       ])])
                     ]),
-                    createBaseVNode("div", _hoisted_4$z, [
+                    createBaseVNode("div", _hoisted_4$A, [
                       renderSlot(_ctx.$slots, "default", {}, void 0, true)
                     ]),
-                    _ctx.$slots.footer ? (openBlock(), createElementBlock("div", _hoisted_5$x, [
+                    _ctx.$slots.footer ? (openBlock(), createElementBlock("div", _hoisted_5$y, [
                       renderSlot(_ctx.$slots, "footer", {}, void 0, true)
                     ])) : createCommentVNode("", true)
                   ], 2)) : createCommentVNode("", true)
@@ -103289,55 +103850,55 @@ const MusicSourcePluginStore = {
 const LOCAL_PLUGIN_SOURCE_PREFIX = "plugin:";
 const isMusicSourcePluginKey = (source) => source.startsWith(LOCAL_PLUGIN_SOURCE_PREFIX);
 const _hoisted_1$A = { class: "flex flex-col h-full" };
-const _hoisted_2$y = { class: "flex items-center gap-1.5 px-1 pb-2 shrink-0" };
-const _hoisted_3$y = { class: "text-xs text-gray-500 dark:text-gray-400" };
-const _hoisted_4$y = { class: "px-1 pt-3 pb-1 text-[11px] font-medium text-gray-400 dark:text-gray-500 first:pt-1" };
-const _hoisted_5$w = { class: "divide-y divide-gray-100 dark:divide-white/5" };
-const _hoisted_6$v = { class: "group flex items-center gap-3 py-3.5 px-1" };
-const _hoisted_7$v = {
+const _hoisted_2$z = { class: "flex items-center gap-1.5 px-1 pb-2 shrink-0" };
+const _hoisted_3$z = { class: "text-xs text-gray-500 dark:text-gray-400" };
+const _hoisted_4$z = { class: "px-1 pt-3 pb-1 text-[11px] font-medium text-gray-400 dark:text-gray-500 first:pt-1" };
+const _hoisted_5$x = { class: "divide-y divide-gray-100 dark:divide-white/5" };
+const _hoisted_6$w = { class: "group flex items-center gap-3 py-3.5 px-1" };
+const _hoisted_7$w = {
   key: 0,
   class: "flex items-center justify-center w-5 h-5 rounded-md bg-primary text-white text-[11px] font-semibold tabular-nums shrink-0"
 };
-const _hoisted_8$v = {
+const _hoisted_8$w = {
   key: 1,
   class: "ri-disc-line text-base text-gray-300 dark:text-gray-600 shrink-0 w-5 text-center"
 };
-const _hoisted_9$t = { class: "flex-1 min-w-0" };
-const _hoisted_10$t = { class: "flex items-center gap-2" };
-const _hoisted_11$r = {
+const _hoisted_9$u = { class: "flex-1 min-w-0" };
+const _hoisted_10$u = { class: "flex items-center gap-2" };
+const _hoisted_11$s = {
   key: 0,
   class: "text-[10px] leading-none px-1.5 py-0.5 rounded shrink-0 text-gray-400 bg-gray-100 dark:bg-white/10 dark:text-gray-500"
 };
-const _hoisted_12$p = ["title"];
-const _hoisted_13$o = { class: "flex items-center gap-1 shrink-0 opacity-100 md:opacity-0 md:group-hover:opacity-100 md:focus-within:opacity-100 transition-opacity" };
-const _hoisted_14$l = ["title", "onClick"];
-const _hoisted_15$l = ["title"];
-const _hoisted_16$k = ["disabled", "title", "onClick"];
-const _hoisted_17$i = ["disabled", "title", "onClick"];
-const _hoisted_18$i = ["title", "onClick"];
-const _hoisted_19$i = ["title", "onClick"];
-const _hoisted_20$g = { class: "shrink-0 w-9 flex justify-end" };
-const _hoisted_21$g = {
+const _hoisted_12$q = ["title"];
+const _hoisted_13$p = { class: "flex items-center gap-1 shrink-0 opacity-100 md:opacity-0 md:group-hover:opacity-100 md:focus-within:opacity-100 transition-opacity" };
+const _hoisted_14$o = ["title", "onClick"];
+const _hoisted_15$m = ["title"];
+const _hoisted_16$l = ["disabled", "title", "onClick"];
+const _hoisted_17$j = ["disabled", "title", "onClick"];
+const _hoisted_18$j = ["title", "onClick"];
+const _hoisted_19$j = ["title", "onClick"];
+const _hoisted_20$h = { class: "shrink-0 w-9 flex justify-end" };
+const _hoisted_21$h = {
   key: 0,
   class: "px-1 pb-3"
 };
-const _hoisted_22$e = { class: "rounded-xl bg-gray-50 dark:bg-white/5 border border-gray-100 dark:border-white/5 p-3 space-y-2.5" };
-const _hoisted_23$c = ["title"];
-const _hoisted_24$b = {
+const _hoisted_22$f = { class: "rounded-xl bg-gray-50 dark:bg-white/5 border border-gray-100 dark:border-white/5 p-3 space-y-2.5" };
+const _hoisted_23$d = ["title"];
+const _hoisted_24$c = {
   key: 0,
   class: "text-red-500"
 };
-const _hoisted_25$b = { class: "text-[10px] text-gray-400" };
-const _hoisted_26$b = {
+const _hoisted_25$c = { class: "text-[10px] text-gray-400" };
+const _hoisted_26$c = {
   key: 0,
   class: "mt-1 py-8 text-center rounded-xl border border-dashed border-gray-200 dark:border-white/10"
 };
-const _hoisted_27$a = { class: "mt-2 text-xs text-gray-400" };
-const _hoisted_28$a = { class: "mt-1 pt-3 border-t border-gray-100 dark:border-white/5 shrink-0" };
-const _hoisted_29$9 = { class: "flex items-center gap-2" };
-const _hoisted_30$8 = { class: "relative flex-1" };
-const _hoisted_31$8 = ["placeholder", "disabled"];
-const _hoisted_32$8 = { class: "flex justify-end" };
+const _hoisted_27$b = { class: "mt-2 text-xs text-gray-400" };
+const _hoisted_28$b = { class: "mt-1 pt-3 border-t border-gray-100 dark:border-white/5 shrink-0" };
+const _hoisted_29$a = { class: "flex items-center gap-2" };
+const _hoisted_30$9 = { class: "relative flex-1" };
+const _hoisted_31$9 = ["placeholder", "disabled"];
+const _hoisted_32$9 = { class: "flex justify-end" };
 const _sfc_main$B = /* @__PURE__ */ defineComponent({
   __name: "MusicSourceSettings",
   props: {
@@ -103639,8 +104200,8 @@ const _sfc_main$B = /* @__PURE__ */ defineComponent({
         onClose: handleClose
       }, {
         footer: withCtx(() => [
-          createBaseVNode("div", _hoisted_32$8, [
-            createVNode(_sfc_main$Q, {
+          createBaseVNode("div", _hoisted_32$9, [
+            createVNode(_sfc_main$S, {
               variant: "primary",
               onClick: handleClose
             }, {
@@ -103653,9 +104214,9 @@ const _sfc_main$B = /* @__PURE__ */ defineComponent({
         ]),
         default: withCtx(() => [
           createBaseVNode("div", _hoisted_1$A, [
-            createBaseVNode("div", _hoisted_2$y, [
+            createBaseVNode("div", _hoisted_2$z, [
               _cache[2] || (_cache[2] = createBaseVNode("i", { class: "ri-sort-asc text-xs text-gray-400" }, null, -1)),
-              createBaseVNode("span", _hoisted_3$y, toDisplayString$1(unref(t2)("settings.playback.pluginSources.orderHint")), 1)
+              createBaseVNode("span", _hoisted_3$z, toDisplayString$1(unref(t2)("settings.playback.pluginSources.orderHint")), 1)
             ]),
             createBaseVNode("div", {
               class: normalizeClass(["flex-1 min-h-0 overscroll-contain", __props.inline ? "" : "overflow-y-auto"]),
@@ -103665,32 +104226,32 @@ const _sfc_main$B = /* @__PURE__ */ defineComponent({
                 return openBlock(), createElementBlock(Fragment, {
                   key: group.key
                 }, [
-                  createBaseVNode("p", _hoisted_4$y, toDisplayString$1(group.title), 1),
-                  createBaseVNode("div", _hoisted_5$w, [
+                  createBaseVNode("p", _hoisted_4$z, toDisplayString$1(group.title), 1),
+                  createBaseVNode("div", _hoisted_5$x, [
                     (openBlock(true), createElementBlock(Fragment, null, renderList(group.rows, (source) => {
                       var _a3, _b3;
                       return openBlock(), createElementBlock(Fragment, {
                         key: source.key
                       }, [
-                        createBaseVNode("div", _hoisted_6$v, [
-                          orderNumberOf(source.key) ? (openBlock(), createElementBlock("span", _hoisted_7$v, toDisplayString$1(orderNumberOf(source.key)), 1)) : (openBlock(), createElementBlock("i", _hoisted_8$v)),
-                          createBaseVNode("div", _hoisted_9$t, [
-                            createBaseVNode("div", _hoisted_10$t, [
+                        createBaseVNode("div", _hoisted_6$w, [
+                          orderNumberOf(source.key) ? (openBlock(), createElementBlock("span", _hoisted_7$w, toDisplayString$1(orderNumberOf(source.key)), 1)) : (openBlock(), createElementBlock("i", _hoisted_8$w)),
+                          createBaseVNode("div", _hoisted_9$u, [
+                            createBaseVNode("div", _hoisted_10$u, [
                               createBaseVNode("span", {
                                 class: normalizeClass([
                                   "text-sm truncate",
                                   isEnabled(source.key) ? "font-medium text-gray-900 dark:text-white" : "text-gray-400 dark:text-gray-500"
                                 ])
                               }, toDisplayString$1(source.label || source.key), 3),
-                              source.kind === "plugin" ? (openBlock(), createElementBlock("span", _hoisted_11$r, toDisplayString$1(dialectLabel(source.dialect)), 1)) : createCommentVNode("", true)
+                              source.kind === "plugin" ? (openBlock(), createElementBlock("span", _hoisted_11$s, toDisplayString$1(dialectLabel(source.dialect)), 1)) : createCommentVNode("", true)
                             ]),
                             source.description ? (openBlock(), createElementBlock("p", {
                               key: 0,
                               class: "text-[11px] text-gray-400 dark:text-gray-500 mt-0.5 truncate",
                               title: source.description
-                            }, toDisplayString$1(source.description), 9, _hoisted_12$p)) : createCommentVNode("", true)
+                            }, toDisplayString$1(source.description), 9, _hoisted_12$q)) : createCommentVNode("", true)
                           ]),
-                          createBaseVNode("div", _hoisted_13$o, [
+                          createBaseVNode("div", _hoisted_13$p, [
                             source.kind === "plugin" ? (openBlock(), createElementBlock("button", {
                               key: 0,
                               class: "p-2 rounded-lg text-gray-400 hover:text-emerald-500 hover:bg-gray-100 dark:hover:bg-white/10 transition-colors",
@@ -103703,7 +104264,7 @@ const _sfc_main$B = /* @__PURE__ */ defineComponent({
                                   testingKey.value === source.key ? "ri-loader-4-line animate-spin" : testOkKey.value === source.key ? "ri-checkbox-circle-line text-emerald-500" : testFailKey.value === source.key ? "ri-close-circle-line text-red-500" : "ri-play-circle-line"
                                 ])
                               }, null, 2)
-                            ], 8, _hoisted_14$l)) : createCommentVNode("", true),
+                            ], 8, _hoisted_14$o)) : createCommentVNode("", true),
                             source.key === "customApi" && unref(hasLocalImportApi) ? (openBlock(), createElementBlock("button", {
                               key: 1,
                               class: "p-2 rounded-lg text-gray-400 hover:text-violet-500 hover:bg-gray-100 dark:hover:bg-white/10 transition-colors",
@@ -103711,7 +104272,7 @@ const _sfc_main$B = /* @__PURE__ */ defineComponent({
                               onClick: importCustomApi
                             }, [..._cache[3] || (_cache[3] = [
                               createBaseVNode("i", { class: "ri-upload-line text-sm" }, null, -1)
-                            ])], 8, _hoisted_15$l)) : createCommentVNode("", true),
+                            ])], 8, _hoisted_15$m)) : createCommentVNode("", true),
                             source.kind === "plugin" ? (openBlock(), createElementBlock(Fragment, { key: 2 }, [
                               createBaseVNode("button", {
                                 class: "p-2 rounded-lg text-gray-400 hover:text-primary hover:bg-gray-100 dark:hover:bg-white/10 transition-colors disabled:opacity-25 disabled:cursor-not-allowed disabled:hover:bg-transparent",
@@ -103720,7 +104281,7 @@ const _sfc_main$B = /* @__PURE__ */ defineComponent({
                                 onClick: ($event) => moveSource(source.key, -1)
                               }, [..._cache[4] || (_cache[4] = [
                                 createBaseVNode("i", { class: "ri-arrow-up-line text-sm" }, null, -1)
-                              ])], 8, _hoisted_16$k),
+                              ])], 8, _hoisted_16$l),
                               createBaseVNode("button", {
                                 class: "p-2 rounded-lg text-gray-400 hover:text-primary hover:bg-gray-100 dark:hover:bg-white/10 transition-colors disabled:opacity-25 disabled:cursor-not-allowed disabled:hover:bg-transparent",
                                 disabled: source.last,
@@ -103728,7 +104289,7 @@ const _sfc_main$B = /* @__PURE__ */ defineComponent({
                                 onClick: ($event) => moveSource(source.key, 1)
                               }, [..._cache[5] || (_cache[5] = [
                                 createBaseVNode("i", { class: "ri-arrow-down-line text-sm" }, null, -1)
-                              ])], 8, _hoisted_17$i),
+                              ])], 8, _hoisted_17$j),
                               ((_a3 = source.vars) == null ? void 0 : _a3.length) ? (openBlock(), createElementBlock("button", {
                                 key: 0,
                                 class: "p-2 rounded-lg text-gray-400 hover:text-cyan-500 hover:bg-gray-100 dark:hover:bg-white/10 transition-colors",
@@ -103736,7 +104297,7 @@ const _sfc_main$B = /* @__PURE__ */ defineComponent({
                                 onClick: ($event) => toggleVarsEditor(source.pluginId)
                               }, [..._cache[6] || (_cache[6] = [
                                 createBaseVNode("i", { class: "ri-settings-3-line text-sm" }, null, -1)
-                              ])], 8, _hoisted_18$i)) : createCommentVNode("", true),
+                              ])], 8, _hoisted_18$j)) : createCommentVNode("", true),
                               createBaseVNode("button", {
                                 class: normalizeClass([
                                   "p-2 rounded-lg transition-colors",
@@ -103751,10 +104312,10 @@ const _sfc_main$B = /* @__PURE__ */ defineComponent({
                                     confirmDeleteKey.value === source.key ? "ri-error-warning-line" : "ri-delete-bin-line"
                                   ])
                                 }, null, 2)
-                              ], 10, _hoisted_19$i)
+                              ], 10, _hoisted_19$j)
                             ], 64)) : createCommentVNode("", true)
                           ]),
-                          createBaseVNode("div", _hoisted_20$g, [
+                          createBaseVNode("div", _hoisted_20$h, [
                             createVNode(_component_n_switch, {
                               value: isEnabled(source.key),
                               size: "small",
@@ -103762,8 +104323,8 @@ const _sfc_main$B = /* @__PURE__ */ defineComponent({
                             }, null, 8, ["value", "onUpdate:value"])
                           ])
                         ]),
-                        varsEditorId.value === source.pluginId && ((_b3 = source.vars) == null ? void 0 : _b3.length) ? (openBlock(), createElementBlock("div", _hoisted_21$g, [
-                          createBaseVNode("div", _hoisted_22$e, [
+                        varsEditorId.value === source.pluginId && ((_b3 = source.vars) == null ? void 0 : _b3.length) ? (openBlock(), createElementBlock("div", _hoisted_21$h, [
+                          createBaseVNode("div", _hoisted_22$f, [
                             (openBlock(true), createElementBlock(Fragment, null, renderList(source.vars, (pluginVar) => {
                               var _a4;
                               return openBlock(), createElementBlock("div", {
@@ -103775,8 +104336,8 @@ const _sfc_main$B = /* @__PURE__ */ defineComponent({
                                   title: pluginVar.key
                                 }, [
                                   createTextVNode(toDisplayString$1(pluginVar.label) + " ", 1),
-                                  pluginVar.required ? (openBlock(), createElementBlock("i", _hoisted_24$b, "*")) : createCommentVNode("", true)
-                                ], 8, _hoisted_23$c),
+                                  pluginVar.required ? (openBlock(), createElementBlock("i", _hoisted_24$c, "*")) : createCommentVNode("", true)
+                                ], 8, _hoisted_23$d),
                                 createVNode(_component_n_input, {
                                   value: ((_a4 = source.userVars) == null ? void 0 : _a4[pluginVar.key]) || "",
                                   size: "small",
@@ -103787,22 +104348,22 @@ const _sfc_main$B = /* @__PURE__ */ defineComponent({
                                 }, null, 8, ["value", "type", "show-password-on", "placeholder", "onUpdate:value"])
                               ]);
                             }), 128)),
-                            createBaseVNode("p", _hoisted_25$b, toDisplayString$1(unref(t2)("settings.playback.pluginSources.varsHint")), 1)
+                            createBaseVNode("p", _hoisted_25$c, toDisplayString$1(unref(t2)("settings.playback.pluginSources.varsHint")), 1)
                           ])
                         ])) : createCommentVNode("", true)
                       ], 64);
                     }), 128))
                   ]),
-                  group.key === "plugin" && group.rows.length === 0 ? (openBlock(), createElementBlock("div", _hoisted_26$b, [
+                  group.key === "plugin" && group.rows.length === 0 ? (openBlock(), createElementBlock("div", _hoisted_26$c, [
                     _cache[7] || (_cache[7] = createBaseVNode("i", { class: "ri-puzzle-line text-2xl text-gray-300 dark:text-gray-600" }, null, -1)),
-                    createBaseVNode("p", _hoisted_27$a, toDisplayString$1(unref(t2)("settings.playback.pluginSources.empty")), 1)
+                    createBaseVNode("p", _hoisted_27$b, toDisplayString$1(unref(t2)("settings.playback.pluginSources.empty")), 1)
                   ])) : createCommentVNode("", true)
                 ], 64);
               }), 128))
             ], 6),
-            createBaseVNode("div", _hoisted_28$a, [
-              createBaseVNode("div", _hoisted_29$9, [
-                createBaseVNode("div", _hoisted_30$8, [
+            createBaseVNode("div", _hoisted_28$b, [
+              createBaseVNode("div", _hoisted_29$a, [
+                createBaseVNode("div", _hoisted_30$9, [
                   _cache[8] || (_cache[8] = createBaseVNode("i", { class: "ri-link absolute left-3 top-1/2 -translate-y-1/2 text-xs text-gray-400" }, null, -1)),
                   withDirectives(createBaseVNode("input", {
                     "onUpdate:modelValue": _cache[0] || (_cache[0] = ($event) => pluginUrl.value = $event),
@@ -103810,11 +104371,11 @@ const _sfc_main$B = /* @__PURE__ */ defineComponent({
                     class: "w-full pl-8 pr-3 py-2 bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/10 rounded-[10px] text-xs focus:outline-none focus:border-primary/60 transition-colors",
                     disabled: isImportingPlugin.value,
                     onKeyup: withKeys(importFromUrl, ["enter"])
-                  }, null, 40, _hoisted_31$8), [
+                  }, null, 40, _hoisted_31$9), [
                     [vModelText, pluginUrl.value]
                   ])
                 ]),
-                createVNode(_sfc_main$Q, {
+                createVNode(_sfc_main$S, {
                   variant: "primary",
                   loading: isImportingPlugin.value,
                   disabled: !pluginUrl.value.trim(),
@@ -103825,7 +104386,7 @@ const _sfc_main$B = /* @__PURE__ */ defineComponent({
                   ]),
                   _: 1
                 }, 8, ["loading", "disabled"]),
-                unref(hasLocalImportApi) ? (openBlock(), createBlock(_sfc_main$Q, {
+                unref(hasLocalImportApi) ? (openBlock(), createBlock(_sfc_main$S, {
                   key: 0,
                   disabled: isImportingPlugin.value,
                   onClick: importFromFile
@@ -103846,39 +104407,39 @@ const _sfc_main$B = /* @__PURE__ */ defineComponent({
   }
 });
 const _hoisted_1$z = { class: "flex items-center gap-2" };
-const _hoisted_2$x = {
+const _hoisted_2$y = {
   key: 0,
   class: "mt-2 text-sm"
 };
-const _hoisted_3$x = { class: "text-gray-500" };
-const _hoisted_4$x = {
+const _hoisted_3$y = { class: "text-gray-500" };
+const _hoisted_4$y = {
   key: 0,
   class: "text-gray-400"
 };
-const _hoisted_5$v = {
+const _hoisted_5$w = {
   key: 1,
   class: "text-red-500 text-xs"
 };
-const _hoisted_6$u = {
+const _hoisted_6$v = {
   key: 1,
   class: "w-full max-w-xl"
 };
-const _hoisted_7$u = { class: "w-96 max-md:w-full" };
-const _hoisted_8$u = { class: "flex gap-2 flex-wrap" };
-const _hoisted_9$s = {
+const _hoisted_7$v = { class: "w-96 max-md:w-full" };
+const _hoisted_8$v = { class: "flex gap-2 flex-wrap" };
+const _hoisted_9$t = {
   key: 0,
   class: "mt-2"
 };
-const _hoisted_10$s = {
+const _hoisted_10$t = {
   key: 0,
   class: "mt-2"
 };
-const _hoisted_11$q = { class: "text-xs text-gray-400 mb-1.5" };
-const _hoisted_12$o = { class: "flex flex-col gap-1.5 items-start" };
-const _hoisted_13$n = { class: "truncate block" };
-const _hoisted_14$k = ["title", "onClick"];
-const _hoisted_15$k = { class: "flex items-center gap-2 mt-2 flex-wrap" };
-const _hoisted_16$j = { class: "text-xs text-gray-400 max-w-full break-all leading-5" };
+const _hoisted_11$r = { class: "text-xs text-gray-400 mb-1.5" };
+const _hoisted_12$p = { class: "flex flex-col gap-1.5 items-start" };
+const _hoisted_13$o = { class: "truncate block" };
+const _hoisted_14$n = ["title", "onClick"];
+const _hoisted_15$l = { class: "flex items-center gap-2 mt-2 flex-wrap" };
+const _hoisted_16$k = { class: "text-xs text-gray-400 max-w-full break-all leading-5" };
 const _sfc_main$A = /* @__PURE__ */ defineComponent({
   __name: "SourceTab",
   setup(__props) {
@@ -103911,6 +104472,21 @@ const _sfc_main$A = /* @__PURE__ */ defineComponent({
       }
     });
     const lineActive = computed(() => apiLineKind.value !== "default");
+    const selectApiLine = (value) => {
+      var _a2, _b2;
+      apiLineType.value = value;
+      if (value === "default") {
+        setCustomApiBase("");
+        apiLineKind.value = "default";
+        (_a2 = window.$message) == null ? void 0 : _a2.success(t2("settings.playback.apiBaseCleared"));
+      } else if (value === "backup") {
+        setCustomApiBase(BACKUP_API_BASE2, "backup");
+        apiLineKind.value = "backup";
+        (_b2 = window.$message) == null ? void 0 : _b2.success(t2("settings.playback.apiLineSwitchedBackup"));
+      } else {
+        phpUrlInput.value = getCustomApiBase() || "";
+      }
+    };
     const saveApiLine = () => {
       var _a2, _b2, _c, _d;
       if (apiLineType.value === "default") {
@@ -103988,11 +104564,11 @@ const _sfc_main$A = /* @__PURE__ */ defineComponent({
       const _component_n_switch = Switch_default;
       const _component_n_input = Input_default;
       return openBlock(), createElementBlock("div", null, [
-        createVNode(_sfc_main$O, {
+        createVNode(_sfc_main$Q, {
           title: unref(t2)("settings.sections.source")
         }, {
           default: withCtx(() => [
-            createVNode(_sfc_main$P, {
+            createVNode(_sfc_main$R, {
               title: unref(t2)("settings.playback.musicSources")
             }, {
               description: withCtx(() => [
@@ -104011,13 +104587,13 @@ const _sfc_main$A = /* @__PURE__ */ defineComponent({
                   }, 8, ["value"]),
                   createBaseVNode("span", null, toDisplayString$1(unref(t2)("settings.playback.musicUnblockEnableDesc")), 1)
                 ]),
-                !unref(addrEcho) && unref(setData2).enableMusicUnblock ? (openBlock(), createElementBlock("div", _hoisted_2$x, [
-                  createBaseVNode("span", _hoisted_3$x, toDisplayString$1(unref(t2)("settings.playback.selectedMusicSources")), 1),
-                  musicSources.value.length > 0 ? (openBlock(), createElementBlock("span", _hoisted_4$x, toDisplayString$1(musicSources.value.join(", ")), 1)) : (openBlock(), createElementBlock("span", _hoisted_5$v, toDisplayString$1(unref(t2)("settings.playback.noMusicSources")), 1))
+                !unref(addrEcho) && unref(setData2).enableMusicUnblock ? (openBlock(), createElementBlock("div", _hoisted_2$y, [
+                  createBaseVNode("span", _hoisted_3$y, toDisplayString$1(unref(t2)("settings.playback.selectedMusicSources")), 1),
+                  musicSources.value.length > 0 ? (openBlock(), createElementBlock("span", _hoisted_4$y, toDisplayString$1(musicSources.value.join(", ")), 1)) : (openBlock(), createElementBlock("span", _hoisted_5$w, toDisplayString$1(unref(t2)("settings.playback.noMusicSources")), 1))
                 ])) : createCommentVNode("", true)
               ]),
               default: withCtx(() => [
-                !unref(addrEcho) ? (openBlock(), createBlock(_sfc_main$Q, {
+                !unref(addrEcho) ? (openBlock(), createBlock(_sfc_main$S, {
                   key: 0,
                   onClick: _cache[1] || (_cache[1] = ($event) => showMusicSourcesModal.value = true)
                 }, {
@@ -104025,7 +104601,7 @@ const _sfc_main$A = /* @__PURE__ */ defineComponent({
                     createTextVNode(toDisplayString$1(unref(t2)("settings.playback.configureMusicSources")), 1)
                   ]),
                   _: 1
-                })) : (openBlock(), createElementBlock("div", _hoisted_6$u, [
+                })) : (openBlock(), createElementBlock("div", _hoisted_6$v, [
                   createVNode(_sfc_main$B, {
                     inline: "",
                     sources: musicSources.value,
@@ -104035,19 +104611,19 @@ const _sfc_main$A = /* @__PURE__ */ defineComponent({
               ]),
               _: 1
             }, 8, ["title"]),
-            !unref(isElectron) ? (openBlock(), createBlock(_sfc_main$P, {
+            !unref(isElectron) ? (openBlock(), createBlock(_sfc_main$R, {
               key: 0,
               title: unref(t2)("settings.playback.apiBase"),
               description: unref(t2)("settings.playback.apiBaseDesc")
             }, {
               default: withCtx(() => [
-                createBaseVNode("div", _hoisted_7$u, [
-                  createBaseVNode("div", _hoisted_8$u, [
+                createBaseVNode("div", _hoisted_7$v, [
+                  createBaseVNode("div", _hoisted_8$v, [
                     (openBlock(), createElementBlock(Fragment, null, renderList(apiLineButtons, (opt) => {
-                      return createVNode(_sfc_main$Q, {
+                      return createVNode(_sfc_main$S, {
                         key: opt.value,
                         variant: apiLineType.value === opt.value ? "primary" : "default",
-                        onClick: ($event) => apiLineType.value = opt.value
+                        onClick: ($event) => selectApiLine(opt.value)
                       }, {
                         default: withCtx(() => [
                           createTextVNode(toDisplayString$1(opt.label), 1)
@@ -104056,7 +104632,7 @@ const _sfc_main$A = /* @__PURE__ */ defineComponent({
                       }, 1032, ["variant", "onClick"]);
                     }), 64))
                   ]),
-                  apiLineType.value === "custom" ? (openBlock(), createElementBlock("div", _hoisted_9$s, [
+                  apiLineType.value === "custom" ? (openBlock(), createElementBlock("div", _hoisted_9$t, [
                     createVNode(_component_n_input, {
                       value: phpUrlInput.value,
                       "onUpdate:value": _cache[3] || (_cache[3] = ($event) => phpUrlInput.value = $event),
@@ -104064,21 +104640,21 @@ const _sfc_main$A = /* @__PURE__ */ defineComponent({
                       clearable: "",
                       onKeyup: withKeys(saveApiLine, ["enter"])
                     }, null, 8, ["value", "placeholder"]),
-                    apiHistory.value.length ? (openBlock(), createElementBlock("div", _hoisted_10$s, [
-                      createBaseVNode("p", _hoisted_11$q, toDisplayString$1(unref(t2)("settings.playback.apiLineHistory")), 1),
-                      createBaseVNode("div", _hoisted_12$o, [
+                    apiHistory.value.length ? (openBlock(), createElementBlock("div", _hoisted_10$t, [
+                      createBaseVNode("p", _hoisted_11$r, toDisplayString$1(unref(t2)("settings.playback.apiLineHistory")), 1),
+                      createBaseVNode("div", _hoisted_12$p, [
                         (openBlock(true), createElementBlock(Fragment, null, renderList(apiHistory.value, (h2) => {
                           return openBlock(), createElementBlock("div", {
                             key: h2,
                             class: "inline-flex items-center gap-1 group/history max-w-full"
                           }, [
-                            createVNode(_sfc_main$Q, {
+                            createVNode(_sfc_main$S, {
                               variant: "ghost",
                               class: "!px-2 !py-0.5 !text-xs max-w-[300px]",
                               onClick: ($event) => applyHistoryLine(h2)
                             }, {
                               default: withCtx(() => [
-                                createBaseVNode("span", _hoisted_13$n, toDisplayString$1(h2), 1)
+                                createBaseVNode("span", _hoisted_13$o, toDisplayString$1(h2), 1)
                               ]),
                               _: 2
                             }, 1032, ["onClick"]),
@@ -104088,14 +104664,15 @@ const _sfc_main$A = /* @__PURE__ */ defineComponent({
                               onClick: ($event) => removeHistoryLine(h2)
                             }, [..._cache[6] || (_cache[6] = [
                               createBaseVNode("i", { class: "ri-close-line text-xs" }, null, -1)
-                            ])], 8, _hoisted_14$k)
+                            ])], 8, _hoisted_14$n)
                           ]);
                         }), 128))
                       ])
                     ])) : createCommentVNode("", true)
                   ])) : createCommentVNode("", true),
-                  createBaseVNode("div", _hoisted_15$k, [
-                    createVNode(_sfc_main$Q, {
+                  createBaseVNode("div", _hoisted_15$l, [
+                    apiLineType.value === "custom" ? (openBlock(), createBlock(_sfc_main$S, {
+                      key: 0,
                       variant: "primary",
                       onClick: saveApiLine
                     }, {
@@ -104103,9 +104680,9 @@ const _sfc_main$A = /* @__PURE__ */ defineComponent({
                         createTextVNode(toDisplayString$1(unref(t2)("settings.playback.apiBaseSave")), 1)
                       ]),
                       _: 1
-                    }),
-                    apiLineKind.value !== "default" ? (openBlock(), createBlock(_sfc_main$Q, {
-                      key: 0,
+                    })) : createCommentVNode("", true),
+                    apiLineKind.value !== "default" ? (openBlock(), createBlock(_sfc_main$S, {
+                      key: 1,
                       onClick: resetApiBase
                     }, {
                       default: withCtx(() => [
@@ -104121,12 +104698,12 @@ const _sfc_main$A = /* @__PURE__ */ defineComponent({
               ]),
               _: 1
             }, 8, ["title", "description"])) : createCommentVNode("", true),
-            createVNode(_sfc_main$P, {
+            createVNode(_sfc_main$R, {
               title: unref(t2)("settings.playback.envDiag"),
               description: unref(t2)("settings.playback.envDiagDesc")
             }, {
               default: withCtx(() => [
-                createBaseVNode("div", _hoisted_16$j, [
+                createBaseVNode("div", _hoisted_16$k, [
                   createBaseVNode("div", null, toDisplayString$1(unref(t2)("settings.playback.envDiagEngine", { engine: engineLabel.value })), 1),
                   createBaseVNode("div", null, toDisplayString$1(unref(t2)("settings.playback.envDiagPlugins", {
                     plugins: pluginCount.value,
@@ -104147,135 +104724,6 @@ const _sfc_main$A = /* @__PURE__ */ defineComponent({
           "onUpdate:sources": _cache[5] || (_cache[5] = ($event) => musicSources.value = $event)
         }, null, 8, ["show", "sources"])) : createCommentVNode("", true)
       ]);
-    };
-  }
-});
-const _hoisted_1$y = { class: "text-gray-400 text-sm" };
-const _sfc_main$z = /* @__PURE__ */ defineComponent({
-  __name: "ClearCacheSettings",
-  props: {
-    show: {
-      type: Boolean,
-      default: false
-    }
-  },
-  emits: ["update:show", "confirm"],
-  setup(__props, { emit: __emit }) {
-    const props = __props;
-    const emit2 = __emit;
-    const { t: t2 } = useI18n();
-    const visible = /* @__PURE__ */ ref(props.show);
-    const selectedTypes = /* @__PURE__ */ ref([]);
-    const clearCacheOptions = /* @__PURE__ */ ref([
-      {
-        label: t2("settings.system.cacheTypes.history.label"),
-        key: "history",
-        description: t2("settings.system.cacheTypes.history.description")
-      },
-      {
-        label: t2("settings.system.cacheTypes.favorite.label"),
-        key: "favorite",
-        description: t2("settings.system.cacheTypes.favorite.description")
-      },
-      {
-        label: t2("settings.system.cacheTypes.user.label"),
-        key: "user",
-        description: t2("settings.system.cacheTypes.user.description")
-      },
-      {
-        label: t2("settings.system.cacheTypes.settings.label"),
-        key: "settings",
-        description: t2("settings.system.cacheTypes.settings.description")
-      },
-      {
-        label: t2("settings.system.cacheTypes.downloads.label"),
-        key: "downloads",
-        description: t2("settings.system.cacheTypes.downloads.description")
-      },
-      {
-        label: t2("settings.system.cacheTypes.resources.label"),
-        key: "resources",
-        description: t2("settings.system.cacheTypes.resources.description")
-      },
-      {
-        label: t2("settings.system.cacheTypes.lyrics.label"),
-        key: "lyrics",
-        description: t2("settings.system.cacheTypes.lyrics.description")
-      }
-    ]);
-    watch(
-      () => props.show,
-      (newVal) => {
-        visible.value = newVal;
-      }
-    );
-    watch(
-      () => visible.value,
-      (newVal) => {
-        emit2("update:show", newVal);
-      }
-    );
-    const handleConfirm = () => {
-      emit2("confirm", selectedTypes.value);
-      selectedTypes.value = [];
-    };
-    const handleCancel = () => {
-      selectedTypes.value = [];
-      visible.value = false;
-    };
-    return (_ctx, _cache) => {
-      const _component_n_checkbox = Checkbox_default;
-      const _component_n_space = Space_default;
-      const _component_n_checkbox_group = CheckboxGroup_default;
-      const _component_n_modal = Modal_default;
-      return openBlock(), createBlock(_component_n_modal, {
-        show: visible.value,
-        "onUpdate:show": _cache[1] || (_cache[1] = ($event) => visible.value = $event),
-        preset: "dialog",
-        title: unref(t2)("settings.system.cache"),
-        "positive-text": unref(t2)("common.confirm"),
-        "negative-text": unref(t2)("common.cancel"),
-        onPositiveClick: handleConfirm,
-        onNegativeClick: handleCancel
-      }, {
-        default: withCtx(() => [
-          createVNode(_component_n_space, { vertical: "" }, {
-            default: withCtx(() => [
-              createBaseVNode("p", null, toDisplayString$1(unref(t2)("settings.system.cacheClearTitle")), 1),
-              createVNode(_component_n_checkbox_group, {
-                value: selectedTypes.value,
-                "onUpdate:value": _cache[0] || (_cache[0] = ($event) => selectedTypes.value = $event)
-              }, {
-                default: withCtx(() => [
-                  createVNode(_component_n_space, { vertical: "" }, {
-                    default: withCtx(() => [
-                      (openBlock(true), createElementBlock(Fragment, null, renderList(clearCacheOptions.value, (option) => {
-                        return openBlock(), createBlock(_component_n_checkbox, {
-                          key: option.key,
-                          value: option.key,
-                          label: option.label
-                        }, {
-                          default: withCtx(() => [
-                            createBaseVNode("div", null, [
-                              createBaseVNode("div", null, toDisplayString$1(unref(t2)(`settings.system.cacheTypes.${option.key}.label`)), 1),
-                              createBaseVNode("div", _hoisted_1$y, toDisplayString$1(unref(t2)(`settings.system.cacheTypes.${option.key}.description`)), 1)
-                            ])
-                          ]),
-                          _: 2
-                        }, 1032, ["value", "label"]);
-                      }), 128))
-                    ]),
-                    _: 1
-                  })
-                ]),
-                _: 1
-              }, 8, ["value"])
-            ]),
-            _: 1
-          })
-        ]),
-        _: 1
-      }, 8, ["show", "title", "positive-text", "negative-text"]);
     };
   }
 });
@@ -104342,95 +104790,36 @@ async function fetchRandomSongsByStyle(style2, count) {
   }
   return songs.slice(0, count);
 }
-const clearAppCache = async (selectedCacheTypes) => {
-  const clearTasks = selectedCacheTypes.map(async (type4) => {
-    var _a2;
-    switch (type4) {
-      case "history":
-        usePlayHistoryStore().clearMusicHistory();
-        break;
-      case "favorite":
-        localStorage.removeItem("favoriteList");
-        break;
-      case "user":
-        useUserStore().handleLogout();
-        break;
-      case "settings":
-        if (window.electron) {
-          window.electron.ipcRenderer.send("set-store-value", "set", localData);
-        }
-        localStorage.removeItem("appSettings");
-        localStorage.removeItem("theme");
-        localStorage.removeItem("lyricData");
-        localStorage.removeItem("lyricFontSize");
-        break;
-      case "downloads":
-        if (window.electron) {
-          window.electron.ipcRenderer.send("clear-downloads-history");
-        }
-        break;
-      case "resources":
-        if (window.electron) {
-          window.electron.ipcRenderer.send("clear-audio-cache");
-          await window.electron.ipcRenderer.invoke("clear-disk-cache", "music");
-        }
-        localStorage.removeItem("lyricCache");
-        localStorage.removeItem("musicUrlCache");
-        try {
-          const { clearAudioCache: clearAudioCache2 } = await __vitePreload(async () => {
-            const { clearAudioCache: clearAudioCache3 } = await Promise.resolve().then(() => webAudioCache);
-            return { clearAudioCache: clearAudioCache3 };
-          }, true ? void 0 : void 0, import.meta.url);
-          await clearAudioCache2();
-        } catch (error) {
-          console.error("清除音频缓存失败:", error);
-        }
-        if (window.caches) {
-          try {
-            const cache2 = await window.caches.open("music-images");
-            const keys2 = await cache2.keys();
-            keys2.forEach((key) => cache2.delete(key));
-          } catch (error) {
-            console.error("清除图片缓存失败:", error);
-          }
-        }
-        break;
-      case "lyrics":
-        if (window.electron) {
-          await window.electron.ipcRenderer.invoke("clear-disk-cache", "lyrics");
-        }
-        if ((_a2 = window.api) == null ? void 0 : _a2.invoke) {
-          await window.api.invoke("clear-lyrics-cache");
-        }
-        break;
-    }
-  });
-  await Promise.all(clearTasks);
-};
-const _hoisted_1$x = { class: "flex items-center gap-2 max-md:flex-wrap" };
-const _hoisted_2$w = { class: "flex items-center gap-3 max-md:flex-wrap" };
-const _hoisted_3$w = { class: "w-40 max-md:w-32" };
-const _hoisted_4$w = { class: "text-xs text-neutral-500" };
-const _hoisted_5$u = { class: "flex items-center gap-2 max-md:flex-wrap" };
-const _hoisted_6$t = { class: "space-y-4" };
-const _hoisted_7$t = { class: "text-sm font-medium mb-1.5" };
-const _hoisted_8$t = { class: "text-sm font-medium mb-1.5" };
-const _hoisted_9$r = {
+async function fetchRandomSongsFromRecommend(count) {
+  const { data } = await getRecommendMusic({ limit: 100 });
+  const songs = (data == null ? void 0 : data.result) || [];
+  if (songs.length === 0) throw new Error("推荐音乐拉取失败");
+  return pickRandom(songs, count);
+}
+const _hoisted_1$y = { class: "flex items-center gap-2 max-md:flex-wrap" };
+const _hoisted_2$x = { class: "flex items-center gap-3 max-md:flex-wrap" };
+const _hoisted_3$x = { class: "w-40 max-md:w-32" };
+const _hoisted_4$x = { class: "text-xs text-neutral-500" };
+const _hoisted_5$v = { class: "flex items-center gap-2 max-md:flex-wrap" };
+const _hoisted_6$u = { class: "space-y-4" };
+const _hoisted_7$u = { class: "text-sm font-medium mb-1.5" };
+const _hoisted_8$u = { class: "text-xs text-neutral-400 mt-1.5" };
+const _hoisted_9$s = { class: "text-sm font-medium mb-1.5" };
+const _hoisted_10$s = {
   key: 1,
   class: "space-y-2"
 };
-const _hoisted_10$r = { class: "text-sm" };
-const _hoisted_11$p = { class: "text-xs text-neutral-500 dark:text-neutral-400 truncate" };
-const _hoisted_12$n = { class: "text-xs text-neutral-400" };
-const _hoisted_13$m = { class: "flex justify-end gap-2" };
-const _sfc_main$y = /* @__PURE__ */ defineComponent({
+const _hoisted_11$q = { class: "text-sm" };
+const _hoisted_12$o = { class: "text-xs text-neutral-500 dark:text-neutral-400 truncate" };
+const _hoisted_13$n = { class: "text-xs text-neutral-400" };
+const _hoisted_14$m = { class: "flex justify-end gap-2" };
+const _sfc_main$z = /* @__PURE__ */ defineComponent({
   __name: "SystemTab",
   setup(__props) {
     const { t: t2 } = useI18n();
     const setData2 = inject(SETTINGS_DATA_KEY);
     const message2 = inject(SETTINGS_MESSAGE_KEY);
     const dialog = inject(SETTINGS_DIALOG_KEY);
-    const showClearCacheModal = /* @__PURE__ */ ref(false);
     const diskCacheStats = /* @__PURE__ */ ref({
       enabled: true,
       directory: "",
@@ -104492,7 +104881,7 @@ const _sfc_main$y = /* @__PURE__ */ defineComponent({
     };
     const startRecommendCache = async () => {
       var _a2;
-      if (!selectedStyle.value || cacheTask.running) return;
+      if (cacheTask.running) return;
       cancelFlag = false;
       cacheTask.running = true;
       cacheTask.total = selectedCount.value;
@@ -104501,7 +104890,7 @@ const _sfc_main$y = /* @__PURE__ */ defineComponent({
       cacheTask.failed = 0;
       cacheTask.currentName = t2("settings.system.recommendPicking");
       try {
-        const songs = await fetchRandomSongsByStyle(selectedStyle.value, selectedCount.value);
+        const songs = selectedStyle.value ? await fetchRandomSongsByStyle(selectedStyle.value, selectedCount.value) : await fetchRandomSongsFromRecommend(selectedCount.value);
         if (songs.length === 0) {
           message2.error(t2("settings.system.recommendNoSongs"));
           return;
@@ -104772,11 +105161,6 @@ const _sfc_main$y = /* @__PURE__ */ defineComponent({
         message2.error(t2("settings.system.messages.diskCacheClearFailed"));
       }
     };
-    const clearCache = async (selectedCacheTypes) => {
-      await clearAppCache(selectedCacheTypes);
-      await refreshDiskCacheStats();
-      message2.success(t2("settings.system.messages.clearSuccess"));
-    };
     const restartApp = () => {
       window.electron.ipcRenderer.send("restart");
     };
@@ -104788,11 +105172,11 @@ const _sfc_main$y = /* @__PURE__ */ defineComponent({
       const _component_n_switch = Switch_default;
       const _component_n_progress = Progress_default;
       const _component_n_modal = Modal_default;
-      return openBlock(), createBlock(_sfc_main$O, {
+      return openBlock(), createBlock(_sfc_main$Q, {
         title: unref(t2)("settings.sections.system")
       }, {
         default: withCtx(() => [
-          createVNode(_sfc_main$P, {
+          createVNode(_sfc_main$R, {
             title: unref(t2)("settings.system.diskCache"),
             description: unref(t2)("settings.system.diskCacheDesc")
           }, {
@@ -104812,18 +105196,18 @@ const _sfc_main$y = /* @__PURE__ */ defineComponent({
             ]),
             _: 1
           }, 8, ["title", "description"]),
-          unref(isCapacitorNative) ? (openBlock(), createBlock(_sfc_main$P, {
+          unref(isCapacitorNative) ? (openBlock(), createBlock(_sfc_main$R, {
             key: 0,
             title: unref(t2)("settings.system.recommendCache"),
             description: unref(t2)("settings.system.recommendCacheDesc")
           }, {
             action: withCtx(() => [
-              createVNode(_sfc_main$Q, {
+              createVNode(_sfc_main$S, {
                 disabled: !diskCacheEnabled.value || cacheTask.running,
                 onClick: openRecommendModal
               }, {
                 default: withCtx(() => [
-                  _cache[13] || (_cache[13] = createBaseVNode("i", { class: "ri-shuffle-line mr-1" }, null, -1)),
+                  _cache[11] || (_cache[11] = createBaseVNode("i", { class: "ri-shuffle-line mr-1" }, null, -1)),
                   createTextVNode(toDisplayString$1(unref(t2)("settings.system.recommendCacheBtn")), 1)
                 ]),
                 _: 1
@@ -104831,21 +105215,21 @@ const _sfc_main$y = /* @__PURE__ */ defineComponent({
             ]),
             _: 1
           }, 8, ["title", "description"])) : createCommentVNode("", true),
-          createVNode(_sfc_main$P, {
+          createVNode(_sfc_main$R, {
             title: unref(t2)("settings.system.cacheDirectory"),
             description: cacheDirectoryText.value
           }, createSlots({ _: 2 }, [
             unref(isElectron) ? {
               name: "action",
               fn: withCtx(() => [
-                createBaseVNode("div", _hoisted_1$x, [
-                  createVNode(_sfc_main$Q, { onClick: selectCacheDirectory }, {
+                createBaseVNode("div", _hoisted_1$y, [
+                  createVNode(_sfc_main$S, { onClick: selectCacheDirectory }, {
                     default: withCtx(() => [
                       createTextVNode(toDisplayString$1(unref(t2)("settings.system.selectDirectory")), 1)
                     ]),
                     _: 1
                   }),
-                  createVNode(_sfc_main$Q, { onClick: openCacheDirectory }, {
+                  createVNode(_sfc_main$S, { onClick: openCacheDirectory }, {
                     default: withCtx(() => [
                       createTextVNode(toDisplayString$1(unref(t2)("settings.system.openDirectory")), 1)
                     ]),
@@ -104856,12 +105240,12 @@ const _sfc_main$y = /* @__PURE__ */ defineComponent({
               key: "0"
             } : void 0
           ]), 1032, ["title", "description"]),
-          createVNode(_sfc_main$P, {
+          createVNode(_sfc_main$R, {
             title: unref(t2)("settings.system.cacheMaxSize"),
             description: unref(t2)("settings.system.cacheMaxSizeDesc")
           }, {
             action: withCtx(() => [
-              createVNode(_sfc_main$J, {
+              createVNode(_sfc_main$L, {
                 modelValue: unref(setData2).diskCacheMaxSizeMB,
                 "onUpdate:modelValue": _cache[1] || (_cache[1] = ($event) => unref(setData2).diskCacheMaxSizeMB = $event),
                 type: "number",
@@ -104874,12 +105258,12 @@ const _sfc_main$y = /* @__PURE__ */ defineComponent({
             ]),
             _: 1
           }, 8, ["title", "description"]),
-          createVNode(_sfc_main$P, {
+          createVNode(_sfc_main$R, {
             title: unref(t2)("settings.system.cleanupPolicy"),
             description: unref(t2)("settings.system.cleanupPolicyDesc")
           }, {
             default: withCtx(() => [
-              createVNode(_sfc_main$N, {
+              createVNode(_sfc_main$P, {
                 modelValue: unref(setData2).diskCacheCleanupPolicy,
                 "onUpdate:modelValue": _cache[2] || (_cache[2] = ($event) => unref(setData2).diskCacheCleanupPolicy = $event),
                 options: cleanupPolicyOptions.value,
@@ -104888,7 +105272,7 @@ const _sfc_main$y = /* @__PURE__ */ defineComponent({
             ]),
             _: 1
           }, 8, ["title", "description"]),
-          createVNode(_sfc_main$P, {
+          createVNode(_sfc_main$R, {
             title: unref(t2)("settings.system.cacheStatus"),
             description: unref(t2)("settings.system.cacheStatusDesc", {
               used: formatBytes(diskCacheStats.value.totalSizeBytes),
@@ -104896,18 +105280,18 @@ const _sfc_main$y = /* @__PURE__ */ defineComponent({
             })
           }, {
             action: withCtx(() => [
-              createBaseVNode("div", _hoisted_2$w, [
-                createBaseVNode("div", _hoisted_3$w, [
+              createBaseVNode("div", _hoisted_2$x, [
+                createBaseVNode("div", _hoisted_3$x, [
                   createVNode(_component_n_progress, {
                     type: "line",
                     percentage: diskCacheUsagePercent.value
                   }, null, 8, ["percentage"])
                 ]),
-                createBaseVNode("span", _hoisted_4$w, toDisplayString$1(unref(t2)("settings.system.cacheStatusDetail", {
+                createBaseVNode("span", _hoisted_4$x, toDisplayString$1(unref(t2)("settings.system.cacheStatusDetail", {
                   musicCount: diskCacheStats.value.musicFiles,
                   lyricCount: diskCacheStats.value.lyricFiles
                 })), 1),
-                createVNode(_sfc_main$Q, {
+                createVNode(_sfc_main$S, {
                   onClick: _cache[3] || (_cache[3] = ($event) => refreshDiskCacheStats(false))
                 }, {
                   default: withCtx(() => [
@@ -104919,13 +105303,13 @@ const _sfc_main$y = /* @__PURE__ */ defineComponent({
             ]),
             _: 1
           }, 8, ["title", "description"]),
-          createVNode(_sfc_main$P, {
+          createVNode(_sfc_main$R, {
             title: unref(t2)("settings.system.manageDiskCache"),
             description: unref(t2)("settings.system.manageDiskCacheDesc")
           }, {
             action: withCtx(() => [
-              createBaseVNode("div", _hoisted_5$u, [
-                createVNode(_sfc_main$Q, {
+              createBaseVNode("div", _hoisted_5$v, [
+                createVNode(_sfc_main$S, {
                   onClick: _cache[4] || (_cache[4] = ($event) => clearDiskCacheByScope("music"))
                 }, {
                   default: withCtx(() => [
@@ -104933,7 +105317,7 @@ const _sfc_main$y = /* @__PURE__ */ defineComponent({
                   ]),
                   _: 1
                 }),
-                createVNode(_sfc_main$Q, {
+                createVNode(_sfc_main$S, {
                   onClick: _cache[5] || (_cache[5] = ($event) => clearDiskCacheByScope("lyrics"))
                 }, {
                   default: withCtx(() => [
@@ -104941,7 +105325,7 @@ const _sfc_main$y = /* @__PURE__ */ defineComponent({
                   ]),
                   _: 1
                 }),
-                createVNode(_sfc_main$Q, {
+                createVNode(_sfc_main$S, {
                   variant: "danger",
                   onClick: _cache[6] || (_cache[6] = ($event) => clearDiskCacheByScope("all"))
                 }, {
@@ -104954,29 +105338,13 @@ const _sfc_main$y = /* @__PURE__ */ defineComponent({
             ]),
             _: 1
           }, 8, ["title", "description"]),
-          createVNode(_sfc_main$P, {
-            title: unref(t2)("settings.system.cache"),
-            description: unref(t2)("settings.system.cacheDesc")
-          }, {
-            default: withCtx(() => [
-              createVNode(_sfc_main$Q, {
-                onClick: _cache[7] || (_cache[7] = ($event) => showClearCacheModal.value = true)
-              }, {
-                default: withCtx(() => [
-                  createTextVNode(toDisplayString$1(unref(t2)("settings.system.cacheDesc")), 1)
-                ]),
-                _: 1
-              })
-            ]),
-            _: 1
-          }, 8, ["title", "description"]),
-          unref(isElectron) ? (openBlock(), createBlock(_sfc_main$P, {
+          unref(isElectron) ? (openBlock(), createBlock(_sfc_main$R, {
             key: 1,
             title: unref(t2)("settings.system.restart"),
             description: unref(t2)("settings.system.restartDesc")
           }, {
             default: withCtx(() => [
-              createVNode(_sfc_main$Q, { onClick: restartApp }, {
+              createVNode(_sfc_main$S, { onClick: restartApp }, {
                 default: withCtx(() => [
                   createTextVNode(toDisplayString$1(unref(t2)("settings.system.restart")), 1)
                 ]),
@@ -104985,14 +105353,9 @@ const _sfc_main$y = /* @__PURE__ */ defineComponent({
             ]),
             _: 1
           }, 8, ["title", "description"])) : createCommentVNode("", true),
-          createVNode(_sfc_main$z, {
-            show: showClearCacheModal.value,
-            "onUpdate:show": _cache[8] || (_cache[8] = ($event) => showClearCacheModal.value = $event),
-            onConfirm: clearCache
-          }, null, 8, ["show"]),
           createVNode(_component_n_modal, {
             show: recommendModalVisible.value,
-            "onUpdate:show": _cache[12] || (_cache[12] = ($event) => recommendModalVisible.value = $event),
+            "onUpdate:show": _cache[10] || (_cache[10] = ($event) => recommendModalVisible.value = $event),
             preset: "card",
             title: unref(t2)("settings.system.recommendCache"),
             class: "w-[22rem] max-w-[92vw]",
@@ -105000,63 +105363,63 @@ const _sfc_main$y = /* @__PURE__ */ defineComponent({
             closable: !cacheTask.running
           }, {
             default: withCtx(() => [
-              createBaseVNode("div", _hoisted_6$t, [
+              createBaseVNode("div", _hoisted_6$u, [
                 !cacheTask.running ? (openBlock(), createElementBlock(Fragment, { key: 0 }, [
                   createBaseVNode("div", null, [
-                    createBaseVNode("p", _hoisted_7$t, toDisplayString$1(unref(t2)("settings.system.recommendStyle")), 1),
-                    createVNode(_sfc_main$N, {
+                    createBaseVNode("p", _hoisted_7$u, toDisplayString$1(unref(t2)("settings.system.recommendStyle")), 1),
+                    createVNode(_sfc_main$P, {
                       modelValue: selectedStyle.value,
-                      "onUpdate:modelValue": _cache[9] || (_cache[9] = ($event) => selectedStyle.value = $event),
+                      "onUpdate:modelValue": _cache[7] || (_cache[7] = ($event) => selectedStyle.value = $event),
                       options: styleOptions.value,
                       width: "w-full",
                       placeholder: unref(t2)("settings.system.recommendSelectStyle")
-                    }, null, 8, ["modelValue", "options", "placeholder"])
+                    }, null, 8, ["modelValue", "options", "placeholder"]),
+                    createBaseVNode("p", _hoisted_8$u, toDisplayString$1(unref(t2)("settings.system.recommendStyleHint")), 1)
                   ]),
                   createBaseVNode("div", null, [
-                    createBaseVNode("p", _hoisted_8$t, toDisplayString$1(unref(t2)("settings.system.recommendCount")), 1),
-                    createVNode(_sfc_main$N, {
+                    createBaseVNode("p", _hoisted_9$s, toDisplayString$1(unref(t2)("settings.system.recommendCount")), 1),
+                    createVNode(_sfc_main$P, {
                       modelValue: selectedCount.value,
-                      "onUpdate:modelValue": _cache[10] || (_cache[10] = ($event) => selectedCount.value = $event),
+                      "onUpdate:modelValue": _cache[8] || (_cache[8] = ($event) => selectedCount.value = $event),
                       options: unref(countOptions),
                       width: "w-full"
                     }, null, 8, ["modelValue", "options"])
                   ])
-                ], 64)) : (openBlock(), createElementBlock("div", _hoisted_9$r, [
-                  createBaseVNode("p", _hoisted_10$r, toDisplayString$1(unref(t2)("settings.system.recommendProgress", { done: cacheTask.done + 1, total: cacheTask.total })), 1),
-                  createBaseVNode("p", _hoisted_11$p, toDisplayString$1(cacheTask.currentName), 1),
+                ], 64)) : (openBlock(), createElementBlock("div", _hoisted_10$s, [
+                  createBaseVNode("p", _hoisted_11$q, toDisplayString$1(unref(t2)("settings.system.recommendProgress", { done: cacheTask.done + 1, total: cacheTask.total })), 1),
+                  createBaseVNode("p", _hoisted_12$o, toDisplayString$1(cacheTask.currentName), 1),
                   createVNode(_component_n_progress, {
                     type: "line",
                     percentage: cachePercent.value,
                     "show-indicator": false
                   }, null, 8, ["percentage"]),
-                  createBaseVNode("p", _hoisted_12$n, [
+                  createBaseVNode("p", _hoisted_13$n, [
                     createTextVNode(toDisplayString$1(unref(t2)("settings.system.recommendSuccess", { success: cacheTask.success })), 1),
                     cacheTask.failed > 0 ? (openBlock(), createElementBlock(Fragment, { key: 0 }, [
                       createTextVNode(" · " + toDisplayString$1(unref(t2)("settings.system.recommendFailed", { failed: cacheTask.failed })), 1)
                     ], 64)) : createCommentVNode("", true)
                   ])
                 ])),
-                createBaseVNode("div", _hoisted_13$m, [
-                  !cacheTask.running ? (openBlock(), createBlock(_sfc_main$Q, {
+                createBaseVNode("div", _hoisted_14$m, [
+                  !cacheTask.running ? (openBlock(), createBlock(_sfc_main$S, {
                     key: 0,
                     variant: "danger",
-                    onClick: _cache[11] || (_cache[11] = ($event) => recommendModalVisible.value = false)
+                    onClick: _cache[9] || (_cache[9] = ($event) => recommendModalVisible.value = false)
                   }, {
                     default: withCtx(() => [
                       createTextVNode(toDisplayString$1(unref(t2)("common.cancel")), 1)
                     ]),
                     _: 1
                   })) : createCommentVNode("", true),
-                  !cacheTask.running ? (openBlock(), createBlock(_sfc_main$Q, {
+                  !cacheTask.running ? (openBlock(), createBlock(_sfc_main$S, {
                     key: 1,
-                    disabled: !selectedStyle.value,
                     onClick: startRecommendCache
                   }, {
                     default: withCtx(() => [
                       createTextVNode(toDisplayString$1(unref(t2)("settings.system.recommendStart")), 1)
                     ]),
                     _: 1
-                  }, 8, ["disabled"])) : (openBlock(), createBlock(_sfc_main$Q, {
+                  })) : (openBlock(), createBlock(_sfc_main$S, {
                     key: 2,
                     variant: "danger",
                     onClick: cancelRecommendCache
@@ -105077,20 +105440,21 @@ const _sfc_main$y = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _hoisted_1$w = { class: "h-full w-full bg-white dark:bg-black transition-colors duration-500 flex flex-col" };
-const _hoisted_2$v = { class: "flex-shrink-0 border-b border-gray-100 dark:border-gray-800 bg-white dark:bg-black z-10 page-padding pt-6 pb-2" };
-const _hoisted_3$v = { class: "text-2xl md:text-3xl font-bold text-neutral-900 dark:text-white mb-6" };
-const _hoisted_4$v = { class: "w-full overflow-x-auto scrollbar-none" };
-const _hoisted_5$t = { class: "flex items-center pl-2 pb-2 whitespace-nowrap" };
-const _hoisted_6$s = ["onClick"];
-const _hoisted_7$s = { class: "w-full mx-auto pb-32 pt-6 page-padding" };
-const _hoisted_8$s = { class: "animate-fade-in" };
-const _hoisted_9$q = { class: "animate-fade-in" };
-const _hoisted_10$q = { class: "animate-fade-in" };
-const _hoisted_11$o = { class: "animate-fade-in" };
-const _hoisted_12$m = { class: "animate-fade-in" };
-const _hoisted_13$l = { class: "animate-fade-in" };
-const _sfc_main$x = /* @__PURE__ */ defineComponent({
+const _hoisted_1$x = { class: "h-full w-full bg-white dark:bg-black transition-colors duration-500 flex flex-col" };
+const _hoisted_2$w = { class: "flex-shrink-0 border-b border-gray-100 dark:border-gray-800 bg-white dark:bg-black z-10 page-padding pt-6 pb-2" };
+const _hoisted_3$w = { class: "text-2xl md:text-3xl font-bold text-neutral-900 dark:text-white mb-6" };
+const _hoisted_4$w = { class: "w-full overflow-x-auto scrollbar-none" };
+const _hoisted_5$u = { class: "flex items-center pl-2 pb-2 whitespace-nowrap" };
+const _hoisted_6$t = ["onClick"];
+const _hoisted_7$t = { class: "w-full mx-auto pb-32 pt-6 page-padding" };
+const _hoisted_8$t = { class: "animate-fade-in" };
+const _hoisted_9$r = { class: "animate-fade-in" };
+const _hoisted_10$r = { class: "animate-fade-in" };
+const _hoisted_11$p = { class: "animate-fade-in" };
+const _hoisted_12$n = { class: "animate-fade-in" };
+const _hoisted_13$m = { class: "animate-fade-in" };
+const _hoisted_14$l = { class: "animate-fade-in" };
+const _sfc_main$y = /* @__PURE__ */ defineComponent({
   __name: "index",
   setup(__props) {
     const settingsStore = useSettingsStore();
@@ -105123,6 +105487,7 @@ const _sfc_main$x = /* @__PURE__ */ defineComponent({
     );
     onUnmounted(() => {
       settingsStore.setSetData(localSetData.value);
+      settingsStore.flushSettings();
     });
     provide(SETTINGS_DATA_KEY, setData2);
     provide(SETTINGS_MESSAGE_KEY, message2);
@@ -105134,7 +105499,9 @@ const _sfc_main$x = /* @__PURE__ */ defineComponent({
       { id: "application", electron: true },
       { id: "network", electron: true },
       // 系统管理（磁盘缓存）三端通用：安卓/Web 走渲染端缓存实现
-      { id: "system" }
+      { id: "system" },
+      // 其他设置：数据同步（WebDAV）与遥控入口
+      { id: "other" }
     ];
     const navSections = computed(() => {
       return settingSections.filter(
@@ -105165,11 +105532,11 @@ const _sfc_main$x = /* @__PURE__ */ defineComponent({
     });
     return (_ctx, _cache) => {
       const _component_n_scrollbar = Scrollbar;
-      return openBlock(), createElementBlock("div", _hoisted_1$w, [
-        createBaseVNode("div", _hoisted_2$v, [
-          createBaseVNode("h1", _hoisted_3$v, toDisplayString$1(unref(t2)("common.settings")), 1),
-          createBaseVNode("div", _hoisted_4$v, [
-            createBaseVNode("div", _hoisted_5$t, [
+      return openBlock(), createElementBlock("div", _hoisted_1$x, [
+        createBaseVNode("div", _hoisted_2$w, [
+          createBaseVNode("h1", _hoisted_3$w, toDisplayString$1(unref(t2)("common.settings")), 1),
+          createBaseVNode("div", _hoisted_4$w, [
+            createBaseVNode("div", _hoisted_5$u, [
               (openBlock(true), createElementBlock(Fragment, null, renderList(navSections.value, (section) => {
                 return openBlock(), createElementBlock("div", {
                   key: section.id,
@@ -105178,43 +105545,48 @@ const _sfc_main$x = /* @__PURE__ */ defineComponent({
                     currentSection.value === section.id ? "bg-primary text-white shadow-lg shadow-primary/25 scale-105" : "bg-gray-100 dark:bg-neutral-900 text-neutral-600 dark:text-neutral-400 hover:bg-gray-200 dark:hover:bg-neutral-800 hover:text-neutral-900 dark:hover:text-white"
                   ]),
                   onClick: ($event) => currentSection.value = section.id
-                }, toDisplayString$1(section.title), 11, _hoisted_6$s);
+                }, toDisplayString$1(section.title), 11, _hoisted_6$t);
               }), 128))
             ])
           ])
         ]),
         createVNode(_component_n_scrollbar, { class: "flex-1" }, {
           default: withCtx(() => [
-            createBaseVNode("div", _hoisted_7$s, [
-              withDirectives(createBaseVNode("div", _hoisted_8$s, [
-                createVNode(_sfc_main$I)
+            createBaseVNode("div", _hoisted_7$t, [
+              withDirectives(createBaseVNode("div", _hoisted_8$t, [
+                createVNode(_sfc_main$K)
               ], 512), [
                 [vShow, currentSection.value === "basic"]
               ]),
-              withDirectives(createBaseVNode("div", _hoisted_9$q, [
+              withDirectives(createBaseVNode("div", _hoisted_9$r, [
                 createVNode(_sfc_main$D)
               ], 512), [
                 [vShow, currentSection.value === "playback"]
               ]),
-              withDirectives(createBaseVNode("div", _hoisted_10$q, [
+              withDirectives(createBaseVNode("div", _hoisted_10$r, [
                 createVNode(_sfc_main$A)
               ], 512), [
                 [vShow, currentSection.value === "source"]
               ]),
-              withDirectives(createBaseVNode("div", _hoisted_11$o, [
-                createVNode(_sfc_main$M)
+              withDirectives(createBaseVNode("div", _hoisted_11$p, [
+                createVNode(_sfc_main$O)
               ], 512), [
                 [vShow, currentSection.value === "application"]
               ]),
-              withDirectives(createBaseVNode("div", _hoisted_12$m, [
-                createVNode(_sfc_main$F)
+              withDirectives(createBaseVNode("div", _hoisted_12$n, [
+                createVNode(_sfc_main$H)
               ], 512), [
                 [vShow, currentSection.value === "network"]
               ]),
-              withDirectives(createBaseVNode("div", _hoisted_13$l, [
-                createVNode(_sfc_main$y)
+              withDirectives(createBaseVNode("div", _hoisted_13$m, [
+                createVNode(_sfc_main$z)
               ], 512), [
                 [vShow, currentSection.value === "system"]
+              ]),
+              withDirectives(createBaseVNode("div", _hoisted_14$l, [
+                createVNode(_sfc_main$F)
+              ], 512), [
+                [vShow, currentSection.value === "other"]
               ]),
               _cache[0] || (_cache[0] = createBaseVNode("div", { class: "h-20" }, null, -1)),
               createVNode(PlayBottom)
@@ -105226,10 +105598,10 @@ const _sfc_main$x = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const index$a = /* @__PURE__ */ _export_sfc(_sfc_main$x, [["__scopeId", "data-v-209b165e"]]);
-const index$b = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+const index$b = /* @__PURE__ */ _export_sfc(_sfc_main$y, [["__scopeId", "data-v-50e8ccca"]]);
+const index$c = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
-  default: index$a
+  default: index$b
 }, Symbol.toStringTag, { value: "Module" }));
 function resolve(path) {
   const posix = path.split("/").filter((item) => item !== ".");
@@ -105821,46 +106193,46 @@ function useScrollTitle(title, titleEl) {
     store.clear();
   });
 }
-const _hoisted_1$v = { class: "h-full w-full bg-white dark:bg-neutral-900 transition-colors duration-500" };
-const _hoisted_2$u = { class: "w-full pb-32" };
-const _hoisted_3$u = { key: 0 };
-const _hoisted_4$u = { class: "page-padding-x pt-8" };
-const _hoisted_5$s = { class: "grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6" };
-const _hoisted_6$r = { class: "page-padding-x pt-6 md:pt-8 pb-4" };
-const _hoisted_7$r = {
+const _hoisted_1$w = { class: "h-full w-full bg-white dark:bg-neutral-900 transition-colors duration-500" };
+const _hoisted_2$v = { class: "w-full pb-32" };
+const _hoisted_3$v = { key: 0 };
+const _hoisted_4$v = { class: "page-padding-x pt-8" };
+const _hoisted_5$t = { class: "grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6" };
+const _hoisted_6$s = { class: "page-padding-x pt-6 md:pt-8 pb-4" };
+const _hoisted_7$s = {
   key: 0,
   class: "flex flex-col items-center justify-center py-20 text-neutral-400 dark:text-neutral-500"
 };
-const _hoisted_8$r = {
+const _hoisted_8$s = {
   key: 1,
   class: "page-padding-x"
 };
-const _hoisted_9$p = { class: "grid grid-cols-2 gap-4 gap-y-6 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6" };
-const _hoisted_10$p = ["onClick"];
-const _hoisted_11$n = { class: "relative mx-auto w-fit" };
-const _hoisted_12$l = { class: "w-20 h-20 md:w-24 md:h-24 rounded-full overflow-hidden shadow-lg ring-2 ring-transparent group-hover:ring-primary/30 transition-all duration-300" };
-const _hoisted_13$k = ["src", "alt"];
-const _hoisted_14$j = {
+const _hoisted_9$q = { class: "grid grid-cols-2 gap-4 gap-y-6 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6" };
+const _hoisted_10$q = ["onClick"];
+const _hoisted_11$o = { class: "relative mx-auto w-fit" };
+const _hoisted_12$m = { class: "w-20 h-20 md:w-24 md:h-24 rounded-full overflow-hidden shadow-lg ring-2 ring-transparent group-hover:ring-primary/30 transition-all duration-300" };
+const _hoisted_13$l = ["src", "alt"];
+const _hoisted_14$k = {
   key: 0,
   class: "absolute -bottom-0.5 -right-0.5 w-6 h-6 rounded-full bg-white dark:bg-neutral-800 flex items-center justify-center shadow-md"
 };
-const _hoisted_15$j = { class: "mt-3 text-center" };
-const _hoisted_16$i = { class: "text-sm font-semibold text-neutral-800 dark:text-neutral-100 group-hover:text-primary transition-colors truncate px-1" };
-const _hoisted_17$h = { class: "mt-1 text-xs text-neutral-400 dark:text-neutral-500 line-clamp-1 px-1" };
-const _hoisted_18$h = {
+const _hoisted_15$k = { class: "mt-3 text-center" };
+const _hoisted_16$j = { class: "text-sm font-semibold text-neutral-800 dark:text-neutral-100 group-hover:text-primary transition-colors truncate px-1" };
+const _hoisted_17$i = { class: "mt-1 text-xs text-neutral-400 dark:text-neutral-500 line-clamp-1 px-1" };
+const _hoisted_18$i = {
   key: 0,
   class: "flex items-center justify-center gap-2 py-8"
 };
-const _hoisted_19$h = { class: "text-sm text-neutral-400 dark:text-neutral-500" };
-const _hoisted_20$f = {
+const _hoisted_19$i = { class: "text-sm text-neutral-400 dark:text-neutral-500" };
+const _hoisted_20$g = {
   key: 1,
   class: "flex justify-center py-8"
 };
-const _hoisted_21$f = {
+const _hoisted_21$g = {
   key: 2,
   class: "text-center text-sm text-neutral-400 dark:text-neutral-500 py-8"
 };
-const _sfc_main$w = /* @__PURE__ */ defineComponent({
+const _sfc_main$x = /* @__PURE__ */ defineComponent({
   ...{
     name: "UserFollows"
   },
@@ -105958,14 +106330,14 @@ const _sfc_main$w = /* @__PURE__ */ defineComponent({
     );
     return (_ctx, _cache) => {
       const _component_n_scrollbar = Scrollbar;
-      return openBlock(), createElementBlock("div", _hoisted_1$v, [
+      return openBlock(), createElementBlock("div", _hoisted_1$w, [
         createVNode(_component_n_scrollbar, { class: "h-full" }, {
           default: withCtx(() => [
-            createBaseVNode("div", _hoisted_2$u, [
-              followListLoading.value && followList.value.length === 0 ? (openBlock(), createElementBlock("div", _hoisted_3$u, [
-                createBaseVNode("div", _hoisted_4$u, [
+            createBaseVNode("div", _hoisted_2$v, [
+              followListLoading.value && followList.value.length === 0 ? (openBlock(), createElementBlock("div", _hoisted_3$v, [
+                createBaseVNode("div", _hoisted_4$v, [
                   _cache[1] || (_cache[1] = createBaseVNode("div", { class: "h-8 w-48 mb-6 skeleton-shimmer rounded-xl" }, null, -1)),
-                  createBaseVNode("div", _hoisted_5$s, [
+                  createBaseVNode("div", _hoisted_5$t, [
                     (openBlock(), createElementBlock(Fragment, null, renderList(12, (i2) => {
                       return createBaseVNode("div", {
                         key: i2,
@@ -105979,7 +106351,7 @@ const _sfc_main$w = /* @__PURE__ */ defineComponent({
                   ])
                 ])
               ])) : (openBlock(), createElementBlock(Fragment, { key: 1 }, [
-                createBaseVNode("section", _hoisted_6$r, [
+                createBaseVNode("section", _hoisted_6$s, [
                   createBaseVNode("h1", {
                     ref_key: "titleElRef",
                     ref: titleElRef,
@@ -105992,11 +106364,11 @@ const _sfc_main$w = /* @__PURE__ */ defineComponent({
                     ], 64))
                   ], 512)
                 ]),
-                followList.value.length === 0 ? (openBlock(), createElementBlock("div", _hoisted_7$r, [
+                followList.value.length === 0 ? (openBlock(), createElementBlock("div", _hoisted_7$s, [
                   _cache[2] || (_cache[2] = createBaseVNode("i", { class: "ri-user-follow-line text-5xl mb-4 opacity-50" }, null, -1)),
                   createBaseVNode("p", null, toDisplayString$1(unref(t2)("user.follow.noFollowings")), 1)
-                ])) : (openBlock(), createElementBlock("section", _hoisted_8$r, [
-                  createBaseVNode("div", _hoisted_9$p, [
+                ])) : (openBlock(), createElementBlock("section", _hoisted_8$s, [
+                  createBaseVNode("div", _hoisted_9$q, [
                     (openBlock(true), createElementBlock(Fragment, null, renderList(followList.value, (item, index2) => {
                       return openBlock(), createElementBlock("div", {
                         key: item.userId,
@@ -106004,35 +106376,35 @@ const _sfc_main$w = /* @__PURE__ */ defineComponent({
                         style: normalizeStyle({ animationDelay: `${index2 * 0.03}s` }),
                         onClick: ($event) => viewUserDetail(item.userId, item.nickname)
                       }, [
-                        createBaseVNode("div", _hoisted_11$n, [
-                          createBaseVNode("div", _hoisted_12$l, [
+                        createBaseVNode("div", _hoisted_11$o, [
+                          createBaseVNode("div", _hoisted_12$m, [
                             createBaseVNode("img", {
                               src: unref(getImgUrl)(item.avatarUrl, "100y100"),
                               alt: item.nickname,
                               class: "w-full h-full object-cover transition-transform duration-500 group-hover:scale-110",
                               loading: "lazy"
-                            }, null, 8, _hoisted_13$k)
+                            }, null, 8, _hoisted_13$l)
                           ]),
-                          isArtist(item) ? (openBlock(), createElementBlock("div", _hoisted_14$j, [..._cache[3] || (_cache[3] = [
+                          isArtist(item) ? (openBlock(), createElementBlock("div", _hoisted_14$k, [..._cache[3] || (_cache[3] = [
                             createBaseVNode("i", { class: "ri-verified-badge-fill text-primary text-sm" }, null, -1)
                           ])])) : createCommentVNode("", true)
                         ]),
-                        createBaseVNode("div", _hoisted_15$j, [
-                          createBaseVNode("h3", _hoisted_16$i, toDisplayString$1(item.nickname), 1),
-                          createBaseVNode("p", _hoisted_17$h, toDisplayString$1(item.signature || unref(t2)("user.follow.noSignature")), 1)
+                        createBaseVNode("div", _hoisted_15$k, [
+                          createBaseVNode("h3", _hoisted_16$j, toDisplayString$1(item.nickname), 1),
+                          createBaseVNode("p", _hoisted_17$i, toDisplayString$1(item.signature || unref(t2)("user.follow.noSignature")), 1)
                         ])
-                      ], 12, _hoisted_10$p);
+                      ], 12, _hoisted_10$q);
                     }), 128))
                   ]),
-                  followListLoading.value ? (openBlock(), createElementBlock("div", _hoisted_18$h, [
+                  followListLoading.value ? (openBlock(), createElementBlock("div", _hoisted_18$i, [
                     _cache[4] || (_cache[4] = createBaseVNode("div", { class: "w-5 h-5 border-2 border-primary/30 border-t-primary rounded-full animate-spin" }, null, -1)),
-                    createBaseVNode("span", _hoisted_19$h, toDisplayString$1(unref(t2)("common.loading")), 1)
-                  ])) : hasMoreFollows.value ? (openBlock(), createElementBlock("div", _hoisted_20$f, [
+                    createBaseVNode("span", _hoisted_19$i, toDisplayString$1(unref(t2)("common.loading")), 1)
+                  ])) : hasMoreFollows.value ? (openBlock(), createElementBlock("div", _hoisted_20$g, [
                     createBaseVNode("button", {
                       class: "px-6 py-2.5 rounded-full bg-neutral-100 dark:bg-neutral-800 hover:bg-neutral-200 dark:hover:bg-neutral-700 text-sm font-medium text-neutral-700 dark:text-neutral-200 transition-all duration-200 hover:scale-105 active:scale-95",
                       onClick: loadMoreFollows
                     }, toDisplayString$1(unref(t2)("user.follow.loadMore")), 1)
-                  ])) : followList.value.length > 0 ? (openBlock(), createElementBlock("div", _hoisted_21$f, " — " + toDisplayString$1(unref(t2)("common.noMore") || "没有更多了") + " — ", 1)) : createCommentVNode("", true)
+                  ])) : followList.value.length > 0 ? (openBlock(), createElementBlock("div", _hoisted_21$g, " — " + toDisplayString$1(unref(t2)("common.noMore") || "没有更多了") + " — ", 1)) : createCommentVNode("", true)
                 ]))
               ], 64))
             ])
@@ -106044,51 +106416,51 @@ const _sfc_main$w = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const follows = /* @__PURE__ */ _export_sfc(_sfc_main$w, [["__scopeId", "data-v-2464936e"]]);
+const follows = /* @__PURE__ */ _export_sfc(_sfc_main$x, [["__scopeId", "data-v-2464936e"]]);
 const follows$1 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
   default: follows
 }, Symbol.toStringTag, { value: "Module" }));
-const _hoisted_1$u = { class: "h-full w-full bg-white dark:bg-neutral-900 transition-colors duration-500" };
-const _hoisted_2$t = { class: "w-full pb-32" };
-const _hoisted_3$t = { key: 0 };
-const _hoisted_4$t = { class: "page-padding-x pt-8" };
-const _hoisted_5$r = { class: "grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6" };
-const _hoisted_6$q = { class: "page-padding-x pt-6 md:pt-8 pb-4" };
-const _hoisted_7$q = {
+const _hoisted_1$v = { class: "h-full w-full bg-white dark:bg-neutral-900 transition-colors duration-500" };
+const _hoisted_2$u = { class: "w-full pb-32" };
+const _hoisted_3$u = { key: 0 };
+const _hoisted_4$u = { class: "page-padding-x pt-8" };
+const _hoisted_5$s = { class: "grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6" };
+const _hoisted_6$r = { class: "page-padding-x pt-6 md:pt-8 pb-4" };
+const _hoisted_7$r = {
   key: 0,
   class: "flex flex-col items-center justify-center py-20 text-neutral-400 dark:text-neutral-500"
 };
-const _hoisted_8$q = {
+const _hoisted_8$r = {
   key: 1,
   class: "page-padding-x"
 };
-const _hoisted_9$o = { class: "grid grid-cols-2 gap-4 gap-y-6 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6" };
-const _hoisted_10$o = ["onClick"];
-const _hoisted_11$m = { class: "relative mx-auto w-fit" };
-const _hoisted_12$k = { class: "w-20 h-20 md:w-24 md:h-24 rounded-full overflow-hidden shadow-lg ring-2 ring-transparent group-hover:ring-primary/30 transition-all duration-300" };
-const _hoisted_13$j = ["src", "alt"];
-const _hoisted_14$i = {
+const _hoisted_9$p = { class: "grid grid-cols-2 gap-4 gap-y-6 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6" };
+const _hoisted_10$p = ["onClick"];
+const _hoisted_11$n = { class: "relative mx-auto w-fit" };
+const _hoisted_12$l = { class: "w-20 h-20 md:w-24 md:h-24 rounded-full overflow-hidden shadow-lg ring-2 ring-transparent group-hover:ring-primary/30 transition-all duration-300" };
+const _hoisted_13$k = ["src", "alt"];
+const _hoisted_14$j = {
   key: 0,
   class: "absolute -bottom-0.5 -right-0.5 w-6 h-6 rounded-full bg-white dark:bg-neutral-800 flex items-center justify-center shadow-md"
 };
-const _hoisted_15$i = { class: "mt-3 text-center" };
-const _hoisted_16$h = { class: "text-sm font-semibold text-neutral-800 dark:text-neutral-100 group-hover:text-primary transition-colors truncate px-1" };
-const _hoisted_17$g = { class: "mt-1 text-xs text-neutral-400 dark:text-neutral-500 line-clamp-1 px-1" };
-const _hoisted_18$g = {
+const _hoisted_15$j = { class: "mt-3 text-center" };
+const _hoisted_16$i = { class: "text-sm font-semibold text-neutral-800 dark:text-neutral-100 group-hover:text-primary transition-colors truncate px-1" };
+const _hoisted_17$h = { class: "mt-1 text-xs text-neutral-400 dark:text-neutral-500 line-clamp-1 px-1" };
+const _hoisted_18$h = {
   key: 0,
   class: "flex items-center justify-center gap-2 py-8"
 };
-const _hoisted_19$g = { class: "text-sm text-neutral-400 dark:text-neutral-500" };
-const _hoisted_20$e = {
+const _hoisted_19$h = { class: "text-sm text-neutral-400 dark:text-neutral-500" };
+const _hoisted_20$f = {
   key: 1,
   class: "flex justify-center py-8"
 };
-const _hoisted_21$e = {
+const _hoisted_21$f = {
   key: 2,
   class: "text-center text-sm text-neutral-400 dark:text-neutral-500 py-8"
 };
-const _sfc_main$v = /* @__PURE__ */ defineComponent({
+const _sfc_main$w = /* @__PURE__ */ defineComponent({
   ...{
     name: "UserFollowers"
   },
@@ -106186,14 +106558,14 @@ const _sfc_main$v = /* @__PURE__ */ defineComponent({
     );
     return (_ctx, _cache) => {
       const _component_n_scrollbar = Scrollbar;
-      return openBlock(), createElementBlock("div", _hoisted_1$u, [
+      return openBlock(), createElementBlock("div", _hoisted_1$v, [
         createVNode(_component_n_scrollbar, { class: "h-full" }, {
           default: withCtx(() => [
-            createBaseVNode("div", _hoisted_2$t, [
-              followerListLoading.value && followerList.value.length === 0 ? (openBlock(), createElementBlock("div", _hoisted_3$t, [
-                createBaseVNode("div", _hoisted_4$t, [
+            createBaseVNode("div", _hoisted_2$u, [
+              followerListLoading.value && followerList.value.length === 0 ? (openBlock(), createElementBlock("div", _hoisted_3$u, [
+                createBaseVNode("div", _hoisted_4$u, [
                   _cache[1] || (_cache[1] = createBaseVNode("div", { class: "h-8 w-48 mb-6 skeleton-shimmer rounded-xl" }, null, -1)),
-                  createBaseVNode("div", _hoisted_5$r, [
+                  createBaseVNode("div", _hoisted_5$s, [
                     (openBlock(), createElementBlock(Fragment, null, renderList(12, (i2) => {
                       return createBaseVNode("div", {
                         key: i2,
@@ -106207,7 +106579,7 @@ const _sfc_main$v = /* @__PURE__ */ defineComponent({
                   ])
                 ])
               ])) : (openBlock(), createElementBlock(Fragment, { key: 1 }, [
-                createBaseVNode("section", _hoisted_6$q, [
+                createBaseVNode("section", _hoisted_6$r, [
                   createBaseVNode("h1", {
                     ref_key: "titleElRef",
                     ref: titleElRef,
@@ -106220,11 +106592,11 @@ const _sfc_main$v = /* @__PURE__ */ defineComponent({
                     ], 64))
                   ], 512)
                 ]),
-                followerList.value.length === 0 ? (openBlock(), createElementBlock("div", _hoisted_7$q, [
+                followerList.value.length === 0 ? (openBlock(), createElementBlock("div", _hoisted_7$r, [
                   _cache[2] || (_cache[2] = createBaseVNode("i", { class: "ri-user-heart-line text-5xl mb-4 opacity-50" }, null, -1)),
                   createBaseVNode("p", null, toDisplayString$1(unref(t2)("user.follower.noFollowers")), 1)
-                ])) : (openBlock(), createElementBlock("section", _hoisted_8$q, [
-                  createBaseVNode("div", _hoisted_9$o, [
+                ])) : (openBlock(), createElementBlock("section", _hoisted_8$r, [
+                  createBaseVNode("div", _hoisted_9$p, [
                     (openBlock(true), createElementBlock(Fragment, null, renderList(followerList.value, (item, index2) => {
                       return openBlock(), createElementBlock("div", {
                         key: item.userId,
@@ -106232,35 +106604,35 @@ const _sfc_main$v = /* @__PURE__ */ defineComponent({
                         style: normalizeStyle({ animationDelay: `${index2 * 0.03}s` }),
                         onClick: ($event) => viewUserDetail(item.userId, item.nickname)
                       }, [
-                        createBaseVNode("div", _hoisted_11$m, [
-                          createBaseVNode("div", _hoisted_12$k, [
+                        createBaseVNode("div", _hoisted_11$n, [
+                          createBaseVNode("div", _hoisted_12$l, [
                             createBaseVNode("img", {
                               src: unref(getImgUrl)(item.avatarUrl, "100y100"),
                               alt: item.nickname,
                               class: "w-full h-full object-cover transition-transform duration-500 group-hover:scale-110",
                               loading: "lazy"
-                            }, null, 8, _hoisted_13$j)
+                            }, null, 8, _hoisted_13$k)
                           ]),
-                          isArtist(item) ? (openBlock(), createElementBlock("div", _hoisted_14$i, [..._cache[3] || (_cache[3] = [
+                          isArtist(item) ? (openBlock(), createElementBlock("div", _hoisted_14$j, [..._cache[3] || (_cache[3] = [
                             createBaseVNode("i", { class: "ri-verified-badge-fill text-primary text-sm" }, null, -1)
                           ])])) : createCommentVNode("", true)
                         ]),
-                        createBaseVNode("div", _hoisted_15$i, [
-                          createBaseVNode("h3", _hoisted_16$h, toDisplayString$1(item.nickname), 1),
-                          createBaseVNode("p", _hoisted_17$g, toDisplayString$1(item.signature || unref(t2)("user.follow.noSignature")), 1)
+                        createBaseVNode("div", _hoisted_15$j, [
+                          createBaseVNode("h3", _hoisted_16$i, toDisplayString$1(item.nickname), 1),
+                          createBaseVNode("p", _hoisted_17$h, toDisplayString$1(item.signature || unref(t2)("user.follow.noSignature")), 1)
                         ])
-                      ], 12, _hoisted_10$o);
+                      ], 12, _hoisted_10$p);
                     }), 128))
                   ]),
-                  followerListLoading.value ? (openBlock(), createElementBlock("div", _hoisted_18$g, [
+                  followerListLoading.value ? (openBlock(), createElementBlock("div", _hoisted_18$h, [
                     _cache[4] || (_cache[4] = createBaseVNode("div", { class: "w-5 h-5 border-2 border-primary/30 border-t-primary rounded-full animate-spin" }, null, -1)),
-                    createBaseVNode("span", _hoisted_19$g, toDisplayString$1(unref(t2)("common.loading")), 1)
-                  ])) : hasMoreFollowers.value ? (openBlock(), createElementBlock("div", _hoisted_20$e, [
+                    createBaseVNode("span", _hoisted_19$h, toDisplayString$1(unref(t2)("common.loading")), 1)
+                  ])) : hasMoreFollowers.value ? (openBlock(), createElementBlock("div", _hoisted_20$f, [
                     createBaseVNode("button", {
                       class: "px-6 py-2.5 rounded-full bg-neutral-100 dark:bg-neutral-800 hover:bg-neutral-200 dark:hover:bg-neutral-700 text-sm font-medium text-neutral-700 dark:text-neutral-200 transition-all duration-200 hover:scale-105 active:scale-95",
                       onClick: loadMoreFollowers
                     }, toDisplayString$1(unref(t2)("user.follower.loadMore")), 1)
-                  ])) : followerList.value.length > 0 ? (openBlock(), createElementBlock("div", _hoisted_21$e, " — " + toDisplayString$1(unref(t2)("common.noMore") || "没有更多了") + " — ", 1)) : createCommentVNode("", true)
+                  ])) : followerList.value.length > 0 ? (openBlock(), createElementBlock("div", _hoisted_21$f, " — " + toDisplayString$1(unref(t2)("common.noMore") || "没有更多了") + " — ", 1)) : createCommentVNode("", true)
                 ]))
               ], 64))
             ])
@@ -106272,53 +106644,53 @@ const _sfc_main$v = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const followers = /* @__PURE__ */ _export_sfc(_sfc_main$v, [["__scopeId", "data-v-d9e5346c"]]);
+const followers = /* @__PURE__ */ _export_sfc(_sfc_main$w, [["__scopeId", "data-v-d9e5346c"]]);
 const followers$1 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
   default: followers
 }, Symbol.toStringTag, { value: "Module" }));
-const _hoisted_1$t = { class: "download-page h-full w-full bg-white dark:bg-black transition-colors duration-500" };
-const _hoisted_2$s = { class: "hero-section relative overflow-hidden rounded-tl-2xl" };
-const _hoisted_3$s = { class: "hero-content relative z-10 page-padding-x pt-10 pb-8" };
-const _hoisted_4$s = { class: "flex flex-col md:flex-row gap-8 items-center md:items-end" };
-const _hoisted_5$q = { class: "info-content text-center md:text-left" };
-const _hoisted_6$p = { class: "badge mb-3" };
-const _hoisted_7$p = { class: "inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary/10 dark:bg-primary/20 text-primary text-xs font-semibold uppercase tracking-wider" };
-const _hoisted_8$p = { class: "text-3xl md:text-4xl lg:text-5xl font-bold text-neutral-900 dark:text-white tracking-tight" };
-const _hoisted_9$n = { class: "mt-4 text-sm md:text-base text-neutral-500 dark:text-neutral-400" };
-const _hoisted_10$n = { class: "action-bar sticky top-0 z-20 page-padding-x py-3 md:py-4 bg-white/80 dark:bg-black/80 backdrop-blur-xl border-b border-neutral-100 dark:border-neutral-800/50" };
-const _hoisted_11$l = { class: "flex items-center justify-between gap-4" };
-const _hoisted_12$j = { class: "flex items-center gap-2 bg-neutral-100 dark:bg-neutral-900 p-1 rounded-xl" };
-const _hoisted_13$i = ["onClick"];
-const _hoisted_14$h = { class: "flex items-center gap-3" };
-const _hoisted_15$h = { class: "hidden md:inline" };
-const _hoisted_16$g = { class: "list-section page-padding-x mt-6" };
-const _hoisted_17$f = {
+const _hoisted_1$u = { class: "download-page h-full w-full bg-white dark:bg-black transition-colors duration-500" };
+const _hoisted_2$t = { class: "hero-section relative overflow-hidden rounded-tl-2xl" };
+const _hoisted_3$t = { class: "hero-content relative z-10 page-padding-x pt-10 pb-8" };
+const _hoisted_4$t = { class: "flex flex-col md:flex-row gap-8 items-center md:items-end" };
+const _hoisted_5$r = { class: "info-content text-center md:text-left" };
+const _hoisted_6$q = { class: "badge mb-3" };
+const _hoisted_7$q = { class: "inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary/10 dark:bg-primary/20 text-primary text-xs font-semibold uppercase tracking-wider" };
+const _hoisted_8$q = { class: "text-3xl md:text-4xl lg:text-5xl font-bold text-neutral-900 dark:text-white tracking-tight" };
+const _hoisted_9$o = { class: "mt-4 text-sm md:text-base text-neutral-500 dark:text-neutral-400" };
+const _hoisted_10$o = { class: "action-bar sticky top-0 z-20 page-padding-x py-3 md:py-4 bg-white/80 dark:bg-black/80 backdrop-blur-xl border-b border-neutral-100 dark:border-neutral-800/50" };
+const _hoisted_11$m = { class: "flex items-center justify-between gap-4" };
+const _hoisted_12$k = { class: "flex items-center gap-2 bg-neutral-100 dark:bg-neutral-900 p-1 rounded-xl" };
+const _hoisted_13$j = ["onClick"];
+const _hoisted_14$i = { class: "flex items-center gap-3" };
+const _hoisted_15$i = { class: "hidden md:inline" };
+const _hoisted_16$h = { class: "list-section page-padding-x mt-6" };
+const _hoisted_17$g = {
   key: 0,
   class: "downloading-container"
 };
-const _hoisted_18$f = {
+const _hoisted_18$g = {
   key: 0,
   class: "empty-state py-20 text-center"
 };
-const _hoisted_19$f = { class: "text-neutral-400" };
-const _hoisted_20$d = {
+const _hoisted_19$g = { class: "text-neutral-400" };
+const _hoisted_20$e = {
   key: 1,
   class: "grid grid-cols-1 xl:grid-cols-2 gap-4"
 };
-const _hoisted_21$d = { class: "flex items-center gap-4" };
-const _hoisted_22$d = ["src"];
-const _hoisted_23$b = { class: "flex-1 min-w-0" };
-const _hoisted_24$a = { class: "flex items-center justify-between mb-2" };
-const _hoisted_25$a = { class: "truncate pr-4" };
-const _hoisted_26$a = { class: "text-sm font-bold text-neutral-900 dark:text-white" };
-const _hoisted_27$9 = { class: "ml-2 text-xs text-neutral-400" };
-const _hoisted_28$9 = { class: "text-xs font-medium text-primary" };
-const _hoisted_29$8 = { class: "relative h-1.5 bg-neutral-200 dark:bg-neutral-800 rounded-full overflow-hidden" };
-const _hoisted_30$7 = { class: "flex items-center justify-between mt-2" };
-const _hoisted_31$7 = { class: "text-[10px] text-neutral-400" };
-const _hoisted_32$7 = { class: "flex items-center gap-1" };
-const _hoisted_33$6 = ["onClick"];
+const _hoisted_21$e = { class: "flex items-center gap-4" };
+const _hoisted_22$e = ["src"];
+const _hoisted_23$c = { class: "flex-1 min-w-0" };
+const _hoisted_24$b = { class: "flex items-center justify-between mb-2" };
+const _hoisted_25$b = { class: "truncate pr-4" };
+const _hoisted_26$b = { class: "text-sm font-bold text-neutral-900 dark:text-white" };
+const _hoisted_27$a = { class: "ml-2 text-xs text-neutral-400" };
+const _hoisted_28$a = { class: "text-xs font-medium text-primary" };
+const _hoisted_29$9 = { class: "relative h-1.5 bg-neutral-200 dark:bg-neutral-800 rounded-full overflow-hidden" };
+const _hoisted_30$8 = { class: "flex items-center justify-between mt-2" };
+const _hoisted_31$8 = { class: "text-[10px] text-neutral-400" };
+const _hoisted_32$8 = { class: "flex items-center gap-1" };
+const _hoisted_33$7 = ["onClick"];
 const _hoisted_34$6 = {
   key: 0,
   class: "text-[10px] text-neutral-400 ml-1"
@@ -106463,7 +106835,7 @@ const _hoisted_144 = { class: "flex flex-wrap gap-2 mt-2" };
 const _hoisted_145 = { class: "p-3 bg-neutral-50 dark:bg-neutral-900 rounded-xl border border-dashed border-neutral-200 dark:border-neutral-800" };
 const _hoisted_146 = { class: "text-[10px] text-neutral-400 mb-1 uppercase font-bold" };
 const _hoisted_147 = { class: "text-sm font-medium text-primary truncate" };
-const _sfc_main$u = /* @__PURE__ */ defineComponent({
+const _sfc_main$v = /* @__PURE__ */ defineComponent({
   __name: "DownloadPage",
   setup(__props) {
     const { t: t2 } = useI18n();
@@ -106892,7 +107264,7 @@ const _sfc_main$u = /* @__PURE__ */ defineComponent({
       const _component_n_input_number = InputNumber_default;
       const _component_n_drawer_content = DrawerContent_default;
       const _component_n_drawer = Drawer_default;
-      return openBlock(), createElementBlock("div", _hoisted_1$t, [
+      return openBlock(), createElementBlock("div", _hoisted_1$u, [
         createVNode(_component_n_scrollbar, {
           ref_key: "scrollbarRef",
           ref: scrollbarRef,
@@ -106904,24 +107276,24 @@ const _sfc_main$u = /* @__PURE__ */ defineComponent({
               class: "download-content",
               style: normalizeStyle({ paddingBottom: unref(contentPaddingBottom) })
             }, [
-              createBaseVNode("section", _hoisted_2$s, [
+              createBaseVNode("section", _hoisted_2$t, [
                 _cache[11] || (_cache[11] = createBaseVNode("div", { class: "hero-bg absolute inset-0 -top-20" }, [
                   createBaseVNode("div", { class: "absolute inset-0 bg-gradient-to-br from-primary/20 via-transparent to-primary/10 blur-3xl opacity-50 dark:opacity-30" }),
                   createBaseVNode("div", { class: "absolute inset-0 bg-gradient-to-b from-transparent via-white/80 to-white dark:via-black/80 dark:to-black" })
                 ], -1)),
-                createBaseVNode("div", _hoisted_3$s, [
-                  createBaseVNode("div", _hoisted_4$s, [
+                createBaseVNode("div", _hoisted_3$t, [
+                  createBaseVNode("div", _hoisted_4$t, [
                     _cache[10] || (_cache[10] = createBaseVNode("div", { class: "cover-wrapper relative group" }, [
                       createBaseVNode("div", { class: "cover-container relative w-32 h-32 md:w-40 md:h-40 rounded-2xl bg-primary/10 flex items-center justify-center shadow-2xl ring-4 ring-white/50 dark:ring-neutral-800/50" }, [
                         createBaseVNode("i", { class: "ri-download-cloud-2-line text-6xl text-primary opacity-80" })
                       ])
                     ], -1)),
-                    createBaseVNode("div", _hoisted_5$q, [
-                      createBaseVNode("div", _hoisted_6$p, [
-                        createBaseVNode("span", _hoisted_7$p, toDisplayString$1(unref(t2)("download.title")), 1)
+                    createBaseVNode("div", _hoisted_5$r, [
+                      createBaseVNode("div", _hoisted_6$q, [
+                        createBaseVNode("span", _hoisted_7$q, toDisplayString$1(unref(t2)("download.title")), 1)
                       ]),
-                      createBaseVNode("h1", _hoisted_8$p, toDisplayString$1(tabName.value === "downloading" ? unref(t2)("download.tabs.downloading") : unref(t2)("download.tabs.downloaded")), 1),
-                      createBaseVNode("p", _hoisted_9$n, toDisplayString$1(tabName.value === "downloading" ? capMode.value ? unref(t2)("download.progress.total", {
+                      createBaseVNode("h1", _hoisted_8$q, toDisplayString$1(tabName.value === "downloading" ? unref(t2)("download.tabs.downloading") : unref(t2)("download.tabs.downloaded")), 1),
+                      createBaseVNode("p", _hoisted_9$o, toDisplayString$1(tabName.value === "downloading" ? capMode.value ? unref(t2)("download.progress.total", {
                         progress: offlineTotalProgress.value.toFixed(1)
                       }) : unref(t2)("download.progress.total", {
                         progress: unref(downloadStore).totalProgress.toFixed(1)
@@ -106932,9 +107304,9 @@ const _sfc_main$u = /* @__PURE__ */ defineComponent({
                   ])
                 ])
               ]),
-              createBaseVNode("section", _hoisted_10$n, [
-                createBaseVNode("div", _hoisted_11$l, [
-                  createBaseVNode("div", _hoisted_12$j, [
+              createBaseVNode("section", _hoisted_10$o, [
+                createBaseVNode("div", _hoisted_11$m, [
+                  createBaseVNode("div", _hoisted_12$k, [
                     (openBlock(), createElementBlock(Fragment, null, renderList(["downloading", "downloaded"], (tab) => {
                       return createBaseVNode("button", {
                         key: tab,
@@ -106943,17 +107315,17 @@ const _sfc_main$u = /* @__PURE__ */ defineComponent({
                           tabName.value === tab ? "bg-white dark:bg-neutral-800 text-primary shadow-sm" : "text-neutral-500 hover:text-neutral-700 dark:hover:text-neutral-300"
                         ]),
                         onClick: ($event) => tabName.value = tab
-                      }, toDisplayString$1(unref(t2)(`download.tabs.${tab}`)), 11, _hoisted_13$i);
+                      }, toDisplayString$1(unref(t2)(`download.tabs.${tab}`)), 11, _hoisted_13$j);
                     }), 64))
                   ]),
-                  createBaseVNode("div", _hoisted_14$h, [
+                  createBaseVNode("div", _hoisted_14$i, [
                     tabName.value === "downloaded" && (capMode.value ? unref(downloadStore).offlineList.length > 0 : unref(downloadStore).completedList.length > 0) ? (openBlock(), createElementBlock("button", {
                       key: 0,
                       class: "flex items-center gap-2 px-4 py-2 rounded-full font-semibold text-sm transition-all hover:bg-red-50 dark:hover:bg-red-900/10 text-red-500 border border-neutral-200 dark:border-neutral-800 hover:border-primary/30 hover:bg-primary/5",
                       onClick: _cache[0] || (_cache[0] = ($event) => capMode.value ? showOfflineClearConfirm.value = true : showClearConfirm.value = true)
                     }, [
                       _cache[12] || (_cache[12] = createBaseVNode("i", { class: "ri-delete-bin-line text-lg" }, null, -1)),
-                      createBaseVNode("span", _hoisted_15$h, toDisplayString$1(unref(t2)("download.clearAll")), 1)
+                      createBaseVNode("span", _hoisted_15$i, toDisplayString$1(unref(t2)("download.clearAll")), 1)
                     ])) : createCommentVNode("", true),
                     !capMode.value ? (openBlock(), createElementBlock("button", {
                       key: 1,
@@ -106972,47 +107344,47 @@ const _sfc_main$u = /* @__PURE__ */ defineComponent({
                   ])
                 ])
               ]),
-              createBaseVNode("section", _hoisted_16$g, [
-                tabName.value === "downloading" ? (openBlock(), createElementBlock("div", _hoisted_17$f, [
+              createBaseVNode("section", _hoisted_16$h, [
+                tabName.value === "downloading" ? (openBlock(), createElementBlock("div", _hoisted_17$g, [
                   capMode.value ? (openBlock(), createElementBlock(Fragment, { key: 0 }, [
-                    offlineActiveList.value.length === 0 && offlineFailedList.value.length === 0 ? (openBlock(), createElementBlock("div", _hoisted_18$f, [
+                    offlineActiveList.value.length === 0 && offlineFailedList.value.length === 0 ? (openBlock(), createElementBlock("div", _hoisted_18$g, [
                       _cache[15] || (_cache[15] = createBaseVNode("i", { class: "ri-download-cloud-2-line text-5xl mb-4 text-neutral-200 dark:text-neutral-800" }, null, -1)),
-                      createBaseVNode("p", _hoisted_19$f, toDisplayString$1(unref(t2)("download.empty.noTasks")), 1)
-                    ])) : (openBlock(), createElementBlock("div", _hoisted_20$d, [
+                      createBaseVNode("p", _hoisted_19$g, toDisplayString$1(unref(t2)("download.empty.noTasks")), 1)
+                    ])) : (openBlock(), createElementBlock("div", _hoisted_20$e, [
                       (openBlock(true), createElementBlock(Fragment, null, renderList(offlineActiveList.value, (item) => {
                         return openBlock(), createElementBlock("div", {
                           key: item.songId,
                           class: "downloading-item p-4 rounded-2xl bg-neutral-50 dark:bg-neutral-900/50 border border-neutral-100 dark:border-neutral-800/50"
                         }, [
-                          createBaseVNode("div", _hoisted_21$d, [
+                          createBaseVNode("div", _hoisted_21$e, [
                             createBaseVNode("img", {
                               src: unref(getImgUrl)(item.picUrl, "100y100"),
                               class: "w-12 h-12 rounded-xl flex-shrink-0 object-cover",
                               onError: handleCoverError
-                            }, null, 40, _hoisted_22$d),
-                            createBaseVNode("div", _hoisted_23$b, [
-                              createBaseVNode("div", _hoisted_24$a, [
-                                createBaseVNode("div", _hoisted_25$a, [
-                                  createBaseVNode("span", _hoisted_26$a, toDisplayString$1(item.name), 1),
-                                  createBaseVNode("span", _hoisted_27$9, toDisplayString$1(item.artistNames), 1)
+                            }, null, 40, _hoisted_22$e),
+                            createBaseVNode("div", _hoisted_23$c, [
+                              createBaseVNode("div", _hoisted_24$b, [
+                                createBaseVNode("div", _hoisted_25$b, [
+                                  createBaseVNode("span", _hoisted_26$b, toDisplayString$1(item.name), 1),
+                                  createBaseVNode("span", _hoisted_27$a, toDisplayString$1(item.artistNames), 1)
                                 ]),
-                                createBaseVNode("span", _hoisted_28$9, toDisplayString$1(item.state === "queued" ? unref(t2)("download.status.queued") : unref(t2)("download.status.downloading")), 1)
+                                createBaseVNode("span", _hoisted_28$a, toDisplayString$1(item.state === "queued" ? unref(t2)("download.status.queued") : unref(t2)("download.status.downloading")), 1)
                               ]),
-                              createBaseVNode("div", _hoisted_29$8, [
+                              createBaseVNode("div", _hoisted_29$9, [
                                 createBaseVNode("div", {
                                   class: "absolute inset-y-0 left-0 transition-all duration-300 bg-primary",
                                   style: normalizeStyle({ width: `${item.progress}%` })
                                 }, null, 4)
                               ]),
-                              createBaseVNode("div", _hoisted_30$7, [
-                                createBaseVNode("span", _hoisted_31$7, toDisplayString$1(formatSize(item.loaded)) + toDisplayString$1(item.total ? ` / ${formatSize(item.total)}` : ""), 1),
-                                createBaseVNode("div", _hoisted_32$7, [
+                              createBaseVNode("div", _hoisted_30$8, [
+                                createBaseVNode("span", _hoisted_31$8, toDisplayString$1(formatSize(item.loaded)) + toDisplayString$1(item.total ? ` / ${formatSize(item.total)}` : ""), 1),
+                                createBaseVNode("div", _hoisted_32$8, [
                                   createBaseVNode("button", {
                                     class: "w-6 h-6 rounded-full flex items-center justify-center text-neutral-400 hover:text-red-500 hover:bg-red-500/10 transition-all",
                                     onClick: ($event) => unref(downloadStore).offlineCancel(item.songId)
                                   }, [..._cache[16] || (_cache[16] = [
                                     createBaseVNode("i", { class: "ri-close-circle-line text-sm" }, null, -1)
-                                  ])], 8, _hoisted_33$6),
+                                  ])], 8, _hoisted_33$7),
                                   item.total ? (openBlock(), createElementBlock("span", _hoisted_34$6, toDisplayString$1(item.progress.toFixed(1)) + "%", 1)) : (openBlock(), createElementBlock("span", _hoisted_35$6, toDisplayString$1(formatSize(item.loaded)), 1))
                                 ])
                               ])
@@ -107619,53 +107991,53 @@ const _sfc_main$u = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const DownloadPage = /* @__PURE__ */ _export_sfc(_sfc_main$u, [["__scopeId", "data-v-bbf50d8b"]]);
+const DownloadPage = /* @__PURE__ */ _export_sfc(_sfc_main$v, [["__scopeId", "data-v-bbf50d8b"]]);
 const DownloadPage$1 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
   default: DownloadPage
 }, Symbol.toStringTag, { value: "Module" }));
-const _hoisted_1$s = { class: "h-full w-full bg-white dark:bg-neutral-900 transition-colors duration-500" };
-const _hoisted_2$r = { class: "w-full pb-32" };
-const _hoisted_3$r = { key: 0 };
-const _hoisted_4$r = { class: "mt-8 page-padding-x" };
-const _hoisted_5$p = { class: "grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5" };
-const _hoisted_6$o = { key: 1 };
-const _hoisted_7$o = { class: "hero-section relative overflow-hidden rounded-tl-2xl" };
-const _hoisted_8$o = { class: "absolute inset-0 -top-20" };
-const _hoisted_9$m = { class: "relative z-10 page-padding-x pt-4 md:pt-8 pb-6" };
-const _hoisted_10$m = { class: "flex flex-col md:flex-row gap-6 md:gap-10 items-center md:items-end" };
-const _hoisted_11$k = { class: "relative group" };
-const _hoisted_12$i = { class: "relative w-28 h-28 md:w-40 md:h-40 rounded-full overflow-hidden shadow-2xl ring-4 ring-white/50 dark:ring-neutral-800/50" };
-const _hoisted_13$h = ["src", "alt"];
-const _hoisted_14$g = { class: "flex-1 text-center md:text-left" };
-const _hoisted_15$g = {
+const _hoisted_1$t = { class: "h-full w-full bg-white dark:bg-neutral-900 transition-colors duration-500" };
+const _hoisted_2$s = { class: "w-full pb-32" };
+const _hoisted_3$s = { key: 0 };
+const _hoisted_4$s = { class: "mt-8 page-padding-x" };
+const _hoisted_5$q = { class: "grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5" };
+const _hoisted_6$p = { key: 1 };
+const _hoisted_7$p = { class: "hero-section relative overflow-hidden rounded-tl-2xl" };
+const _hoisted_8$p = { class: "absolute inset-0 -top-20" };
+const _hoisted_9$n = { class: "relative z-10 page-padding-x pt-4 md:pt-8 pb-6" };
+const _hoisted_10$n = { class: "flex flex-col md:flex-row gap-6 md:gap-10 items-center md:items-end" };
+const _hoisted_11$l = { class: "relative group" };
+const _hoisted_12$j = { class: "relative w-28 h-28 md:w-40 md:h-40 rounded-full overflow-hidden shadow-2xl ring-4 ring-white/50 dark:ring-neutral-800/50" };
+const _hoisted_13$i = ["src", "alt"];
+const _hoisted_14$h = { class: "flex-1 text-center md:text-left" };
+const _hoisted_15$h = {
   key: 0,
   class: "mb-2 md:mb-3"
 };
-const _hoisted_16$f = { class: "inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary/10 dark:bg-primary/20 text-primary text-xs font-semibold uppercase tracking-wider" };
-const _hoisted_17$e = { class: "text-2xl md:text-3xl lg:text-4xl font-bold text-neutral-900 dark:text-white tracking-tight" };
-const _hoisted_18$e = { class: "flex flex-wrap items-center justify-center md:justify-start gap-4 md:gap-6 mt-4 md:mt-5" };
-const _hoisted_19$e = { class: "text-lg font-bold text-neutral-900 dark:text-white" };
-const _hoisted_20$c = { class: "text-xs text-neutral-500 dark:text-neutral-400" };
-const _hoisted_21$c = { class: "text-lg font-bold text-neutral-900 dark:text-white" };
-const _hoisted_22$c = { class: "text-xs text-neutral-500 dark:text-neutral-400" };
-const _hoisted_23$a = { class: "flex flex-col items-center gap-0.5 px-3 py-1.5" };
-const _hoisted_24$9 = { class: "text-lg font-bold text-neutral-900 dark:text-white" };
-const _hoisted_25$9 = { class: "text-xs text-neutral-500 dark:text-neutral-400" };
-const _hoisted_26$9 = {
+const _hoisted_16$g = { class: "inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary/10 dark:bg-primary/20 text-primary text-xs font-semibold uppercase tracking-wider" };
+const _hoisted_17$f = { class: "text-2xl md:text-3xl lg:text-4xl font-bold text-neutral-900 dark:text-white tracking-tight" };
+const _hoisted_18$f = { class: "flex flex-wrap items-center justify-center md:justify-start gap-4 md:gap-6 mt-4 md:mt-5" };
+const _hoisted_19$f = { class: "text-lg font-bold text-neutral-900 dark:text-white" };
+const _hoisted_20$d = { class: "text-xs text-neutral-500 dark:text-neutral-400" };
+const _hoisted_21$d = { class: "text-lg font-bold text-neutral-900 dark:text-white" };
+const _hoisted_22$d = { class: "text-xs text-neutral-500 dark:text-neutral-400" };
+const _hoisted_23$b = { class: "flex flex-col items-center gap-0.5 px-3 py-1.5" };
+const _hoisted_24$a = { class: "text-lg font-bold text-neutral-900 dark:text-white" };
+const _hoisted_25$a = { class: "text-xs text-neutral-500 dark:text-neutral-400" };
+const _hoisted_26$a = {
   key: 1,
   class: "mt-3 text-sm text-neutral-500 dark:text-neutral-400 line-clamp-2 max-w-lg"
 };
-const _hoisted_27$8 = { class: "page-padding-x pt-4 md:pt-6" };
-const _hoisted_28$8 = { class: "relative flex gap-1 p-1 bg-neutral-100 dark:bg-neutral-800/50 rounded-xl w-fit" };
-const _hoisted_29$7 = ["onClick"];
-const _hoisted_30$6 = { class: "relative z-10" };
-const _hoisted_31$6 = {
+const _hoisted_27$9 = { class: "page-padding-x pt-4 md:pt-6" };
+const _hoisted_28$9 = { class: "relative flex gap-1 p-1 bg-neutral-100 dark:bg-neutral-800/50 rounded-xl w-fit" };
+const _hoisted_29$8 = ["onClick"];
+const _hoisted_30$7 = { class: "relative z-10" };
+const _hoisted_31$7 = {
   key: 0,
   class: "absolute inset-0 bg-white dark:bg-neutral-700 rounded-lg shadow-sm"
 };
-const _hoisted_32$6 = { class: "page-padding-x py-6 md:py-8" };
-const _hoisted_33$5 = {
+const _hoisted_32$7 = { class: "page-padding-x py-6 md:py-8" };
+const _hoisted_33$6 = {
   key: 0,
   class: "flex flex-col items-center justify-center py-16 text-neutral-400 dark:text-neutral-500"
 };
@@ -107695,7 +108067,7 @@ const _hoisted_44$5 = {
   key: 2,
   class: "flex flex-col items-center justify-center min-h-[60vh] text-neutral-400 dark:text-neutral-500"
 };
-const _sfc_main$t = /* @__PURE__ */ defineComponent({
+const _sfc_main$u = /* @__PURE__ */ defineComponent({
   ...{
     name: "UserDetail"
   },
@@ -107808,11 +108180,11 @@ const _sfc_main$t = /* @__PURE__ */ defineComponent({
     return (_ctx, _cache) => {
       const _component_n_image = Image_default;
       const _component_n_scrollbar = Scrollbar;
-      return openBlock(), createElementBlock("div", _hoisted_1$s, [
+      return openBlock(), createElementBlock("div", _hoisted_1$t, [
         createVNode(_component_n_scrollbar, { class: "h-full" }, {
           default: withCtx(() => [
-            createBaseVNode("div", _hoisted_2$r, [
-              loading.value ? (openBlock(), createElementBlock("div", _hoisted_3$r, [
+            createBaseVNode("div", _hoisted_2$s, [
+              loading.value ? (openBlock(), createElementBlock("div", _hoisted_3$s, [
                 _cache[2] || (_cache[2] = createBaseVNode("div", { class: "relative h-[300px] overflow-hidden rounded-tl-2xl" }, [
                   createBaseVNode("div", { class: "absolute inset-0 skeleton-shimmer" }),
                   createBaseVNode("div", { class: "relative z-10 page-padding-x pt-8 pb-6" }, [
@@ -107830,9 +108202,9 @@ const _sfc_main$t = /* @__PURE__ */ defineComponent({
                     ])
                   ])
                 ], -1)),
-                createBaseVNode("div", _hoisted_4$r, [
+                createBaseVNode("div", _hoisted_4$s, [
                   _cache[1] || (_cache[1] = createBaseVNode("div", { class: "h-10 w-48 mb-6 skeleton-shimmer rounded-xl" }, null, -1)),
-                  createBaseVNode("div", _hoisted_5$p, [
+                  createBaseVNode("div", _hoisted_5$q, [
                     (openBlock(), createElementBlock(Fragment, null, renderList(10, (i2) => {
                       return createBaseVNode("div", {
                         key: i2,
@@ -107845,9 +108217,9 @@ const _sfc_main$t = /* @__PURE__ */ defineComponent({
                     }), 64))
                   ])
                 ])
-              ])) : userDetail.value ? (openBlock(), createElementBlock("div", _hoisted_6$o, [
-                createBaseVNode("section", _hoisted_7$o, [
-                  createBaseVNode("div", _hoisted_8$o, [
+              ])) : userDetail.value ? (openBlock(), createElementBlock("div", _hoisted_6$p, [
+                createBaseVNode("section", _hoisted_7$p, [
+                  createBaseVNode("div", _hoisted_8$p, [
                     createBaseVNode("div", {
                       class: "absolute inset-0 bg-cover bg-center scale-110 blur-2xl opacity-40 dark:opacity-30",
                       style: normalizeStyle({
@@ -107856,53 +108228,53 @@ const _sfc_main$t = /* @__PURE__ */ defineComponent({
                     }, null, 4),
                     _cache[3] || (_cache[3] = createBaseVNode("div", { class: "absolute inset-0 bg-gradient-to-b from-transparent via-white/80 to-white dark:via-neutral-900/80 dark:to-neutral-900" }, null, -1))
                   ]),
-                  createBaseVNode("div", _hoisted_9$m, [
-                    createBaseVNode("div", _hoisted_10$m, [
-                      createBaseVNode("div", _hoisted_11$k, [
+                  createBaseVNode("div", _hoisted_9$n, [
+                    createBaseVNode("div", _hoisted_10$n, [
+                      createBaseVNode("div", _hoisted_11$l, [
                         _cache[4] || (_cache[4] = createBaseVNode("div", { class: "absolute -inset-2 rounded-full bg-gradient-to-br from-primary/30 via-primary/10 to-transparent blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500" }, null, -1)),
-                        createBaseVNode("div", _hoisted_12$i, [
+                        createBaseVNode("div", _hoisted_12$j, [
                           createBaseVNode("img", {
                             src: unref(getImgUrl)(userDetail.value.profile.avatarUrl, "300y300"),
                             alt: userDetail.value.profile.nickname,
                             class: "w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
-                          }, null, 8, _hoisted_13$h)
+                          }, null, 8, _hoisted_13$i)
                         ])
                       ]),
-                      createBaseVNode("div", _hoisted_14$g, [
-                        isArtist(userDetail.value.profile) ? (openBlock(), createElementBlock("div", _hoisted_15$g, [
-                          createBaseVNode("span", _hoisted_16$f, [
+                      createBaseVNode("div", _hoisted_14$h, [
+                        isArtist(userDetail.value.profile) ? (openBlock(), createElementBlock("div", _hoisted_15$h, [
+                          createBaseVNode("span", _hoisted_16$g, [
                             _cache[5] || (_cache[5] = createBaseVNode("i", { class: "ri-verified-badge-fill text-sm" }, null, -1)),
                             createTextVNode(" " + toDisplayString$1(unref(t2)("user.detail.artist")), 1)
                           ])
                         ])) : createCommentVNode("", true),
-                        createBaseVNode("h1", _hoisted_17$e, toDisplayString$1(userDetail.value.profile.nickname), 1),
-                        createBaseVNode("div", _hoisted_18$e, [
+                        createBaseVNode("h1", _hoisted_17$f, toDisplayString$1(userDetail.value.profile.nickname), 1),
+                        createBaseVNode("div", _hoisted_18$f, [
                           createBaseVNode("div", {
                             class: "flex flex-col items-center gap-0.5 cursor-pointer px-3 py-1.5 rounded-lg hover:bg-black/5 dark:hover:bg-white/5 transition-colors duration-200",
                             onClick: showFollowerList
                           }, [
-                            createBaseVNode("span", _hoisted_19$e, toDisplayString$1(unref(formatNumber)(userDetail.value.profile.followeds)), 1),
-                            createBaseVNode("span", _hoisted_20$c, toDisplayString$1(unref(t2)("user.profile.followers")), 1)
+                            createBaseVNode("span", _hoisted_19$f, toDisplayString$1(unref(formatNumber)(userDetail.value.profile.followeds)), 1),
+                            createBaseVNode("span", _hoisted_20$d, toDisplayString$1(unref(t2)("user.profile.followers")), 1)
                           ]),
                           createBaseVNode("div", {
                             class: "flex flex-col items-center gap-0.5 cursor-pointer px-3 py-1.5 rounded-lg hover:bg-black/5 dark:hover:bg-white/5 transition-colors duration-200",
                             onClick: showFollowList
                           }, [
-                            createBaseVNode("span", _hoisted_21$c, toDisplayString$1(unref(formatNumber)(userDetail.value.profile.follows)), 1),
-                            createBaseVNode("span", _hoisted_22$c, toDisplayString$1(unref(t2)("user.profile.following")), 1)
+                            createBaseVNode("span", _hoisted_21$d, toDisplayString$1(unref(formatNumber)(userDetail.value.profile.follows)), 1),
+                            createBaseVNode("span", _hoisted_22$d, toDisplayString$1(unref(t2)("user.profile.following")), 1)
                           ]),
-                          createBaseVNode("div", _hoisted_23$a, [
-                            createBaseVNode("span", _hoisted_24$9, " Lv." + toDisplayString$1(userDetail.value.level), 1),
-                            createBaseVNode("span", _hoisted_25$9, toDisplayString$1(unref(t2)("user.profile.level")), 1)
+                          createBaseVNode("div", _hoisted_23$b, [
+                            createBaseVNode("span", _hoisted_24$a, " Lv." + toDisplayString$1(userDetail.value.level), 1),
+                            createBaseVNode("span", _hoisted_25$a, toDisplayString$1(unref(t2)("user.profile.level")), 1)
                           ])
                         ]),
-                        userDetail.value.profile.signature ? (openBlock(), createElementBlock("p", _hoisted_26$9, toDisplayString$1(userDetail.value.profile.signature), 1)) : createCommentVNode("", true)
+                        userDetail.value.profile.signature ? (openBlock(), createElementBlock("p", _hoisted_26$a, toDisplayString$1(userDetail.value.profile.signature), 1)) : createCommentVNode("", true)
                       ])
                     ])
                   ])
                 ]),
-                createBaseVNode("section", _hoisted_27$8, [
-                  createBaseVNode("div", _hoisted_28$8, [
+                createBaseVNode("section", _hoisted_27$9, [
+                  createBaseVNode("div", _hoisted_28$9, [
                     (openBlock(true), createElementBlock(Fragment, null, renderList(tabs.value, (tab) => {
                       return openBlock(), createElementBlock("button", {
                         key: tab.value,
@@ -107912,20 +108284,20 @@ const _sfc_main$t = /* @__PURE__ */ defineComponent({
                         ]),
                         onClick: ($event) => activeTab.value = tab.value
                       }, [
-                        createBaseVNode("span", _hoisted_30$6, toDisplayString$1(tab.label), 1),
+                        createBaseVNode("span", _hoisted_30$7, toDisplayString$1(tab.label), 1),
                         createVNode(Transition, { name: "tab-indicator" }, {
                           default: withCtx(() => [
-                            activeTab.value === tab.value ? (openBlock(), createElementBlock("div", _hoisted_31$6)) : createCommentVNode("", true)
+                            activeTab.value === tab.value ? (openBlock(), createElementBlock("div", _hoisted_31$7)) : createCommentVNode("", true)
                           ]),
                           _: 2
                         }, 1024)
-                      ], 10, _hoisted_29$7);
+                      ], 10, _hoisted_29$8);
                     }), 128))
                   ])
                 ]),
-                createBaseVNode("section", _hoisted_32$6, [
+                createBaseVNode("section", _hoisted_32$7, [
                   withDirectives(createBaseVNode("div", null, [
-                    playList.value.length === 0 ? (openBlock(), createElementBlock("div", _hoisted_33$5, [
+                    playList.value.length === 0 ? (openBlock(), createElementBlock("div", _hoisted_33$6, [
                       _cache[6] || (_cache[6] = createBaseVNode("i", { class: "ri-play-list-line text-5xl mb-4 opacity-50" }, null, -1)),
                       createBaseVNode("p", null, toDisplayString$1(unref(t2)("user.detail.noPlaylists")), 1)
                     ])) : (openBlock(), createElementBlock("div", _hoisted_34$5, [
@@ -107978,7 +108350,7 @@ const _sfc_main$t = /* @__PURE__ */ defineComponent({
                           key: item.id,
                           class: "song-item-container"
                         }, [
-                          createVNode(_sfc_main$1p, {
+                          createVNode(_sfc_main$1q, {
                             index: index2,
                             item,
                             compact: "",
@@ -108004,7 +108376,7 @@ const _sfc_main$t = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const detail$2 = /* @__PURE__ */ _export_sfc(_sfc_main$t, [["__scopeId", "data-v-b569837d"]]);
+const detail$2 = /* @__PURE__ */ _export_sfc(_sfc_main$u, [["__scopeId", "data-v-b569837d"]]);
 const detail$3 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
   default: detail$2
@@ -108122,10 +108494,10 @@ var l = { match: (function(n2) {
   })(i2), h;
 })({ a: "阿啊呵腌嗄吖锕", e: "额阿俄恶鹅遏鄂厄饿峨扼娥鳄哦蛾噩愕讹锷垩婀鹗萼谔莪腭锇颚呃阏屙苊轭", ai: "爱埃艾碍癌哀挨矮隘蔼唉皑哎霭捱暧嫒嗳瑷嗌锿砹", ei: "诶", xi: "系西席息希习吸喜细析戏洗悉锡溪惜稀袭夕洒晰昔牺腊烯熙媳栖膝隙犀蹊硒兮熄曦禧嬉玺奚汐徙羲铣淅嘻歙熹矽蟋郗唏皙隰樨浠忾蜥檄郄翕阋鳃舾屣葸螅咭粞觋欷僖醯鼷裼穸饩舄禊诶菥蓰", yi: "祎一以已意议义益亿易医艺食依移衣异伊仪宜射遗疑毅谊亦疫役忆抑尾乙译翼蛇溢椅沂泄逸蚁夷邑怡绎彝裔姨熠贻矣屹颐倚诣胰奕翌疙弈轶蛾驿壹猗臆弋铱旖漪迤佚翊诒怿痍懿饴峄揖眙镒仡黟肄咿翳挹缢呓刈咦嶷羿钇殪荑薏蜴镱噫癔苡悒嗌瘗衤佾埸圯舣酏劓", an: "安案按岸暗鞍氨俺胺铵谙庵黯鹌桉埯犴揞厂广", han: "厂汉韩含旱寒汗涵函喊憾罕焊翰邯撼瀚憨捍酣悍鼾邗颔蚶晗菡旰顸犴焓撖", ang: "昂仰盎肮", ao: "奥澳傲熬凹鳌敖遨鏖袄坳翱嗷拗懊岙螯骜獒鏊艹媪廒聱", wa: "瓦挖娃洼袜蛙凹哇佤娲呙腽", yu: "于与育余预域予遇奥语誉玉鱼雨渔裕愈娱欲吁舆宇羽逾豫郁寓吾狱喻御浴愉禹俞邪榆愚渝尉淤虞屿峪粥驭瑜禺毓钰隅芋熨瘀迂煜昱汩於臾盂聿竽萸妪腴圄谕觎揄龉谀俣馀庾妤瘐鬻欤鹬阈嵛雩鹆圉蜮伛纡窬窳饫蓣狳肀舁蝓燠", niu: "牛纽扭钮拗妞忸狃", o: "哦噢喔", ba: "把八巴拔伯吧坝爸霸罢芭跋扒叭靶疤笆耙鲅粑岜灞钯捌菝魃茇", pa: "怕帕爬扒趴琶啪葩耙杷钯筢", pi: "被批副否皮坏辟啤匹披疲罢僻毗坯脾譬劈媲屁琵邳裨痞癖陂丕枇噼霹吡纰砒铍淠郫埤濞睥芘蚍圮鼙罴蜱疋貔仳庀擗甓陴", bi: "比必币笔毕秘避闭佛辟壁弊彼逼碧鼻臂蔽拂泌璧庇痹毙弼匕鄙陛裨贲敝蓖吡篦纰俾铋毖筚荸薜婢哔跸濞秕荜愎睥妣芘箅髀畀滗狴萆嬖襞舭", bai: "百白败摆伯拜柏佰掰呗擘捭稗", bo: "波博播勃拨薄佛伯玻搏柏泊舶剥渤卜驳簿脖膊簸菠礴箔铂亳钵帛擘饽跛钹趵檗啵鹁擗踣", bei: "北被备倍背杯勃贝辈悲碑臂卑悖惫蓓陂钡狈呗焙碚褙庳鞴孛鹎邶鐾", ban: "办版半班般板颁伴搬斑扮拌扳瓣坂阪绊钣瘢舨癍", pan: "判盘番潘攀盼拚畔胖叛拌蹒磐爿蟠泮袢襻丬", bin: "份宾频滨斌彬濒殡缤鬓槟摈膑玢镔豳髌傧", bang: "帮邦彭旁榜棒膀镑绑傍磅蚌谤梆浜蒡", pang: "旁庞乓磅螃彷滂逄耪胖", beng: "泵崩蚌蹦迸绷甭嘣甏堋", bao: "报保包宝暴胞薄爆炮饱抱堡剥鲍曝葆瀑豹刨褒雹孢苞煲褓趵鸨龅勹", bu: "不部步布补捕堡埔卜埠簿哺怖钚卟瓿逋晡醭钸", pu: "普暴铺浦朴堡葡谱埔扑仆蒲曝瀑溥莆圃璞濮菩蹼匍噗氆攵镨攴镤", mian: "面棉免绵缅勉眠冕娩腼渑湎沔黾宀眄", po: "破繁坡迫颇朴泊婆泼魄粕鄱珀陂叵笸泺皤钋钷", fan: "反范犯繁饭泛翻凡返番贩烦拚帆樊藩矾梵蕃钒幡畈蘩蹯燔", fu: "府服副负富复福夫妇幅付扶父符附腐赴佛浮覆辅傅伏抚赋辐腹弗肤阜袱缚甫氟斧孚敷俯拂俘咐腑孵芙涪釜脯茯馥宓绂讣呋罘麸蝠匐芾蜉跗凫滏蝮驸绋蚨砩桴赙菔呒趺苻拊阝鲋怫稃郛莩幞祓艴黻黼鳆", ben: "本奔苯笨夯贲锛畚坌", feng: "风丰封峰奉凤锋冯逢缝蜂枫疯讽烽俸沣酆砜葑唪", bian: "变便边编遍辩鞭辨贬匾扁卞汴辫砭苄蝙鳊弁窆笾煸褊碥忭缏", pian: "便片篇偏骗翩扁骈胼蹁谝犏缏", zhen: "镇真针圳振震珍阵诊填侦臻贞枕桢赈祯帧甄斟缜箴疹砧榛鸩轸稹溱蓁胗椹朕畛浈", biao: "表标彪镖裱飚膘飙镳婊骠飑杓髟鳔灬瘭", piao: "票朴漂飘嫖瓢剽缥殍瞟骠嘌莩螵", huo: "和活或货获火伙惑霍祸豁嚯藿锪蠖钬耠镬夥灬劐攉", bie: "别鳖憋瘪蹩", min: "民敏闽闵皿泯岷悯珉抿黾缗玟愍苠鳘", fen: "分份纷奋粉氛芬愤粪坟汾焚酚吩忿棼玢鼢瀵偾鲼", bing: "并病兵冰屏饼炳秉丙摒柄槟禀枋邴冫", geng: "更耕颈庚耿梗埂羹哽赓绠鲠", fang: "方放房防访纺芳仿坊妨肪邡舫彷枋鲂匚钫", xian: "现先县见线限显险献鲜洗宪纤陷闲贤仙衔掀咸嫌掺羡弦腺痫娴舷馅酰铣冼涎暹籼锨苋蚬跹岘藓燹鹇氙莶霰跣猃彡祆筅", fou: "不否缶", ca: "拆擦嚓礤", cha: "查察差茶插叉刹茬楂岔诧碴嚓喳姹杈汊衩搽槎镲苴檫馇锸猹", cai: "才采财材菜彩裁蔡猜踩睬", can: "参残餐灿惨蚕掺璨惭粲孱骖黪", shen: "信深参身神什审申甚沈伸慎渗肾绅莘呻婶娠砷蜃哂椹葚吲糁渖诜谂矧胂", cen: "参岑涔", san: "三参散伞叁糁馓毵", cang: "藏仓苍沧舱臧伧", zang: "藏脏葬赃臧奘驵", chen: "称陈沈沉晨琛臣尘辰衬趁忱郴宸谌碜嗔抻榇伧谶龀肜", cao: "草操曹槽糙嘈漕螬艚屮", ce: "策测册侧厕栅恻", ze: "责则泽择侧咋啧仄箦赜笮舴昃迮帻", zhai: "债择齐宅寨侧摘窄斋祭翟砦瘵哜", dao: "到道导岛倒刀盗稻蹈悼捣叨祷焘氘纛刂帱忉", ceng: "层曾蹭噌", zha: "查扎炸诈闸渣咋乍榨楂札栅眨咤柞喳喋铡蚱吒怍砟揸痄哳齄", chai: "差拆柴钗豺侪虿瘥", ci: "次此差词辞刺瓷磁兹慈茨赐祠伺雌疵鹚糍呲粢", zi: "资自子字齐咨滋仔姿紫兹孜淄籽梓鲻渍姊吱秭恣甾孳訾滓锱辎趑龇赀眦缁呲笫谘嵫髭茈粢觜耔", cuo: "措错磋挫搓撮蹉锉厝嵯痤矬瘥脞鹾", chan: "产单阐崭缠掺禅颤铲蝉搀潺蟾馋忏婵孱觇廛谄谗澶骣羼躔蒇冁", shan: "山单善陕闪衫擅汕扇掺珊禅删膳缮赡鄯栅煽姗跚鳝嬗潸讪舢苫疝掸膻钐剡蟮芟埏彡骟", zhan: "展战占站崭粘湛沾瞻颤詹斩盏辗绽毡栈蘸旃谵搌", xin: "新心信辛欣薪馨鑫芯锌忻莘昕衅歆囟忄镡", lian: "联连练廉炼脸莲恋链帘怜涟敛琏镰濂楝鲢殓潋裢裣臁奁莶蠊蔹", chang: "场长厂常偿昌唱畅倡尝肠敞倘猖娼淌裳徜昶怅嫦菖鲳阊伥苌氅惝鬯", zhang: "长张章障涨掌帐胀彰丈仗漳樟账杖璋嶂仉瘴蟑獐幛鄣嫜", chao: "超朝潮炒钞抄巢吵剿绰嘲晁焯耖怊", zhao: "着照招找召朝赵兆昭肇罩钊沼嘲爪诏濯啁棹笊", zhou: "调州周洲舟骤轴昼宙粥皱肘咒帚胄绉纣妯啁诌繇碡籀酎荮", che: "车彻撤尺扯澈掣坼砗屮", ju: "车局据具举且居剧巨聚渠距句拒俱柜菊拘炬桔惧矩鞠驹锯踞咀瞿枸掬沮莒橘飓疽钜趄踽遽琚龃椐苣裾榘狙倨榉苴讵雎锔窭鞫犋屦醵", cheng: "成程城承称盛抢乘诚呈净惩撑澄秤橙骋逞瞠丞晟铛埕塍蛏柽铖酲裎枨", rong: "容荣融绒溶蓉熔戎榕茸冗嵘肜狨蝾", sheng: "生声升胜盛乘圣剩牲甸省绳笙甥嵊晟渑眚", deng: "等登邓灯澄凳瞪蹬噔磴嶝镫簦戥", zhi: "制之治质职只志至指织支值知识直致执置止植纸拓智殖秩旨址滞氏枝芝脂帜汁肢挚稚酯掷峙炙栉侄芷窒咫吱趾痔蜘郅桎雉祉郦陟痣蛭帙枳踯徵胝栀贽祗豸鸷摭轵卮轾彘觯絷跖埴夂黹忮骘膣踬", zheng: "政正证争整征郑丁症挣蒸睁铮筝拯峥怔诤狰徵钲", tang: "堂唐糖汤塘躺趟倘棠烫淌膛搪镗傥螳溏帑羰樘醣螗耥铴瑭", chi: "持吃池迟赤驰尺斥齿翅匙痴耻炽侈弛叱啻坻眙嗤墀哧茌豉敕笞饬踟蚩柢媸魑篪褫彳鸱螭瘛眵傺", shi: "是时实事市十使世施式势视识师史示石食始士失适试什泽室似诗饰殖释驶氏硕逝湿蚀狮誓拾尸匙仕柿矢峙侍噬嗜栅拭嘘屎恃轼虱耆舐莳铈谥炻豕鲥饣螫酾筮埘弑礻蓍鲺贳", qi: "企其起期气七器汽奇齐启旗棋妻弃揭枝歧欺骑契迄亟漆戚岂稽岐琦栖缉琪泣乞砌祁崎绮祺祈凄淇杞脐麒圻憩芪伎俟畦耆葺沏萋骐鳍綦讫蕲屺颀亓碛柒啐汔綮萁嘁蛴槭欹芑桤丌蜞", chuai: "揣踹啜搋膪", tuo: "托脱拓拖妥驼陀沱鸵驮唾椭坨佗砣跎庹柁橐乇铊沲酡鼍箨柝", duo: "多度夺朵躲铎隋咄堕舵垛惰哆踱跺掇剁柁缍沲裰哚隳", xue: "学血雪削薛穴靴谑噱鳕踅泶彐", chong: "重种充冲涌崇虫宠忡憧舂茺铳艟", chou: "筹抽绸酬愁丑臭仇畴稠瞅踌惆俦瘳雠帱", qiu: "求球秋丘邱仇酋裘龟囚遒鳅虬蚯泅楸湫犰逑巯艽俅蝤赇鼽糗", xiu: "修秀休宿袖绣臭朽锈羞嗅岫溴庥馐咻髹鸺貅", chu: "出处础初助除储畜触楚厨雏矗橱锄滁躇怵绌搐刍蜍黜杵蹰亍樗憷楮", tuan: "团揣湍疃抟彖", zhui: "追坠缀揣椎锥赘惴隹骓缒", chuan: "传川船穿串喘椽舛钏遄氚巛舡", zhuan: "专转传赚砖撰篆馔啭颛", yuan: "元员院原源远愿园援圆缘袁怨渊苑宛冤媛猿垣沅塬垸鸳辕鸢瑗圜爰芫鼋橼螈眢箢掾", cuan: "窜攒篡蹿撺爨汆镩", chuang: "创床窗闯幢疮怆", zhuang: "装状庄壮撞妆幢桩奘僮戆", chui: "吹垂锤炊椎陲槌捶棰", chun: "春纯醇淳唇椿蠢鹑朐莼肫蝽", zhun: "准屯淳谆肫窀", cu: "促趋趣粗簇醋卒蹴猝蹙蔟殂徂", dun: "吨顿盾敦蹲墩囤沌钝炖盹遁趸砘礅", qu: "区去取曲趋渠趣驱屈躯衢娶祛瞿岖龋觑朐蛐癯蛆苣阒诎劬蕖蘧氍黢蠼璩麴鸲磲", xu: "需许续须序徐休蓄畜虚吁绪叙旭邪恤墟栩絮圩婿戌胥嘘浒煦酗诩朐盱蓿溆洫顼勖糈砉醑", chuo: "辍绰戳淖啜龊踔辶", zu: "组族足祖租阻卒俎诅镞菹", ji: "济机其技基记计系期际及集级几给积极己纪即继击既激绩急奇吉季齐疾迹鸡剂辑籍寄挤圾冀亟寂暨脊跻肌稽忌饥祭缉棘矶汲畸姬藉瘠骥羁妓讥稷蓟悸嫉岌叽伎鲫诘楫荠戟箕霁嵇觊麂畿玑笈犄芨唧屐髻戢佶偈笄跽蒺乩咭赍嵴虮掎齑殛鲚剞洎丌墼蕺彐芰哜", cong: "从丛匆聪葱囱琮淙枞骢苁璁", zong: "总从综宗纵踪棕粽鬃偬枞腙", cou: "凑辏腠楱", cui: "衰催崔脆翠萃粹摧璀瘁悴淬啐隹毳榱", wei: "为位委未维卫围违威伟危味微唯谓伪慰尾魏韦胃畏帷喂巍萎蔚纬潍尉渭惟薇苇炜圩娓诿玮崴桅偎逶倭猥囗葳隗痿猬涠嵬韪煨艉隹帏闱洧沩隈鲔軎", cun: "村存寸忖皴", zuo: "作做座左坐昨佐琢撮祚柞唑嘬酢怍笮阼胙", zuan: "钻纂攥缵躜", da: "大达打答搭沓瘩惮嗒哒耷鞑靼褡笪怛妲", dai: "大代带待贷毒戴袋歹呆隶逮岱傣棣怠殆黛甙埭诒绐玳呔迨", tai: "台太态泰抬胎汰钛苔薹肽跆邰鲐酞骀炱", ta: "他它她拓塔踏塌榻沓漯獭嗒挞蹋趿遢铊鳎溻闼", dan: "但单石担丹胆旦弹蛋淡诞氮郸耽殚惮儋眈疸澹掸膻啖箪聃萏瘅赕", lu: "路六陆录绿露鲁卢炉鹿禄赂芦庐碌麓颅泸卤潞鹭辘虏璐漉噜戮鲈掳橹轳逯渌蓼撸鸬栌氇胪镥簏舻辂垆", tan: "谈探坦摊弹炭坛滩贪叹谭潭碳毯瘫檀痰袒坍覃忐昙郯澹钽锬", ren: "人任认仁忍韧刃纫饪妊荏稔壬仞轫亻衽", jie: "家结解价界接节她届介阶街借杰洁截姐揭捷劫戒皆竭桔诫楷秸睫藉拮芥诘碣嗟颉蚧孑婕疖桀讦疥偈羯袷哜喈卩鲒骱", yan: "研严验演言眼烟沿延盐炎燕岩宴艳颜殷彦掩淹阎衍铅雁咽厌焰堰砚唁焉晏檐蜒奄俨腌妍谚兖筵焱偃闫嫣鄢湮赝胭琰滟阉魇酽郾恹崦芫剡鼹菸餍埏谳讠厣罨", dang: "当党档荡挡宕砀铛裆凼菪谠", tao: "套讨跳陶涛逃桃萄淘掏滔韬叨洮啕绦饕鼗", tiao: "条调挑跳迢眺苕窕笤佻啁粜髫铫祧龆蜩鲦", te: "特忑忒铽慝", de: "的地得德底锝", dei: "得", di: "的地第提低底抵弟迪递帝敌堤蒂缔滴涤翟娣笛棣荻谛狄邸嘀砥坻诋嫡镝碲骶氐柢籴羝睇觌", ti: "体提题弟替梯踢惕剔蹄棣啼屉剃涕锑倜悌逖嚏荑醍绨鹈缇裼", tui: "推退弟腿褪颓蜕忒煺", you: "有由又优游油友右邮尤忧幼犹诱悠幽佑釉柚铀鱿囿酉攸黝莠猷蝣疣呦蚴莸莜铕宥繇卣牖鼬尢蚰侑", dian: "电点店典奠甸碘淀殿垫颠滇癫巅惦掂癜玷佃踮靛钿簟坫阽", tian: "天田添填甜甸恬腆佃舔钿阗忝殄畋栝掭", zhu: "主术住注助属逐宁著筑驻朱珠祝猪诸柱竹铸株瞩嘱贮煮烛苎褚蛛拄铢洙竺蛀渚伫杼侏澍诛茱箸炷躅翥潴邾槠舳橥丶瘃麈疰", nian: "年念酿辗碾廿捻撵拈蔫鲶埝鲇辇黏", diao: "调掉雕吊钓刁貂凋碉鲷叼铫铞", yao: "要么约药邀摇耀腰遥姚窑瑶咬尧钥谣肴夭侥吆疟妖幺杳舀窕窈曜鹞爻繇徭轺铫鳐崾珧", die: "跌叠蝶迭碟爹谍牒耋佚喋堞瓞鲽垤揲蹀", she: "设社摄涉射折舍蛇拾舌奢慑赦赊佘麝歙畲厍猞揲滠", ye: "业也夜叶射野液冶喝页爷耶邪咽椰烨掖拽曳晔谒腋噎揶靥邺铘揲", xie: "些解协写血叶谢械鞋胁斜携懈契卸谐泄蟹邪歇泻屑挟燮榭蝎撷偕亵楔颉缬邂鲑瀣勰榍薤绁渫廨獬躞", zhe: "喆这者着著浙折哲蔗遮辙辄柘锗褶蜇蛰鹧谪赭摺乇磔螫", ding: "定订顶丁鼎盯钉锭叮仃铤町酊啶碇腚疔玎耵", diu: "丢铥", ting: "听庭停厅廷挺亭艇婷汀铤烃霆町蜓葶梃莛", dong: "动东董冬洞懂冻栋侗咚峒氡恫胴硐垌鸫岽胨", tong: "同通统童痛铜桶桐筒彤侗佟潼捅酮砼瞳恸峒仝嗵僮垌茼", zhong: "中重种众终钟忠仲衷肿踵冢盅蚣忪锺舯螽夂", dou: "都斗读豆抖兜陡逗窦渎蚪痘蔸钭篼", du: "度都独督读毒渡杜堵赌睹肚镀渎笃竺嘟犊妒牍蠹椟黩芏髑", duan: "断段短端锻缎煅椴簖", dui: "对队追敦兑堆碓镦怼憝", rui: "瑞兑锐睿芮蕊蕤蚋枘", yue: "月说约越乐跃兑阅岳粤悦曰钥栎钺樾瀹龠哕刖", tun: "吞屯囤褪豚臀饨暾氽", hui: "会回挥汇惠辉恢徽绘毁慧灰贿卉悔秽溃荟晖彗讳诲珲堕诙蕙晦睢麾烩茴喙桧蛔洄浍虺恚蟪咴隳缋哕", wu: "务物无五武午吴舞伍污乌误亡恶屋晤悟吾雾芜梧勿巫侮坞毋诬呜钨邬捂鹜兀婺妩於戊鹉浯蜈唔骛仵焐芴鋈庑鼯牾怃圬忤痦迕杌寤阢", ya: "亚压雅牙押鸭呀轧涯崖邪芽哑讶鸦娅衙丫蚜碣垭伢氩桠琊揠吖睚痖疋迓岈砑", he: "和合河何核盖贺喝赫荷盒鹤吓呵苛禾菏壑褐涸阂阖劾诃颌嗬貉曷翮纥盍", wo: "我握窝沃卧挝涡斡渥幄蜗喔倭莴龌肟硪", en: "恩摁蒽", n: "嗯唔", er: "而二尔儿耳迩饵洱贰铒珥佴鸸鲕", fa: "发法罚乏伐阀筏砝垡珐", quan: "全权券泉圈拳劝犬铨痊诠荃醛蜷颧绻犭筌鬈悛辁畎", fei: "费非飞肥废菲肺啡沸匪斐蜚妃诽扉翡霏吠绯腓痱芾淝悱狒榧砩鲱篚镄", pei: "配培坏赔佩陪沛裴胚妃霈淠旆帔呸醅辔锫", ping: "平评凭瓶冯屏萍苹乒坪枰娉俜鲆", fo: "佛", hu: "和护户核湖互乎呼胡戏忽虎沪糊壶葫狐蝴弧瑚浒鹄琥扈唬滹惚祜囫斛笏芴醐猢怙唿戽槲觳煳鹕冱瓠虍岵鹱烀轷", ga: "夹咖嘎尬噶旮伽尕钆尜", ge: "个合各革格歌哥盖隔割阁戈葛鸽搁胳舸疙铬骼蛤咯圪镉颌仡硌嗝鬲膈纥袼搿塥哿虼", ha: "哈蛤铪", xia: "下夏峡厦辖霞夹虾狭吓侠暇遐瞎匣瑕唬呷黠硖罅狎瘕柙", gai: "改该盖概溉钙丐芥赅垓陔戤", hai: "海还害孩亥咳骸骇氦嗨胲醢", gan: "干感赶敢甘肝杆赣乾柑尴竿秆橄矸淦苷擀酐绀泔坩旰疳澉", gang: "港钢刚岗纲冈杠缸扛肛罡戆筻", jiang: "将强江港奖讲降疆蒋姜浆匠酱僵桨绛缰犟豇礓洚茳糨耩", hang: "行航杭巷夯吭桁沆绗颃", gong: "工公共供功红贡攻宫巩龚恭拱躬弓汞蚣珙觥肱廾", hong: "红宏洪轰虹鸿弘哄烘泓訇蕻闳讧荭黉薨", guang: "广光逛潢犷胱咣桄", qiong: "穷琼穹邛茕筇跫蛩銎", gao: "高告搞稿膏糕镐皋羔锆杲郜睾诰藁篙缟槁槔", hao: "好号毫豪耗浩郝皓昊皋蒿壕灏嚎濠蚝貉颢嗥薅嚆", li: "理力利立里李历例离励礼丽黎璃厉厘粒莉梨隶栗荔沥犁漓哩狸藜罹篱鲤砺吏澧俐骊溧砾莅锂笠蠡蛎痢雳俪傈醴栎郦俚枥喱逦娌鹂戾砬唳坜疠蜊黧猁鬲粝蓠呖跞疬缡鲡鳢嫠詈悝苈篥轹", jia: "家加价假佳架甲嘉贾驾嫁夹稼钾挟拮迦伽颊浃枷戛荚痂颉镓笳珈岬胛袈郏葭袷瘕铗跏蛱恝哿", luo: "啰落罗络洛逻螺锣骆萝裸漯烙摞骡咯箩珞捋荦硌雒椤镙跞瘰泺脶猡倮蠃", ke: "可科克客刻课颗渴壳柯棵呵坷恪苛咳磕珂稞瞌溘轲窠嗑疴蝌岢铪颏髁蚵缂氪骒钶锞", qia: "卡恰洽掐髂袷咭葜", gei: "给", gen: "根跟亘艮哏茛", hen: "很狠恨痕哏", gou: "构购够句沟狗钩拘勾苟垢枸篝佝媾诟岣彀缑笱鞲觏遘", kou: "口扣寇叩抠佝蔻芤眍筘", gu: "股古顾故固鼓骨估谷贾姑孤雇辜菇沽咕呱锢钴箍汩梏痼崮轱鸪牯蛊诂毂鹘菰罟嘏臌觚瞽蛄酤牿鲴", pai: "牌排派拍迫徘湃俳哌蒎", gua: "括挂瓜刮寡卦呱褂剐胍诖鸹栝呙", tou: "钭投头透偷愉骰亠", guai: "怪拐乖", kuai: "会快块筷脍蒯侩浍郐蒉狯哙", guan: "关管观馆官贯冠惯灌罐莞纶棺斡矜倌鹳鳏盥掼涫", wan: "万完晚湾玩碗顽挽弯蔓丸莞皖宛婉腕蜿惋烷琬畹豌剜纨绾脘菀芄箢", ne: "呢哪呐讷疒", gui: "规贵归轨桂柜圭鬼硅瑰跪龟匮闺诡癸鳜桧皈鲑刽晷傀眭妫炅庋簋刿宄匦", jun: "军均俊君峻菌竣钧骏龟浚隽郡筠皲麇捃", jiong: "窘炯迥炅冂扃", jue: "决绝角觉掘崛诀獗抉爵嚼倔厥蕨攫珏矍蹶谲镢鳜噱桷噘撅橛孓觖劂爝", gun: "滚棍辊衮磙鲧绲丨", hun: "婚混魂浑昏棍珲荤馄诨溷阍", guo: "国过果郭锅裹帼涡椁囗蝈虢聒埚掴猓崞蜾呙馘", hei: "黑嘿嗨", kan: "看刊勘堪坎砍侃嵌槛瞰阚龛戡凵莰", heng: "衡横恒亨哼珩桁蘅", mo: "万没么模末冒莫摩墨默磨摸漠脉膜魔沫陌抹寞蘑摹蓦馍茉嘿谟秣蟆貉嫫镆殁耱嬷麽瘼貊貘", peng: "鹏朋彭膨蓬碰苹棚捧亨烹篷澎抨硼怦砰嘭蟛堋", hou: "后候厚侯猴喉吼逅篌糇骺後鲎瘊堠", hua: "婳化华划话花画滑哗豁骅桦猾铧砉", huai: "怀坏淮徊槐踝", huan: "还环换欢患缓唤焕幻痪桓寰涣宦垸洹浣豢奂郇圜獾鲩鬟萑逭漶锾缳擐", xun: "讯训迅孙寻询循旬巡汛勋逊熏徇浚殉驯鲟薰荀浔洵峋埙巽郇醺恂荨窨蕈曛獯", huang: "黄荒煌皇凰慌晃潢谎惶簧璜恍幌湟蝗磺隍徨遑肓篁鳇蟥癀", nai: "能乃奶耐奈鼐萘氖柰佴艿", luan: "乱卵滦峦鸾栾銮挛孪脔娈", qie: "切且契窃茄砌锲怯伽惬妾趄挈郄箧慊", jian: "建间件见坚检健监减简艰践兼鉴键渐柬剑尖肩舰荐箭浅剪俭碱茧奸歼拣捡煎贱溅槛涧堑笺谏饯锏缄睑謇蹇腱菅翦戬毽笕犍硷鞯牮枧湔鲣囝裥踺搛缣鹣蒹谫僭戋趼楗", nan: "南难男楠喃囡赧腩囝蝻", qian: "前千钱签潜迁欠纤牵浅遣谦乾铅歉黔谴嵌倩钳茜虔堑钎骞阡掮钤扦芊犍荨仟芡悭缱佥愆褰凵肷岍搴箝慊椠", qiang: "强抢疆墙枪腔锵呛羌蔷襁羟跄樯戕嫱戗炝镪锖蜣", xiang: "向项相想乡象响香降像享箱羊祥湘详橡巷翔襄厢镶飨饷缃骧芗庠鲞葙蟓", jiao: "教交较校角觉叫脚缴胶轿郊焦骄浇椒礁佼蕉娇矫搅绞酵剿嚼饺窖跤蛟侥狡姣皎茭峤铰醮鲛湫徼鹪僬噍艽挢敫", zhuo: "着著缴桌卓捉琢灼浊酌拙茁涿镯淖啄濯焯倬擢斫棹诼浞禚", qiao: "桥乔侨巧悄敲俏壳雀瞧翘窍峭锹撬荞跷樵憔鞘橇峤诮谯愀鞒硗劁缲", xiao: "小效销消校晓笑肖削孝萧俏潇硝宵啸嚣霄淆哮筱逍姣箫骁枭哓绡蛸崤枵魈", si: "司四思斯食私死似丝饲寺肆撕泗伺嗣祀厮驷嘶锶俟巳蛳咝耜笥纟糸鸶缌澌姒汜厶兕", kai: "开凯慨岂楷恺揩锴铠忾垲剀锎蒈", jin: "进金今近仅紧尽津斤禁锦劲晋谨筋巾浸襟靳瑾烬缙钅矜觐堇馑荩噤廑妗槿赆衿卺", qin: "亲勤侵秦钦琴禽芹沁寝擒覃噙矜嗪揿溱芩衾廑锓吣檎螓", jing: "经京精境竞景警竟井惊径静劲敬净镜睛晶颈荆兢靖泾憬鲸茎腈菁胫阱旌粳靓痉箐儆迳婧肼刭弪獍", ying: "应营影英景迎映硬盈赢颖婴鹰荧莹樱瑛蝇萦莺颍膺缨瀛楹罂荥萤鹦滢蓥郢茔嘤璎嬴瘿媵撄潆", jiu: "就究九酒久救旧纠舅灸疚揪咎韭玖臼柩赳鸠鹫厩啾阄桕僦鬏", zui: "最罪嘴醉咀蕞觜", juan: "卷捐圈眷娟倦绢隽镌涓鹃鄄蠲狷锩桊", suan: "算酸蒜狻", yun: "员运云允孕蕴韵酝耘晕匀芸陨纭郧筠恽韫郓氲殒愠昀菀狁", qun: "群裙逡麇", ka: "卡喀咖咔咯佧胩", kang: "康抗扛慷炕亢糠伉钪闶", keng: "坑铿吭", kao: "考靠烤拷铐栲尻犒", ken: "肯垦恳啃龈裉", yin: "因引银印音饮阴隐姻殷淫尹荫吟瘾寅茵圻垠鄞湮蚓氤胤龈窨喑铟洇狺夤廴吲霪茚堙", kong: "空控孔恐倥崆箜", ku: "苦库哭酷裤枯窟挎骷堀绔刳喾", kua: "跨夸垮挎胯侉", kui: "亏奎愧魁馈溃匮葵窥盔逵睽馗聩喟夔篑岿喹揆隗傀暌跬蒉愦悝蝰", kuan: "款宽髋", kuang: "况矿框狂旷眶匡筐邝圹哐贶夼诳诓纩", que: "确却缺雀鹊阙瘸榷炔阕悫", kun: "困昆坤捆琨锟鲲醌髡悃阃", kuo: "扩括阔廓蛞", la: "拉落垃腊啦辣蜡喇剌旯砬邋瘌", lai: "来莱赖睐徕籁涞赉濑癞崃疠铼", lan: "兰览蓝篮栏岚烂滥缆揽澜拦懒榄斓婪阑褴罱啉谰镧漤", lin: "林临邻赁琳磷淋麟霖鳞凛拎遴蔺吝粼嶙躏廪檩啉辚膦瞵懔", lang: "浪朗郎廊狼琅榔螂阆锒莨啷蒗稂", liang: "量两粮良辆亮梁凉谅粱晾靓踉莨椋魉墚", lao: "老劳落络牢捞涝烙姥佬崂唠酪潦痨醪铑铹栳耢", mu: "目模木亩幕母牧莫穆姆墓慕牟牡募睦缪沐暮拇姥钼苜仫毪坶", le: "了乐勒肋叻鳓嘞仂泐", lei: "类累雷勒泪蕾垒磊擂镭肋羸耒儡嫘缧酹嘞诔檑", sui: "随岁虽碎尿隧遂髓穗绥隋邃睢祟濉燧谇眭荽", lie: "列烈劣裂猎冽咧趔洌鬣埒捩躐", leng: "冷愣棱楞塄", ling: "领令另零灵龄陵岭凌玲铃菱棱伶羚苓聆翎泠瓴囹绫呤棂蛉酃鲮柃", lia: "俩", liao: "了料疗辽廖聊寥缪僚燎缭撂撩嘹潦镣寮蓼獠钌尥鹩", liu: "流刘六留柳瘤硫溜碌浏榴琉馏遛鎏骝绺镏旒熘鹨锍", lun: "论轮伦仑纶沦抡囵", lv: "率律旅绿虑履吕铝屡氯缕滤侣驴榈闾偻褛捋膂稆", lou: "楼露漏陋娄搂篓喽镂偻瘘髅耧蝼嵝蒌", mao: "贸毛矛冒貌茂茅帽猫髦锚懋袤牦卯铆耄峁瑁蟊茆蝥旄泖昴瞀", long: "龙隆弄垄笼拢聋陇胧珑窿茏咙砻垅泷栊癃", nong: "农浓弄脓侬哝", shuang: "双爽霜孀泷", shu: "术书数属树输束述署熟殊蔬舒疏鼠淑叔暑枢墅俞曙抒竖蜀薯梳戍恕孰沭赎庶漱塾倏澍纾姝菽黍腧秫毹殳疋摅", shuai: "率衰帅摔甩蟀", lve: "略掠锊", ma: "么马吗摩麻码妈玛嘛骂抹蚂唛蟆犸杩", me: "么麽", mai: "买卖麦迈脉埋霾荬劢", man: "满慢曼漫埋蔓瞒蛮鳗馒幔谩螨熳缦镘颟墁鞔嫚", mi: "米密秘迷弥蜜谜觅靡泌眯麋猕谧咪糜宓汨醚嘧弭脒冖幂祢縻蘼芈糸敉", men: "们门闷瞒汶扪焖懑鞔钔", mang: "忙盲茫芒氓莽蟒邙硭漭", meng: "蒙盟梦猛孟萌氓朦锰檬勐懵蟒蜢虻黾蠓艨甍艋瞢礞", miao: "苗秒妙描庙瞄缪渺淼藐缈邈鹋杪眇喵", mou: "某谋牟缪眸哞鍪蛑侔厶", miu: "缪谬", mei: "美没每煤梅媒枚妹眉魅霉昧媚玫酶镁湄寐莓袂楣糜嵋镅浼猸鹛", wen: "文问闻稳温纹吻蚊雯紊瘟汶韫刎璺玟阌", mie: "灭蔑篾乜咩蠛", ming: "明名命鸣铭冥茗溟酩瞑螟暝", na: "内南那纳拿哪娜钠呐捺衲镎肭", nei: "内那哪馁", nuo: "难诺挪娜糯懦傩喏搦锘", ruo: "若弱偌箬", nang: "囊馕囔曩攮", nao: "脑闹恼挠瑙淖孬垴铙桡呶硇猱蛲", ni: "你尼呢泥疑拟逆倪妮腻匿霓溺旎昵坭铌鲵伲怩睨猊", nen: "嫩恁", neng: "能", nin: "您恁", niao: "鸟尿溺袅脲茑嬲", nie: "摄聂捏涅镍孽捻蘖啮蹑嗫臬镊颞乜陧", niang: "娘酿", ning: "宁凝拧泞柠咛狞佞聍甯", nu: "努怒奴弩驽帑孥胬", nv: "女钕衄恧", ru: "入如女乳儒辱汝茹褥孺濡蠕嚅缛溽铷洳薷襦颥蓐", nuan: "暖", nve: "虐疟", re: "热若惹喏", ou: "区欧偶殴呕禺藕讴鸥瓯沤耦怄", pao: "跑炮泡抛刨袍咆疱庖狍匏脬", pou: "剖掊裒", pen: "喷盆湓", pie: "瞥撇苤氕丿", pin: "品贫聘频拼拚颦姘嫔榀牝", se: "色塞瑟涩啬穑铯槭", qing: "情青清请亲轻庆倾顷卿晴氢擎氰罄磬蜻箐鲭綮苘黥圊檠謦", zan: "赞暂攒堑昝簪糌瓒錾趱拶", shao: "少绍召烧稍邵哨韶捎勺梢鞘芍苕劭艄筲杓潲", sao: "扫骚嫂梢缫搔瘙臊埽缲鳋", sha: "沙厦杀纱砂啥莎刹杉傻煞鲨霎嗄痧裟挲铩唼歃", xuan: "县选宣券旋悬轩喧玄绚渲璇炫萱癣漩眩暄煊铉楦泫谖痃碹揎镟儇", ran: "然染燃冉苒髯蚺", rang: "让壤攘嚷瓤穰禳", rao: "绕扰饶娆桡荛", reng: "仍扔", ri: "日", rou: "肉柔揉糅鞣蹂", ruan: "软阮朊", run: "润闰", sa: "萨洒撒飒卅仨脎", suo: "所些索缩锁莎梭琐嗦唆唢娑蓑羧挲桫嗍睃", sai: "思赛塞腮噻鳃", shui: "说水税谁睡氵", sang: "桑丧嗓搡颡磉", sen: "森", seng: "僧", shai: "筛晒", shang: "上商尚伤赏汤裳墒晌垧觞殇熵绱", xing: "行省星腥猩惺兴刑型形邢饧醒幸杏性姓陉荇荥擤悻硎", shou: "收手受首售授守寿瘦兽狩绶艏扌", shuo: "说数硕烁朔铄妁槊蒴搠", su: "速素苏诉缩塑肃俗宿粟溯酥夙愫簌稣僳谡涑蔌嗉觫", shua: "刷耍唰", shuan: "栓拴涮闩", shun: "顺瞬舜吮", song: "送松宋讼颂耸诵嵩淞怂悚崧凇忪竦菘", sou: "艘搜擞嗽嗖叟馊薮飕嗾溲锼螋瞍", sun: "损孙笋荪榫隼狲飧", teng: "腾疼藤滕誊", tie: "铁贴帖餮萜", tu: "土突图途徒涂吐屠兔秃凸荼钍菟堍酴", wai: "外歪崴", wang: "王望往网忘亡旺汪枉妄惘罔辋魍", weng: "翁嗡瓮蓊蕹", zhua: "抓挝爪", yang: "样养央阳洋扬杨羊详氧仰秧痒漾疡泱殃恙鸯徉佯怏炀烊鞅蛘", xiong: "雄兄熊胸凶匈汹芎", yo: "哟唷", yong: "用永拥勇涌泳庸俑踊佣咏雍甬镛臃邕蛹恿慵壅痈鳙墉饔喁", za: "杂扎咱砸咋匝咂拶", zai: "在再灾载栽仔宰哉崽甾", zao: "造早遭枣噪灶燥糟凿躁藻皂澡蚤唣", zei: "贼", zen: "怎谮", zeng: "增曾综赠憎锃甑罾缯", zhei: "这", zou: "走邹奏揍诹驺陬楱鄹鲰", zhuai: "转拽", zun: "尊遵鳟樽撙", dia: "嗲", nou: "耨" }) };
 const getArtistDetail = (id) => {
-  return request.get("/artist/detail", { params: { id } });
+  return request$1.get("/artist/detail", { params: { id } });
 };
 const getArtistTopSongs = (params) => {
-  return request.get("/artist/songs", {
+  return request$1.get("/artist/songs", {
     params: {
       ...params,
       order: "hot"
@@ -108133,56 +108505,56 @@ const getArtistTopSongs = (params) => {
   });
 };
 const getArtistAlbums = (params) => {
-  return request.get("/artist/album", { params });
+  return request$1.get("/artist/album", { params });
 };
-const _hoisted_1$r = { class: "artist-detail-page h-full w-full bg-white dark:bg-neutral-900 transition-colors duration-500" };
-const _hoisted_2$q = { class: "artist-detail-content w-full pb-32" };
-const _hoisted_3$q = {
+const _hoisted_1$s = { class: "artist-detail-page h-full w-full bg-white dark:bg-neutral-900 transition-colors duration-500" };
+const _hoisted_2$r = { class: "artist-detail-content w-full pb-32" };
+const _hoisted_3$r = {
   key: 0,
   class: "artist-content"
 };
-const _hoisted_4$q = { class: "mt-8 page-padding-x" };
-const _hoisted_5$o = { class: "space-y-4" };
-const _hoisted_6$n = {
+const _hoisted_4$r = { class: "mt-8 page-padding-x" };
+const _hoisted_5$p = { class: "space-y-4" };
+const _hoisted_6$o = {
   key: 1,
   class: "artist-content"
 };
-const _hoisted_7$n = { class: "hero-section relative overflow-hidden overflow-hidden rounded-tl-2xl" };
-const _hoisted_8$n = { class: "hero-bg absolute inset-0 -top-20" };
-const _hoisted_9$l = { class: "hero-content relative z-10 page-padding-x pt-4 md:pt-8 pb-6" };
-const _hoisted_10$l = { class: "flex flex-col md:flex-row gap-6 md:gap-10 items-center md:items-end" };
-const _hoisted_11$j = { class: "artist-avatar-wrapper relative group" };
-const _hoisted_12$h = { class: "avatar-container relative w-36 h-36 md:w-48 md:h-48 rounded-full overflow-hidden shadow-2xl ring-4 ring-white/50 dark:ring-neutral-800/50" };
-const _hoisted_13$g = ["src", "alt"];
-const _hoisted_14$f = { class: "artist-info flex-1 text-center md:text-left" };
-const _hoisted_15$f = { class: "artist-stats flex flex-wrap items-center justify-center md:justify-start gap-4 md:gap-6 mt-4 md:mt-5" };
-const _hoisted_16$e = {
+const _hoisted_7$o = { class: "hero-section relative overflow-hidden overflow-hidden rounded-tl-2xl" };
+const _hoisted_8$o = { class: "hero-bg absolute inset-0 -top-20" };
+const _hoisted_9$m = { class: "hero-content relative z-10 page-padding-x pt-4 md:pt-8 pb-6" };
+const _hoisted_10$m = { class: "flex flex-col md:flex-row gap-6 md:gap-10 items-center md:items-end" };
+const _hoisted_11$k = { class: "artist-avatar-wrapper relative group" };
+const _hoisted_12$i = { class: "avatar-container relative w-36 h-36 md:w-48 md:h-48 rounded-full overflow-hidden shadow-2xl ring-4 ring-white/50 dark:ring-neutral-800/50" };
+const _hoisted_13$h = ["src", "alt"];
+const _hoisted_14$g = { class: "artist-info flex-1 text-center md:text-left" };
+const _hoisted_15$g = { class: "artist-stats flex flex-wrap items-center justify-center md:justify-start gap-4 md:gap-6 mt-4 md:mt-5" };
+const _hoisted_16$f = {
   key: 0,
   class: "stat-item flex items-center gap-2"
 };
-const _hoisted_17$d = { class: "text-sm font-medium text-neutral-600 dark:text-neutral-300" };
-const _hoisted_18$d = { class: "font-bold text-neutral-900 dark:text-white" };
-const _hoisted_19$d = {
+const _hoisted_17$e = { class: "text-sm font-medium text-neutral-600 dark:text-neutral-300" };
+const _hoisted_18$e = { class: "font-bold text-neutral-900 dark:text-white" };
+const _hoisted_19$e = {
   key: 1,
   class: "stat-item flex items-center gap-2"
 };
-const _hoisted_20$b = { class: "text-sm font-medium text-neutral-600 dark:text-neutral-300" };
-const _hoisted_21$b = { class: "font-bold text-neutral-900 dark:text-white" };
-const _hoisted_22$b = { class: "action-bar sticky top-0 z-20 page-padding-x py-3 md:py-4 bg-white/80 dark:bg-neutral-900/80 backdrop-blur-xl border-b border-neutral-100 dark:border-neutral-800/50" };
-const _hoisted_23$9 = { class: "flex items-center justify-between gap-3" };
-const _hoisted_24$8 = { class: "flex items-center gap-2 md:gap-3" };
-const _hoisted_25$8 = { class: "hidden sm:inline" };
-const _hoisted_26$8 = { class: "hidden md:inline ml-2" };
-const _hoisted_27$7 = { class: "flex items-center gap-2" };
-const _hoisted_28$7 = ["title"];
-const _hoisted_29$6 = {
+const _hoisted_20$c = { class: "text-sm font-medium text-neutral-600 dark:text-neutral-300" };
+const _hoisted_21$c = { class: "font-bold text-neutral-900 dark:text-white" };
+const _hoisted_22$c = { class: "action-bar sticky top-0 z-20 page-padding-x py-3 md:py-4 bg-white/80 dark:bg-neutral-900/80 backdrop-blur-xl border-b border-neutral-100 dark:border-neutral-800/50" };
+const _hoisted_23$a = { class: "flex items-center justify-between gap-3" };
+const _hoisted_24$9 = { class: "flex items-center gap-2 md:gap-3" };
+const _hoisted_25$9 = { class: "hidden sm:inline" };
+const _hoisted_26$9 = { class: "hidden md:inline ml-2" };
+const _hoisted_27$8 = { class: "flex items-center gap-2" };
+const _hoisted_28$8 = ["title"];
+const _hoisted_29$7 = {
   key: 0,
   class: "search-container mt-3"
 };
-const _hoisted_30$5 = { class: "relative flex items-center bg-neutral-100 dark:bg-neutral-800 rounded-xl overflow-hidden" };
-const _hoisted_31$5 = ["placeholder"];
-const _hoisted_32$5 = { class: "tab-nav page-padding-x pt-4 md:pt-6" };
-const _hoisted_33$4 = { class: "tab-list relative flex gap-1 p-1 bg-neutral-100 dark:bg-neutral-800/50 rounded-xl w-fit" };
+const _hoisted_30$6 = { class: "relative flex items-center bg-neutral-100 dark:bg-neutral-800 rounded-xl overflow-hidden" };
+const _hoisted_31$6 = ["placeholder"];
+const _hoisted_32$6 = { class: "tab-nav page-padding-x pt-4 md:pt-6" };
+const _hoisted_33$5 = { class: "tab-list relative flex gap-1 p-1 bg-neutral-100 dark:bg-neutral-800/50 rounded-xl w-fit" };
 const _hoisted_34$4 = ["onClick"];
 const _hoisted_35$4 = { class: "relative z-10" };
 const _hoisted_36$4 = {
@@ -108241,7 +108613,7 @@ const _hoisted_61$2 = {
   key: 2,
   class: "empty-state flex flex-col items-center justify-center min-h-[60vh] text-neutral-400 dark:text-neutral-500"
 };
-const _sfc_main$s = /* @__PURE__ */ defineComponent({
+const _sfc_main$t = /* @__PURE__ */ defineComponent({
   ...{
     name: "ArtistDetail"
   },
@@ -108609,15 +108981,15 @@ const _sfc_main$s = /* @__PURE__ */ defineComponent({
       };
     };
     return (_ctx, _cache) => {
-      return openBlock(), createElementBlock("div", _hoisted_1$r, [
+      return openBlock(), createElementBlock("div", _hoisted_1$s, [
         createVNode(unref(Scrollbar), {
           ref_key: "scrollbarRef",
           ref: scrollbarRef,
           class: "h-full"
         }, {
           default: withCtx(() => [
-            createBaseVNode("div", _hoisted_2$q, [
-              loading.value ? (openBlock(), createElementBlock("div", _hoisted_3$q, [
+            createBaseVNode("div", _hoisted_2$r, [
+              loading.value ? (openBlock(), createElementBlock("div", _hoisted_3$r, [
                 _cache[4] || (_cache[4] = createBaseVNode("div", { class: "hero-section relative h-[400px] overflow-hidden rounded-tl-2xl" }, [
                   createBaseVNode("div", { class: "hero-bg absolute inset-0 -top-20" }, [
                     createBaseVNode("div", { class: "absolute inset-0 skeleton-shimmer" })
@@ -108636,8 +109008,8 @@ const _sfc_main$s = /* @__PURE__ */ defineComponent({
                     ])
                   ])
                 ], -1)),
-                createBaseVNode("div", _hoisted_4$q, [
-                  createBaseVNode("div", _hoisted_5$o, [
+                createBaseVNode("div", _hoisted_4$r, [
+                  createBaseVNode("div", _hoisted_5$p, [
                     (openBlock(), createElementBlock(Fragment, null, renderList(8, (i2) => {
                       return createBaseVNode("div", {
                         key: i2,
@@ -108653,9 +109025,9 @@ const _sfc_main$s = /* @__PURE__ */ defineComponent({
                     }), 64))
                   ])
                 ])
-              ])) : artistInfo.value ? (openBlock(), createElementBlock("div", _hoisted_6$n, [
-                createBaseVNode("section", _hoisted_7$n, [
-                  createBaseVNode("div", _hoisted_8$n, [
+              ])) : artistInfo.value ? (openBlock(), createElementBlock("div", _hoisted_6$o, [
+                createBaseVNode("section", _hoisted_7$o, [
+                  createBaseVNode("div", _hoisted_8$o, [
                     createBaseVNode("div", {
                       class: "absolute inset-0 bg-cover bg-center scale-110 blur-2xl opacity-40 dark:opacity-30",
                       style: normalizeStyle({
@@ -108664,16 +109036,16 @@ const _sfc_main$s = /* @__PURE__ */ defineComponent({
                     }, null, 4),
                     _cache[5] || (_cache[5] = createBaseVNode("div", { class: "absolute inset-0 bg-gradient-to-b from-transparent via-white/80 to-white dark:via-neutral-900/80 dark:to-neutral-900" }, null, -1))
                   ]),
-                  createBaseVNode("div", _hoisted_9$l, [
-                    createBaseVNode("div", _hoisted_10$l, [
-                      createBaseVNode("div", _hoisted_11$j, [
+                  createBaseVNode("div", _hoisted_9$m, [
+                    createBaseVNode("div", _hoisted_10$m, [
+                      createBaseVNode("div", _hoisted_11$k, [
                         _cache[7] || (_cache[7] = createBaseVNode("div", { class: "avatar-glow absolute -inset-2 rounded-full bg-gradient-to-br from-primary/30 via-primary/10 to-transparent blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500" }, null, -1)),
-                        createBaseVNode("div", _hoisted_12$h, [
+                        createBaseVNode("div", _hoisted_12$i, [
                           createBaseVNode("img", {
                             src: unref(getImgUrl)(artistInfo.value.cover || artistInfo.value.picUrl, "500y500"),
                             alt: artistInfo.value.name,
                             class: "w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
-                          }, null, 8, _hoisted_13$g),
+                          }, null, 8, _hoisted_13$h),
                           createBaseVNode("div", { class: "absolute inset-0 flex items-center justify-center bg-black/0 group-hover:bg-black/30 transition-all duration-300" }, [
                             createBaseVNode("div", {
                               class: "play-icon w-14 h-14 rounded-full bg-white/90 flex items-center justify-center opacity-0 scale-75 group-hover:opacity-100 group-hover:scale-100 transition-all duration-300 shadow-xl cursor-pointer hover:scale-110 active:scale-95",
@@ -108684,7 +109056,7 @@ const _sfc_main$s = /* @__PURE__ */ defineComponent({
                           ])
                         ])
                       ]),
-                      createBaseVNode("div", _hoisted_14$f, [
+                      createBaseVNode("div", _hoisted_14$g, [
                         _cache[10] || (_cache[10] = createBaseVNode("div", { class: "artist-badge mb-2 md:mb-3" }, [
                           createBaseVNode("span", { class: "inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary/10 dark:bg-primary/20 text-primary text-xs font-semibold uppercase tracking-wider" }, [
                             createBaseVNode("i", { class: "iconfont icon-verified text-sm" }),
@@ -108696,18 +109068,18 @@ const _sfc_main$s = /* @__PURE__ */ defineComponent({
                           ref: titleElRef,
                           class: "artist-name text-3xl md:text-4xl lg:text-5xl font-bold text-neutral-900 dark:text-white tracking-tight"
                         }, toDisplayString$1(artistInfo.value.name), 513),
-                        createBaseVNode("div", _hoisted_15$f, [
-                          artistInfo.value.musicSize ? (openBlock(), createElementBlock("div", _hoisted_16$e, [
+                        createBaseVNode("div", _hoisted_15$g, [
+                          artistInfo.value.musicSize ? (openBlock(), createElementBlock("div", _hoisted_16$f, [
                             _cache[8] || (_cache[8] = createBaseVNode("i", { class: "iconfont icon-music text-primary text-lg" }, null, -1)),
-                            createBaseVNode("span", _hoisted_17$d, [
-                              createBaseVNode("span", _hoisted_18$d, toDisplayString$1(artistInfo.value.musicSize), 1),
+                            createBaseVNode("span", _hoisted_17$e, [
+                              createBaseVNode("span", _hoisted_18$e, toDisplayString$1(artistInfo.value.musicSize), 1),
                               createTextVNode(" " + toDisplayString$1(unref(t2)("artist.hotSongs")), 1)
                             ])
                           ])) : createCommentVNode("", true),
-                          artistInfo.value.albumSize ? (openBlock(), createElementBlock("div", _hoisted_19$d, [
+                          artistInfo.value.albumSize ? (openBlock(), createElementBlock("div", _hoisted_19$e, [
                             _cache[9] || (_cache[9] = createBaseVNode("i", { class: "iconfont icon-album text-primary text-lg" }, null, -1)),
-                            createBaseVNode("span", _hoisted_20$b, [
-                              createBaseVNode("span", _hoisted_21$b, toDisplayString$1(artistInfo.value.albumSize), 1),
+                            createBaseVNode("span", _hoisted_20$c, [
+                              createBaseVNode("span", _hoisted_21$c, toDisplayString$1(artistInfo.value.albumSize), 1),
                               createTextVNode(" " + toDisplayString$1(unref(t2)("artist.albums")), 1)
                             ])
                           ])) : createCommentVNode("", true)
@@ -108716,25 +109088,25 @@ const _sfc_main$s = /* @__PURE__ */ defineComponent({
                     ])
                   ])
                 ]),
-                createBaseVNode("section", _hoisted_22$b, [
-                  createBaseVNode("div", _hoisted_23$9, [
-                    createBaseVNode("div", _hoisted_24$8, [
+                createBaseVNode("section", _hoisted_22$c, [
+                  createBaseVNode("div", _hoisted_23$a, [
+                    createBaseVNode("div", _hoisted_24$9, [
                       createBaseVNode("button", {
                         class: "play-all-btn flex items-center gap-2 px-4 md:px-5 py-2 md:py-2.5 rounded-full bg-primary hover:bg-primary/90 text-white font-semibold text-sm transition-all duration-200 hover:scale-105 active:scale-95 shadow-lg shadow-primary/25",
                         onClick: handlePlayAll
                       }, [
                         _cache[11] || (_cache[11] = createBaseVNode("i", { class: "iconfont icon-playfill text-lg" }, null, -1)),
-                        createBaseVNode("span", _hoisted_25$8, toDisplayString$1(unref(t2)("comp.musicList.playAll")), 1)
+                        createBaseVNode("span", _hoisted_25$9, toDisplayString$1(unref(t2)("comp.musicList.playAll")), 1)
                       ]),
                       createBaseVNode("button", {
                         class: "add-btn flex items-center justify-center w-10 h-10 md:w-auto md:h-auto md:px-4 md:py-2.5 rounded-full md:rounded-full bg-neutral-100 dark:bg-neutral-800 hover:bg-neutral-200 dark:hover:bg-neutral-700 text-neutral-700 dark:text-neutral-200 font-medium text-sm transition-all duration-200 hover:scale-105 active:scale-95",
                         onClick: addToPlaylist
                       }, [
                         _cache[12] || (_cache[12] = createBaseVNode("i", { class: "iconfont icon-add text-lg" }, null, -1)),
-                        createBaseVNode("span", _hoisted_26$8, toDisplayString$1(unref(t2)("comp.musicList.addToPlaylist")), 1)
+                        createBaseVNode("span", _hoisted_26$9, toDisplayString$1(unref(t2)("comp.musicList.addToPlaylist")), 1)
                       ])
                     ]),
-                    createBaseVNode("div", _hoisted_27$7, [
+                    createBaseVNode("div", _hoisted_27$8, [
                       activeTab.value === "songs" ? (openBlock(), createElementBlock("button", {
                         key: 0,
                         class: normalizeClass([
@@ -108756,13 +109128,13 @@ const _sfc_main$s = /* @__PURE__ */ defineComponent({
                         createBaseVNode("i", {
                           class: normalizeClass(["iconfont", isCompactLayout.value ? "icon-list" : "icon-menu"])
                         }, null, 2)
-                      ], 8, _hoisted_28$7)) : createCommentVNode("", true)
+                      ], 8, _hoisted_28$8)) : createCommentVNode("", true)
                     ])
                   ]),
                   createVNode(Transition, { name: "search-slide" }, {
                     default: withCtx(() => [
-                      isSearchVisible.value && activeTab.value === "songs" ? (openBlock(), createElementBlock("div", _hoisted_29$6, [
-                        createBaseVNode("div", _hoisted_30$5, [
+                      isSearchVisible.value && activeTab.value === "songs" ? (openBlock(), createElementBlock("div", _hoisted_29$7, [
+                        createBaseVNode("div", _hoisted_30$6, [
                           _cache[14] || (_cache[14] = createBaseVNode("i", { class: "iconfont icon-search text-neutral-400 dark:text-neutral-500 ml-4" }, null, -1)),
                           withDirectives(createBaseVNode("input", {
                             "onUpdate:modelValue": _cache[1] || (_cache[1] = ($event) => searchKeyword.value = $event),
@@ -108770,7 +109142,7 @@ const _sfc_main$s = /* @__PURE__ */ defineComponent({
                             placeholder: unref(t2)("comp.musicList.searchSongs"),
                             class: "flex-1 px-3 py-2.5 bg-transparent text-sm text-neutral-900 dark:text-white placeholder-neutral-400 dark:placeholder-neutral-500 outline-none",
                             onBlur: handleSearchBlur
-                          }, null, 40, _hoisted_31$5), [
+                          }, null, 40, _hoisted_31$6), [
                             [vModelText, searchKeyword.value]
                           ]),
                           searchKeyword.value ? (openBlock(), createElementBlock("button", {
@@ -108786,8 +109158,8 @@ const _sfc_main$s = /* @__PURE__ */ defineComponent({
                     _: 1
                   })
                 ]),
-                createBaseVNode("section", _hoisted_32$5, [
-                  createBaseVNode("div", _hoisted_33$4, [
+                createBaseVNode("section", _hoisted_32$6, [
+                  createBaseVNode("div", _hoisted_33$5, [
                     (openBlock(true), createElementBlock(Fragment, null, renderList(tabs.value, (tab) => {
                       return openBlock(), createElementBlock("button", {
                         key: tab.value,
@@ -108822,7 +109194,7 @@ const _sfc_main$s = /* @__PURE__ */ defineComponent({
                           key: song.id,
                           class: "song-item-container"
                         }, [
-                          createVNode(_sfc_main$1p, {
+                          createVNode(_sfc_main$1q, {
                             item: formatSong(song),
                             compact: isCompactLayout.value,
                             index: index2,
@@ -108913,76 +109285,76 @@ const _sfc_main$s = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const detail = /* @__PURE__ */ _export_sfc(_sfc_main$s, [["__scopeId", "data-v-487c89be"]]);
+const detail = /* @__PURE__ */ _export_sfc(_sfc_main$t, [["__scopeId", "data-v-487c89be"]]);
 const detail$1 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
   default: detail
 }, Symbol.toStringTag, { value: "Module" }));
-const _hoisted_1$q = { class: "music-list-page h-full w-full bg-white dark:bg-black transition-colors duration-500" };
-const _hoisted_2$p = { class: "hero-section relative overflow-hidden rounded-tl-2xl" };
-const _hoisted_3$p = { class: "hero-bg absolute inset-0 -top-20" };
-const _hoisted_4$p = { class: "hero-content relative z-10 page-padding-x pt-4 md:pt-10 pb-8" };
-const _hoisted_5$n = { class: "flex flex-col md:flex-row gap-8 md:gap-12 items-center md:items-end" };
-const _hoisted_6$m = { class: "cover-wrapper relative group" };
-const _hoisted_7$m = { class: "cover-container relative w-48 h-48 md:w-64 md:h-64 rounded-2xl overflow-hidden shadow-2xl ring-4 ring-white/50 dark:ring-neutral-800/50" };
-const _hoisted_8$m = { class: "playlist-info flex-1 text-center md:text-left" };
-const _hoisted_9$k = { class: "playlist-badge mb-3" };
-const _hoisted_10$k = { class: "inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary/10 dark:bg-primary/20 text-primary text-xs font-semibold uppercase tracking-wider" };
-const _hoisted_11$i = { class: "flex flex-wrap items-center justify-center md:justify-start gap-4 mb-6" };
-const _hoisted_12$g = {
+const _hoisted_1$r = { class: "music-list-page h-full w-full bg-white dark:bg-black transition-colors duration-500" };
+const _hoisted_2$q = { class: "hero-section relative overflow-hidden rounded-tl-2xl" };
+const _hoisted_3$q = { class: "hero-bg absolute inset-0 -top-20" };
+const _hoisted_4$q = { class: "hero-content relative z-10 page-padding-x pt-4 md:pt-10 pb-8" };
+const _hoisted_5$o = { class: "flex flex-col md:flex-row gap-8 md:gap-12 items-center md:items-end" };
+const _hoisted_6$n = { class: "cover-wrapper relative group" };
+const _hoisted_7$n = { class: "cover-container relative w-48 h-48 md:w-64 md:h-64 rounded-2xl overflow-hidden shadow-2xl ring-4 ring-white/50 dark:ring-neutral-800/50" };
+const _hoisted_8$n = { class: "playlist-info flex-1 text-center md:text-left" };
+const _hoisted_9$l = { class: "playlist-badge mb-3" };
+const _hoisted_10$l = { class: "inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary/10 dark:bg-primary/20 text-primary text-xs font-semibold uppercase tracking-wider" };
+const _hoisted_11$j = { class: "flex flex-wrap items-center justify-center md:justify-start gap-4 mb-6" };
+const _hoisted_12$h = {
   key: 0,
   class: "flex items-center gap-2"
 };
-const _hoisted_13$f = { class: "text-sm font-semibold text-neutral-700 dark:text-neutral-200 hover:text-primary cursor-pointer transition-colors" };
-const _hoisted_14$e = {
+const _hoisted_13$g = { class: "text-sm font-semibold text-neutral-700 dark:text-neutral-200 hover:text-primary cursor-pointer transition-colors" };
+const _hoisted_14$f = {
   key: 1,
   class: "flex items-center gap-2"
 };
-const _hoisted_15$e = { class: "text-sm font-semibold text-neutral-700 dark:text-neutral-200" };
-const _hoisted_16$d = { class: "text-sm text-neutral-500 dark:text-neutral-400" };
-const _hoisted_17$c = {
+const _hoisted_15$f = { class: "text-sm font-semibold text-neutral-700 dark:text-neutral-200" };
+const _hoisted_16$e = { class: "text-sm text-neutral-500 dark:text-neutral-400" };
+const _hoisted_17$d = {
   key: 0,
   class: "text-sm md:text-base text-neutral-500 dark:text-neutral-400 line-clamp-2 leading-relaxed max-w-3xl"
 };
-const _hoisted_18$c = {
+const _hoisted_18$d = {
   key: 0,
   class: "action-bar sticky top-0 z-20 page-padding-x py-3 md:py-4 bg-white/80 dark:bg-black/80 backdrop-blur-xl border-b border-neutral-100 dark:border-neutral-800/50"
 };
-const _hoisted_19$c = { class: "flex items-center justify-between gap-4" };
-const _hoisted_20$a = { class: "flex items-center gap-3" };
-const _hoisted_21$a = {
+const _hoisted_19$d = { class: "flex items-center justify-between gap-4" };
+const _hoisted_20$b = { class: "flex items-center gap-3" };
+const _hoisted_21$b = {
   key: 1,
   class: "h-8 w-[1px] bg-neutral-200 dark:bg-neutral-800 mx-1 hidden md:block"
 };
-const _hoisted_22$a = {
+const _hoisted_22$b = {
   key: 3,
   class: "flex items-center gap-2 animate-in fade-in slide-in-from-left-2"
 };
-const _hoisted_23$8 = ["disabled"];
-const _hoisted_24$7 = ["disabled"];
-const _hoisted_25$7 = { class: "flex items-center gap-3" };
-const _hoisted_26$7 = { class: "relative group hidden sm:block" };
-const _hoisted_27$6 = { class: "song-list-section page-padding-x mt-6" };
-const _hoisted_28$6 = {
+const _hoisted_23$9 = ["disabled"];
+const _hoisted_24$8 = ["disabled"];
+const _hoisted_25$8 = { class: "flex items-center gap-3" };
+const _hoisted_26$8 = { class: "relative group hidden sm:block" };
+const _hoisted_27$7 = { class: "song-list-section page-padding-x mt-6" };
+const _hoisted_28$7 = {
   key: 0,
   class: "empty-state py-20 text-center text-neutral-400"
 };
-const _hoisted_29$5 = {
+const _hoisted_29$6 = {
   key: 1,
   class: "song-list-container"
 };
-const _hoisted_30$4 = {
+const _hoisted_30$5 = {
   key: 1,
   class: "flex items-center justify-center py-6 gap-2"
 };
-const _hoisted_31$4 = { class: "text-sm text-neutral-400" };
-const _hoisted_32$4 = {
+const _hoisted_31$5 = { class: "text-sm text-neutral-400" };
+const _hoisted_32$5 = {
   key: 2,
   class: "py-6 text-center text-sm text-neutral-300 dark:text-neutral-600"
 };
 const pageSize = 200;
 const initialAnimateCount = 20;
-const _sfc_main$r = /* @__PURE__ */ defineComponent({
+const _sfc_main$s = /* @__PURE__ */ defineComponent({
   ...{
     name: "MusicList"
   },
@@ -109459,7 +109831,7 @@ const _sfc_main$r = /* @__PURE__ */ defineComponent({
       const _component_n_input = Input_default;
       const _component_n_tooltip = Tooltip_default;
       const _component_n_scrollbar = Scrollbar;
-      return openBlock(), createElementBlock("div", _hoisted_1$q, [
+      return openBlock(), createElementBlock("div", _hoisted_1$r, [
         createVNode(_component_n_scrollbar, {
           ref_key: "scrollbarRef",
           ref: scrollbarRef,
@@ -109475,8 +109847,8 @@ const _sfc_main$r = /* @__PURE__ */ defineComponent({
                 default: withCtx(() => {
                   var _a2, _b2, _c;
                   return [
-                    createBaseVNode("section", _hoisted_2$p, [
-                      createBaseVNode("div", _hoisted_3$p, [
+                    createBaseVNode("section", _hoisted_2$q, [
+                      createBaseVNode("div", _hoisted_3$q, [
                         createBaseVNode("div", {
                           class: "absolute inset-0 bg-cover bg-center scale-110 blur-3xl opacity-40 dark:opacity-30",
                           style: normalizeStyle({
@@ -109485,11 +109857,11 @@ const _sfc_main$r = /* @__PURE__ */ defineComponent({
                         }, null, 4),
                         _cache[3] || (_cache[3] = createBaseVNode("div", { class: "absolute inset-0 bg-gradient-to-b from-transparent via-white/80 to-white dark:via-black/80 dark:to-black" }, null, -1))
                       ]),
-                      createBaseVNode("div", _hoisted_4$p, [
-                        createBaseVNode("div", _hoisted_5$n, [
-                          createBaseVNode("div", _hoisted_6$m, [
+                      createBaseVNode("div", _hoisted_4$q, [
+                        createBaseVNode("div", _hoisted_5$o, [
+                          createBaseVNode("div", _hoisted_6$n, [
                             _cache[5] || (_cache[5] = createBaseVNode("div", { class: "cover-glow absolute -inset-2 rounded-2xl bg-gradient-to-br from-primary/30 via-primary/10 to-transparent blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500" }, null, -1)),
-                            createBaseVNode("div", _hoisted_7$m, [
+                            createBaseVNode("div", _hoisted_7$n, [
                               createVNode(_component_n_image, {
                                 src: unref(getImgUrl)(getCoverImgUrl.value, "500y500"),
                                 class: "w-full h-full object-cover transition-transform duration-700 group-hover:scale-110",
@@ -109510,35 +109882,35 @@ const _sfc_main$r = /* @__PURE__ */ defineComponent({
                               ], 2)
                             ])
                           ]),
-                          createBaseVNode("div", _hoisted_8$m, [
-                            createBaseVNode("div", _hoisted_9$k, [
-                              createBaseVNode("span", _hoisted_10$k, toDisplayString$1(isAlbum.value ? "Album" : "Playlist"), 1)
+                          createBaseVNode("div", _hoisted_8$n, [
+                            createBaseVNode("div", _hoisted_9$l, [
+                              createBaseVNode("span", _hoisted_10$l, toDisplayString$1(isAlbum.value ? "Album" : "Playlist"), 1)
                             ]),
                             createBaseVNode("h1", {
                               ref_key: "titleElRef",
                               ref: titleElRef,
                               class: "playlist-name text-3xl md:text-4xl lg:text-5xl font-bold text-neutral-900 dark:text-white tracking-tight mb-4"
                             }, toDisplayString$1(name2.value), 513),
-                            createBaseVNode("div", _hoisted_11$i, [
-                              isAlbum.value && ((_a2 = listInfo.value) == null ? void 0 : _a2.artist) ? (openBlock(), createElementBlock("div", _hoisted_12$g, [
+                            createBaseVNode("div", _hoisted_11$j, [
+                              isAlbum.value && ((_a2 = listInfo.value) == null ? void 0 : _a2.artist) ? (openBlock(), createElementBlock("div", _hoisted_12$h, [
                                 createVNode(_component_n_avatar, {
                                   round: "",
                                   size: 28,
                                   src: unref(getImgUrl)(listInfo.value.artist.picUrl, "50y50")
                                 }, null, 8, ["src"]),
-                                createBaseVNode("span", _hoisted_13$f, toDisplayString$1(listInfo.value.artist.name), 1)
-                              ])) : !isAlbum.value && ((_b2 = listInfo.value) == null ? void 0 : _b2.creator) ? (openBlock(), createElementBlock("div", _hoisted_14$e, [
+                                createBaseVNode("span", _hoisted_13$g, toDisplayString$1(listInfo.value.artist.name), 1)
+                              ])) : !isAlbum.value && ((_b2 = listInfo.value) == null ? void 0 : _b2.creator) ? (openBlock(), createElementBlock("div", _hoisted_14$f, [
                                 createVNode(_component_n_avatar, {
                                   round: "",
                                   size: 28,
                                   src: unref(getImgUrl)(listInfo.value.creator.avatarUrl, "50y50")
                                 }, null, 8, ["src"]),
-                                createBaseVNode("span", _hoisted_15$e, toDisplayString$1(listInfo.value.creator.nickname), 1)
+                                createBaseVNode("span", _hoisted_15$f, toDisplayString$1(listInfo.value.creator.nickname), 1)
                               ])) : createCommentVNode("", true),
                               _cache[6] || (_cache[6] = createBaseVNode("div", { class: "h-1 w-1 rounded-full bg-neutral-300 dark:bg-neutral-700" }, null, -1)),
-                              createBaseVNode("span", _hoisted_16$d, toDisplayString$1(unref(t2)("player.songNum", { num: total.value })), 1)
+                              createBaseVNode("span", _hoisted_16$e, toDisplayString$1(unref(t2)("player.songNum", { num: total.value })), 1)
                             ]),
-                            ((_c = listInfo.value) == null ? void 0 : _c.description) ? (openBlock(), createElementBlock("p", _hoisted_17$c, toDisplayString$1(listInfo.value.description), 1)) : createCommentVNode("", true)
+                            ((_c = listInfo.value) == null ? void 0 : _c.description) ? (openBlock(), createElementBlock("p", _hoisted_17$d, toDisplayString$1(listInfo.value.description), 1)) : createCommentVNode("", true)
                           ])
                         ])
                       ])
@@ -109547,9 +109919,9 @@ const _sfc_main$r = /* @__PURE__ */ defineComponent({
                 }),
                 _: 1
               }, 8, ["show"]),
-              songList.value.length > 0 ? (openBlock(), createElementBlock("section", _hoisted_18$c, [
-                createBaseVNode("div", _hoisted_19$c, [
-                  createBaseVNode("div", _hoisted_20$a, [
+              songList.value.length > 0 ? (openBlock(), createElementBlock("section", _hoisted_18$d, [
+                createBaseVNode("div", _hoisted_19$d, [
+                  createBaseVNode("div", _hoisted_20$b, [
                     createBaseVNode("button", {
                       class: "play-all-btn flex items-center gap-1.5 md:gap-2 px-3.5 md:px-6 py-1.5 md:py-2.5 rounded-full bg-primary hover:bg-primary/90 text-white font-semibold text-xs md:text-sm transition-all duration-200 hover:scale-105 active:scale-95 shadow-lg shadow-primary/25",
                       onClick: handlePlayAll
@@ -109570,7 +109942,7 @@ const _sfc_main$r = /* @__PURE__ */ defineComponent({
                       }, null, 2),
                       createBaseVNode("span", null, toDisplayString$1(isCollected.value ? unref(t2)("comp.musicList.cancelCollect") : unref(t2)("comp.musicList.collect")), 1)
                     ], 2)) : createCommentVNode("", true),
-                    filteredSongs.value.length > 0 && unref(isElectron) ? (openBlock(), createElementBlock("div", _hoisted_21$a)) : createCommentVNode("", true),
+                    filteredSongs.value.length > 0 && unref(isElectron) ? (openBlock(), createElementBlock("div", _hoisted_21$b)) : createCommentVNode("", true),
                     !isSelecting.value && unref(isElectron) ? (openBlock(), createElementBlock("button", {
                       key: 2,
                       class: "action-btn-icon w-10 h-10 rounded-full flex items-center justify-center bg-neutral-100 dark:bg-neutral-900 text-neutral-600 dark:text-neutral-400 hover:bg-neutral-200 dark:hover:bg-neutral-800 transition-all",
@@ -109578,7 +109950,7 @@ const _sfc_main$r = /* @__PURE__ */ defineComponent({
                     }, [..._cache[8] || (_cache[8] = [
                       createBaseVNode("i", { class: "ri-checkbox-multiple-line text-lg" }, null, -1)
                     ])])) : createCommentVNode("", true),
-                    isSelecting.value ? (openBlock(), createElementBlock("div", _hoisted_22$a, [
+                    isSelecting.value ? (openBlock(), createElementBlock("div", _hoisted_22$b, [
                       createVNode(_component_n_checkbox, {
                         checked: isAllSelected.value,
                         indeterminate: isIndeterminate.value,
@@ -109596,7 +109968,7 @@ const _sfc_main$r = /* @__PURE__ */ defineComponent({
                       }, [
                         _cache[9] || (_cache[9] = createBaseVNode("i", { class: "ri-download-line mr-1" }, null, -1)),
                         createTextVNode(" " + toDisplayString$1(unref(t2)("favorite.download", { count: selectedSongs.value.length })), 1)
-                      ], 8, _hoisted_23$8),
+                      ], 8, _hoisted_23$9),
                       createBaseVNode("button", {
                         class: "px-4 py-1.5 rounded-full bg-primary/10 text-primary text-xs font-bold hover:bg-primary/20 transition-all",
                         disabled: selectedSongs.value.length === 0,
@@ -109604,15 +109976,15 @@ const _sfc_main$r = /* @__PURE__ */ defineComponent({
                       }, [
                         _cache[10] || (_cache[10] = createBaseVNode("i", { class: "ri-play-list-add-line mr-1" }, null, -1)),
                         createTextVNode(" " + toDisplayString$1(unref(t2)("comp.musicList.addToPlaylist")), 1)
-                      ], 8, _hoisted_24$7),
+                      ], 8, _hoisted_24$8),
                       createBaseVNode("button", {
                         class: "text-xs text-neutral-400 hover:text-neutral-600",
                         onClick: cancelSelect
                       }, toDisplayString$1(unref(t2)("common.cancel")), 1)
                     ])) : createCommentVNode("", true)
                   ]),
-                  createBaseVNode("div", _hoisted_25$7, [
-                    createBaseVNode("div", _hoisted_26$7, [
+                  createBaseVNode("div", _hoisted_25$8, [
+                    createBaseVNode("div", _hoisted_26$8, [
                       createVNode(_component_n_input, {
                         value: searchKeyword.value,
                         "onUpdate:value": _cache[1] || (_cache[1] = ($event) => searchKeyword.value = $event),
@@ -109681,11 +110053,11 @@ const _sfc_main$r = /* @__PURE__ */ defineComponent({
                   ])
                 ])
               ])) : createCommentVNode("", true),
-              createBaseVNode("section", _hoisted_27$6, [
-                filteredSongs.value.length === 0 && searchKeyword.value ? (openBlock(), createElementBlock("div", _hoisted_28$6, [
+              createBaseVNode("section", _hoisted_27$7, [
+                filteredSongs.value.length === 0 && searchKeyword.value ? (openBlock(), createElementBlock("div", _hoisted_28$7, [
                   _cache[14] || (_cache[14] = createBaseVNode("i", { class: "ri-search-line text-4xl mb-4 opacity-20" }, null, -1)),
                   createBaseVNode("p", null, toDisplayString$1(unref(t2)("comp.musicList.noSearchResults")), 1)
-                ])) : (openBlock(), createElementBlock("div", _hoisted_29$5, [
+                ])) : (openBlock(), createElementBlock("div", _hoisted_29$6, [
                   (openBlock(true), createElementBlock(Fragment, null, renderList(filteredSongs.value, (item, index2) => {
                     return openBlock(), createElementBlock("div", {
                       key: item.id,
@@ -109694,7 +110066,7 @@ const _sfc_main$r = /* @__PURE__ */ defineComponent({
                         index2 < initialAnimateCount ? { animationDelay: unref(calculateAnimationDelay)(index2, 0.03) } : void 0
                       )
                     }, [
-                      createVNode(_sfc_main$1p, {
+                      createVNode(_sfc_main$1q, {
                         index: index2,
                         compact: isCompactLayout.value,
                         item: formatSong(item),
@@ -109711,10 +110083,10 @@ const _sfc_main$r = /* @__PURE__ */ defineComponent({
                     key: 0,
                     style: normalizeStyle({ height: placeholderHeight.value + "px" })
                   }, null, 4)) : createCommentVNode("", true),
-                  loadingList.value ? (openBlock(), createElementBlock("div", _hoisted_30$4, [
+                  loadingList.value ? (openBlock(), createElementBlock("div", _hoisted_30$5, [
                     createVNode(_component_n_spin, { size: 18 }),
-                    createBaseVNode("span", _hoisted_31$4, toDisplayString$1(unref(t2)("common.loading")), 1)
-                  ])) : !hasMore.value && renderLimit.value >= allFilteredSongs.value.length && filteredSongs.value.length > 0 && !searchKeyword.value ? (openBlock(), createElementBlock("div", _hoisted_32$4, " — " + toDisplayString$1(unref(t2)("common.noMore")) + " — ", 1)) : createCommentVNode("", true)
+                    createBaseVNode("span", _hoisted_31$5, toDisplayString$1(unref(t2)("common.loading")), 1)
+                  ])) : !hasMore.value && renderLimit.value >= allFilteredSongs.value.length && filteredSongs.value.length > 0 && !searchKeyword.value ? (openBlock(), createElementBlock("div", _hoisted_32$5, " — " + toDisplayString$1(unref(t2)("common.noMore")) + " — ", 1)) : createCommentVNode("", true)
                 ]))
               ])
             ], 4)
@@ -109725,16 +110097,16 @@ const _sfc_main$r = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const MusicListPage = /* @__PURE__ */ _export_sfc(_sfc_main$r, [["__scopeId", "data-v-3b762e71"]]);
+const MusicListPage = /* @__PURE__ */ _export_sfc(_sfc_main$s, [["__scopeId", "data-v-3b762e71"]]);
 const MusicListPage$1 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
   default: MusicListPage
 }, Symbol.toStringTag, { value: "Module" }));
 function importPlaylist(params) {
-  return request.post("/playlist/import/name/task/create", params);
+  return request$1.post("/playlist/import/name/task/create", params);
 }
 function getImportTaskStatus(id) {
-  return request({
+  return request$1({
     url: "/playlist/import/task/status",
     method: "get",
     params: { id }
@@ -109840,54 +110212,54 @@ function parseLxListFile(fileName, content) {
 function isSupportedListFile(fileName) {
   return /\.(txt|csv)$/i.test(fileName.trim());
 }
-const _hoisted_1$p = { class: "h-full w-full bg-gray-50 dark:bg-black transition-colors duration-500 overflow-hidden flex flex-col relative" };
-const _hoisted_2$o = { class: "flex-shrink-0 z-10 page-padding pt-8 pb-4 relative" };
-const _hoisted_3$o = { class: "max-w-5xl mx-auto w-full flex items-end justify-between" };
-const _hoisted_4$o = { class: "text-3xl font-bold text-gray-900 dark:text-white mb-2 flex items-center gap-3" };
-const _hoisted_5$m = { class: "text-base text-gray-500 dark:text-gray-400 ml-13" };
-const _hoisted_6$l = { class: "w-full max-w-5xl mx-auto p-6 pb-24" };
-const _hoisted_7$l = { class: "flex justify-center mb-8" };
-const _hoisted_8$l = { class: "bg-white dark:bg-white/5 p-1.5 rounded-2xl shadow-sm border border-gray-100 dark:border-white/10 flex gap-1 relative" };
-const _hoisted_9$j = ["onClick"];
-const _hoisted_10$j = { class: "grid grid-cols-1 lg:grid-cols-3 gap-8 items-start" };
-const _hoisted_11$h = { class: "lg:col-span-2 space-y-6" };
-const _hoisted_12$f = { class: "bg-white dark:bg-neutral-900 rounded-3xl border border-gray-100 dark:border-gray-800 shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:shadow-none overflow-hidden p-1 transition-all duration-300" };
-const _hoisted_13$e = {
+const _hoisted_1$q = { class: "h-full w-full bg-gray-50 dark:bg-black transition-colors duration-500 overflow-hidden flex flex-col relative" };
+const _hoisted_2$p = { class: "flex-shrink-0 z-10 page-padding pt-8 pb-4 relative" };
+const _hoisted_3$p = { class: "max-w-5xl mx-auto w-full flex items-end justify-between" };
+const _hoisted_4$p = { class: "text-3xl font-bold text-gray-900 dark:text-white mb-2 flex items-center gap-3" };
+const _hoisted_5$n = { class: "text-base text-gray-500 dark:text-gray-400 ml-13" };
+const _hoisted_6$m = { class: "w-full max-w-5xl mx-auto p-6 pb-24" };
+const _hoisted_7$m = { class: "flex justify-center mb-8" };
+const _hoisted_8$m = { class: "bg-white dark:bg-white/5 p-1.5 rounded-2xl shadow-sm border border-gray-100 dark:border-white/10 flex gap-1 relative" };
+const _hoisted_9$k = ["onClick"];
+const _hoisted_10$k = { class: "grid grid-cols-1 lg:grid-cols-3 gap-8 items-start" };
+const _hoisted_11$i = { class: "lg:col-span-2 space-y-6" };
+const _hoisted_12$g = { class: "bg-white dark:bg-neutral-900 rounded-3xl border border-gray-100 dark:border-gray-800 shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:shadow-none overflow-hidden p-1 transition-all duration-300" };
+const _hoisted_13$f = {
   key: 0,
   class: "p-6 space-y-6 animate-fade-in"
 };
-const _hoisted_14$d = { class: "space-y-4" };
-const _hoisted_15$d = ["onUpdate:modelValue", "placeholder"];
-const _hoisted_16$c = ["onClick"];
-const _hoisted_17$b = {
+const _hoisted_14$e = { class: "space-y-4" };
+const _hoisted_15$e = ["onUpdate:modelValue", "placeholder"];
+const _hoisted_16$d = ["onClick"];
+const _hoisted_17$c = {
   key: 1,
   class: "p-6 space-y-6 animate-fade-in"
 };
-const _hoisted_18$b = ["placeholder"];
-const _hoisted_19$b = { class: "flex items-center gap-2 text-xs text-gray-400 px-2" };
-const _hoisted_20$9 = {
+const _hoisted_18$c = ["placeholder"];
+const _hoisted_19$c = { class: "flex items-center gap-2 text-xs text-gray-400 px-2" };
+const _hoisted_20$a = {
   key: 2,
   class: "p-6 space-y-6 animate-fade-in"
 };
-const _hoisted_21$9 = { class: "space-y-3" };
-const _hoisted_22$9 = { class: "w-6 text-center text-xs text-gray-300 font-mono" };
-const _hoisted_23$7 = ["onUpdate:modelValue", "placeholder"];
-const _hoisted_24$6 = ["onUpdate:modelValue", "placeholder"];
-const _hoisted_25$6 = ["onUpdate:modelValue", "placeholder"];
-const _hoisted_26$6 = ["onClick"];
-const _hoisted_27$5 = {
+const _hoisted_21$a = { class: "space-y-3" };
+const _hoisted_22$a = { class: "w-6 text-center text-xs text-gray-300 font-mono" };
+const _hoisted_23$8 = ["onUpdate:modelValue", "placeholder"];
+const _hoisted_24$7 = ["onUpdate:modelValue", "placeholder"];
+const _hoisted_25$7 = ["onUpdate:modelValue", "placeholder"];
+const _hoisted_26$7 = ["onClick"];
+const _hoisted_27$6 = {
   key: 3,
   class: "p-6 space-y-6 animate-fade-in"
 };
-const _hoisted_28$5 = { class: "mt-2 text-sm font-medium text-gray-900 dark:text-white" };
-const _hoisted_29$4 = { class: "mt-1 text-xs text-gray-400" };
-const _hoisted_30$3 = {
+const _hoisted_28$6 = { class: "mt-2 text-sm font-medium text-gray-900 dark:text-white" };
+const _hoisted_29$5 = { class: "mt-1 text-xs text-gray-400" };
+const _hoisted_30$4 = {
   key: 0,
   class: "flex items-center justify-between gap-2 rounded-xl bg-gray-50 dark:bg-white/5 px-4 py-2.5 text-xs text-gray-500 dark:text-gray-400"
 };
-const _hoisted_31$3 = { class: "truncate font-mono" };
-const _hoisted_32$3 = { class: "flex-shrink-0" };
-const _hoisted_33$3 = {
+const _hoisted_31$4 = { class: "truncate font-mono" };
+const _hoisted_32$4 = { class: "flex-shrink-0" };
+const _hoisted_33$4 = {
   key: 1,
   class: "space-y-3"
 };
@@ -109965,7 +110337,7 @@ const _hoisted_77 = {
   key: 1,
   class: "bg-red-50 dark:bg-red-900/10 rounded-xl p-3 text-red-700 dark:text-red-400 text-sm"
 };
-const _sfc_main$q = /* @__PURE__ */ defineComponent({
+const _sfc_main$r = /* @__PURE__ */ defineComponent({
   __name: "ImportPlaylist",
   setup(__props) {
     const { t: t2 } = useI18n();
@@ -110176,26 +110548,26 @@ const _sfc_main$q = /* @__PURE__ */ defineComponent({
     });
     return (_ctx, _cache) => {
       const _component_n_scrollbar = Scrollbar;
-      return openBlock(), createElementBlock("div", _hoisted_1$p, [
+      return openBlock(), createElementBlock("div", _hoisted_1$q, [
         _cache[17] || (_cache[17] = createBaseVNode("div", { class: "absolute top-0 left-0 w-full h-64 bg-gradient-to-b from-primary/5 to-transparent pointer-events-none" }, null, -1)),
-        createBaseVNode("div", _hoisted_2$o, [
-          createBaseVNode("div", _hoisted_3$o, [
+        createBaseVNode("div", _hoisted_2$p, [
+          createBaseVNode("div", _hoisted_3$p, [
             createBaseVNode("div", null, [
-              createBaseVNode("h2", _hoisted_4$o, [
+              createBaseVNode("h2", _hoisted_4$p, [
                 _cache[5] || (_cache[5] = createBaseVNode("div", { class: "w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center text-primary" }, [
                   createBaseVNode("i", { class: "ri-import-fill text-xl" })
                 ], -1)),
                 createTextVNode(" " + toDisplayString$1(unref(t2)("comp.playlist.import.title")), 1)
               ]),
-              createBaseVNode("p", _hoisted_5$m, toDisplayString$1(unref(t2)("comp.playlist.import.description")), 1)
+              createBaseVNode("p", _hoisted_5$n, toDisplayString$1(unref(t2)("comp.playlist.import.description")), 1)
             ])
           ])
         ]),
         createVNode(_component_n_scrollbar, { class: "flex-1" }, {
           default: withCtx(() => [
-            createBaseVNode("div", _hoisted_6$l, [
-              createBaseVNode("div", _hoisted_7$l, [
-                createBaseVNode("div", _hoisted_8$l, [
+            createBaseVNode("div", _hoisted_6$m, [
+              createBaseVNode("div", _hoisted_7$m, [
+                createBaseVNode("div", _hoisted_8$m, [
                   (openBlock(true), createElementBlock(Fragment, null, renderList(tabs.value, (tab) => {
                     return openBlock(), createElementBlock("div", {
                       key: tab.id,
@@ -110209,7 +110581,7 @@ const _sfc_main$q = /* @__PURE__ */ defineComponent({
                         class: normalizeClass(tab.icon)
                       }, null, 2),
                       createTextVNode(" " + toDisplayString$1(tab.label), 1)
-                    ], 10, _hoisted_9$j);
+                    ], 10, _hoisted_9$k);
                   }), 128)),
                   createBaseVNode("div", {
                     class: "absolute top-1.5 bottom-1.5 bg-primary rounded-xl shadow-md transition-all duration-300 ease-out",
@@ -110217,11 +110589,11 @@ const _sfc_main$q = /* @__PURE__ */ defineComponent({
                   }, null, 4)
                 ])
               ]),
-              createBaseVNode("div", _hoisted_10$j, [
-                createBaseVNode("div", _hoisted_11$h, [
-                  createBaseVNode("div", _hoisted_12$f, [
-                    currentTab.value === "link" ? (openBlock(), createElementBlock("div", _hoisted_13$e, [
-                      createBaseVNode("div", _hoisted_14$d, [
+              createBaseVNode("div", _hoisted_10$k, [
+                createBaseVNode("div", _hoisted_11$i, [
+                  createBaseVNode("div", _hoisted_12$g, [
+                    currentTab.value === "link" ? (openBlock(), createElementBlock("div", _hoisted_13$f, [
+                      createBaseVNode("div", _hoisted_14$e, [
                         (openBlock(true), createElementBlock(Fragment, null, renderList(linkInputs.value, (link2, index2) => {
                           return openBlock(), createElementBlock("div", {
                             key: index2,
@@ -110231,7 +110603,7 @@ const _sfc_main$q = /* @__PURE__ */ defineComponent({
                               "onUpdate:modelValue": ($event) => link2.value = $event,
                               placeholder: unref(t2)("comp.playlist.import.linkPlaceholder"),
                               class: "w-full bg-gray-50 dark:bg-white/5 border-2 border-transparent focus:border-primary/50 focus:bg-white dark:focus:bg-black rounded-2xl px-5 py-4 outline-none transition-all duration-300 text-gray-900 dark:text-white placeholder-gray-400"
-                            }, null, 8, _hoisted_15$d), [
+                            }, null, 8, _hoisted_15$e), [
                               [vModelText, link2.value]
                             ]),
                             linkInputs.value.length > 1 ? (openBlock(), createElementBlock("button", {
@@ -110240,7 +110612,7 @@ const _sfc_main$q = /* @__PURE__ */ defineComponent({
                               onClick: ($event) => removeLinkRow(index2)
                             }, [..._cache[6] || (_cache[6] = [
                               createBaseVNode("i", { class: "ri-delete-bin-line" }, null, -1)
-                            ])], 8, _hoisted_16$c)) : createCommentVNode("", true)
+                            ])], 8, _hoisted_16$d)) : createCommentVNode("", true)
                           ]);
                         }), 128)),
                         createBaseVNode("button", {
@@ -110252,47 +110624,47 @@ const _sfc_main$q = /* @__PURE__ */ defineComponent({
                         ])
                       ])
                     ])) : createCommentVNode("", true),
-                    currentTab.value === "text" ? (openBlock(), createElementBlock("div", _hoisted_17$b, [
+                    currentTab.value === "text" ? (openBlock(), createElementBlock("div", _hoisted_17$c, [
                       withDirectives(createBaseVNode("textarea", {
                         "onUpdate:modelValue": _cache[0] || (_cache[0] = ($event) => textInput.value = $event),
                         placeholder: unref(t2)("comp.playlist.import.textPlaceholder"),
                         rows: "12",
                         class: "w-full bg-gray-50 dark:bg-white/5 border-2 border-transparent focus:border-primary/50 focus:bg-white dark:focus:bg-black rounded-2xl px-5 py-4 outline-none transition-all duration-300 text-gray-900 dark:text-white placeholder-gray-400 font-mono text-sm resize-none"
-                      }, null, 8, _hoisted_18$b), [
+                      }, null, 8, _hoisted_18$c), [
                         [vModelText, textInput.value]
                       ]),
-                      createBaseVNode("div", _hoisted_19$b, [
+                      createBaseVNode("div", _hoisted_19$c, [
                         _cache[8] || (_cache[8] = createBaseVNode("i", { class: "ri-information-line" }, null, -1)),
                         createTextVNode(" " + toDisplayString$1(unref(t2)("comp.playlist.import.textFormat")), 1)
                       ])
                     ])) : createCommentVNode("", true),
-                    currentTab.value === "local" ? (openBlock(), createElementBlock("div", _hoisted_20$9, [
-                      createBaseVNode("div", _hoisted_21$9, [
+                    currentTab.value === "local" ? (openBlock(), createElementBlock("div", _hoisted_20$a, [
+                      createBaseVNode("div", _hoisted_21$a, [
                         (openBlock(true), createElementBlock(Fragment, null, renderList(localMetadata.value, (item, index2) => {
                           return openBlock(), createElementBlock("div", {
                             key: index2,
                             class: "flex gap-3 items-center group"
                           }, [
-                            createBaseVNode("div", _hoisted_22$9, toDisplayString$1(index2 + 1), 1),
+                            createBaseVNode("div", _hoisted_22$a, toDisplayString$1(index2 + 1), 1),
                             withDirectives(createBaseVNode("input", {
                               "onUpdate:modelValue": ($event) => item.name = $event,
                               placeholder: unref(t2)("comp.playlist.import.songNamePlaceholder"),
                               class: "flex-1 bg-gray-50 dark:bg-white/5 border-transparent focus:border-primary/50 rounded-xl px-4 py-2.5 outline-none text-sm transition-all border-2"
-                            }, null, 8, _hoisted_23$7), [
+                            }, null, 8, _hoisted_23$8), [
                               [vModelText, item.name]
                             ]),
                             withDirectives(createBaseVNode("input", {
                               "onUpdate:modelValue": ($event) => item.artist = $event,
                               placeholder: unref(t2)("comp.playlist.import.artistNamePlaceholder"),
                               class: "flex-1 bg-gray-50 dark:bg-white/5 border-transparent focus:border-primary/50 rounded-xl px-4 py-2.5 outline-none text-sm transition-all border-2"
-                            }, null, 8, _hoisted_24$6), [
+                            }, null, 8, _hoisted_24$7), [
                               [vModelText, item.artist]
                             ]),
                             withDirectives(createBaseVNode("input", {
                               "onUpdate:modelValue": ($event) => item.album = $event,
                               placeholder: unref(t2)("comp.playlist.import.albumNamePlaceholder"),
                               class: "flex-1 bg-gray-50 dark:bg-white/5 border-transparent focus:border-primary/50 rounded-xl px-4 py-2.5 outline-none text-sm transition-all border-2"
-                            }, null, 8, _hoisted_25$6), [
+                            }, null, 8, _hoisted_25$7), [
                               [vModelText, item.album]
                             ]),
                             localMetadata.value.length > 1 ? (openBlock(), createElementBlock("button", {
@@ -110301,7 +110673,7 @@ const _sfc_main$q = /* @__PURE__ */ defineComponent({
                               onClick: ($event) => removeMetadataRow(index2)
                             }, [..._cache[9] || (_cache[9] = [
                               createBaseVNode("i", { class: "ri-delete-bin-line" }, null, -1)
-                            ])], 8, _hoisted_26$6)) : createCommentVNode("", true)
+                            ])], 8, _hoisted_26$7)) : createCommentVNode("", true)
                           ]);
                         }), 128)),
                         createBaseVNode("button", {
@@ -110313,7 +110685,7 @@ const _sfc_main$q = /* @__PURE__ */ defineComponent({
                         ])
                       ])
                     ])) : createCommentVNode("", true),
-                    currentTab.value === "file" ? (openBlock(), createElementBlock("div", _hoisted_27$5, [
+                    currentTab.value === "file" ? (openBlock(), createElementBlock("div", _hoisted_27$6, [
                       createBaseVNode("input", {
                         ref_key: "fileInputRef",
                         ref: fileInputRef,
@@ -110333,12 +110705,12 @@ const _sfc_main$q = /* @__PURE__ */ defineComponent({
                         onDrop: withModifiers(handleFileDrop, ["prevent"])
                       }, [
                         _cache[11] || (_cache[11] = createBaseVNode("i", { class: "ri-file-upload-line text-3xl text-gray-400" }, null, -1)),
-                        createBaseVNode("div", _hoisted_28$5, toDisplayString$1(unref(t2)("comp.playlist.import.selectFileButton")), 1),
-                        createBaseVNode("div", _hoisted_29$4, toDisplayString$1(unref(t2)("comp.playlist.import.dragDropHint")), 1)
+                        createBaseVNode("div", _hoisted_28$6, toDisplayString$1(unref(t2)("comp.playlist.import.selectFileButton")), 1),
+                        createBaseVNode("div", _hoisted_29$5, toDisplayString$1(unref(t2)("comp.playlist.import.dragDropHint")), 1)
                       ], 34),
-                      importedFileName.value ? (openBlock(), createElementBlock("div", _hoisted_30$3, [
-                        createBaseVNode("span", _hoisted_31$3, toDisplayString$1(importedFileName.value), 1),
-                        createBaseVNode("span", _hoisted_32$3, toDisplayString$1(unref(t2)("comp.playlist.import.parseResult", {
+                      importedFileName.value ? (openBlock(), createElementBlock("div", _hoisted_30$4, [
+                        createBaseVNode("span", _hoisted_31$4, toDisplayString$1(importedFileName.value), 1),
+                        createBaseVNode("span", _hoisted_32$4, toDisplayString$1(unref(t2)("comp.playlist.import.parseResult", {
                           count: parsedCount.value,
                           skipped: parsedSkipped.value
                         })), 1),
@@ -110349,7 +110721,7 @@ const _sfc_main$q = /* @__PURE__ */ defineComponent({
                           createBaseVNode("i", { class: "ri-delete-bin-line" }, null, -1)
                         ])])
                       ])) : createCommentVNode("", true),
-                      importedFileName.value ? (openBlock(), createElementBlock("div", _hoisted_33$3, [
+                      importedFileName.value ? (openBlock(), createElementBlock("div", _hoisted_33$4, [
                         (openBlock(true), createElementBlock(Fragment, null, renderList(localMetadata.value, (item, index2) => {
                           return openBlock(), createElementBlock("div", {
                             key: index2,
@@ -110509,56 +110881,56 @@ const _sfc_main$q = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const ImportPlaylist = /* @__PURE__ */ _export_sfc(_sfc_main$q, [["__scopeId", "data-v-76101078"]]);
+const ImportPlaylist = /* @__PURE__ */ _export_sfc(_sfc_main$r, [["__scopeId", "data-v-76101078"]]);
 const ImportPlaylist$1 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
   default: ImportPlaylist
 }, Symbol.toStringTag, { value: "Module" }));
-const _hoisted_1$o = { class: "heatmap-page" };
-const _hoisted_2$n = { class: "header-left" };
-const _hoisted_3$n = { class: "header-stats" };
-const _hoisted_4$n = { class: "stat-item" };
-const _hoisted_5$l = { class: "stat-label" };
-const _hoisted_6$k = { class: "stat-value" };
-const _hoisted_7$k = { class: "stat-item" };
-const _hoisted_8$k = { class: "stat-label" };
-const _hoisted_9$i = { class: "stat-value" };
-const _hoisted_10$i = {
+const _hoisted_1$p = { class: "heatmap-page" };
+const _hoisted_2$o = { class: "header-left" };
+const _hoisted_3$o = { class: "header-stats" };
+const _hoisted_4$o = { class: "stat-item" };
+const _hoisted_5$m = { class: "stat-label" };
+const _hoisted_6$l = { class: "stat-value" };
+const _hoisted_7$l = { class: "stat-item" };
+const _hoisted_8$l = { class: "stat-label" };
+const _hoisted_9$j = { class: "stat-value" };
+const _hoisted_10$j = {
   key: 0,
   class: "loading-wrapper"
 };
-const _hoisted_11$g = { class: "loading-text" };
-const _hoisted_12$e = {
+const _hoisted_11$h = { class: "loading-text" };
+const _hoisted_12$f = {
   key: 1,
   class: "heatmap-container"
 };
-const _hoisted_13$d = { class: "color-theme-selector" };
-const _hoisted_14$c = { class: "selector-label" };
-const _hoisted_15$c = { class: "color-options" };
-const _hoisted_16$b = ["onClick"];
-const _hoisted_17$a = { class: "heatmap-footer" };
-const _hoisted_18$a = { class: "heatmap-tooltip" };
-const _hoisted_19$a = { class: "tooltip-date" };
-const _hoisted_20$8 = { class: "tooltip-plays" };
-const _hoisted_21$8 = {
+const _hoisted_13$e = { class: "color-theme-selector" };
+const _hoisted_14$d = { class: "selector-label" };
+const _hoisted_15$d = { class: "color-options" };
+const _hoisted_16$c = ["onClick"];
+const _hoisted_17$b = { class: "heatmap-footer" };
+const _hoisted_18$b = { class: "heatmap-tooltip" };
+const _hoisted_19$b = { class: "tooltip-date" };
+const _hoisted_20$9 = { class: "tooltip-plays" };
+const _hoisted_21$9 = {
   key: 0,
   class: "tooltip-songs"
 };
-const _hoisted_22$8 = { class: "songs-title" };
-const _hoisted_23$6 = ["onClick"];
-const _hoisted_24$5 = { class: "song-rank" };
-const _hoisted_25$5 = { class: "song-name" };
-const _hoisted_26$5 = { class: "song-artist" };
-const _hoisted_27$4 = { class: "song-count" };
-const _hoisted_28$4 = { class: "stats-cards" };
-const _hoisted_29$3 = { class: "stat-card" };
-const _hoisted_30$2 = { class: "stat-content" };
-const _hoisted_31$2 = { class: "stat-title" };
-const _hoisted_32$2 = {
+const _hoisted_22$9 = { class: "songs-title" };
+const _hoisted_23$7 = ["onClick"];
+const _hoisted_24$6 = { class: "song-rank" };
+const _hoisted_25$6 = { class: "song-name" };
+const _hoisted_26$6 = { class: "song-artist" };
+const _hoisted_27$5 = { class: "song-count" };
+const _hoisted_28$5 = { class: "stats-cards" };
+const _hoisted_29$4 = { class: "stat-card" };
+const _hoisted_30$3 = { class: "stat-content" };
+const _hoisted_31$3 = { class: "stat-title" };
+const _hoisted_32$3 = {
   key: 0,
   class: "stat-value"
 };
-const _hoisted_33$2 = { class: "song-name" };
+const _hoisted_33$3 = { class: "song-name" };
 const _hoisted_34$2 = { class: "song-artist" };
 const _hoisted_35$2 = { class: "play-count" };
 const _hoisted_36$2 = {
@@ -110596,7 +110968,7 @@ const _hoisted_52$1 = {
   key: 2,
   class: "no-data"
 };
-const _sfc_main$p = /* @__PURE__ */ defineComponent({
+const _sfc_main$q = /* @__PURE__ */ defineComponent({
   __name: "index",
   setup(__props) {
     const { t: t2 } = useI18n();
@@ -110771,21 +111143,21 @@ const _sfc_main$p = /* @__PURE__ */ defineComponent({
       const _component_n_heatmap = Heatmap_default;
       const _component_n_empty = Empty_default;
       const _component_n_scrollbar = Scrollbar;
-      return openBlock(), createElementBlock("div", _hoisted_1$o, [
+      return openBlock(), createElementBlock("div", _hoisted_1$p, [
         createBaseVNode("div", {
           class: normalizeClass(["heatmap-header", unref(setAnimationClass)("animate__fadeInDown")])
         }, [
-          createBaseVNode("div", _hoisted_2$n, [
+          createBaseVNode("div", _hoisted_2$o, [
             createBaseVNode("h2", null, toDisplayString$1(unref(t2)("history.heatmap.title")), 1)
           ]),
-          createBaseVNode("div", _hoisted_3$n, [
-            createBaseVNode("div", _hoisted_4$n, [
-              createBaseVNode("span", _hoisted_5$l, toDisplayString$1(unref(t2)("history.heatmap.totalPlays")), 1),
-              createBaseVNode("span", _hoisted_6$k, toDisplayString$1(totalPlays.value), 1)
+          createBaseVNode("div", _hoisted_3$o, [
+            createBaseVNode("div", _hoisted_4$o, [
+              createBaseVNode("span", _hoisted_5$m, toDisplayString$1(unref(t2)("history.heatmap.totalPlays")), 1),
+              createBaseVNode("span", _hoisted_6$l, toDisplayString$1(totalPlays.value), 1)
             ]),
-            createBaseVNode("div", _hoisted_7$k, [
-              createBaseVNode("span", _hoisted_8$k, toDisplayString$1(unref(t2)("history.heatmap.activeDays")), 1),
-              createBaseVNode("span", _hoisted_9$i, toDisplayString$1(activeDays.value), 1)
+            createBaseVNode("div", _hoisted_7$l, [
+              createBaseVNode("span", _hoisted_8$l, toDisplayString$1(unref(t2)("history.heatmap.activeDays")), 1),
+              createBaseVNode("span", _hoisted_9$j, toDisplayString$1(activeDays.value), 1)
             ])
           ])
         ], 2),
@@ -110794,13 +111166,13 @@ const _sfc_main$p = /* @__PURE__ */ defineComponent({
             createBaseVNode("div", {
               class: normalizeClass(["heatmap-wrapper", unref(setAnimationClass)("animate__fadeInUp")])
             }, [
-              loading.value ? (openBlock(), createElementBlock("div", _hoisted_10$i, [
+              loading.value ? (openBlock(), createElementBlock("div", _hoisted_10$j, [
                 createVNode(_component_n_spin, { size: "large" }),
-                createBaseVNode("p", _hoisted_11$g, toDisplayString$1(unref(t2)("history.heatmap.loading")), 1)
-              ])) : heatmapData.value.length > 0 ? (openBlock(), createElementBlock("div", _hoisted_12$e, [
-                createBaseVNode("div", _hoisted_13$d, [
-                  createBaseVNode("span", _hoisted_14$c, toDisplayString$1(unref(t2)("history.heatmap.colorTheme")) + ":", 1),
-                  createBaseVNode("div", _hoisted_15$c, [
+                createBaseVNode("p", _hoisted_11$h, toDisplayString$1(unref(t2)("history.heatmap.loading")), 1)
+              ])) : heatmapData.value.length > 0 ? (openBlock(), createElementBlock("div", _hoisted_12$f, [
+                createBaseVNode("div", _hoisted_13$e, [
+                  createBaseVNode("span", _hoisted_14$d, toDisplayString$1(unref(t2)("history.heatmap.colorTheme")) + ":", 1),
+                  createBaseVNode("div", _hoisted_15$d, [
                     (openBlock(), createElementBlock(Fragment, null, renderList(colorThemes, (color) => {
                       return createBaseVNode("div", {
                         key: color,
@@ -110808,7 +111180,7 @@ const _sfc_main$p = /* @__PURE__ */ defineComponent({
                         onClick: ($event) => selectedColor.value = color
                       }, [..._cache[2] || (_cache[2] = [
                         createBaseVNode("div", { class: "color-block" }, null, -1)
-                      ])], 10, _hoisted_16$b);
+                      ])], 10, _hoisted_16$c);
                     }), 64))
                   ])
                 ]),
@@ -110821,7 +111193,7 @@ const _sfc_main$p = /* @__PURE__ */ defineComponent({
                   size: "large"
                 }, {
                   footer: withCtx(() => [
-                    createBaseVNode("div", _hoisted_17$a, [
+                    createBaseVNode("div", _hoisted_17$b, [
                       createVNode(_component_n_text, { depth: "3" }, {
                         default: withCtx(() => [
                           createTextVNode(toDisplayString$1(unref(t2)("history.heatmap.footerText")), 1)
@@ -110831,41 +111203,41 @@ const _sfc_main$p = /* @__PURE__ */ defineComponent({
                     ])
                   ]),
                   tooltip: withCtx(({ timestamp: date4, value: tooltipValue }) => [
-                    createBaseVNode("div", _hoisted_18$a, [
-                      createBaseVNode("div", _hoisted_19$a, toDisplayString$1(formatDate2(date4)), 1),
-                      createBaseVNode("div", _hoisted_20$8, toDisplayString$1(unref(t2)("history.heatmap.playCount", { count: tooltipValue != null ? tooltipValue : 0 })), 1),
-                      tooltipValue && tooltipValue > 0 ? (openBlock(), createElementBlock("div", _hoisted_21$8, [
-                        createBaseVNode("div", _hoisted_22$8, toDisplayString$1(unref(t2)("history.heatmap.topSongs")), 1),
+                    createBaseVNode("div", _hoisted_18$b, [
+                      createBaseVNode("div", _hoisted_19$b, toDisplayString$1(formatDate2(date4)), 1),
+                      createBaseVNode("div", _hoisted_20$9, toDisplayString$1(unref(t2)("history.heatmap.playCount", { count: tooltipValue != null ? tooltipValue : 0 })), 1),
+                      tooltipValue && tooltipValue > 0 ? (openBlock(), createElementBlock("div", _hoisted_21$9, [
+                        createBaseVNode("div", _hoisted_22$9, toDisplayString$1(unref(t2)("history.heatmap.topSongs")), 1),
                         (openBlock(true), createElementBlock(Fragment, null, renderList(getTopSongsForDate(date4), (song, index2) => {
                           return openBlock(), createElementBlock("div", {
                             key: song.id,
                             class: "song-item clickable",
                             onClick: ($event) => handlePlaySong(song.id)
                           }, [
-                            createBaseVNode("span", _hoisted_24$5, toDisplayString$1(index2 + 1) + ".", 1),
-                            createBaseVNode("span", _hoisted_25$5, toDisplayString$1(song.name), 1),
-                            createBaseVNode("span", _hoisted_26$5, "- " + toDisplayString$1(song.artist), 1),
-                            createBaseVNode("span", _hoisted_27$4, "(" + toDisplayString$1(song.playCount) + toDisplayString$1(unref(t2)("history.heatmap.times")) + ")", 1)
-                          ], 8, _hoisted_23$6);
+                            createBaseVNode("span", _hoisted_24$6, toDisplayString$1(index2 + 1) + ".", 1),
+                            createBaseVNode("span", _hoisted_25$6, toDisplayString$1(song.name), 1),
+                            createBaseVNode("span", _hoisted_26$6, "- " + toDisplayString$1(song.artist), 1),
+                            createBaseVNode("span", _hoisted_27$5, "(" + toDisplayString$1(song.playCount) + toDisplayString$1(unref(t2)("history.heatmap.times")) + ")", 1)
+                          ], 8, _hoisted_23$7);
                         }), 128))
                       ])) : createCommentVNode("", true)
                     ])
                   ]),
                   _: 1
                 }, 8, ["data", "unit", "color-theme"]),
-                createBaseVNode("div", _hoisted_28$4, [
-                  createBaseVNode("div", _hoisted_29$3, [
+                createBaseVNode("div", _hoisted_28$5, [
+                  createBaseVNode("div", _hoisted_29$4, [
                     _cache[3] || (_cache[3] = createBaseVNode("div", { class: "stat-icon" }, [
                       createBaseVNode("i", { class: "iconfont ri-trophy-line" })
                     ], -1)),
-                    createBaseVNode("div", _hoisted_30$2, [
-                      createBaseVNode("div", _hoisted_31$2, toDisplayString$1(unref(t2)("history.heatmap.mostPlayedSong")), 1),
-                      mostPlayedSong.value ? (openBlock(), createElementBlock("div", _hoisted_32$2, [
+                    createBaseVNode("div", _hoisted_30$3, [
+                      createBaseVNode("div", _hoisted_31$3, toDisplayString$1(unref(t2)("history.heatmap.mostPlayedSong")), 1),
+                      mostPlayedSong.value ? (openBlock(), createElementBlock("div", _hoisted_32$3, [
                         createBaseVNode("div", {
                           class: "song-info clickable",
                           onClick: _cache[0] || (_cache[0] = ($event) => handlePlaySong(mostPlayedSong.value.id))
                         }, [
-                          createBaseVNode("span", _hoisted_33$2, toDisplayString$1(mostPlayedSong.value.name), 1),
+                          createBaseVNode("span", _hoisted_33$3, toDisplayString$1(mostPlayedSong.value.name), 1),
                           createBaseVNode("span", _hoisted_34$2, toDisplayString$1(mostPlayedSong.value.artist), 1)
                         ]),
                         createBaseVNode("div", _hoisted_35$2, toDisplayString$1(mostPlayedSong.value.playCount) + " " + toDisplayString$1(unref(t2)("history.heatmap.times")), 1)
@@ -110916,40 +111288,40 @@ const _sfc_main$p = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const index$8 = /* @__PURE__ */ _export_sfc(_sfc_main$p, [["__scopeId", "data-v-6ee78ee6"]]);
-const index$9 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+const index$9 = /* @__PURE__ */ _export_sfc(_sfc_main$q, [["__scopeId", "data-v-6ee78ee6"]]);
+const index$a = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
-  default: index$8
+  default: index$9
 }, Symbol.toStringTag, { value: "Module" }));
-const _hoisted_1$n = { class: "history-recommend-page" };
-const _hoisted_2$m = { class: "music-header h-12 flex items-center justify-between" };
-const _hoisted_3$m = { class: "music-title" };
-const _hoisted_4$m = { class: "flex-grow flex-1 flex items-center justify-end gap-2" };
-const _hoisted_5$k = {
+const _hoisted_1$o = { class: "history-recommend-page" };
+const _hoisted_2$n = { class: "music-header h-12 flex items-center justify-between" };
+const _hoisted_3$n = { class: "music-title" };
+const _hoisted_4$n = { class: "flex-grow flex-1 flex items-center justify-end gap-2" };
+const _hoisted_5$l = {
   key: 0,
   class: "layout-toggle"
 };
-const _hoisted_6$j = {
+const _hoisted_6$k = {
   key: 0,
   class: "date-tabs-wrapper"
 };
-const _hoisted_7$j = { class: "music-content" };
-const _hoisted_8$j = {
+const _hoisted_7$k = { class: "music-content" };
+const _hoisted_8$k = {
   key: 0,
   class: "music-list-container"
 };
-const _hoisted_9$h = { class: "music-list" };
-const _hoisted_10$h = { class: "music-list-content" };
-const _hoisted_11$f = { class: "double-item" };
-const _hoisted_12$d = {
+const _hoisted_9$i = { class: "music-list" };
+const _hoisted_10$i = { class: "music-list-content" };
+const _hoisted_11$g = { class: "double-item" };
+const _hoisted_12$e = {
   key: 0,
   class: "h-36"
 };
-const _hoisted_13$c = {
+const _hoisted_13$d = {
   key: 1,
   class: "empty-state"
 };
-const _sfc_main$o = /* @__PURE__ */ defineComponent({
+const _sfc_main$p = /* @__PURE__ */ defineComponent({
   __name: "HistoryRecommend",
   setup(__props) {
     const { t: t2 } = useI18n();
@@ -111069,18 +111441,18 @@ const _sfc_main$o = /* @__PURE__ */ defineComponent({
       const _component_n_tabs = Tabs_default;
       const _component_n_virtual_list = VirtualList_default;
       const _component_n_spin = Spin_default;
-      return openBlock(), createElementBlock("div", _hoisted_1$n, [
-        createBaseVNode("div", _hoisted_2$m, [
+      return openBlock(), createElementBlock("div", _hoisted_1$o, [
+        createBaseVNode("div", _hoisted_2$n, [
           createVNode(_component_n_ellipsis, {
             "line-clamp": 1,
             class: "flex-shrink-0 mr-3"
           }, {
             default: withCtx(() => [
-              createBaseVNode("div", _hoisted_3$m, toDisplayString$1(unref(t2)("comp.musicList.historyRecommend")), 1)
+              createBaseVNode("div", _hoisted_3$n, toDisplayString$1(unref(t2)("comp.musicList.historyRecommend")), 1)
             ]),
             _: 1
           }),
-          createBaseVNode("div", _hoisted_4$m, [
+          createBaseVNode("div", _hoisted_4$n, [
             createVNode(_component_n_tooltip, {
               placement: "bottom",
               trigger: "hover"
@@ -111115,7 +111487,7 @@ const _sfc_main$o = /* @__PURE__ */ defineComponent({
               ]),
               _: 1
             }),
-            !unref(isMobile) ? (openBlock(), createElementBlock("div", _hoisted_5$k, [
+            !unref(isMobile) ? (openBlock(), createElementBlock("div", _hoisted_5$l, [
               createVNode(_component_n_tooltip, {
                 placement: "bottom",
                 trigger: "hover"
@@ -111138,7 +111510,7 @@ const _sfc_main$o = /* @__PURE__ */ defineComponent({
             ])) : createCommentVNode("", true)
           ])
         ]),
-        availableDates.value.length > 0 ? (openBlock(), createElementBlock("div", _hoisted_6$j, [
+        availableDates.value.length > 0 ? (openBlock(), createElementBlock("div", _hoisted_6$k, [
           createVNode(_component_n_tabs, {
             value: selectedDate.value,
             "onUpdate:value": [
@@ -111161,14 +111533,14 @@ const _sfc_main$o = /* @__PURE__ */ defineComponent({
             _: 1
           }, 8, ["value"])
         ])) : createCommentVNode("", true),
-        createBaseVNode("div", _hoisted_7$j, [
+        createBaseVNode("div", _hoisted_7$k, [
           createVNode(_component_n_spin, {
             show: loadingDates.value || loadingSongs.value
           }, {
             default: withCtx(() => [
-              songs.value.length > 0 ? (openBlock(), createElementBlock("div", _hoisted_8$j, [
-                createBaseVNode("div", _hoisted_9$h, [
-                  createBaseVNode("div", _hoisted_10$h, [
+              songs.value.length > 0 ? (openBlock(), createElementBlock("div", _hoisted_8$k, [
+                createBaseVNode("div", _hoisted_9$i, [
+                  createBaseVNode("div", _hoisted_10$i, [
                     createVNode(_component_n_virtual_list, {
                       class: "song-virtual-list",
                       style: { "max-height": "calc(100vh - 200px)" },
@@ -111179,22 +111551,22 @@ const _sfc_main$o = /* @__PURE__ */ defineComponent({
                     }, {
                       default: withCtx(({ item, index: index2 }) => [
                         createBaseVNode("div", null, [
-                          createBaseVNode("div", _hoisted_11$f, [
-                            createVNode(_sfc_main$1p, {
+                          createBaseVNode("div", _hoisted_11$g, [
+                            createVNode(_sfc_main$1q, {
                               index: index2,
                               compact: isCompactLayout.value,
                               item: formatSong(item),
                               onPlay: handlePlay
                             }, null, 8, ["index", "compact", "item"])
                           ]),
-                          index2 === songs.value.length - 1 ? (openBlock(), createElementBlock("div", _hoisted_12$d)) : createCommentVNode("", true)
+                          index2 === songs.value.length - 1 ? (openBlock(), createElementBlock("div", _hoisted_12$e)) : createCommentVNode("", true)
                         ])
                       ]),
                       _: 1
                     }, 8, ["items", "item-size"])
                   ])
                 ])
-              ])) : !loadingSongs.value && selectedDate.value ? (openBlock(), createElementBlock("div", _hoisted_13$c, [
+              ])) : !loadingSongs.value && selectedDate.value ? (openBlock(), createElementBlock("div", _hoisted_13$d, [
                 _cache[3] || (_cache[3] = createBaseVNode("i", { class: "icon iconfont ri-disc-line" }, null, -1)),
                 createBaseVNode("p", null, toDisplayString$1(unref(t2)("comp.musicList.noSongs")), 1)
               ])) : createCommentVNode("", true)
@@ -111207,47 +111579,47 @@ const _sfc_main$o = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const HistoryRecommend = /* @__PURE__ */ _export_sfc(_sfc_main$o, [["__scopeId", "data-v-f76ea46d"]]);
+const HistoryRecommend = /* @__PURE__ */ _export_sfc(_sfc_main$p, [["__scopeId", "data-v-f76ea46d"]]);
 const HistoryRecommend$1 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
   default: HistoryRecommend
 }, Symbol.toStringTag, { value: "Module" }));
-const _hoisted_1$m = { class: "mobile-search-page" };
-const _hoisted_2$l = { class: "search-input-wrapper" };
-const _hoisted_3$l = ["placeholder"];
-const _hoisted_4$l = { class: "search-types" };
-const _hoisted_5$j = ["onClick"];
-const _hoisted_6$i = { class: "search-content" };
-const _hoisted_7$i = {
+const _hoisted_1$n = { class: "mobile-search-page" };
+const _hoisted_2$m = { class: "search-input-wrapper" };
+const _hoisted_3$m = ["placeholder"];
+const _hoisted_4$m = { class: "search-types" };
+const _hoisted_5$k = ["onClick"];
+const _hoisted_6$j = { class: "search-content" };
+const _hoisted_7$j = {
   key: 0,
   class: "search-section"
 };
-const _hoisted_8$i = { class: "section-title" };
-const _hoisted_9$g = { class: "suggestion-list" };
-const _hoisted_10$g = ["onClick"];
-const _hoisted_11$e = {
+const _hoisted_8$j = { class: "section-title" };
+const _hoisted_9$h = { class: "suggestion-list" };
+const _hoisted_10$h = ["onClick"];
+const _hoisted_11$f = {
   key: 1,
   class: "search-section"
 };
-const _hoisted_12$c = { class: "section-header" };
-const _hoisted_13$b = { class: "section-title" };
-const _hoisted_14$b = { class: "history-tags" };
-const _hoisted_15$b = ["onClick"];
-const _hoisted_16$a = {
+const _hoisted_12$d = { class: "section-header" };
+const _hoisted_13$c = { class: "section-title" };
+const _hoisted_14$c = { class: "history-tags" };
+const _hoisted_15$c = ["onClick"];
+const _hoisted_16$b = {
   key: 2,
   class: "search-section"
 };
-const _hoisted_17$9 = { class: "section-title" };
-const _hoisted_18$9 = { class: "hot-list" };
-const _hoisted_19$9 = ["onClick"];
-const _hoisted_20$7 = { class: "hot-word" };
-const _hoisted_21$7 = {
+const _hoisted_17$a = { class: "section-title" };
+const _hoisted_18$a = { class: "hot-list" };
+const _hoisted_19$a = ["onClick"];
+const _hoisted_20$8 = { class: "hot-word" };
+const _hoisted_21$8 = {
   key: 0,
   class: "hot-icon"
 };
-const _hoisted_22$7 = ["src"];
-const HISTORY_KEY = "mobile_search_history";
-const _sfc_main$n = /* @__PURE__ */ defineComponent({
+const _hoisted_22$8 = ["src"];
+const HISTORY_KEY$1 = "mobile_search_history";
+const _sfc_main$o = /* @__PURE__ */ defineComponent({
   __name: "index",
   setup(__props) {
     const { t: t2, locale } = useI18n();
@@ -111286,7 +111658,7 @@ const _sfc_main$n = /* @__PURE__ */ defineComponent({
     };
     const loadSearchHistory = () => {
       try {
-        const history2 = localStorage.getItem(HISTORY_KEY);
+        const history2 = localStorage.getItem(HISTORY_KEY$1);
         searchHistory.value = history2 ? JSON.parse(history2) : [];
       } catch (e2) {
         console.error("加载搜索历史失败:", e2);
@@ -111298,11 +111670,11 @@ const _sfc_main$n = /* @__PURE__ */ defineComponent({
       const history2 = searchHistory.value.filter((item) => item !== keyword);
       history2.unshift(keyword);
       searchHistory.value = history2.slice(0, 20);
-      localStorage.setItem(HISTORY_KEY, JSON.stringify(searchHistory.value));
+      localStorage.setItem(HISTORY_KEY$1, JSON.stringify(searchHistory.value));
     };
     const clearHistory = () => {
       searchHistory.value = [];
-      localStorage.removeItem(HISTORY_KEY);
+      localStorage.removeItem(HISTORY_KEY$1);
     };
     const debouncedGetSuggestions = useDebounceFn(async (keyword) => {
       if (!keyword.trim()) {
@@ -111351,7 +111723,7 @@ const _sfc_main$n = /* @__PURE__ */ defineComponent({
       });
     });
     return (_ctx, _cache) => {
-      return openBlock(), createElementBlock("div", _hoisted_1$m, [
+      return openBlock(), createElementBlock("div", _hoisted_1$n, [
         createBaseVNode("div", {
           class: normalizeClass(["search-header", { "safe-area-top": unref(hasSafeArea) }])
         }, [
@@ -111361,7 +111733,7 @@ const _sfc_main$n = /* @__PURE__ */ defineComponent({
           }, [..._cache[1] || (_cache[1] = [
             createBaseVNode("i", { class: "ri-arrow-left-s-line" }, null, -1)
           ])]),
-          createBaseVNode("div", _hoisted_2$l, [
+          createBaseVNode("div", _hoisted_2$m, [
             _cache[2] || (_cache[2] = createBaseVNode("i", { class: "ri-search-line search-icon" }, null, -1)),
             withDirectives(createBaseVNode("input", {
               ref_key: "searchInputRef",
@@ -111372,7 +111744,7 @@ const _sfc_main$n = /* @__PURE__ */ defineComponent({
               placeholder: hotSearchKeyword.value,
               onInput: handleInput,
               onKeydown: withKeys(handleSearch, ["enter"])
-            }, null, 40, _hoisted_3$l), [
+            }, null, 40, _hoisted_3$m), [
               [vModelText, searchValue.value]
             ]),
             searchValue.value ? (openBlock(), createElementBlock("i", {
@@ -111386,19 +111758,19 @@ const _sfc_main$n = /* @__PURE__ */ defineComponent({
             onClick: handleSearch
           }, toDisplayString$1(unref(t2)("common.search")), 1)
         ], 2),
-        createBaseVNode("div", _hoisted_4$l, [
+        createBaseVNode("div", _hoisted_4$m, [
           (openBlock(true), createElementBlock(Fragment, null, renderList(searchTypes.value, (type4) => {
             return openBlock(), createElementBlock("div", {
               key: type4.key,
               class: normalizeClass(["type-tag", { active: searchType.value === type4.key }]),
               onClick: ($event) => selectType(type4.key)
-            }, toDisplayString$1(type4.label), 11, _hoisted_5$j);
+            }, toDisplayString$1(type4.label), 11, _hoisted_5$k);
           }), 128))
         ]),
-        createBaseVNode("div", _hoisted_6$i, [
-          suggestions.value.length > 0 ? (openBlock(), createElementBlock("div", _hoisted_7$i, [
-            createBaseVNode("div", _hoisted_8$i, toDisplayString$1(unref(t2)("search.suggestions")), 1),
-            createBaseVNode("div", _hoisted_9$g, [
+        createBaseVNode("div", _hoisted_6$j, [
+          suggestions.value.length > 0 ? (openBlock(), createElementBlock("div", _hoisted_7$j, [
+            createBaseVNode("div", _hoisted_8$j, toDisplayString$1(unref(t2)("search.suggestions")), 1),
+            createBaseVNode("div", _hoisted_9$h, [
               (openBlock(true), createElementBlock(Fragment, null, renderList(suggestions.value, (item, index2) => {
                 return openBlock(), createElementBlock("div", {
                   key: index2,
@@ -111407,30 +111779,30 @@ const _sfc_main$n = /* @__PURE__ */ defineComponent({
                 }, [
                   _cache[3] || (_cache[3] = createBaseVNode("i", { class: "ri-search-line" }, null, -1)),
                   createBaseVNode("span", null, toDisplayString$1(item), 1)
-                ], 8, _hoisted_10$g);
+                ], 8, _hoisted_10$h);
               }), 128))
             ])
-          ])) : searchHistory.value.length > 0 ? (openBlock(), createElementBlock("div", _hoisted_11$e, [
-            createBaseVNode("div", _hoisted_12$c, [
-              createBaseVNode("span", _hoisted_13$b, toDisplayString$1(unref(t2)("search.history")), 1),
+          ])) : searchHistory.value.length > 0 ? (openBlock(), createElementBlock("div", _hoisted_11$f, [
+            createBaseVNode("div", _hoisted_12$d, [
+              createBaseVNode("span", _hoisted_13$c, toDisplayString$1(unref(t2)("search.history")), 1),
               createBaseVNode("span", {
                 class: "clear-history",
                 onClick: clearHistory
               }, toDisplayString$1(unref(t2)("common.clear")), 1)
             ]),
-            createBaseVNode("div", _hoisted_14$b, [
+            createBaseVNode("div", _hoisted_14$c, [
               (openBlock(true), createElementBlock(Fragment, null, renderList(searchHistory.value, (item, index2) => {
                 return openBlock(), createElementBlock("div", {
                   key: index2,
                   class: "history-tag",
                   onClick: ($event) => selectSuggestion(item)
-                }, toDisplayString$1(item), 9, _hoisted_15$b);
+                }, toDisplayString$1(item), 9, _hoisted_15$c);
               }), 128))
             ])
           ])) : createCommentVNode("", true),
-          hotSearchList.value.length > 0 && !searchValue.value ? (openBlock(), createElementBlock("div", _hoisted_16$a, [
-            createBaseVNode("div", _hoisted_17$9, toDisplayString$1(unref(t2)("search.hot")), 1),
-            createBaseVNode("div", _hoisted_18$9, [
+          hotSearchList.value.length > 0 && !searchValue.value ? (openBlock(), createElementBlock("div", _hoisted_16$b, [
+            createBaseVNode("div", _hoisted_17$a, toDisplayString$1(unref(t2)("search.hot")), 1),
+            createBaseVNode("div", _hoisted_18$a, [
               (openBlock(true), createElementBlock(Fragment, null, renderList(hotSearchList.value, (item, index2) => {
                 return openBlock(), createElementBlock("div", {
                   key: index2,
@@ -111440,14 +111812,14 @@ const _sfc_main$n = /* @__PURE__ */ defineComponent({
                   createBaseVNode("span", {
                     class: normalizeClass(["hot-rank", { top: index2 < 3 }])
                   }, toDisplayString$1(index2 + 1), 3),
-                  createBaseVNode("span", _hoisted_20$7, toDisplayString$1(item.searchWord), 1),
-                  item.iconUrl ? (openBlock(), createElementBlock("span", _hoisted_21$7, [
+                  createBaseVNode("span", _hoisted_20$8, toDisplayString$1(item.searchWord), 1),
+                  item.iconUrl ? (openBlock(), createElementBlock("span", _hoisted_21$8, [
                     createBaseVNode("img", {
                       src: item.iconUrl,
                       alt: ""
-                    }, null, 8, _hoisted_22$7)
+                    }, null, 8, _hoisted_22$8)
                   ])) : createCommentVNode("", true)
-                ], 8, _hoisted_19$9);
+                ], 8, _hoisted_19$a);
               }), 128))
             ])
           ])) : createCommentVNode("", true)
@@ -111456,23 +111828,23 @@ const _sfc_main$n = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const index$6 = /* @__PURE__ */ _export_sfc(_sfc_main$n, [["__scopeId", "data-v-78f284a2"]]);
-const index$7 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+const index$7 = /* @__PURE__ */ _export_sfc(_sfc_main$o, [["__scopeId", "data-v-78f284a2"]]);
+const index$8 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
-  default: index$6
+  default: index$7
 }, Symbol.toStringTag, { value: "Module" }));
-const _hoisted_1$l = {
+const _hoisted_1$m = {
   key: 0,
   class: "absolute inset-0 flex items-center justify-center bg-black/0 transition-all duration-300 group-hover:bg-black/30"
 };
-const _hoisted_2$k = {
+const _hoisted_2$l = {
   key: 1,
   class: "absolute top-2 right-2 flex items-center gap-1 rounded-lg bg-black/40 px-2 py-1 text-[10px] font-bold text-white backdrop-blur-md opacity-0 transition-opacity duration-300 group-hover:opacity-100"
 };
-const _hoisted_3$k = { class: "mt-3 space-y-1 px-1" };
-const _hoisted_4$k = { class: "line-clamp-1 text-sm font-bold text-neutral-800 transition-colors duration-200 group-hover:text-primary dark:text-neutral-200 dark:group-hover:text-white md:text-base" };
-const _hoisted_5$i = { class: "line-clamp-1 text-xs font-medium text-neutral-500 dark:text-neutral-400" };
-const _sfc_main$m = /* @__PURE__ */ defineComponent({
+const _hoisted_3$l = { class: "mt-3 space-y-1 px-1" };
+const _hoisted_4$l = { class: "line-clamp-1 text-sm font-bold text-neutral-800 transition-colors duration-200 group-hover:text-primary dark:text-neutral-200 dark:group-hover:text-white md:text-base" };
+const _hoisted_5$j = { class: "line-clamp-1 text-xs font-medium text-neutral-500 dark:text-neutral-400" };
+const _sfc_main$n = /* @__PURE__ */ defineComponent({
   __name: "SearchItem",
   props: {
     item: {}
@@ -111546,19 +111918,19 @@ const _sfc_main$m = /* @__PURE__ */ defineComponent({
             lazy: "",
             "preview-disabled": ""
           }, null, 8, ["src"]),
-          __props.item.type === "mv" ? (openBlock(), createElementBlock("div", _hoisted_1$l, [..._cache[1] || (_cache[1] = [
+          __props.item.type === "mv" ? (openBlock(), createElementBlock("div", _hoisted_1$m, [..._cache[1] || (_cache[1] = [
             createBaseVNode("div", { class: "play-icon flex h-12 w-12 items-center justify-center rounded-full bg-white/90 opacity-0 scale-75 transition-all duration-300 shadow-xl group-hover:opacity-100 group-hover:scale-100" }, [
               createBaseVNode("i", { class: "ri-play-fill text-2xl text-neutral-900 ml-1" })
             ], -1)
           ])])) : createCommentVNode("", true),
-          __props.item.type === "专辑" && __props.item.size ? (openBlock(), createElementBlock("div", _hoisted_2$k, [
+          __props.item.type === "专辑" && __props.item.size ? (openBlock(), createElementBlock("div", _hoisted_2$l, [
             _cache[2] || (_cache[2] = createBaseVNode("i", { class: "ri-music-2-line" }, null, -1)),
             createBaseVNode("span", null, toDisplayString$1(__props.item.size), 1)
           ])) : createCommentVNode("", true)
         ], 2),
-        createBaseVNode("div", _hoisted_3$k, [
-          createBaseVNode("h3", _hoisted_4$k, toDisplayString$1(__props.item.name), 1),
-          createBaseVNode("p", _hoisted_5$i, toDisplayString$1(__props.item.desc), 1)
+        createBaseVNode("div", _hoisted_3$l, [
+          createBaseVNode("h3", _hoisted_4$l, toDisplayString$1(__props.item.name), 1),
+          createBaseVNode("p", _hoisted_5$j, toDisplayString$1(__props.item.desc), 1)
         ]),
         __props.item.type === "mv" ? (openBlock(), createBlock(MvPlayer, {
           key: 0,
@@ -111571,35 +111943,35 @@ const _sfc_main$m = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const SearchItem = /* @__PURE__ */ _export_sfc(_sfc_main$m, [["__scopeId", "data-v-92f21b1d"]]);
-const _hoisted_1$k = { class: "mobile-search-result" };
-const _hoisted_2$j = { class: "header-keyword" };
-const _hoisted_3$j = { class: "search-types" };
-const _hoisted_4$j = ["onClick"];
-const _hoisted_5$h = {
+const SearchItem = /* @__PURE__ */ _export_sfc(_sfc_main$n, [["__scopeId", "data-v-92f21b1d"]]);
+const _hoisted_1$l = { class: "mobile-search-result" };
+const _hoisted_2$k = { class: "header-keyword" };
+const _hoisted_3$k = { class: "search-types" };
+const _hoisted_4$k = ["onClick"];
+const _hoisted_5$i = {
   key: 0,
   class: "loading-state"
 };
-const _hoisted_6$h = { class: "ml-2" };
-const _hoisted_7$h = {
+const _hoisted_6$i = { class: "ml-2" };
+const _hoisted_7$i = {
   key: 1,
   class: "result-list"
 };
-const _hoisted_8$h = {
+const _hoisted_8$i = {
   key: 2,
   class: "loading-more"
 };
-const _hoisted_9$f = { class: "ml-2" };
-const _hoisted_10$f = {
+const _hoisted_9$g = { class: "ml-2" };
+const _hoisted_10$g = {
   key: 3,
   class: "no-more"
 };
-const _hoisted_11$d = {
+const _hoisted_11$e = {
   key: 2,
   class: "empty-state"
 };
 const ITEMS_PER_PAGE$1 = 30;
-const _sfc_main$l = /* @__PURE__ */ defineComponent({
+const _sfc_main$m = /* @__PURE__ */ defineComponent({
   __name: "index",
   setup(__props) {
     const { t: t2, locale } = useI18n();
@@ -111776,7 +112148,7 @@ const _sfc_main$l = /* @__PURE__ */ defineComponent({
     });
     return (_ctx, _cache) => {
       const _component_n_spin = Spin_default;
-      return openBlock(), createElementBlock("div", _hoisted_1$k, [
+      return openBlock(), createElementBlock("div", _hoisted_1$l, [
         createBaseVNode("div", {
           class: normalizeClass(["result-header", { "safe-area-top": unref(hasSafeArea) }])
         }, [
@@ -111786,7 +112158,7 @@ const _sfc_main$l = /* @__PURE__ */ defineComponent({
           }, [..._cache[0] || (_cache[0] = [
             createBaseVNode("i", { class: "ri-arrow-left-s-line" }, null, -1)
           ])]),
-          createBaseVNode("div", _hoisted_2$j, toDisplayString$1(keyword.value), 1),
+          createBaseVNode("div", _hoisted_2$k, toDisplayString$1(keyword.value), 1),
           createBaseVNode("div", { class: "header-actions" }, [
             createBaseVNode("div", {
               class: "action-btn",
@@ -111796,25 +112168,25 @@ const _sfc_main$l = /* @__PURE__ */ defineComponent({
             ])])
           ])
         ], 2),
-        createBaseVNode("div", _hoisted_3$j, [
+        createBaseVNode("div", _hoisted_3$k, [
           (openBlock(true), createElementBlock(Fragment, null, renderList(searchTypes.value, (type4) => {
             return openBlock(), createElementBlock("div", {
               key: type4.key,
               class: normalizeClass(["type-tag", { active: searchType.value === type4.key }]),
               onClick: ($event) => selectType(type4.key)
-            }, toDisplayString$1(type4.label), 11, _hoisted_4$j);
+            }, toDisplayString$1(type4.label), 11, _hoisted_4$k);
           }), 128))
         ]),
         createBaseVNode("div", {
           class: "result-content",
           onScroll: handleScroll
         }, [
-          loading.value && !results.value.length ? (openBlock(), createElementBlock("div", _hoisted_5$h, [
+          loading.value && !results.value.length ? (openBlock(), createElementBlock("div", _hoisted_5$i, [
             createVNode(_component_n_spin, { size: "medium" }),
-            createBaseVNode("span", _hoisted_6$h, toDisplayString$1(unref(t2)("search.loading.searching")), 1)
-          ])) : results.value.length ? (openBlock(), createElementBlock("div", _hoisted_7$h, [
+            createBaseVNode("span", _hoisted_6$i, toDisplayString$1(unref(t2)("search.loading.searching")), 1)
+          ])) : results.value.length ? (openBlock(), createElementBlock("div", _hoisted_7$i, [
             searchType.value === unref(SEARCH_TYPE).MUSIC ? (openBlock(true), createElementBlock(Fragment, { key: 0 }, renderList(results.value, (item) => {
-              return openBlock(), createBlock(_sfc_main$1p, {
+              return openBlock(), createBlock(_sfc_main$1q, {
                 key: item.id,
                 item,
                 "is-next": true,
@@ -111827,12 +112199,12 @@ const _sfc_main$l = /* @__PURE__ */ defineComponent({
                 class: "mb-3"
               }, null, 8, ["item"]);
             }), 128)),
-            isLoadingMore.value ? (openBlock(), createElementBlock("div", _hoisted_8$h, [
+            isLoadingMore.value ? (openBlock(), createElementBlock("div", _hoisted_8$i, [
               createVNode(_component_n_spin, { size: "small" }),
-              createBaseVNode("span", _hoisted_9$f, toDisplayString$1(unref(t2)("search.loading.more")), 1)
+              createBaseVNode("span", _hoisted_9$g, toDisplayString$1(unref(t2)("search.loading.more")), 1)
             ])) : createCommentVNode("", true),
-            !hasMore.value && results.value.length ? (openBlock(), createElementBlock("div", _hoisted_10$f, toDisplayString$1(unref(t2)("search.noMore")), 1)) : createCommentVNode("", true)
-          ])) : !loading.value ? (openBlock(), createElementBlock("div", _hoisted_11$d, [
+            !hasMore.value && results.value.length ? (openBlock(), createElementBlock("div", _hoisted_10$g, toDisplayString$1(unref(t2)("search.noMore")), 1)) : createCommentVNode("", true)
+          ])) : !loading.value ? (openBlock(), createElementBlock("div", _hoisted_11$e, [
             _cache[2] || (_cache[2] = createBaseVNode("i", { class: "ri-search-line" }, null, -1)),
             createBaseVNode("span", null, toDisplayString$1(unref(t2)("comp.musicList.noSearchResults")), 1)
           ])) : createCommentVNode("", true)
@@ -111841,30 +112213,30 @@ const _sfc_main$l = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const index$4 = /* @__PURE__ */ _export_sfc(_sfc_main$l, [["__scopeId", "data-v-b4df88ac"]]);
-const index$5 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+const index$5 = /* @__PURE__ */ _export_sfc(_sfc_main$m, [["__scopeId", "data-v-b4df88ac"]]);
+const index$6 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
-  default: index$4
+  default: index$5
 }, Symbol.toStringTag, { value: "Module" }));
-const _hoisted_1$j = { class: "program-list" };
-const _hoisted_2$i = {
+const _hoisted_1$k = { class: "program-list" };
+const _hoisted_2$j = {
   key: 0,
   class: "text-center py-12 text-gray-400"
 };
-const _hoisted_3$i = {
+const _hoisted_3$j = {
   key: 1,
   class: "space-y-2"
 };
-const _hoisted_4$i = ["onClick"];
-const _hoisted_5$g = { class: "relative flex-shrink-0 w-16 h-16" };
-const _hoisted_6$g = ["src", "alt"];
-const _hoisted_7$g = { class: "flex-1 min-w-0" };
-const _hoisted_8$g = { class: "text-sm font-medium truncate" };
-const _hoisted_9$e = { class: "text-xs text-gray-500 dark:text-gray-400 truncate mt-1" };
-const _hoisted_10$e = { class: "text-xs text-gray-400 mt-1" };
-const _hoisted_11$c = { class: "flex-shrink-0 text-xs text-gray-400 text-right" };
-const _hoisted_12$b = { class: "mt-1" };
-const _sfc_main$k = /* @__PURE__ */ defineComponent({
+const _hoisted_4$j = ["onClick"];
+const _hoisted_5$h = { class: "relative flex-shrink-0 w-16 h-16" };
+const _hoisted_6$h = ["src", "alt"];
+const _hoisted_7$h = { class: "flex-1 min-w-0" };
+const _hoisted_8$h = { class: "text-sm font-medium truncate" };
+const _hoisted_9$f = { class: "text-xs text-gray-500 dark:text-gray-400 truncate mt-1" };
+const _hoisted_10$f = { class: "text-xs text-gray-400 mt-1" };
+const _hoisted_11$d = { class: "flex-shrink-0 text-xs text-gray-400 text-right" };
+const _hoisted_12$c = { class: "mt-1" };
+const _sfc_main$l = /* @__PURE__ */ defineComponent({
   __name: "ProgramList",
   props: {
     programs: {},
@@ -111961,36 +112333,36 @@ const _sfc_main$k = /* @__PURE__ */ defineComponent({
     };
     return (_ctx, _cache) => {
       const _component_n_spin = Spin_default;
-      return openBlock(), createElementBlock("div", _hoisted_1$j, [
+      return openBlock(), createElementBlock("div", _hoisted_1$k, [
         createVNode(_component_n_spin, { show: __props.loading }, {
           default: withCtx(() => [
-            __props.programs.length === 0 ? (openBlock(), createElementBlock("div", _hoisted_2$i, "暂无节目")) : (openBlock(), createElementBlock("div", _hoisted_3$i, [
+            __props.programs.length === 0 ? (openBlock(), createElementBlock("div", _hoisted_2$j, "暂无节目")) : (openBlock(), createElementBlock("div", _hoisted_3$j, [
               (openBlock(true), createElementBlock(Fragment, null, renderList(__props.programs, (program) => {
                 return openBlock(), createElementBlock("div", {
                   key: program.id,
                   class: "flex items-center gap-4 p-3 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-800 cursor-pointer group",
                   onClick: ($event) => playProgram(program)
                 }, [
-                  createBaseVNode("div", _hoisted_5$g, [
+                  createBaseVNode("div", _hoisted_5$h, [
                     createBaseVNode("img", {
                       src: unref(getImgUrl)(program.coverUrl, "100y100"),
                       alt: program.mainSong.name,
                       class: "w-full h-full rounded object-cover"
-                    }, null, 8, _hoisted_6$g),
+                    }, null, 8, _hoisted_6$h),
                     _cache[0] || (_cache[0] = createBaseVNode("div", { class: "absolute inset-0 bg-black/40 rounded opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center" }, [
                       createBaseVNode("i", { class: "ri-play-fill text-white text-2xl" })
                     ], -1))
                   ]),
-                  createBaseVNode("div", _hoisted_7$g, [
-                    createBaseVNode("h4", _hoisted_8$g, toDisplayString$1(program.mainSong.name || program.name), 1),
-                    createBaseVNode("p", _hoisted_9$e, toDisplayString$1(program.description), 1),
-                    createBaseVNode("div", _hoisted_10$e, toDisplayString$1(formatDate2(program.createTime)) + " · " + toDisplayString$1(unref(secondToMinute)(program.mainSong.duration / 1e3)), 1)
+                  createBaseVNode("div", _hoisted_7$h, [
+                    createBaseVNode("h4", _hoisted_8$h, toDisplayString$1(program.mainSong.name || program.name), 1),
+                    createBaseVNode("p", _hoisted_9$f, toDisplayString$1(program.description), 1),
+                    createBaseVNode("div", _hoisted_10$f, toDisplayString$1(formatDate2(program.createTime)) + " · " + toDisplayString$1(unref(secondToMinute)(program.mainSong.duration / 1e3)), 1)
                   ]),
-                  createBaseVNode("div", _hoisted_11$c, [
+                  createBaseVNode("div", _hoisted_11$d, [
                     createBaseVNode("div", null, toDisplayString$1(unref(formatNumber)(program.listenerCount)) + " " + toDisplayString$1(_ctx.$t("podcast.listeners")), 1),
-                    createBaseVNode("div", _hoisted_12$b, toDisplayString$1(unref(formatNumber)(program.commentCount)) + " 评论", 1)
+                    createBaseVNode("div", _hoisted_12$c, toDisplayString$1(unref(formatNumber)(program.commentCount)) + " 评论", 1)
                   ])
-                ], 8, _hoisted_4$i);
+                ], 8, _hoisted_4$j);
               }), 128))
             ]))
           ]),
@@ -112000,43 +112372,43 @@ const _sfc_main$k = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _hoisted_1$i = { class: "radio-detail-page h-full w-full bg-white dark:bg-black transition-colors duration-500" };
-const _hoisted_2$h = { class: "radio-detail-content w-full pb-32" };
-const _hoisted_3$h = {
+const _hoisted_1$j = { class: "radio-detail-page h-full w-full bg-white dark:bg-black transition-colors duration-500" };
+const _hoisted_2$i = { class: "radio-detail-content w-full pb-32" };
+const _hoisted_3$i = {
   key: 0,
   class: "radio-content"
 };
-const _hoisted_4$h = { class: "hero-section relative overflow-hidden rounded-tl-2xl" };
-const _hoisted_5$f = { class: "hero-bg absolute inset-0 -top-20" };
-const _hoisted_6$f = { class: "hero-content relative z-10 page-padding-x pt-4 md:pt-8 pb-6" };
-const _hoisted_7$f = { class: "flex flex-col md:flex-row gap-6 md:gap-10 items-center md:items-end" };
-const _hoisted_8$f = { class: "radio-cover-wrapper relative group" };
-const _hoisted_9$d = { class: "cover-container relative w-48 h-48 md:w-56 md:h-56 rounded-2xl overflow-hidden shadow-2xl ring-4 ring-white/50 dark:ring-neutral-800/50" };
-const _hoisted_10$d = ["src", "alt"];
-const _hoisted_11$b = { class: "radio-info flex-1 text-center md:text-left" };
-const _hoisted_12$a = { class: "radio-badge mb-2 md:mb-3" };
-const _hoisted_13$a = { class: "inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary/10 dark:bg-primary/20 text-primary text-xs font-semibold uppercase tracking-wider" };
-const _hoisted_14$a = { class: "radio-name text-2xl md:text-3xl lg:text-4xl font-bold text-neutral-900 dark:text-white tracking-tight" };
-const _hoisted_15$a = { class: "radio-stats flex flex-wrap items-center justify-center md:justify-start gap-4 md:gap-6 mt-4 md:mt-5" };
-const _hoisted_16$9 = { class: "stat-item flex items-center gap-2" };
-const _hoisted_17$8 = { class: "text-sm font-medium text-neutral-600 dark:text-neutral-300" };
-const _hoisted_18$8 = { class: "font-bold text-neutral-900 dark:text-white" };
-const _hoisted_19$8 = { class: "stat-item flex items-center gap-2" };
-const _hoisted_20$6 = { class: "text-sm font-medium text-neutral-600 dark:text-neutral-300" };
-const _hoisted_21$6 = { class: "font-bold text-neutral-900 dark:text-white" };
-const _hoisted_22$6 = { class: "mt-4 text-sm md:text-base text-neutral-600 dark:text-neutral-300 line-clamp-2 leading-relaxed max-w-2xl" };
-const _hoisted_23$5 = { class: "action-bar sticky top-0 z-20 page-padding-x py-3 md:py-4 bg-white/80 dark:bg-black/80 backdrop-blur-xl border-b border-neutral-100 dark:border-neutral-800/50" };
-const _hoisted_24$4 = { class: "flex items-center justify-between gap-3" };
-const _hoisted_25$4 = { class: "flex items-center gap-3" };
-const _hoisted_26$4 = { class: "tab-content page-padding-x py-6 md:py-8" };
-const _hoisted_27$3 = { class: "mb-6 flex items-center gap-3" };
-const _hoisted_28$3 = { class: "text-xl font-bold tracking-tight text-neutral-900 md:text-2xl dark:text-white" };
-const _hoisted_29$2 = {
+const _hoisted_4$i = { class: "hero-section relative overflow-hidden rounded-tl-2xl" };
+const _hoisted_5$g = { class: "hero-bg absolute inset-0 -top-20" };
+const _hoisted_6$g = { class: "hero-content relative z-10 page-padding-x pt-4 md:pt-8 pb-6" };
+const _hoisted_7$g = { class: "flex flex-col md:flex-row gap-6 md:gap-10 items-center md:items-end" };
+const _hoisted_8$g = { class: "radio-cover-wrapper relative group" };
+const _hoisted_9$e = { class: "cover-container relative w-48 h-48 md:w-56 md:h-56 rounded-2xl overflow-hidden shadow-2xl ring-4 ring-white/50 dark:ring-neutral-800/50" };
+const _hoisted_10$e = ["src", "alt"];
+const _hoisted_11$c = { class: "radio-info flex-1 text-center md:text-left" };
+const _hoisted_12$b = { class: "radio-badge mb-2 md:mb-3" };
+const _hoisted_13$b = { class: "inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary/10 dark:bg-primary/20 text-primary text-xs font-semibold uppercase tracking-wider" };
+const _hoisted_14$b = { class: "radio-name text-2xl md:text-3xl lg:text-4xl font-bold text-neutral-900 dark:text-white tracking-tight" };
+const _hoisted_15$b = { class: "radio-stats flex flex-wrap items-center justify-center md:justify-start gap-4 md:gap-6 mt-4 md:mt-5" };
+const _hoisted_16$a = { class: "stat-item flex items-center gap-2" };
+const _hoisted_17$9 = { class: "text-sm font-medium text-neutral-600 dark:text-neutral-300" };
+const _hoisted_18$9 = { class: "font-bold text-neutral-900 dark:text-white" };
+const _hoisted_19$9 = { class: "stat-item flex items-center gap-2" };
+const _hoisted_20$7 = { class: "text-sm font-medium text-neutral-600 dark:text-neutral-300" };
+const _hoisted_21$7 = { class: "font-bold text-neutral-900 dark:text-white" };
+const _hoisted_22$7 = { class: "mt-4 text-sm md:text-base text-neutral-600 dark:text-neutral-300 line-clamp-2 leading-relaxed max-w-2xl" };
+const _hoisted_23$6 = { class: "action-bar sticky top-0 z-20 page-padding-x py-3 md:py-4 bg-white/80 dark:bg-black/80 backdrop-blur-xl border-b border-neutral-100 dark:border-neutral-800/50" };
+const _hoisted_24$5 = { class: "flex items-center justify-between gap-3" };
+const _hoisted_25$5 = { class: "flex items-center gap-3" };
+const _hoisted_26$5 = { class: "tab-content page-padding-x py-6 md:py-8" };
+const _hoisted_27$4 = { class: "mb-6 flex items-center gap-3" };
+const _hoisted_28$4 = { class: "text-xl font-bold tracking-tight text-neutral-900 md:text-2xl dark:text-white" };
+const _hoisted_29$3 = {
   key: 0,
   class: "mt-8 flex justify-center"
 };
 const limit = 30;
-const _sfc_main$j = /* @__PURE__ */ defineComponent({
+const _sfc_main$k = /* @__PURE__ */ defineComponent({
   ...{
     name: "PodcastRadio"
   },
@@ -112163,20 +112535,20 @@ const _sfc_main$j = /* @__PURE__ */ defineComponent({
       await Promise.all([loadRadioDetail(), loadPrograms(), loadSubscribedRadios()]);
     });
     return (_ctx, _cache) => {
-      return openBlock(), createElementBlock("div", _hoisted_1$i, [
+      return openBlock(), createElementBlock("div", _hoisted_1$j, [
         createVNode(unref(Scrollbar), {
           class: "h-full",
           onScroll: handleScroll
         }, {
           default: withCtx(() => [
-            createBaseVNode("div", _hoisted_2$h, [
+            createBaseVNode("div", _hoisted_2$i, [
               createVNode(unref(Spin_default), {
                 show: isLoading.value && !currentRadio.value
               }, {
                 default: withCtx(() => [
-                  currentRadio.value ? (openBlock(), createElementBlock("div", _hoisted_3$h, [
-                    createBaseVNode("section", _hoisted_4$h, [
-                      createBaseVNode("div", _hoisted_5$f, [
+                  currentRadio.value ? (openBlock(), createElementBlock("div", _hoisted_3$i, [
+                    createBaseVNode("section", _hoisted_4$i, [
+                      createBaseVNode("div", _hoisted_5$g, [
                         createBaseVNode("div", {
                           class: "absolute inset-0 bg-cover bg-center scale-110 blur-2xl opacity-40 dark:opacity-30",
                           style: normalizeStyle({
@@ -112185,16 +112557,16 @@ const _sfc_main$j = /* @__PURE__ */ defineComponent({
                         }, null, 4),
                         _cache[0] || (_cache[0] = createBaseVNode("div", { class: "absolute inset-0 bg-gradient-to-b from-transparent via-white/80 to-white dark:via-black/80 dark:to-black" }, null, -1))
                       ]),
-                      createBaseVNode("div", _hoisted_6$f, [
-                        createBaseVNode("div", _hoisted_7$f, [
-                          createBaseVNode("div", _hoisted_8$f, [
+                      createBaseVNode("div", _hoisted_6$g, [
+                        createBaseVNode("div", _hoisted_7$g, [
+                          createBaseVNode("div", _hoisted_8$g, [
                             _cache[2] || (_cache[2] = createBaseVNode("div", { class: "cover-glow absolute -inset-2 rounded-2xl bg-gradient-to-br from-primary/30 via-primary/10 to-transparent blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500" }, null, -1)),
-                            createBaseVNode("div", _hoisted_9$d, [
+                            createBaseVNode("div", _hoisted_9$e, [
                               createBaseVNode("img", {
                                 src: unref(getImgUrl)(currentRadio.value.picUrl, "500y500"),
                                 alt: currentRadio.value.name,
                                 class: "w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
-                              }, null, 8, _hoisted_10$d),
+                              }, null, 8, _hoisted_10$e),
                               createBaseVNode("div", { class: "absolute inset-0 flex items-center justify-center bg-transparent group-hover:bg-black/30 transition-all duration-300" }, [
                                 createBaseVNode("div", {
                                   class: "play-icon w-14 h-14 rounded-full bg-white/90 flex items-center justify-center opacity-0 scale-75 group-hover:opacity-100 group-hover:scale-100 transition-all duration-300 shadow-xl cursor-pointer hover:scale-110 active:scale-95",
@@ -112205,38 +112577,38 @@ const _sfc_main$j = /* @__PURE__ */ defineComponent({
                               ])
                             ])
                           ]),
-                          createBaseVNode("div", _hoisted_11$b, [
-                            createBaseVNode("div", _hoisted_12$a, [
-                              createBaseVNode("span", _hoisted_13$a, [
+                          createBaseVNode("div", _hoisted_11$c, [
+                            createBaseVNode("div", _hoisted_12$b, [
+                              createBaseVNode("span", _hoisted_13$b, [
                                 _cache[3] || (_cache[3] = createBaseVNode("i", { class: "ri-radio-line text-sm" }, null, -1)),
                                 createTextVNode(" " + toDisplayString$1(currentRadio.value.category), 1)
                               ])
                             ]),
-                            createBaseVNode("h1", _hoisted_14$a, toDisplayString$1(currentRadio.value.name), 1),
-                            createBaseVNode("div", _hoisted_15$a, [
-                              createBaseVNode("div", _hoisted_16$9, [
+                            createBaseVNode("h1", _hoisted_14$b, toDisplayString$1(currentRadio.value.name), 1),
+                            createBaseVNode("div", _hoisted_15$b, [
+                              createBaseVNode("div", _hoisted_16$a, [
                                 _cache[4] || (_cache[4] = createBaseVNode("i", { class: "ri-user-follow-line text-primary text-lg" }, null, -1)),
-                                createBaseVNode("span", _hoisted_17$8, [
-                                  createBaseVNode("span", _hoisted_18$8, toDisplayString$1(unref(formatNumber)(currentRadio.value.subCount)), 1),
+                                createBaseVNode("span", _hoisted_17$9, [
+                                  createBaseVNode("span", _hoisted_18$9, toDisplayString$1(unref(formatNumber)(currentRadio.value.subCount)), 1),
                                   createTextVNode(" " + toDisplayString$1(unref(t2)("podcast.subscribeCount")), 1)
                                 ])
                               ]),
-                              createBaseVNode("div", _hoisted_19$8, [
+                              createBaseVNode("div", _hoisted_19$9, [
                                 _cache[5] || (_cache[5] = createBaseVNode("i", { class: "ri-play-list-2-line text-primary text-lg" }, null, -1)),
-                                createBaseVNode("span", _hoisted_20$6, [
-                                  createBaseVNode("span", _hoisted_21$6, toDisplayString$1(currentRadio.value.programCount), 1),
+                                createBaseVNode("span", _hoisted_20$7, [
+                                  createBaseVNode("span", _hoisted_21$7, toDisplayString$1(currentRadio.value.programCount), 1),
                                   createTextVNode(" " + toDisplayString$1(unref(t2)("podcast.programCount")), 1)
                                 ])
                               ])
                             ]),
-                            createBaseVNode("p", _hoisted_22$6, toDisplayString$1(currentRadio.value.desc), 1)
+                            createBaseVNode("p", _hoisted_22$7, toDisplayString$1(currentRadio.value.desc), 1)
                           ])
                         ])
                       ])
                     ]),
-                    createBaseVNode("section", _hoisted_23$5, [
-                      createBaseVNode("div", _hoisted_24$4, [
-                        createBaseVNode("div", _hoisted_25$4, [
+                    createBaseVNode("section", _hoisted_23$6, [
+                      createBaseVNode("div", _hoisted_24$5, [
+                        createBaseVNode("div", _hoisted_25$5, [
                           createBaseVNode("button", {
                             class: "play-all-btn flex items-center gap-2 px-6 py-2.5 rounded-full bg-primary hover:bg-primary/90 text-white font-semibold text-sm transition-all duration-200 hover:scale-105 active:scale-95 shadow-lg shadow-primary/25",
                             onClick: handlePlayAll
@@ -112259,16 +112631,16 @@ const _sfc_main$j = /* @__PURE__ */ defineComponent({
                         ])
                       ])
                     ]),
-                    createBaseVNode("section", _hoisted_26$4, [
-                      createBaseVNode("div", _hoisted_27$3, [
-                        createBaseVNode("h2", _hoisted_28$3, toDisplayString$1(unref(t2)("podcast.programList")), 1),
+                    createBaseVNode("section", _hoisted_26$5, [
+                      createBaseVNode("div", _hoisted_27$4, [
+                        createBaseVNode("h2", _hoisted_28$4, toDisplayString$1(unref(t2)("podcast.programList")), 1),
                         _cache[7] || (_cache[7] = createBaseVNode("div", { class: "h-1.5 w-1.5 rounded-full bg-primary" }, null, -1))
                       ]),
-                      createVNode(_sfc_main$k, {
+                      createVNode(_sfc_main$l, {
                         programs: currentPrograms.value,
                         loading: isLoading.value
                       }, null, 8, ["programs", "loading"]),
-                      loadingMore.value ? (openBlock(), createElementBlock("div", _hoisted_29$2, [
+                      loadingMore.value ? (openBlock(), createElementBlock("div", _hoisted_29$3, [
                         createVNode(unref(Spin_default), { size: "small" })
                       ])) : createCommentVNode("", true)
                     ])
@@ -112284,69 +112656,69 @@ const _sfc_main$j = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const radio = /* @__PURE__ */ _export_sfc(_sfc_main$j, [["__scopeId", "data-v-09dda78e"]]);
+const radio = /* @__PURE__ */ _export_sfc(_sfc_main$k, [["__scopeId", "data-v-09dda78e"]]);
 const radio$1 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
   default: radio
 }, Symbol.toStringTag, { value: "Module" }));
-const _hoisted_1$h = { class: "search-result-page h-full w-full bg-white dark:bg-black transition-colors duration-500" };
-const _hoisted_2$g = { class: "search-result-content pb-32" };
-const _hoisted_3$g = { class: "header-section page-padding-x pt-8 pb-6" };
-const _hoisted_4$g = { class: "flex flex-col gap-6" };
-const _hoisted_5$e = { class: "text-neutral-500 dark:text-neutral-400" };
-const _hoisted_6$e = { class: "flex items-center gap-2 overflow-x-auto no-scrollbar pb-2" };
-const _hoisted_7$e = ["onClick"];
-const _hoisted_8$e = {
+const _hoisted_1$i = { class: "search-result-page h-full w-full bg-white dark:bg-black transition-colors duration-500" };
+const _hoisted_2$h = { class: "search-result-content pb-32" };
+const _hoisted_3$h = { class: "header-section page-padding-x pt-8 pb-6" };
+const _hoisted_4$h = { class: "flex flex-col gap-6" };
+const _hoisted_5$f = { class: "text-neutral-500 dark:text-neutral-400" };
+const _hoisted_6$f = { class: "flex items-center gap-2 overflow-x-auto no-scrollbar pb-2" };
+const _hoisted_7$f = ["onClick"];
+const _hoisted_8$f = {
   key: 0,
   class: "action-bar sticky top-0 z-20 page-padding-x py-3 bg-white/80 dark:bg-black/80 backdrop-blur-xl border-b border-neutral-100 dark:border-neutral-800/50"
 };
-const _hoisted_9$c = { class: "flex items-center justify-between gap-4" };
-const _hoisted_10$c = { class: "flex items-center gap-3" };
-const _hoisted_11$a = {
+const _hoisted_9$d = { class: "flex items-center justify-between gap-4" };
+const _hoisted_10$d = { class: "flex items-center gap-3" };
+const _hoisted_11$b = {
   key: 0,
   class: "h-8 w-[1px] bg-neutral-200 dark:bg-neutral-800 mx-1 hidden md:block"
 };
-const _hoisted_12$9 = {
+const _hoisted_12$a = {
   key: 2,
   class: "flex items-center gap-2 animate-in fade-in slide-in-from-left-2"
 };
-const _hoisted_13$9 = ["disabled"];
-const _hoisted_14$9 = { class: "flex items-center gap-3" };
-const _hoisted_15$9 = { class: "results-section page-padding-x mt-6" };
-const _hoisted_16$8 = {
+const _hoisted_13$a = ["disabled"];
+const _hoisted_14$a = { class: "flex items-center gap-3" };
+const _hoisted_15$a = { class: "results-section page-padding-x mt-6" };
+const _hoisted_16$9 = {
   key: 0,
   class: "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6"
 };
-const _hoisted_17$7 = {
+const _hoisted_17$8 = {
   key: 0,
   class: "song-results-list"
 };
-const _hoisted_18$7 = { key: 1 };
-const _hoisted_19$7 = {
+const _hoisted_18$8 = { key: 1 };
+const _hoisted_19$8 = {
   key: 0,
   class: "grid grid-cols-1 gap-6 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4"
 };
-const _hoisted_20$5 = {
+const _hoisted_20$6 = {
   key: 1,
   class: "grid grid-cols-2 gap-6 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6"
 };
-const _hoisted_21$5 = {
+const _hoisted_21$6 = {
   key: 2,
   class: "flex flex-col items-center justify-center py-20 text-neutral-400"
 };
-const _hoisted_22$5 = { class: "mt-12 py-8 border-t border-neutral-100 dark:border-neutral-800" };
-const _hoisted_23$4 = {
+const _hoisted_22$6 = { class: "mt-12 py-8 border-t border-neutral-100 dark:border-neutral-800" };
+const _hoisted_23$5 = {
   key: 0,
   class: "flex flex-col items-center gap-4"
 };
-const _hoisted_24$3 = { class: "text-xs text-neutral-400 font-medium tracking-widest uppercase" };
-const _hoisted_25$3 = {
+const _hoisted_24$4 = { class: "text-xs text-neutral-400 font-medium tracking-widest uppercase" };
+const _hoisted_25$4 = {
   key: 1,
   class: "text-center"
 };
-const _hoisted_26$3 = { class: "text-xs text-neutral-400 font-medium tracking-widest uppercase opacity-50" };
+const _hoisted_26$4 = { class: "text-xs text-neutral-400 font-medium tracking-widest uppercase opacity-50" };
 const ITEMS_PER_PAGE = 30;
-const _sfc_main$i = /* @__PURE__ */ defineComponent({
+const _sfc_main$j = /* @__PURE__ */ defineComponent({
   ...{
     name: "SearchResult"
   },
@@ -112560,7 +112932,7 @@ const _sfc_main$i = /* @__PURE__ */ defineComponent({
       const _component_n_checkbox = Checkbox_default;
       const _component_n_spin = Spin_default;
       const _component_n_scrollbar = Scrollbar;
-      return openBlock(), createElementBlock("div", _hoisted_1$h, [
+      return openBlock(), createElementBlock("div", _hoisted_1$i, [
         createVNode(_component_n_scrollbar, {
           class: "h-full",
           onScroll: handleScroll
@@ -112568,18 +112940,18 @@ const _sfc_main$i = /* @__PURE__ */ defineComponent({
           default: withCtx(() => {
             var _a2, _b2;
             return [
-              createBaseVNode("div", _hoisted_2$g, [
-                createBaseVNode("section", _hoisted_3$g, [
-                  createBaseVNode("div", _hoisted_4$g, [
+              createBaseVNode("div", _hoisted_2$h, [
+                createBaseVNode("section", _hoisted_3$h, [
+                  createBaseVNode("div", _hoisted_4$h, [
                     createBaseVNode("div", null, [
                       createBaseVNode("h1", {
                         ref_key: "titleElRef",
                         ref: titleElRef,
                         class: "text-3xl md:text-4xl font-bold tracking-tight text-neutral-900 dark:text-white mb-1"
                       }, toDisplayString$1(currentKeyword.value), 513),
-                      createBaseVNode("p", _hoisted_5$e, toDisplayString$1(unref(t2)("search.title.searchList")), 1)
+                      createBaseVNode("p", _hoisted_5$f, toDisplayString$1(unref(t2)("search.title.searchList")), 1)
                     ]),
-                    createBaseVNode("div", _hoisted_6$e, [
+                    createBaseVNode("div", _hoisted_6$f, [
                       (openBlock(true), createElementBlock(Fragment, null, renderList(searchTypeOptions.value, (type4) => {
                         return openBlock(), createElementBlock("button", {
                           key: type4.key,
@@ -112588,14 +112960,14 @@ const _sfc_main$i = /* @__PURE__ */ defineComponent({
                             searchType.value === type4.key ? "bg-primary text-white shadow-lg shadow-primary/25" : "bg-neutral-100 dark:bg-neutral-900 text-neutral-600 dark:text-neutral-400 hover:bg-neutral-200 dark:hover:bg-neutral-800"
                           ]),
                           onClick: ($event) => handleTypeChange(type4.key)
-                        }, toDisplayString$1(type4.label), 11, _hoisted_7$e);
+                        }, toDisplayString$1(type4.label), 11, _hoisted_7$f);
                       }), 128))
                     ])
                   ])
                 ]),
-                ((_b2 = (_a2 = searchDetail.value) == null ? void 0 : _a2.songs) == null ? void 0 : _b2.length) && searchType.value === unref(SEARCH_TYPE).MUSIC ? (openBlock(), createElementBlock("section", _hoisted_8$e, [
-                  createBaseVNode("div", _hoisted_9$c, [
-                    createBaseVNode("div", _hoisted_10$c, [
+                ((_b2 = (_a2 = searchDetail.value) == null ? void 0 : _a2.songs) == null ? void 0 : _b2.length) && searchType.value === unref(SEARCH_TYPE).MUSIC ? (openBlock(), createElementBlock("section", _hoisted_8$f, [
+                  createBaseVNode("div", _hoisted_9$d, [
+                    createBaseVNode("div", _hoisted_10$d, [
                       createBaseVNode("button", {
                         class: "play-all-btn flex items-center gap-2 px-6 py-2.5 rounded-full bg-primary hover:bg-primary/90 text-white font-semibold text-sm transition-all duration-200 hover:scale-105 active:scale-95 shadow-lg shadow-primary/25",
                         onClick: handlePlayAll
@@ -112603,7 +112975,7 @@ const _sfc_main$i = /* @__PURE__ */ defineComponent({
                         _cache[1] || (_cache[1] = createBaseVNode("i", { class: "ri-play-circle-line text-lg" }, null, -1)),
                         createBaseVNode("span", null, toDisplayString$1(unref(t2)("search.button.playAll")), 1)
                       ]),
-                      unref(isElectron) ? (openBlock(), createElementBlock("div", _hoisted_11$a)) : createCommentVNode("", true),
+                      unref(isElectron) ? (openBlock(), createElementBlock("div", _hoisted_11$b)) : createCommentVNode("", true),
                       !isSelecting.value && unref(isElectron) ? (openBlock(), createElementBlock("button", {
                         key: 1,
                         class: "action-btn-icon w-10 h-10 rounded-full flex items-center justify-center bg-neutral-100 dark:bg-neutral-900 text-neutral-600 dark:text-neutral-400 hover:bg-neutral-200 dark:hover:bg-neutral-800 transition-all",
@@ -112611,7 +112983,7 @@ const _sfc_main$i = /* @__PURE__ */ defineComponent({
                       }, [..._cache[2] || (_cache[2] = [
                         createBaseVNode("i", { class: "ri-checkbox-multiple-line text-lg" }, null, -1)
                       ])])) : createCommentVNode("", true),
-                      isSelecting.value ? (openBlock(), createElementBlock("div", _hoisted_12$9, [
+                      isSelecting.value ? (openBlock(), createElementBlock("div", _hoisted_12$a, [
                         createVNode(_component_n_checkbox, {
                           checked: isAllSelected.value,
                           indeterminate: isIndeterminate.value,
@@ -112629,14 +113001,14 @@ const _sfc_main$i = /* @__PURE__ */ defineComponent({
                         }, [
                           _cache[3] || (_cache[3] = createBaseVNode("i", { class: "ri-download-line mr-1" }, null, -1)),
                           createTextVNode(" " + toDisplayString$1(unref(t2)("favorite.download", { count: selectedSongs.value.length })), 1)
-                        ], 8, _hoisted_13$9),
+                        ], 8, _hoisted_13$a),
                         createBaseVNode("button", {
                           class: "text-xs text-neutral-400 hover:text-neutral-600",
                           onClick: cancelSelect
                         }, toDisplayString$1(unref(t2)("common.cancel")), 1)
                       ])) : createCommentVNode("", true)
                     ]),
-                    createBaseVNode("div", _hoisted_14$9, [
+                    createBaseVNode("div", _hoisted_14$a, [
                       !unref(isMobile) ? (openBlock(), createElementBlock("button", {
                         key: 0,
                         class: "action-btn-icon w-10 h-10 rounded-full flex items-center justify-center bg-neutral-100 dark:bg-neutral-900 text-neutral-600 dark:text-neutral-400 hover:bg-neutral-200 dark:hover:bg-neutral-800 transition-all",
@@ -112649,12 +113021,12 @@ const _sfc_main$i = /* @__PURE__ */ defineComponent({
                     ])
                   ])
                 ])) : createCommentVNode("", true),
-                createBaseVNode("section", _hoisted_15$9, [
+                createBaseVNode("section", _hoisted_15$a, [
                   createVNode(_component_n_spin, { show: searchDetailLoading.value }, {
                     default: withCtx(() => {
                       var _a3, _b3;
                       return [
-                        searchDetailLoading.value && !isLoadingMore.value ? (openBlock(), createElementBlock("div", _hoisted_16$8, [
+                        searchDetailLoading.value && !isLoadingMore.value ? (openBlock(), createElementBlock("div", _hoisted_16$9, [
                           (openBlock(), createElementBlock(Fragment, null, renderList(12, (i2) => {
                             return createBaseVNode("div", {
                               key: i2,
@@ -112665,14 +113037,14 @@ const _sfc_main$i = /* @__PURE__ */ defineComponent({
                             ])]);
                           }), 64))
                         ])) : (openBlock(), createElementBlock(Fragment, { key: 1 }, [
-                          searchType.value === unref(SEARCH_TYPE).MUSIC ? (openBlock(), createElementBlock("div", _hoisted_17$7, [
+                          searchType.value === unref(SEARCH_TYPE).MUSIC ? (openBlock(), createElementBlock("div", _hoisted_17$8, [
                             (openBlock(true), createElementBlock(Fragment, null, renderList((_a3 = searchDetail.value) == null ? void 0 : _a3.songs, (item, index2) => {
                               return openBlock(), createElementBlock("div", {
                                 key: item.id,
                                 class: "mb-2 animate-item",
                                 style: normalizeStyle({ animationDelay: unref(calculateAnimationDelay)(index2 % 30, 0.04) })
                               }, [
-                                createVNode(_sfc_main$1p, {
+                                createVNode(_sfc_main$1q, {
                                   index: index2,
                                   item: formatSong(item),
                                   compact: isCompactLayout.value,
@@ -112684,8 +113056,8 @@ const _sfc_main$i = /* @__PURE__ */ defineComponent({
                                 }, null, 8, ["index", "item", "compact", "selectable", "selected"])
                               ], 4);
                             }), 128))
-                          ])) : (openBlock(), createElementBlock("div", _hoisted_18$7, [
-                            searchType.value === unref(SEARCH_TYPE).MV ? (openBlock(), createElementBlock("div", _hoisted_19$7, [
+                          ])) : (openBlock(), createElementBlock("div", _hoisted_18$8, [
+                            searchType.value === unref(SEARCH_TYPE).MV ? (openBlock(), createElementBlock("div", _hoisted_19$8, [
                               (openBlock(true), createElementBlock(Fragment, null, renderList((_b3 = searchDetail.value) == null ? void 0 : _b3.mvs, (item, index2) => {
                                 return openBlock(), createElementBlock("div", {
                                   key: item.id,
@@ -112695,7 +113067,7 @@ const _sfc_main$i = /* @__PURE__ */ defineComponent({
                                   createVNode(SearchItem, { item }, null, 8, ["item"])
                                 ], 4);
                               }), 128))
-                            ])) : (openBlock(), createElementBlock("div", _hoisted_20$5, [
+                            ])) : (openBlock(), createElementBlock("div", _hoisted_20$6, [
                               (openBlock(true), createElementBlock(Fragment, null, renderList(searchDetail.value, (list2, key) => {
                                 return openBlock(), createElementBlock(Fragment, { key }, [
                                   key.toString() !== "songs" && key.toString() !== "djRadios" && key.toString() !== "mvs" ? (openBlock(true), createElementBlock(Fragment, { key: 0 }, renderList(list2, (item, index2) => {
@@ -112720,17 +113092,17 @@ const _sfc_main$i = /* @__PURE__ */ defineComponent({
                               }), 128))
                             ]))
                           ])),
-                          !searchDetailLoading.value && isResultEmpty.value ? (openBlock(), createElementBlock("div", _hoisted_21$5, [
+                          !searchDetailLoading.value && isResultEmpty.value ? (openBlock(), createElementBlock("div", _hoisted_21$6, [
                             _cache[5] || (_cache[5] = createBaseVNode("i", { class: "ri-search-line text-6xl mb-4 opacity-20" }, null, -1)),
                             createBaseVNode("p", null, toDisplayString$1(unref(t2)("comp.musicList.noSearchResults")), 1)
                           ])) : createCommentVNode("", true),
-                          createBaseVNode("div", _hoisted_22$5, [
-                            isLoadingMore.value ? (openBlock(), createElementBlock("div", _hoisted_23$4, [
+                          createBaseVNode("div", _hoisted_22$6, [
+                            isLoadingMore.value ? (openBlock(), createElementBlock("div", _hoisted_23$5, [
                               createVNode(_component_n_spin, { size: "small" }),
-                              createBaseVNode("span", _hoisted_24$3, toDisplayString$1(unref(t2)("search.loading.more")), 1)
+                              createBaseVNode("span", _hoisted_24$4, toDisplayString$1(unref(t2)("search.loading.more")), 1)
                             ])) : createCommentVNode("", true),
-                            !hasMore.value && !isResultEmpty.value ? (openBlock(), createElementBlock("div", _hoisted_25$3, [
-                              createBaseVNode("span", _hoisted_26$3, " — " + toDisplayString$1(unref(t2)("search.noMore")) + " — ", 1)
+                            !hasMore.value && !isResultEmpty.value ? (openBlock(), createElementBlock("div", _hoisted_25$4, [
+                              createBaseVNode("span", _hoisted_26$4, " — " + toDisplayString$1(unref(t2)("search.noMore")) + " — ", 1)
                             ])) : createCommentVNode("", true)
                           ])
                         ], 64))
@@ -112749,10 +113121,464 @@ const _sfc_main$i = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const SearchResult = /* @__PURE__ */ _export_sfc(_sfc_main$i, [["__scopeId", "data-v-71221b77"]]);
+const SearchResult = /* @__PURE__ */ _export_sfc(_sfc_main$j, [["__scopeId", "data-v-71221b77"]]);
 const SearchResult$1 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
   default: SearchResult
+}, Symbol.toStringTag, { value: "Module" }));
+const _hoisted_1$h = { class: "remote-page h-full w-full bg-white dark:bg-black transition-colors duration-500 flex flex-col" };
+const _hoisted_2$g = { class: "flex items-center justify-between gap-2 px-3 py-1.5 shrink-0 border-b border-black/5 dark:border-white/10" };
+const _hoisted_3$g = { class: "flex items-center gap-1.5 text-[11px] text-neutral-400 min-w-0" };
+const _hoisted_4$g = { class: "truncate" };
+const _hoisted_5$e = { class: "flex items-center gap-3 shrink-0" };
+const _hoisted_6$e = ["src"];
+const _hoisted_7$e = { class: "page-padding-x py-5 space-y-6" };
+const _hoisted_8$e = { class: "space-y-2" };
+const _hoisted_9$c = { class: "text-sm font-medium text-neutral-800 dark:text-neutral-200" };
+const _hoisted_10$c = { class: "flex items-center gap-2" };
+const _hoisted_11$a = ["placeholder"];
+const _hoisted_12$9 = ["disabled"];
+const _hoisted_13$9 = { class: "text-[11px] leading-5 text-neutral-400" };
+const _hoisted_14$9 = { class: "space-y-2" };
+const _hoisted_15$9 = { class: "flex items-center justify-between" };
+const _hoisted_16$8 = { class: "text-sm font-medium text-neutral-800 dark:text-neutral-200" };
+const _hoisted_17$7 = ["disabled"];
+const _hoisted_18$7 = {
+  key: 0,
+  class: "h-1 w-full rounded-full bg-neutral-100 dark:bg-neutral-900 overflow-hidden"
+};
+const _hoisted_19$7 = {
+  key: 1,
+  class: "space-y-2"
+};
+const _hoisted_20$5 = ["onClick"];
+const _hoisted_21$5 = { class: "flex-1 min-w-0" };
+const _hoisted_22$5 = { class: "text-sm truncate text-neutral-900 dark:text-white" };
+const _hoisted_23$4 = { class: "text-[11px] text-neutral-400" };
+const _hoisted_24$3 = {
+  key: 2,
+  class: "text-xs text-neutral-400 leading-5"
+};
+const _hoisted_25$3 = {
+  key: 0,
+  class: "space-y-2"
+};
+const _hoisted_26$3 = { class: "flex items-center justify-between" };
+const _hoisted_27$3 = { class: "text-sm font-medium text-neutral-800 dark:text-neutral-200" };
+const _hoisted_28$3 = { class: "space-y-1.5" };
+const _hoisted_29$2 = ["onClick"];
+const _hoisted_30$2 = { class: "text-sm truncate text-neutral-900 dark:text-white" };
+const _hoisted_31$2 = { class: "text-[11px] text-neutral-400" };
+const _hoisted_32$2 = ["onClick"];
+const _hoisted_33$2 = {
+  key: 1,
+  class: "text-xs text-red-500 leading-5"
+};
+const DEFAULT_PORT = 31888;
+const HISTORY_KEY = "amp_remote_devices";
+const HEARTBEAT_INTERVAL = 5e3;
+const _sfc_main$i = /* @__PURE__ */ defineComponent({
+  ...{
+    name: "RemoteControl"
+  },
+  __name: "index",
+  setup(__props) {
+    const { t: t2 } = useI18n();
+    const addressInput = /* @__PURE__ */ ref("");
+    const connecting = /* @__PURE__ */ ref(false);
+    const connected = /* @__PURE__ */ ref(false);
+    const currentHost = /* @__PURE__ */ ref("");
+    const currentPort = /* @__PURE__ */ ref(DEFAULT_PORT);
+    const deviceName = /* @__PURE__ */ ref("");
+    const errorMessage = /* @__PURE__ */ ref("");
+    const alive = /* @__PURE__ */ ref(true);
+    const webKey = /* @__PURE__ */ ref(0);
+    const webUrl = computed(
+      () => connected.value ? `${baseUrl2(currentHost.value, currentPort.value)}/` : ""
+    );
+    const reloadWeb = () => {
+      webKey.value += 1;
+    };
+    let heartbeatTimer = null;
+    let heartbeatFailures = 0;
+    const parseAddress = (raw) => {
+      let text = (raw || "").trim();
+      if (!text) return null;
+      text = text.replace(/^https?:\/\//i, "").replace(/\/.*$/, "");
+      const [hostPart, portPart] = text.split(":");
+      if (!hostPart) return null;
+      const port = portPart ? Number(portPart) : DEFAULT_PORT;
+      if (!Number.isFinite(port) || port <= 0 || port > 65535) return null;
+      return { host: hostPart, port };
+    };
+    const baseUrl2 = (host, port) => `http://${host}:${port}`;
+    const fetchWithTimeout = async (url2, options = {}, timeout = 8e3) => {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), timeout);
+      try {
+        return await fetch(url2, { ...options, signal: controller.signal });
+      } finally {
+        clearTimeout(timer);
+      }
+    };
+    const startHeartbeat = () => {
+      stopHeartbeat();
+      heartbeatFailures = 0;
+      alive.value = true;
+      heartbeatTimer = setInterval(async () => {
+        if (!connected.value || document.hidden) return;
+        try {
+          const response = await fetchWithTimeout(
+            `${baseUrl2(currentHost.value, currentPort.value)}/api/info`,
+            {},
+            4e3
+          );
+          if (!response.ok) throw new Error(`HTTP ${response.status}`);
+          heartbeatFailures = 0;
+          alive.value = true;
+        } catch {
+          heartbeatFailures += 1;
+          if (heartbeatFailures >= 3) {
+            alive.value = false;
+            errorMessage.value = t2("remote.lostConnection");
+            disconnect();
+          }
+        }
+      }, HEARTBEAT_INTERVAL);
+    };
+    const stopHeartbeat = () => {
+      if (heartbeatTimer) {
+        clearInterval(heartbeatTimer);
+        heartbeatTimer = null;
+      }
+    };
+    const connectTo = async (raw) => {
+      const parsed = parseAddress(raw);
+      if (!parsed) {
+        errorMessage.value = t2("remote.invalidAddress");
+        return;
+      }
+      connecting.value = true;
+      errorMessage.value = "";
+      try {
+        const response = await fetchWithTimeout(
+          `${baseUrl2(parsed.host, parsed.port)}/api/info`,
+          {},
+          6e3
+        );
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        const info = await response.json();
+        if ((info == null ? void 0 : info.app) !== "AlgerMusicPlayer") throw new Error("not-target");
+        currentHost.value = parsed.host;
+        currentPort.value = parsed.port;
+        deviceName.value = info.name || parsed.host;
+        addressInput.value = `${parsed.host}:${parsed.port}`;
+        connected.value = true;
+        webKey.value += 1;
+        saveHistory({ host: parsed.host, port: parsed.port, name: deviceName.value });
+        startHeartbeat();
+      } catch (error) {
+        const reason = (error == null ? void 0 : error.name) === "AbortError" ? t2("remote.timeout") : t2("remote.connectFailed");
+        errorMessage.value = `${reason}（${parsed.host}:${parsed.port}）`;
+        connected.value = false;
+      } finally {
+        connecting.value = false;
+      }
+    };
+    const disconnect = () => {
+      stopHeartbeat();
+      connected.value = false;
+      deviceName.value = "";
+      currentHost.value = "";
+    };
+    const history2 = /* @__PURE__ */ ref([]);
+    const loadHistory = () => {
+      try {
+        const raw = localStorage.getItem(HISTORY_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed)) {
+          history2.value = parsed.filter((item) => item && item.host).slice(0, 8).map((item) => ({
+            host: String(item.host),
+            port: Number(item.port) || DEFAULT_PORT,
+            name: String(item.name || item.host)
+          }));
+        }
+      } catch {
+        history2.value = [];
+      }
+    };
+    const persistHistory = () => {
+      try {
+        localStorage.setItem(HISTORY_KEY, JSON.stringify(history2.value));
+      } catch {
+      }
+    };
+    const saveHistory = (device) => {
+      history2.value = [
+        device,
+        ...history2.value.filter((item) => !(item.host === device.host && item.port === device.port))
+      ].slice(0, 8);
+      persistHistory();
+    };
+    const removeHistory = (device) => {
+      history2.value = history2.value.filter(
+        (item) => !(item.host === device.host && item.port === device.port)
+      );
+      persistHistory();
+    };
+    const clearHistory = () => {
+      history2.value = [];
+      persistHistory();
+    };
+    const scanning = /* @__PURE__ */ ref(false);
+    const hasScanned = /* @__PURE__ */ ref(false);
+    const scanDone = /* @__PURE__ */ ref(0);
+    const scanTotal = /* @__PURE__ */ ref(0);
+    const foundDevices = /* @__PURE__ */ ref([]);
+    const buildCandidates = (subnets) => {
+      const list2 = [];
+      subnets.forEach((subnet) => {
+        for (let i2 = 1; i2 <= 254; i2 += 1) list2.push(`${subnet}.${i2}`);
+      });
+      return list2;
+    };
+    const detectLocalIp = async () => {
+      return new Promise((resolve2) => {
+        let resolved = false;
+        const finish = (value) => {
+          if (resolved) return;
+          resolved = true;
+          resolve2(value);
+        };
+        try {
+          const PeerConnection = window.RTCPeerConnection || window.webkitRTCPeerConnection || window.mozRTCPeerConnection;
+          if (!PeerConnection) return finish(null);
+          const pc = new PeerConnection({ iceServers: [] });
+          pc.createDataChannel("probe");
+          pc.onicecandidate = (event) => {
+            var _a2;
+            const candidate = ((_a2 = event == null ? void 0 : event.candidate) == null ? void 0 : _a2.candidate) || "";
+            const match2 = candidate.match(/(\d{1,3}(?:\.\d{1,3}){3})/);
+            if (match2) {
+              try {
+                pc.close();
+              } catch {
+              }
+              finish(match2[1]);
+            }
+          };
+          pc.createOffer().then((offer) => pc.setLocalDescription(offer));
+          setTimeout(() => {
+            try {
+              pc.close();
+            } catch {
+            }
+            finish(null);
+          }, 1500);
+        } catch {
+          finish(null);
+        }
+      });
+    };
+    const probeDevice = async (host, port) => {
+      try {
+        const response = await fetchWithTimeout(`${baseUrl2(host, port)}/api/info`, {}, 500);
+        if (!response.ok) return null;
+        const info = await response.json();
+        if ((info == null ? void 0 : info.app) !== "AlgerMusicPlayer") return null;
+        return { host, port, name: info.name || host };
+      } catch {
+        return null;
+      }
+    };
+    const startScan = async () => {
+      if (scanning.value) return;
+      scanning.value = true;
+      hasScanned.value = false;
+      errorMessage.value = "";
+      foundDevices.value = [];
+      scanDone.value = 0;
+      const subnets = /* @__PURE__ */ new Set();
+      const pageHost = window.location.hostname;
+      if (/^\d{1,3}(\.\d{1,3}){3}$/.test(pageHost)) {
+        subnets.add(pageHost.split(".").slice(0, 3).join("."));
+      }
+      const localIp = await detectLocalIp();
+      if (localIp) {
+        subnets.add(localIp.split(".").slice(0, 3).join("."));
+      }
+      ["192.168.1", "192.168.0", "192.168.2", "10.0.0"].forEach((item) => subnets.add(item));
+      const candidateSubnets = [...subnets].slice(0, 3);
+      const candidates = buildCandidates(candidateSubnets);
+      scanTotal.value = candidates.length;
+      const CONCURRENCY = 48;
+      let cursor = 0;
+      const worker = async () => {
+        while (cursor < candidates.length) {
+          const index2 = cursor;
+          cursor += 1;
+          const host = candidates[index2];
+          const found = await probeDevice(host, DEFAULT_PORT);
+          scanDone.value += 1;
+          if (found) {
+            if (!foundDevices.value.some((item) => item.host === found.host)) {
+              foundDevices.value = [...foundDevices.value, found];
+            }
+            if (foundDevices.value.length === 1 && !connected.value) {
+              scanDone.value = scanTotal.value;
+              cursor = candidates.length;
+              void connectTo(`${found.host}:${found.port}`);
+            }
+          }
+        }
+      };
+      await Promise.all(Array.from({ length: CONCURRENCY }, () => worker()));
+      scanning.value = false;
+      hasScanned.value = true;
+    };
+    const scanPercent = computed(() => {
+      if (!scanTotal.value) return 0;
+      return Math.min(100, Math.round(scanDone.value / scanTotal.value * 100));
+    });
+    loadHistory();
+    onMounted(() => {
+      if (connected.value) startHeartbeat();
+    });
+    onBeforeUnmount(() => {
+      stopHeartbeat();
+    });
+    return (_ctx, _cache) => {
+      return openBlock(), createElementBlock("div", _hoisted_1$h, [
+        connected.value ? (openBlock(), createElementBlock(Fragment, { key: 0 }, [
+          createBaseVNode("div", _hoisted_2$g, [
+            createBaseVNode("span", _hoisted_3$g, [
+              createBaseVNode("span", {
+                class: normalizeClass(["w-1.5 h-1.5 rounded-full shrink-0", alive.value ? "bg-emerald-500" : "bg-amber-500"])
+              }, null, 2),
+              createBaseVNode("span", _hoisted_4$g, toDisplayString$1(deviceName.value) + " · " + toDisplayString$1(currentHost.value) + ":" + toDisplayString$1(currentPort.value), 1)
+            ]),
+            createBaseVNode("div", _hoisted_5$e, [
+              createBaseVNode("button", {
+                class: "text-[11px] text-neutral-500 dark:text-neutral-400",
+                onClick: reloadWeb
+              }, toDisplayString$1(unref(t2)("remote.reload")), 1),
+              createBaseVNode("button", {
+                class: "text-[11px] text-red-500",
+                onClick: disconnect
+              }, toDisplayString$1(unref(t2)("remote.disconnect")), 1)
+            ])
+          ]),
+          (openBlock(), createElementBlock("iframe", {
+            key: webKey.value,
+            src: webUrl.value,
+            class: "flex-1 w-full border-0 bg-white dark:bg-black"
+          }, null, 8, _hoisted_6$e))
+        ], 64)) : (openBlock(), createBlock(unref(Scrollbar), {
+          key: 1,
+          class: "flex-1"
+        }, {
+          default: withCtx(() => [
+            createBaseVNode("div", _hoisted_7$e, [
+              createBaseVNode("section", _hoisted_8$e, [
+                createBaseVNode("h2", _hoisted_9$c, toDisplayString$1(unref(t2)("remote.manualTitle")), 1),
+                createBaseVNode("div", _hoisted_10$c, [
+                  withDirectives(createBaseVNode("input", {
+                    "onUpdate:modelValue": _cache[0] || (_cache[0] = ($event) => addressInput.value = $event),
+                    class: "flex-1 h-11 px-3 rounded-xl bg-neutral-100 dark:bg-neutral-900 text-sm text-neutral-900 dark:text-white placeholder:text-neutral-400 outline-none focus:ring-2 focus:ring-primary/40",
+                    type: "text",
+                    inputmode: "url",
+                    autocapitalize: "off",
+                    autocomplete: "off",
+                    spellcheck: "false",
+                    placeholder: unref(t2)("remote.manualPlaceholder"),
+                    onKeyup: _cache[1] || (_cache[1] = withKeys(($event) => connectTo(addressInput.value), ["enter"]))
+                  }, null, 40, _hoisted_11$a), [
+                    [vModelText, addressInput.value]
+                  ]),
+                  createBaseVNode("button", {
+                    class: "h-11 px-4 rounded-xl bg-primary text-white text-sm font-medium disabled:opacity-50 shrink-0",
+                    disabled: connecting.value || !addressInput.value.trim(),
+                    onClick: _cache[2] || (_cache[2] = ($event) => connectTo(addressInput.value))
+                  }, toDisplayString$1(connecting.value ? unref(t2)("remote.connecting") : unref(t2)("remote.connect")), 9, _hoisted_12$9)
+                ]),
+                createBaseVNode("p", _hoisted_13$9, toDisplayString$1(unref(t2)("remote.manualHint")), 1)
+              ]),
+              createBaseVNode("section", _hoisted_14$9, [
+                createBaseVNode("div", _hoisted_15$9, [
+                  createBaseVNode("h2", _hoisted_16$8, toDisplayString$1(unref(t2)("remote.scanTitle")), 1),
+                  createBaseVNode("button", {
+                    class: "text-xs px-3 py-1.5 rounded-full bg-neutral-100 dark:bg-neutral-900 text-neutral-600 dark:text-neutral-300 disabled:opacity-50",
+                    disabled: scanning.value,
+                    onClick: startScan
+                  }, toDisplayString$1(scanning.value ? `${scanDone.value}/${scanTotal.value}` : unref(t2)("remote.scanAction")), 9, _hoisted_17$7)
+                ]),
+                scanning.value ? (openBlock(), createElementBlock("div", _hoisted_18$7, [
+                  createBaseVNode("div", {
+                    class: "h-full bg-primary transition-all",
+                    style: normalizeStyle({ width: `${scanPercent.value}%` })
+                  }, null, 4)
+                ])) : createCommentVNode("", true),
+                foundDevices.value.length ? (openBlock(), createElementBlock("div", _hoisted_19$7, [
+                  (openBlock(true), createElementBlock(Fragment, null, renderList(foundDevices.value, (device) => {
+                    return openBlock(), createElementBlock("button", {
+                      key: device.host,
+                      class: "w-full flex items-center gap-3 p-3 rounded-xl bg-neutral-50 dark:bg-neutral-900 text-left active:scale-[0.99] transition-transform",
+                      onClick: ($event) => connectTo(`${device.host}:${device.port}`)
+                    }, [
+                      _cache[3] || (_cache[3] = createBaseVNode("i", { class: "ri-computer-line text-lg text-primary shrink-0" }, null, -1)),
+                      createBaseVNode("div", _hoisted_21$5, [
+                        createBaseVNode("p", _hoisted_22$5, toDisplayString$1(device.name), 1),
+                        createBaseVNode("p", _hoisted_23$4, toDisplayString$1(device.host) + ":" + toDisplayString$1(device.port), 1)
+                      ]),
+                      _cache[4] || (_cache[4] = createBaseVNode("i", { class: "ri-arrow-right-s-line text-neutral-400" }, null, -1))
+                    ], 8, _hoisted_20$5);
+                  }), 128))
+                ])) : hasScanned.value && !scanning.value ? (openBlock(), createElementBlock("p", _hoisted_24$3, toDisplayString$1(unref(t2)("remote.scanEmpty")), 1)) : createCommentVNode("", true)
+              ]),
+              history2.value.length ? (openBlock(), createElementBlock("section", _hoisted_25$3, [
+                createBaseVNode("div", _hoisted_26$3, [
+                  createBaseVNode("h2", _hoisted_27$3, toDisplayString$1(unref(t2)("remote.recentTitle")), 1),
+                  createBaseVNode("button", {
+                    class: "text-xs text-neutral-400",
+                    onClick: clearHistory
+                  }, toDisplayString$1(unref(t2)("remote.recentClear")), 1)
+                ]),
+                createBaseVNode("div", _hoisted_28$3, [
+                  (openBlock(true), createElementBlock(Fragment, null, renderList(history2.value, (item) => {
+                    return openBlock(), createElementBlock("div", {
+                      key: `${item.host}:${item.port}`,
+                      class: "flex items-center gap-3 px-3 py-2.5 rounded-xl bg-neutral-50 dark:bg-neutral-900"
+                    }, [
+                      createBaseVNode("button", {
+                        class: "flex-1 min-w-0 text-left",
+                        onClick: ($event) => connectTo(`${item.host}:${item.port}`)
+                      }, [
+                        createBaseVNode("p", _hoisted_30$2, toDisplayString$1(item.name), 1),
+                        createBaseVNode("p", _hoisted_31$2, toDisplayString$1(item.host) + ":" + toDisplayString$1(item.port), 1)
+                      ], 8, _hoisted_29$2),
+                      createBaseVNode("button", {
+                        class: "w-8 h-8 rounded-full flex items-center justify-center text-neutral-400 hover:text-red-500",
+                        onClick: ($event) => removeHistory(item)
+                      }, [..._cache[5] || (_cache[5] = [
+                        createBaseVNode("i", { class: "ri-close-line" }, null, -1)
+                      ])], 8, _hoisted_32$2)
+                    ]);
+                  }), 128))
+                ])
+              ])) : createCommentVNode("", true),
+              errorMessage.value ? (openBlock(), createElementBlock("p", _hoisted_33$2, toDisplayString$1(errorMessage.value), 1)) : createCommentVNode("", true)
+            ])
+          ]),
+          _: 1
+        }))
+      ]);
+    };
+  }
+});
+const index$4 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+  __proto__: null,
+  default: _sfc_main$i
 }, Symbol.toStringTag, { value: "Module" }));
 const _hoisted_1$g = {
   key: 0,
@@ -114744,7 +115570,7 @@ const _sfc_main$d = /* @__PURE__ */ defineComponent({
                   }, 512)
                 ], 2)
               ], 4),
-              createVNode(_sfc_main$1B, {
+              createVNode(_sfc_main$1C, {
                 show: unref(showCloseModal),
                 "onUpdate:show": _cache[3] || (_cache[3] = ($event) => /* @__PURE__ */ isRef(showCloseModal) ? showCloseModal.value = $event : null),
                 "remember-choice": unref(rememberChoice),
@@ -116477,7 +117303,7 @@ const _sfc_main$8 = /* @__PURE__ */ defineComponent({
               default: withCtx(({ item }) => [
                 createBaseVNode("div", _hoisted_6$8, [
                   createBaseVNode("div", _hoisted_7$8, [
-                    (openBlock(), createBlock(_sfc_main$1p, {
+                    (openBlock(), createBlock(_sfc_main$1q, {
                       key: item.id,
                       class: "flex-1",
                       item,
@@ -119636,6 +120462,181 @@ const seedPresetMusicSources = async () => {
 const seedPresets = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
   seedPresetMusicSources
+}, Symbol.toStringTag, { value: "Module" }));
+let started = false;
+const MAX_QUEUE_ITEMS = 500;
+const toArtist = (song) => {
+  if (!song) return "";
+  if (song.artistNames) return song.artistNames;
+  const list2 = song.ar || song.artists || song.singers || [];
+  if (Array.isArray(list2) && list2.length) {
+    const joined = list2.map((item) => item == null ? void 0 : item.name).filter(Boolean).join(" / ");
+    if (joined) return joined;
+  }
+  if (typeof song.artist === "string" && song.artist.trim()) return song.artist.trim();
+  if (typeof song.singer === "string" && song.singer.trim()) return song.singer.trim();
+  return "";
+};
+const pickSong = (song) => {
+  var _a2, _b2;
+  if (!song || !song.id) return null;
+  return {
+    id: song.id,
+    name: song.name || "",
+    picUrl: song.picUrl || ((_a2 = song.al) == null ? void 0 : _a2.picUrl) || "",
+    artist: toArtist(song),
+    album: ((_b2 = song.al) == null ? void 0 : _b2.name) || song.album || "",
+    duration: Number(song.duration || song.dt || 0) || 0
+  };
+};
+const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
+const pushState = () => {
+  const playerStore2 = usePlayerStore();
+  const sound2 = audioService.getCurrentSound();
+  const song = pickSong(playerStore2.playMusic);
+  const duration2 = Number(sound2 == null ? void 0 : sound2.duration) > 0 ? Number(sound2 == null ? void 0 : sound2.duration) : Number(song == null ? void 0 : song.duration) || 0;
+  const currentTime = Number(sound2 == null ? void 0 : sound2.currentTime) || 0;
+  const favoriteIds = (playerStore2.favoriteList || []).map((id) => Number(id));
+  window.api.sendRemoteState({
+    song,
+    isPlaying: Boolean(playerStore2.play),
+    currentTime: Number.isFinite(currentTime) ? currentTime : 0,
+    duration: Number.isFinite(duration2) ? duration2 : 0,
+    volume: playerStore2.getVolume(),
+    isMuted: Boolean(playerStore2.isMuted),
+    isFavorite: (song == null ? void 0 : song.id) ? favoriteIds.includes(Number(song.id)) : false,
+    queueIndex: playerStore2.playListIndex,
+    playMode: Number(playerStore2.playMode) || 0,
+    updatedAt: Date.now()
+  });
+  pushQueue(playerStore2);
+};
+let lastQueueKey = "";
+const pushQueue = (playerStore2) => {
+  var _a2, _b2, _c, _d, _e, _f;
+  const list2 = playerStore2.playList || [];
+  const key = `${list2.length}:${(_b2 = (_a2 = list2[0]) == null ? void 0 : _a2.id) != null ? _b2 : ""}:${(_d = (_c = list2[list2.length - 1]) == null ? void 0 : _c.id) != null ? _d : ""}`;
+  if (key === lastQueueKey) return;
+  lastQueueKey = key;
+  const queue2 = list2.slice(0, MAX_QUEUE_ITEMS).map((song) => pickSong(song)).filter(Boolean);
+  (_f = (_e = window.api).sendRemoteQueue) == null ? void 0 : _f.call(_e, queue2);
+};
+const handleCommand = async (action, payload) => {
+  var _a2, _b2, _c, _d, _e, _f, _g;
+  const playerStore2 = usePlayerStore();
+  const num = (value, fallback = 0) => {
+    const parsed = Number(value);
+    return Number.isFinite(parsed) ? parsed : fallback;
+  };
+  try {
+    switch (action) {
+      case "togglePlay": {
+        if (playerStore2.play) {
+          await playerStore2.handlePause();
+        } else if ((_a2 = playerStore2.playMusic) == null ? void 0 : _a2.id) {
+          await playerStore2.setPlay({ ...playerStore2.playMusic });
+        }
+        break;
+      }
+      case "play": {
+        if (!playerStore2.play && ((_b2 = playerStore2.playMusic) == null ? void 0 : _b2.id)) {
+          await playerStore2.setPlay({ ...playerStore2.playMusic });
+        }
+        break;
+      }
+      case "pause": {
+        if (playerStore2.play) {
+          await playerStore2.handlePause();
+        }
+        break;
+      }
+      case "next":
+        await playerStore2.nextPlay();
+        break;
+      case "prev":
+        await playerStore2.prevPlay();
+        break;
+      case "seek": {
+        const position = num((_c = payload == null ? void 0 : payload.position) != null ? _c : payload, -1);
+        if (position >= 0) {
+          audioService.seek(position);
+        }
+        break;
+      }
+      case "setVolume": {
+        const volume = num((_d = payload == null ? void 0 : payload.volume) != null ? _d : payload, Number.NaN);
+        if (Number.isFinite(volume)) {
+          playerStore2.setVolume(clamp(volume, 0, 1));
+        }
+        break;
+      }
+      case "volumeUp":
+        playerStore2.increaseVolume(0.1);
+        break;
+      case "volumeDown":
+        playerStore2.decreaseVolume(0.1);
+        break;
+      case "toggleMute":
+        playerStore2.toggleMute();
+        break;
+      case "togglePlayMode":
+        await playerStore2.togglePlayMode();
+        break;
+      case "toggleFavorite": {
+        const id = Number((_e = playerStore2.playMusic) == null ? void 0 : _e.id);
+        if (!id) break;
+        if ((playerStore2.favoriteList || []).map(Number).includes(id)) {
+          playerStore2.removeFromFavorite(id);
+        } else {
+          playerStore2.addToFavorite(id);
+        }
+        break;
+      }
+      case "playIndex": {
+        const index2 = num((_f = payload == null ? void 0 : payload.index) != null ? _f : payload, -1);
+        if (index2 >= 0 && index2 < (((_g = playerStore2.playList) == null ? void 0 : _g.length) || 0)) {
+          await playerStore2.playAtIndex(index2, true);
+        }
+        break;
+      }
+      default:
+        console.warn("[RemoteControl] 未知指令:", action);
+    }
+  } catch (error) {
+    console.error("[RemoteControl] 执行指令失败:", action, error);
+  }
+  pushState();
+};
+function initRemoteControlBridge() {
+  var _a2, _b2, _c;
+  if (!isElectron || started) return;
+  if (!((_a2 = window.api) == null ? void 0 : _a2.sendRemoteState)) return;
+  started = true;
+  (_c = (_b2 = window.api).onRemoteCommand) == null ? void 0 : _c.call(_b2, ({ action, payload }) => {
+    void handleCommand(action, payload);
+  });
+  pushState();
+  setInterval(pushState, 1e3);
+  const playerStore2 = usePlayerStore();
+  watch(
+    () => {
+      var _a3, _b3;
+      return [
+        (_a3 = playerStore2.playMusic) == null ? void 0 : _a3.id,
+        playerStore2.play,
+        playerStore2.getVolume(),
+        playerStore2.isMuted,
+        (_b3 = playerStore2.favoriteList) == null ? void 0 : _b3.length,
+        playerStore2.playListIndex,
+        playerStore2.playMode
+      ];
+    },
+    () => pushState()
+  );
+}
+const remoteControlBridge = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+  __proto__: null,
+  initRemoteControlBridge
 }, Symbol.toStringTag, { value: "Module" }));
 const showUpdateBanner = (t2) => {
   if (document.getElementById("pwa-update-banner")) return;
