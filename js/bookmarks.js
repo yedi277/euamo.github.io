@@ -1,5 +1,126 @@
 const bookmarks = [
   {
+    "cat": "书签栏",
+    "icon": "📁",
+    "items": [
+      [
+        "英雄梯队排行 - 海克斯大乱斗数据",
+        "https://haidou.pro/",
+        "js/icons/icon_113d6172c48027.png"
+      ],
+      [
+        "海克斯大乱斗英雄胜率、海克斯与出装排行",
+        "https://arammeta.com/zh-cn/",
+        "js/icons/icon_232d86b730fb7.png"
+      ],
+      [
+        "海斗榜 - 海克斯大乱斗英雄胜率与出装排...",
+        "https://haidoubang.com/",
+        "js/icons/icon_fe8d9440d9e7b.png"
+      ],
+      [
+        "云顶之弈主题站",
+        "https://lol.qq.com/tft/#/index?ADTAG=lolweb.data.tab",
+        "js/icons/icon_1e330c2e4c7ee2.png"
+      ],
+      [
+        "微社区-金铲铲之战",
+        "https://jcc.qq.com/ingame/#/view-lineup-mode17s18",
+        "js/icons/icon_5510c02b9617b.png"
+      ],
+      [
+        "云顶大数据",
+        "https://www.datatft.com/",
+        "js/icons/icon_1d37c49efa0b0b.png"
+      ],
+      [
+        "START云游戏：腾讯官方，一键启动，让...",
+        "https://start.qq.com/webgame/gamedetail/600015?ADTAG=10000000",
+        "js/icons/icon_13c72eae5aca93.png"
+      ],
+      [
+        "网页修改",
+        "javascript:document.body.contentEditable='true'; document.designMode='on'; void 0",
+        "🔗"
+      ],
+      [
+        "杀死标签",
+        "chrome://kill/",
+        "🔗"
+      ],
+      [
+        "导入书签",
+        "chrome://settings/importData",
+        "js/icons/icon_929ea2cfed69a.png"
+      ],
+      [
+        "Euamoni喜欢的音乐 - 歌单 - ...",
+        "https://music.163.com/#/playlist?id=376674873",
+        "js/icons/icon_1f33d2a825a95c.png"
+      ],
+      [
+        "来点新闻",
+        "http://come.news/",
+        "js/icons/icon_38fe9dc2e4eb1.png"
+      ],
+      [
+        "中国铁路地图",
+        "http://cnrail.geogv.org/zhcn/about",
+        "🔗"
+      ],
+      [
+        "STELE - 中国遗产地图",
+        "http://stele.geogv.org/zhcn/about#map=5.67/35.8492/107.9827",
+        "js/icons/icon_1d26a22bc36235.png"
+      ],
+      [
+        "微信文件传输助手网页版",
+        "https://filehelper.weixin.qq.com/",
+        "js/icons/icon_12cde75c78966a.png"
+      ],
+      [
+        "电脑访问你的手机",
+        "https://plhvc.microsoft.com/v2/?addons=deeplink-navigation&targetUrl=https://aka.ms/yourpc-a11y-continue-link",
+        "js/icons/icon_855ab61e34f9b.png"
+      ],
+      [
+        "WEB OS-我的桌面",
+        "http://192.168.194.3:8088/",
+        "js/icons/icon_14fd6cd913b3ac.png"
+      ],
+      [
+        "TF登录",
+        "http://192.168.194.3:8866/user-login",
+        "js/icons/icon_1585a707f5e4eb.png"
+      ],
+      [
+        "个人网址导航",
+        "http://192.168.194.3:8000/",
+        "js/icons/icon_18429acb521fc0.png"
+      ],
+      [
+        "产品管理 - 卡世界号卡管理系统",
+        "https://ksjhaoka.com/#/goods/sale",
+        "js/icons/icon_427d228a6cf9a.png"
+      ],
+      [
+        "下载 - 比特币",
+        "https://bitcoin.org/zh_CN/download",
+        "js/icons/icon_180fae322b8f28.png"
+      ],
+      [
+        "1Panel",
+        "http://ereee.cc:23252/",
+        "js/icons/icon_1c3ad9fbc4c0ea.png"
+      ],
+      [
+        "gmail.com - Gmail",
+        "https://mail.google.com/mail/u/0/#inbox",
+        "js/icons/icon_f0d117f9eaa16.png"
+      ]
+    ]
+  },
+  {
     "cat": "电子书查询",
     "icon": "📁",
     "items": [
@@ -430,7 +551,7 @@ const bookmarks = [
       [
         "把「网址 + 油猴脚本一键打包成 Win...",
         "https://github.com/sande2018/Hook2exe",
-        "js/icons/icon_17e0de75776586.png"
+        "js/icons/icon_1c3db5f7278cec.png"
       ],
       [
         "登录 - 魔戒.net",
@@ -542,12 +663,12 @@ const bookmarks = [
       [
         "Linuxtracker .::.排行榜",
         "https://linuxtracker.org/",
-        "js/icons/icon_cd70a350e260c.png"
+        "js/icons/icon_17ef78c48fcf23.png"
       ],
       [
         "linux排行 DistroWatch....",
         "https://distrowatch.com/dwres.php?resource=popularity",
-        "js/icons/icon_8fc6240166bb1.png"
+        "js/icons/icon_8f782eef2319.png"
       ],
       [
         "Flathub | Linux 应用商店",
@@ -592,7 +713,7 @@ const bookmarks = [
       [
         "CachyOS–Download",
         "https://cachyos.org/download/",
-        "js/icons/icon_20be14755fc89.png"
+        "js/icons/icon_15d7c9e0960d2d.png"
       ],
       [
         "FydeOS - 面向未来的操作系统，为...",
@@ -1272,122 +1393,21 @@ const bookmarks = [
         "【转】[Phison] INIC6081...",
         "https://zhidao.baidu.com/question/253878798826891884.html",
         "js/icons/icon_767a9efa1b753.png"
-      ]
-    ]
-  },
-  {
-    "cat": "书签栏",
-    "icon": "📁",
-    "items": [
-      [
-        "英雄梯队排行 - 海克斯大乱斗数据",
-        "https://haidou.pro/",
-        "js/icons/icon_113d6172c48027.png"
       ],
       [
-        "海克斯大乱斗英雄胜率、海克斯与出装排行",
-        "https://arammeta.com/zh-cn/",
-        "js/icons/icon_232d86b730fb7.png"
+        ": 轻舟远程 · 轻量开源可自托管的远程...",
+        "https://github.com/sqdcz/qingzhou-remote",
+        "js/icons/icon_1c3db5f7278cec.png"
       ],
       [
-        "云顶之弈主题站",
-        "https://lol.qq.com/tft/#/index?ADTAG=lolweb.data.tab",
-        "js/icons/icon_1e330c2e4c7ee2.png"
+        "URL 和网站扫描器 - urlscan...",
+        "https://urlscan.io/",
+        "js/icons/icon_3c7fc1e8fc63e.png"
       ],
       [
-        "微社区-金铲铲之战",
-        "https://jcc.qq.com/ingame/#/view-lineup-mode17s18",
-        "js/icons/icon_5510c02b9617b.png"
-      ],
-      [
-        "云顶大数据",
-        "https://www.datatft.com/",
-        "js/icons/icon_1d37c49efa0b0b.png"
-      ],
-      [
-        "START云游戏：腾讯官方，一键启动，让...",
-        "https://start.qq.com/webgame/gamedetail/600015?ADTAG=10000000",
-        "js/icons/icon_13c72eae5aca93.png"
-      ],
-      [
-        "网页修改",
-        "javascript:document.body.contentEditable='true'; document.designMode='on'; void 0",
-        "🔗"
-      ],
-      [
-        "杀死标签",
-        "chrome://kill/",
-        "🔗"
-      ],
-      [
-        "导入书签",
-        "chrome://settings/importData",
-        "js/icons/icon_929ea2cfed69a.png"
-      ],
-      [
-        "Euamoni喜欢的音乐 - 歌单 - ...",
-        "https://music.163.com/#/playlist?id=376674873",
-        "js/icons/icon_1f33d2a825a95c.png"
-      ],
-      [
-        "来点新闻",
-        "http://come.news/",
-        "js/icons/icon_38fe9dc2e4eb1.png"
-      ],
-      [
-        "中国铁路地图",
-        "http://cnrail.geogv.org/zhcn/about",
-        "🔗"
-      ],
-      [
-        "STELE - 中国遗产地图",
-        "http://stele.geogv.org/zhcn/about#map=5.67/35.8492/107.9827",
-        "js/icons/icon_1d26a22bc36235.png"
-      ],
-      [
-        "微信文件传输助手网页版",
-        "https://filehelper.weixin.qq.com/",
-        "js/icons/icon_12cde75c78966a.png"
-      ],
-      [
-        "电脑访问你的手机",
-        "https://plhvc.microsoft.com/v2/?addons=deeplink-navigation&targetUrl=https://aka.ms/yourpc-a11y-continue-link",
-        "js/icons/icon_855ab61e34f9b.png"
-      ],
-      [
-        "WEB OS-我的桌面",
-        "http://192.168.194.3:8088/",
-        "js/icons/icon_14fd6cd913b3ac.png"
-      ],
-      [
-        "TF登录",
-        "http://192.168.194.3:8866/user-login",
-        "js/icons/icon_1585a707f5e4eb.png"
-      ],
-      [
-        "个人网址导航",
-        "http://192.168.194.3:8000/",
-        "js/icons/icon_18429acb521fc0.png"
-      ],
-      [
-        "产品管理 - 卡世界号卡管理系统",
-        "https://ksjhaoka.com/#/goods/sale",
-        "js/icons/icon_427d228a6cf9a.png"
-      ],
-      [
-        "下载 - 比特币",
-        "https://bitcoin.org/zh_CN/download",
-        "js/icons/icon_180fae322b8f28.png"
-      ],
-      [
-        "1Panel",
-        "http://ereee.cc:23252/",
-        "js/icons/icon_1c3ad9fbc4c0ea.png"
-      ],
-      [
-        "gmail.com - Gmail",
-        "https://mail.google.com/mail/u/0/#inbox",
-        "js/icons/icon_f0d117f9eaa16.png"
+        "互联网档案馆",
+        "https://web.archive.org/",
+        "js/icons/icon_1cfc35c151d359.png"
       ]
     ]
   },
