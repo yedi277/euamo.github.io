@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alger Music · 后台诊断台</title>
+<style>
+  :root {
+    --bg: #0d1117; --panel: #161b22; --border: #2d333b; --text: #e6edf3;
+    --muted: #8b949e; --green: #3fb950; --red: #f85149; --yellow: #d29922;
+    --blue: #58a6ff; --purple: #bc8cff;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg); color: var(--text);
+    font-family: "Segoe UI", "Microsoft YaHei", sans-serif; font-size: 14px;
+    padding: 24px; max-width: 1080px; margin: 0 auto;
+  }
+  header { display: flex; align-items: center; gap: 16px; margin-bottom: 20px; flex-wrap: wrap; }
+  header h1 { font-size: 20px; font-weight: 700; }
+  header .sub { color: var(--muted); font-size: 12px; width: 100%; }
+  .btn {
+    background: #238636; color: #fff; border: none; border-radius: 8px;
+    padding: 8px 16px; font-size: 13px; cursor: pointer; font-weight: 600;
+  }
+  .btn:hover { background: #2ea043; }
+  .btn:disabled { opacity: .5; cursor: not-allowed; }
+  .btn.ghost { background: #21262d; border: 1px solid var(--border); font-weight: 400; }
+  .btn.ghost:hover { background: #30363d; }
+  .summary { display: flex; gap: 10px; margin-left: auto; }
+  .pill {
+    padding: 4px 12px; border-radius: 999px; font-size: 12px; font-weight: 600;
+    background: var(--panel); border: 1px solid var(--border); color: var(--muted);
+  }
+  .pill.ok { color: var(--green); border-color: rgba(63,185,80,.4); }
+  .pill.bad { color: var(--red); border-color: rgba(248,81,73,.4); }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
+  .card {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 12px;
+    padding: 16px; display: flex; flex-direction: column; gap: 10px;
+  }
+  .card h2 { font-size: 14px; display: flex; align-items: center; gap: 8px; }
+  .card h2 .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); }
+  .card h2 .dot.ok { background: var(--green); } .card h2 .dot.bad { background: var(--red); }
+  .card h2 .dot.pending { background: var(--yellow); animation: blink 1s infinite; }
+  @keyframes blink { 50% { opacity: .3; } }
+  .card .actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .card input {
+    background: #0d1117; border: 1px solid var(--border); color: var(--text);
+    border-radius: 6px; padding: 6px 10px; font-size: 13px; flex: 1; min-width: 120px;
+  }
+  .card input:focus { outline: none; border-color: var(--blue); }
+  .result { display: flex; flex-direction: column; gap: 6px; }
+  .row {
+    display: flex; align-items: baseline; gap: 8px; font-size: 12.5px; line-height: 1.5;
+    padding: 6px 10px; background: #0d1117; border-radius: 6px; border: 1px solid #21262d;
+  }
+  .tag { flex-shrink: 0; font-weight: 700; font-size: 11px; padding: 1px 8px; border-radius: 4px; }
+  .tag.ok { background: rgba(63,185,80,.15); color: var(--green); }
+  .tag.bad { background: rgba(248,81,73,.15); color: var(--red); }
+  .tag.info { background: rgba(88,166,255,.15); color: var(--blue); }
+  .tag.warn { background: rgba(210,153,34,.15); color: var(--yellow); }
+  .row .ms { color: var(--muted); font-size: 11px; flex-shrink: 0; }
+  .row .txt { color: var(--text); word-break: break-all; }
+  .row .txt .dim { color: var(--muted); }
+  pre {
+    background: #0d1117; border: 1px solid #21262d; border-radius: 6px; padding: 8px 10px;
+    font-size: 11.5px; color: var(--muted); white-space: pre-wrap; word-break: break-all;
+    max-height: 180px; overflow: auto; font-family: Consolas, monospace;
+  }
+  .qrbox { text-align: center; }
+  .qrbox img { width: 160px; height: 160px; border-radius: 8px; background: #fff; }
+  .qrbox .state { margin-top: 6px; font-size: 12px; color: var(--muted); }
+  .qrbox .state.ok { color: var(--green); } .qrbox .state.warn { color: var(--yellow); }
+  .kv { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; font-size: 12.5px; }
+  .kv .k { color: var(--muted); }
+  .kv .v { word-break: break-all; }
+  footer { margin-top: 16px; color: var(--muted); font-size: 12px; line-height: 1.8; }
+  .log {
+    margin-top: 16px; background: var(--panel); border: 1px solid var(--border);
+    border-radius: 12px; padding: 12px 16px; font-family: Consolas, monospace;
+    font-size: 12px; max-height: 260px; overflow: auto; color: var(--muted);
+  }
+  .log .t { color: #6e7681; }
+</style>
+</head>
+<body>
+<header>
+  <h1>🩺 Alger Music · 后台诊断台</h1>
+  <div class="summary">
+    <span class="pill" id="pill-music">音乐 API 待检</span>
+    <span class="pill" id="pill-bili">B 站 API 待检</span>
+    <span class="pill" id="pill-login">扫码登录待检</span>
+  </div>
+  <div class="sub">
+    与 dev 应用同源（localhost:5173），可直接调用 /tempapi（临时音乐 API:30489）、/biliapi（B 站代理）、/bilimedia（B 站媒体代理）。
+    本页只读，不影响应用。
+  </div>
+  <button class="btn" id="btn-all">🔍 一键全量体检</button>
+  <button class="btn ghost" id="btn-clear">清空结果</button>
+</header>
+
+<div class="grid">
+  <!-- 音乐 API -->
+  <div class="card">
+    <h2><span class="dot" id="dot-music"></span>音乐 API（临时线路 /tempapi → 127.0.0.1:30489）</h2>
+    <div class="actions">
+      <button class="btn ghost" data-act="music-ping">线路探测</button>
+      <input id="music-kw" value="周杰伦 晴天" placeholder="搜索关键词">
+      <button class="btn ghost" data-act="music-search">搜索测试</button>
+      <button class="btn ghost" data-act="music-url">取歌直链+探测</button>
+    </div>
+    <div class="result" id="res-music"><div class="row"><span class="tag info">待测</span><span class="txt dim">点击上方按钮运行</span></div></div>
+  </div>
+
+  <!-- 扫码登录 -->
+  <div class="card">
+    <h2><span class="dot" id="dot-login"></span>网易云扫码登录</h2>
+    <div class="actions">
+      <button class="btn ghost" data-act="qr-start">生成二维码</button>
+      <button class="btn ghost" data-act="qr-stop">停止轮询</button>
+    </div>
+    <div class="qrbox" id="qrbox">
+      <div class="state">点击「生成二维码」开始（手机网易云 APP 扫码）</div>
+    </div>
+    <div class="result" id="res-login"></div>
+  </div>
+
+  <!-- B 站 API -->
+  <div class="card">
+    <h2><span class="dot" id="dot-bili"></span>B 站 API（/biliapi 游客代理 + wbi 签名）</h2>
+    <div class="actions">
+      <button class="btn ghost" data-act="bili-hot">热门列表</button>
+      <input id="bili-bv" value="" placeholder="BV 号（留空自动取热门第一个）">
+      <button class="btn ghost" data-act="bili-resolve">解析 BV + 流探测</button>
+    </div>
+    <div class="result" id="res-bili"><div class="row"><span class="tag info">待测</span><span class="txt dim">点击上方按钮运行</span></div></div>
+  </div>
+
+  <!-- 应用状态 -->
+  <div class="card">
+    <h2><span class="dot ok"></span>应用本地状态（同源 localStorage 只读）</h2>
+    <div class="actions"><button class="btn ghost" data-act="state">刷新状态</button></div>
+    <div class="kv" id="state-box"></div>
+  </div>
+</div>
+
+<div class="log" id="log"></div>
+
+<footer>
+  说明：<br>
+  · 「线路探测」请求 <code>/tempapi/top/artists</code>，验证临时音乐 API 存活（code=200 JSON）<br>
+  · 「取歌直链」搜索 → 取第一首 song/url → 对直链发 Range 0-2047 探测（206 = 可播放）<br>
+  · 「解析 BV」view 详情 → wbi 签名 playurl → 音频流主/备用地址逐个探测<br>
+  · 网易云取直链匿名可用；VIP/受限歌曲需在应用内登录后带 cookie 才能出高音质
+</footer>
+
+<script>
+/* ─────────────── 工具 ─────────────── */
+const $ = (id) => document.getElementById(id);
+const logBox = $('log');
+let logCount = 0;
+function log(msg) {
+  logCount++;
+  const t = new Date().toLocaleTimeString('zh-CN', { hour12: false });
+  const div = document.createElement('div');
+  div.innerHTML = `<span class="t">[${t}]</span> ${msg}`;
+  logBox.appendChild(div);
+  logBox.scrollTop = logBox.scrollHeight;
+  if (logCount > 300) logBox.removeChild(logBox.firstChild);
+}
+
+async function timedFetch(url, opts = {}, timeout = 15000) {
+  const t0 = performance.now();
+  const ctl = new AbortController();
+  const timer = setTimeout(() => ctl.abort(), timeout);
+  try {
+    const res = await fetch(url, { ...opts, signal: ctl.signal });
+    const ms = Math.round(performance.now() - t0);
+    return { res, ms };
+  } finally { clearTimeout(timer); }
+}
+
+function addRow(boxId, kind, text, ms, isHtml) {
+  const box = $(boxId);
+  // 首个"待测"占位行移除
+  const first = box.querySelector('.row .txt.dim');
+  if (first) first.closest('.row').remove();
+  const div = document.createElement('div');
+  div.className = 'row';
+  div.innerHTML =
+    `<span class="tag ${kind}">${{ ok: '✓ 通过', bad: '✗ 失败', info: 'ℹ 信息', warn: '⚠ 注意' }[kind]}</span>` +
+    (ms !== undefined ? `<span class="ms">${ms}ms</span>` : '') +
+    `<span class="txt">${isHtml ? text : escapeHtml(text)}</span>`;
+  box.appendChild(div);
+  return div;
+}
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+function setDot(id, ok) { $(id).className = 'dot ' + (ok === undefined ? '' : ok ? 'ok' : 'bad'); }
+function setPill(id, ok, text) { const p = $(id); p.textContent = text; p.className = 'pill ' + (ok ? 'ok' : 'bad'); }
+
+/* ─────────────── MD5（wbi 签名用） ─────────────── */
+function md5(str) {
+  function rl(n, c) { return (n << c) | (n >>> (32 - c)); }
+  function au(x, y) { const l = (x & 0x7fffffff) + (y & 0x7fffffff); return (l & 0x80000000) !== 0 ? ((l ^ 0x80000000) + 0x80000000) | 0 : l | 0; }
+  function cmn(q, a, b, x, s, t) { a = au(au(rl(a, q), au(b, t)), x); return au(rl(a, s), b); }
+  function ff(a, b, c, d, x, s, t) { return cmn((b & c) | (~b & d), a, b, x, s, t); }
+  function gg(a, b, c, d, x, s, t) { return cmn((b & d) | (c & ~d), a, b, x, s, t); }
+  function hh(a, b, c, d, x, s, t) { return cmn(b ^ c ^ d, a, b, x, s, t); }
+  function ii(a, b, c, d, x, s, t) { return cmn(c ^ (b | ~d), a, b, x, s, t); }
+  function toBytes(s) {
+    const out = [];
+    const esc = unescape(encodeURIComponent(s));
+    for (let i = 0; i < esc.length; i++) out.push(esc.charCodeAt(i));
+    return out;
+  }
+  let x = toBytes(str), n = x.length;
+  x[n >> 2] = (x[n >> 2] || 0) | (0x80 << (24 - (n & 3) * 8));
+  const words = [];
+  for (let i = 0; i < x.length; i++) words[i] = x[i] | 0;
+  const blklen = 16;
+  while (words.length % blklen !== (n >> 2) % blklen + 1 || words.length < (Math.floor((n + 8) / 64) + 1) * blklen) words.push(0);
+  words[(words.length * 4 - 8) / 4] = n * 8;
+  let a = 1732584193, b = -271733879, c = -1732584194, d = 271733878;
+  for (let i = 0; i < words.length; i += blklen) {
+    const [olda, oldb, oldc, oldd] = [a, b, c, d];
+    const w = words.slice(i, i + blklen);
+    a = ff(a, b, c, d, w[0], 7, -680876936); d = ff(d, a, b, c, w[1], 12, -389564586);
+    c = ff(c, d, a, b, w[2], 17, 606105819); b = ff(b, c, d, a, w[3], 22, -1044525330);
+    a = ff(a, b, c, d, w[4], 7, -176418897); d = ff(d, a, b, c, w[5], 12, 1200080426);
+    c = ff(c, d, a, b, w[6], 17, -1473231341); b = ff(b, c, d, a, w[7], 22, -45705983);
+    a = ff(a, b, c, d, w[8], 7, 1770035416); d = ff(d, a, b, c, w[9], 12, -1958414417);
+    c = ff(c, d, a, b, w[10], 17, -42063); b = ff(b, c, d, a, w[11], 22, -1990404162);
+    a = ff(a, b, c, d, w[12], 7, 1804603682); d = ff(d, a, b, c, w[13], 12, -40341101);
+    c = ff(c, d, a, b, w[14], 17, -1502002290); b = ff(b, c, d, a, w[15], 22, 1236535329);
+    a = gg(a, b, c, d, w[1], 5, -165796510); d = gg(d, a, b, c, w[6], 9, -1069501632);
+    c = gg(c, d, a, b, w[11], 14, 643717713); b = gg(b, c, d, a, w[0], 20, -373897302);
+    a = gg(a, b, c, d, w[5], 5, -701558691); d = gg(d, a, b, c, w[10], 9, 38016083);
+    c = gg(c, d, a, b, w[15], 14, -660478335); b = gg(b, c, d, a, w[4], 20, -405537848);
+    a = gg(a, b, c, d, w[9], 5, 568446438); d = gg(d, a, b, c, w[14], 9, -1019803690);
+    c = gg(c, d, a, b, w[3], 14, -187363961); b = gg(b, c, d, a, w[8], 20, 1163531501);
+    a = gg(a, b, c, d, w[13], 5, -1444681467); d = gg(d, a, b, c, w[2], 9, -51403784);
+    c = gg(c, d, a, b, w[7], 14, 1735328473); b = gg(b, c, d, a, w[12], 20, -1926607734);
+    a = hh(a, b, c, d, w[5], 4, -378558); d = hh(d, a, b, c, w[8], 11, -2022574463);
+    c = hh(c, d, a, b, w[11], 16, 1839030562); b = hh(b, c, d, a, w[14], 23, -35309556);
+    a = hh(a, b, c, d, w[1], 4, -1530992060); d = hh(d, a, b, c, w[4], 11, 1272893353);
+    c = hh(c, d, a, b, w[7], 16, -155497632); b = hh(b, c, d, a, w[10], 23, -1094730640);
+    a = hh(a, b, c, d, w[13], 4, 681279174); d = hh(d, a, b, c, w[0], 11, -358537222);
+    c = hh(c, d, a, b, w[3], 16, -722521979); b = hh(b, c, d, a, w[6], 23, 76029189);
+    a = hh(a, b, c, d, w[9], 4, -640364487); d = hh(d, a, b, c, w[12], 11, -421815835);
+    c = hh(c, d, a, b, w[15], 16, 530742520); b = hh(b, c, d, a, w[2], 23, -995338651);
+    a = ii(a, b, c, d, w[0], 6, -198630844); d = ii(d, a, b, c, w[7], 10, 1126891415);
+    c = ii(c, d, a, b, w[14], 15, -1416354905); b = ii(b, c, d, a, w[5], 21, -57434055);
+    a = ii(a, b, c, d, w[12], 6, 1700485571); d = ii(d, a, b, c, w[3], 10, -1894986606);
+    c = ii(c, d, a, b, w[10], 15, -1051523); b = ii(b, c, d, a, w[1], 21, -2054922799);
+    a = ii(a, b, c, d, w[8], 6, -1873313359); d = ii(d, a, b, c, w[15], 10, 30611744);
+    c = ii(c, d, a, b, w[6], 15, -1560198380); b = ii(b, c, d, a, w[13], 21, 1309151649);
+    a = ii(a, b, c, d, w[4], 6, -145523070); d = ii(d, a, b, c, w[11], 10, -1120210379);
+    c = ii(c, d, a, b, w[2], 15, 718787259); b = ii(b, c, d, a, w[9], 21, -343485551);
+    a = au(a, olda); b = au(b, oldb); c = au(c, oldc); d = au(d, oldd);
+  }
+  const hex = (n) => {
+    let s = '';
+    for (let i = 0; i < 4; i++) s += ((n >> (i * 8)) & 0xff).toString(16).padStart(2, '0');
+    return s;
+  };
+  return hex(a) + hex(b) + hex(c) + hex(d);
+}
+
+/* ─────────────── 音乐 API 测试 ─────────────── */
+async function musicPing() {
+  setDot('dot-music', null);
+  try {
+    const { res, ms } = await timedFetch('/tempapi/top/artists?limit=1');
+    const j = await res.json();
+    const ok = res.ok && j.code === 200;
+    addRow('res-music', ok ? 'ok' : 'bad', `线路探测 /top/artists → HTTP ${res.status} code=${j.code}（首艺人: ${j.artists?.[0]?.name || '-'}）`, ms);
+    setDot('dot-music', ok); setPill('pill-music', ok, ok ? '音乐 API 正常' : '音乐 API 异常');
+    return ok;
+  } catch (e) {
+    addRow('res-music', 'bad', `线路探测失败：${e.message}（临时 API 未运行？在项目目录跑 npm run temp-api）`);
+    setDot('dot-music', false); setPill('pill-music', false, '音乐 API 离线');
+    return false;
+  }
+}
+
+async function musicSearch() {
+  const kw = $('music-kw').value.trim() || '周杰伦 晴天';
+  try {
+    const { res, ms } = await timedFetch(`/tempapi/search?keywords=${encodeURIComponent(kw)}&limit=3`);
+    const j = await res.json();
+    const songs = (j.result?.songs || []).map((s) => `${s.name} (id=${s.id})`).join('、');
+    addRow('res-music', songs ? 'ok' : 'bad', `搜索「${kw}」→ ${songs || '无结果'}`, ms);
+    return songs;
+  } catch (e) { addRow('res-music', 'bad', `搜索失败：${e.message}`); return null; }
+}
+
+async function musicUrl() {
+  const kw = $('music-kw').value.trim() || '周杰伦 晴天';
+  addRow('res-music', 'info', `取直链流程：搜索「${kw}」→ song/url → Range 探测`);
+  try {
+    const s = await (await timedFetch(`/tempapi/search?keywords=${encodeURIComponent(kw)}&limit=1`)).res.json();
+    const song = s.result?.songs?.[0];
+    if (!song) { addRow('res-music', 'bad', '搜索无结果'); return false; }
+    addRow('res-music', 'info', `命中：${song.name} - ${song.artists?.[0]?.name}（id=${song.id}）`);
+    const u = await (await timedFetch(`/tempapi/song/url?id=${song.id}&br=320000`)).res.json();
+    const d = u.data?.[0];
+    if (!d?.url) { addRow('res-music', 'bad', `song/url 无直链（code=${u.code}，VIP/版权受限时匿名拿不到，需应用内登录）`); return false; }
+    addRow('res-music', 'ok', `取到直链 br=${d.br} type=${d.type}：${d.url.slice(0, 60)}…`);
+    const { res, ms } = await timedFetch(d.url, { headers: { Range: 'bytes=0-2047' } });
+    const ok = res.status === 206 || res.status === 200;
+    addRow('res-music', ok ? 'ok' : 'bad', `直链探测 → HTTP ${res.status} ${res.headers.get('content-type') || ''}（${ok ? '可播放' : '不可拉取'}）`, ms);
+    return ok;
+  } catch (e) { addRow('res-music', 'bad', `取直链失败：${e.message}`); return false; }
+}
+
+/* ─────────────── 扫码登录测试 ─────────────── */
+let qrTimer = null;
+async function qrStart() {
+  qrStop();
+  setDot('dot-login', null);
+  $('qrbox').innerHTML = '<div class="state">生成中…</div>';
+  $('res-login').innerHTML = '';
+  try {
+    const k = await (await timedFetch('/tempapi/login/qr/key')).res.json();
+    const key = k.data?.data?.unikey;
+    if (!key) throw new Error('key 为空 code=' + k.code);
+    addRow('res-login', 'ok', `qr/key 成功（unikey=${key.slice(0, 12)}…）`);
+    const c = await (await timedFetch(`/tempapi/login/qr/create?key=${encodeURIComponent(key)}&qrimg=true`)).res.json();
+    const qrimg = c.data?.data?.qrimg;
+    if (!qrimg) throw new Error('qrimg 为空');
+    $('qrbox').innerHTML = `<img src="${qrimg}" alt="QR"><div class="state" id="qr-state">等待扫码…（每 3 秒轮询）</div>`;
+    const t0 = Date.now();
+    qrTimer = setInterval(async () => {
+      if (Date.now() - t0 > 180000) { qrStop(); setQrState('warn', '轮询超时（3 分钟），请重新生成'); return; }
+      try {
+        const s = await (await timedFetch(`/tempapi/login/qr/check?key=${encodeURIComponent(key)}&noCookie=true`)).res.json();
+        const code = s.data?.code ?? s.code;
+        const msgs = { 800: '二维码已过期', 801: '等待扫码', 802: '已扫码，等待确认', 803: '✓ 登录成功' };
+        if (code === 803) {
+          qrStop();
+          setQrState('ok', '✓ 登录成功！cookie 已返回（本页不写入应用）');
+          addRow('res-login', 'ok', `扫码登录成功（cookie=${String(s.data?.cookie || '').slice(0, 40)}…）`);
+          setDot('dot-login', true); setPill('pill-login', true, '扫码登录通过');
+        } else {
+          setQrState(code === 800 ? 'warn' : '', msgs[code] || `code=${code}`);
+        }
+      } catch (e) { setQrState('warn', '轮询请求失败：' + e.message); }
+    }, 3000);
+    setPill('pill-login', true, '二维码已生成（待扫码）');
+  } catch (e) {
+    $('qrbox').innerHTML = `<div class="state warn">生成失败：${escapeHtml(e.message)}</div>`;
+    addRow('res-login', 'bad', `二维码生成失败：${e.message}`);
+    setDot('dot-login', false); setPill('pill-login', false, '扫码登录异常');
+  }
+}
+function setQrState(cls, text) { const el = $('qr-state'); if (el) { el.className = 'state ' + cls; el.textContent = text; } }
+function qrStop() { if (qrTimer) { clearInterval(qrTimer); qrTimer = null; } }
+
+/* ─────────────── B 站 API 测试 ─────────────── */
+const MIXIN_TAB = [46,47,18,2,53,8,23,32,15,50,10,31,58,3,45,35,27,43,5,49,33,9,42,19,29,28,14,39,12,38,41,13,37,48,7,16,24,55,40,61,26,17,0,1,60,51,30,4,22,25,54,21,56,59,6,63,57,62,11,36,20,34,44,52];
+async function wbiSign(params) {
+  const nav = await (await timedFetch('/biliapi/x/web-interface/nav')).res.json();
+  const img = nav.data?.wbi_img?.img_url, sub = nav.data?.wbi_img?.sub_url;
+  if (!img || !sub) throw new Error('nav 未返回 wbi_img（code=' + nav.code + '）');
+  const raw = (img + sub).match(/[\w-]{32}/g).join('');
+  const mixinKey = MIXIN_TAB.map((i) => raw[i]).join('').slice(0, 32);
+  const p = { ...params, wts: Math.floor(Date.now() / 1000) };
+  const query = Object.keys(p).sort().filter((k) => p[k] !== undefined)
+    .map((k) => encodeURIComponent(k) + '=' + encodeURIComponent(String(p[k]).replace(/[!'()*]/g, '')))
+    .join('&');
+  return query + '&w_rid=' + md5(query + mixinKey);
+}
+async function biliProbe(url) {
+  const { res, ms } = await timedFetch('/bilimedia?u=' + encodeURIComponent(url), { headers: { Range: 'bytes=0-2047' } }, 20000);
+  return { status: res.status, ms, ct: res.headers.get('content-type') || '', range: (res.headers.get('content-range') || '').split('/')[1] || '' };
+}
+async function biliHot() {
+  setDot('dot-bili', null);
+  try {
+    const { res, ms } = await timedFetch('/biliapi/x/web-interface/popular?ps=5');
+    const j = await res.json();
+    const list = (j.data?.list || []).map((v) => `${v.title.slice(0, 14)}（${v.bvid}）`);
+    const ok = j.code === 0;
+    addRow('res-bili', ok ? 'ok' : 'bad', `热门列表 → code=${j.code}（${list.slice(0, 3).join('、')}${list.length > 3 ? '…' : ''}）`, ms);
+    setDot('dot-bili', ok); setPill('pill-bili', ok, ok ? 'B 站 API 正常' : 'B 站 API 异常');
+    return ok ? j.data.list : null;
+  } catch (e) {
+    addRow('res-bili', 'bad', `热门列表失败：${e.message}`);
+    setDot('dot-bili', false); setPill('pill-bili', false, 'B 站 API 异常');
+    return null;
+  }
+}
+async function biliResolve() {
+  try {
+    let bvid = $('bili-bv').value.trim();
+    if (!bvid) {
+      const hot = await biliHot();
+      if (!hot?.length) { addRow('res-bili', 'bad', '热门为空，无法自动选 BV'); return false; }
+      bvid = hot[0].bvid;
+      addRow('res-bili', 'info', `未填 BV 号，自动取热门第一个：${bvid}`);
+    }
+    const v = await (await timedFetch(`/biliapi/x/web-interface/view?bvid=${bvid}`)).res.json();
+    if (v.code !== 0) { addRow('res-bili', 'bad', `view 失败 code=${v.code} ${v.message}`); return false; }
+    const cid = v.data.cid, title = v.data.title;
+    addRow('res-bili', 'ok', `view 成功：${title.slice(0, 24)}（cid=${cid} 时长=${v.data.duration}s）`);
+    const q = await wbiSign({ bvid, cid, qn: 80, fnval: 1040, fnver: 0, fourk: 0, voice_balance: 1 });
+    const p = await (await timedFetch(`/biliapi/x/player/wbi/playurl?${q}`)).res.json();
+    if (p.code !== 0) { addRow('res-bili', 'bad', `playurl 失败 code=${p.code} ${p.message}`); return false; }
+    const dash = p.data.dash;
+    const audios = dash?.audio || [];
+    if (!audios.length) { addRow('res-bili', 'bad', 'playurl 无音频流'); return false; }
+    addRow('res-bili', 'ok', `playurl 成功：音频流 ${audios.length} 条（${audios.map((a) => a.codecs + '@' + Math.round(a.bandwidth / 1000) + 'kbps').join(', ')}）`);
+    let anyOk = false;
+    for (let i = 0; i < audios.length; i++) {
+      const a = audios[i];
+      const candidates = [['主', a.baseUrl], ...(a.backupUrl || []).map((b, j2) => [`备${j2 + 1}`, b])];
+      for (const [label, url] of candidates) {
+        const r = await biliProbe(url);
+        const ok = r.status === 206 || r.status === 200;
+        if (ok) anyOk = true;
+        addRow('res-bili', ok ? 'ok' : 'bad',
+          `audio[${i}] ${label}（${new URL(url).host}）→ HTTP ${r.status} ${r.ct}${r.total ? ' 总长' + Math.round(r.total / 1024 / 1024) + 'MB' : ''}`, r.ms);
+      }
+    }
+    return anyOk;
+  } catch (e) { addRow('res-bili', 'bad', `解析失败：${e.message}`); return false; }
+}
+
+/* ─────────────── 应用状态 ─────────────── */
+function showState() {
+  const get = (k) => localStorage.getItem(k) || '';
+  const biliCookieKeys = document.cookie.split(';').map((s) => s.split('=')[0].trim()).filter(Boolean);
+  const rules = (() => { try { return JSON.parse(get('bilibiliHideRules') || '{}'); } catch { return {}; } })();
+  const kv = [
+    ['音乐 API 自定义线路', get('custom-api-base') || '（未设置，走自动探测）'],
+    ['线路类型', get('custom-api-kind') || '-'],
+    ['线路历史', JSON.parse(get('custom-api-history') || '[]').length + ' 条'],
+    ['网易云登录 token', get('token') ? '已设置（' + get('token').length + ' 字符）' : '未登录'],
+    ['网易云用户', (JSON.parse(get('user') || 'null') || {}).nickname || '未登录'],
+    ['B 站登录', biliCookieKeys.some((k) => /SESSDATA|bili_jct/i.test(k)) ? '已登录（cookie: ' + biliCookieKeys.join(', ') + '）' : '游客态（cookie: ' + (biliCookieKeys.join(', ') || '无') + '）'],
+    ['B 站播放模式', get('bilibiliPlayMode') || '未设置（默认 audio）'],
+    ['B 站全屏视频开关', get('bilibiliFullVideo') || '未设置'],
+    ['B 站隐藏规则', `视频 ${rules.hiddenVideos?.length || 0} 个 / 收藏夹 ${rules.hiddenFolders?.length || 0} 个`]
+  ];
+  $('state-box').innerHTML = kv.map(([k, v]) => `<div class="k">${k}</div><div class="v">${escapeHtml(v)}</div>`).join('');
+}
+
+/* ─────────────── 事件绑定 ─────────────── */
+const ACTIONS = {
+  'music-ping': musicPing,
+  'music-search': musicSearch,
+  'music-url': musicUrl,
+  'qr-start': qrStart,
+  'qr-stop': qrStop,
+  'bili-hot': biliHot,
+  'bili-resolve': biliResolve,
+  'state': showState
+};
+document.querySelectorAll('[data-act]').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const act = btn.dataset.act;
+    if (act === 'qr-start') return ACTIONS[act]();
+    Promise.resolve(ACTIONS[act]()).then((r) => log(`执行 ${act} → ${r === undefined ? '完成' : r ? '通过' : '未通过'}`))
+      .catch((e) => log(`执行 ${act} 异常：${e.message}`));
+  });
+});
+$('btn-all').addEventListener('click', async () => {
+  const btn = $('btn-all');
+  btn.disabled = true; btn.textContent = '⏳ 体检中…';
+  log('开始全量体检');
+  const m1 = await musicPing();
+  const b1 = await biliHot();
+  const m2 = m1 ? await musicUrl() : false;
+  const b2 = b1 ? await biliResolve() : false;
+  log(`体检结束：音乐 API ${m1 ? '✓' : '✗'}，取直链 ${m2 ? '✓' : '✗'}，B 站热门 ${b1 ? '✓' : '✗'}，BV 解析+流探测 ${b2 ? '✓' : '✗'}`);
+  showState();
+  btn.disabled = false; btn.textContent = '🔍 一键全量体检';
+});
+$('btn-clear').addEventListener('click', () => {
+  for (const id of ['res-music', 'res-bili', 'res-login']) $(id).innerHTML = '';
+  logBox.innerHTML = ''; logCount = 0;
+});
+showState();
+log('诊断台已就绪。点击「一键全量体检」或单个测试按钮。');
+</script>
+</body>
+</html>
