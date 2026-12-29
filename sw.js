@@ -8,15 +8,18 @@
 // - 其他同源静态文件（favicon.ico、icon-512.png、manifest.json、sw 自身不拦）：stale-while-revalidate
 //   —— 先回缓存保证速度，同时后台更新，下次生效。
 // - 跨域请求（API wyy.527733.xyz、统计脚本等）：一律不拦截，保持浏览器默认行为。
-// - 缓存版本：改 VERSION 即全量失效重建；activate 时清理所有旧版本缓存。
-// - 容量控制：静态缓存超过 120 条时按最旧淘汰，避免无限膨胀（浏览器配额溢出前主动瘦身）。
+// - 缓存版本：打包脚本每次按入口 hash 注入唯一 VERSION，activate 时清理所有旧版本缓存，
+//   避免反复发版导致旧 hash 产物在 Cache Storage 中不断堆积。
+// - 容量控制：hash 产物与静态缓存分别按最旧淘汰（200 / 120 条），避免无限膨胀。
+// - 子路径部署：资源匹配兼容 /music/assets/... 这类非站点根目录访问。
 
-const VERSION = '2026-12-07-1';
-const ASSET_CACHE = `alger-assets-${VERSION}`; // hash 产物：cache-first
-const PAGE_CACHE = `alger-pages-${VERSION}`; // HTML 导航：network-first 的回退
-const STATIC_CACHE = `alger-static-${VERSION}`; // 无 hash 静态：stale-while-revalidate
+const VERSION = '2026-12-28-v1.0-UjtfMGaM';
+const ASSET_CACHE = `pp-assets-${VERSION}`; // hash 产物：cache-first
+const PAGE_CACHE = `pp-pages-${VERSION}`; // HTML 导航：network-first 的回退
+const STATIC_CACHE = `pp-static-${VERSION}`; // 无 hash 静态：stale-while-revalidate
 
-/** 静态缓存条目上限（activate 清空重建后重新累计） */
+/** 缓存条目上限（activate 清空重建后重新累计） */
+const ASSET_CACHE_MAX = 200;
 const STATIC_CACHE_MAX = 120;
 
 self.addEventListener('install', () => {
@@ -30,7 +33,7 @@ self.addEventListener('activate', (event) => {
       const names = await caches.keys();
       await Promise.all(
         names
-          .filter((n) => n.startsWith('alger-') && n !== ASSET_CACHE && n !== PAGE_CACHE && n !== STATIC_CACHE)
+          .filter((n) => (n.startsWith('pp-') || n.startsWith('music-') || n.startsWith('alger-')) && n !== ASSET_CACHE && n !== PAGE_CACHE && n !== STATIC_CACHE)
           .map((n) => caches.delete(n))
       );
       await self.clients.claim();
@@ -38,30 +41,30 @@ self.addEventListener('activate', (event) => {
   );
 });
 
-/** 判断是否为带内容哈希的构建产物路径（vite 产物文件名带 hash，内容不可变） */
+/** 判断是否为带内容哈希的构建产物路径（兼容站点子路径部署，如 /music/assets/...） */
 function isHashedAsset(url) {
   return (
-    url.pathname.startsWith('/assets/') ||
-    url.pathname.startsWith('/lx-sources/')
+    /(^|\/)assets\//.test(url.pathname) ||
+    /(^|\/)lx-sources\//.test(url.pathname)
   );
 }
 
 /** 无 hash 但允许 stale-while-revalidate 的静态文件 */
 function isStaticFile(url) {
+  const path = url.pathname;
   return (
-    url.pathname === '/favicon.ico' ||
-    url.pathname.startsWith('/icon-512') ||
-    url.pathname === '/apple-touch-icon.png' ||
-    url.pathname === '/manifest.json'
+    /(^|\/)favicon\.ico$/.test(path) ||
+    /(^|\/)icon-512[^/]*$/.test(path) ||
+    /(^|\/)apple-touch-icon\.png$/.test(path) ||
+    /(^|\/)manifest\.json$/.test(path)
   );
 }
 
-/** 静态缓存按插入顺序淘汰最旧条目（caches.keys() 返回插入顺序） */
-async function trimStaticCache() {
-  const cache = await caches.open(STATIC_CACHE);
+/** 缓存按插入顺序淘汰最旧条目（caches.keys() 返回插入顺序） */
+async function trimCache(cache, max) {
   const keys = await cache.keys();
-  if (keys.length <= STATIC_CACHE_MAX) return;
-  for (const key of keys.slice(0, keys.length - STATIC_CACHE_MAX)) {
+  if (keys.length <= max) return;
+  for (const key of keys.slice(0, keys.length - max)) {
     await cache.delete(key);
   }
 }
@@ -72,7 +75,7 @@ self.addEventListener('fetch', (event) => {
 
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return; // API/跨域：不拦截
-  if (url.pathname === '/sw.js') return; // SW 自身：始终网络最新
+  if (/(^|\/)sw\.js$/.test(url.pathname)) return; // SW 自身：始终网络最新
 
   // 1. HTML 导航：network-first
   if (req.mode === 'navigate') {
@@ -88,7 +91,7 @@ self.addEventListener('fetch', (event) => {
         .catch(() =>
           caches
             .match(req)
-            .then((hit) => hit || caches.match(new Request('/')))
+            .then((hit) => hit || caches.match(new Request(self.registration.scope)))
             .then((hit) => hit || new Response('离线且无缓存', { status: 503 }))
         )
     );
@@ -104,7 +107,10 @@ self.addEventListener('fetch', (event) => {
           fetch(req).then((res) => {
             if (res && res.ok) {
               const copy = res.clone();
-              caches.open(ASSET_CACHE).then((c) => c.put(req, copy));
+              caches
+                .open(ASSET_CACHE)
+                .then((c) => c.put(req, copy).then(() => trimCache(c, ASSET_CACHE_MAX)))
+                .catch(() => {});
             }
             return res;
           })
@@ -121,8 +127,10 @@ self.addEventListener('fetch', (event) => {
         const network = fetch(req)
           .then((res) => {
             if (res && res.ok) {
-              cache.put(req, res.clone());
-              trimStaticCache();
+              cache
+                .put(req, res.clone())
+                .then(() => trimCache(cache, STATIC_CACHE_MAX))
+                .catch(() => {});
             }
             return res;
           })
@@ -139,10 +147,10 @@ self.addEventListener('fetch', (event) => {
       .then((res) => {
         if (res && res.ok && res.type === 'basic') {
           const copy = res.clone();
-          caches.open(STATIC_CACHE).then((c) => {
-            c.put(req, copy);
-            trimStaticCache();
-          });
+          caches
+            .open(STATIC_CACHE)
+            .then((c) => c.put(req, copy).then(() => trimCache(c, STATIC_CACHE_MAX)))
+            .catch(() => {});
         }
         return res;
       })

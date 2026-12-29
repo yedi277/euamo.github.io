@@ -1,8 +1,8 @@
 {
   "id": "/",
-  "name": "Alger Music Player",
-  "short_name": "AlgerMusic",
-  "description": "AlgerMusicPlayer 音乐播放器，支持在线播放、歌词显示、音乐下载等功能。",
+  "name": "PatchPlayer",
+  "short_name": "PatchPlayer",
+  "description": "PatchPlayer 音乐播放器，支持在线播放、歌词显示、音乐下载等功能。",
   "lang": "zh-CN",
   "start_url": "/",
   "scope": "/",

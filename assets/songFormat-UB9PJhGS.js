@@ -1,0 +1,1 @@
+const d=(a,r)=>{if(!a)return null;const c=r&&typeof r=="object"?r:{},{coverFallback:l="",includeSong:o=!0,albumAsSongName:u=!1}=c,n=a.al||a.album,s=n?.picUrl||a.picUrl||l;if(!o)return{...a,picUrl:s};const t=u?{artists:a.ar||a.artists||[],name:n?.name||a.name,id:n?.id||a.id}:{artists:a.ar||a.artists,name:a.name,id:a.id};return{...a,picUrl:s,song:t}};export{d as f};
