@@ -1,655 +1,135 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="description" content="个人网址导航 - 快速访问常用网站，支持搜索、分类导航">
-<meta name="keywords" content="网址导航,书签,快速导航,常用网站">
-<meta name="theme-color" content="#7a6a52" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#1a1a1e" media="(prefers-color-scheme: dark)">
-<meta property="og:title" content="个人网址导航">
-<meta property="og:description" content="快速访问常用网站，支持搜索、分类导航">
-<meta property="og:type" content="website">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>个人网址导航</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='75' font-size='75'%3E%F0%9F%94%97%3C/text%3E%3C/svg%3E">
-<!-- 样式内联：首屏不再有阻塞渲染的 CSS 请求（源文件 js/style.min.css + js/ql-sprite.css） -->
-<!-- build:css:start -->
-<!-- 由 tools/build-index.mjs 生成，请勿手改；改源文件后运行 node tools/build-index.mjs -->
-<style>
-:root{--bg:#f5f2ec;--card:#faf8f4;--border:#ddd8cc;--text:#2c2a26;--muted:#8a8070;--accent:#7a6a52;--accent2:#b5a48a;--tag:#e8e2d6;}[data-theme="dark"]{--bg:#1a1a1e;--card:#242428;--border:#3a3a42;--text:#d8d4cc;--muted:#8a8680;--accent:#a89878;--accent2:#c8b898;--tag:#2e2e34;}[data-theme="dark"] .top-bar{background:#202024;}[data-theme="dark"] .card:hover{background:rgba(255,255,255,0.08);}[data-theme="dark"] .cat-wrap::after{background:linear-gradient(to right,transparent,#1a1a1e);}[data-theme="dark"] .weather-popup{background:#2a2a2e;border-color:#3a3a42;box-shadow:0 4px 20px rgba(0,0,0,0.5);}[data-theme="dark"] .weather-popup a{color:var(--accent2);border-top-color:#3a3a42;}*{margin:0;padding:0;box-sizing:border-box;}body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--text);min-height:100vh;}.dark-toggle{position:fixed;bottom:16px;right:16px;z-index:200;width:36px;height:36px;border-radius:50%;border:1px solid var(--border);background:var(--card);color:var(--muted);font-size:1rem;cursor:pointer;display:flex;align-items:center;justify-content:center;opacity:0.55;transition:opacity 0.2s,transform 0.15s;-webkit-tap-highlight-color:transparent;}.dark-toggle:hover{opacity:1;transform:scale(1.05);}.dark-toggle:active{transform:scale(0.9);}.dark-toggle:focus-visible{outline:2px solid var(--accent2);outline-offset:2px;}.top-bar{position:fixed;top:0;left:0;right:0;height:28px;background:#e8e4dc;border-bottom:1px solid var(--border);z-index:150;display:flex;align-items:center;padding:0 12px;gap:12px;}.top-bar .search{display:flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--border);border-radius:14px;padding:3px 10px;flex-shrink:0;}.top-bar .search input{border:none;background:transparent;color:var(--text);font-size:0.75rem;outline:none;width:80px;transition:width 0.2s;}.top-bar .search input::placeholder{color:var(--muted);}.top-bar a{font-size:0.85rem;color:var(--text);text-decoration:none;font-weight:500;flex-shrink:0;}.top-bar .quick-links-top{display:flex;align-items:center;gap:10px;}.top-bar .quick-links-top a:hover{color:var(--accent);}.cat-wrap{flex:1 1 0%;min-width:0;position:relative;overflow:visible;}.cat-wrap::after{content:'';position:absolute;top:0;right:0;bottom:0;width:40px;background:linear-gradient(to right,transparent,var(--bg));pointer-events:none;opacity:0;transition:opacity 0.3s;z-index:1;}.cat-wrap.has-overflow::after{opacity:1;}.category-bar{display:flex;align-items:center;gap:4px;width:100%;min-width:0;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none;cursor:grab;user-select:none;-webkit-user-select:none;}.category-bar::-webkit-scrollbar{display:none;}.category-bar:active,.category-bar.dragging{cursor:grabbing;}.weather-widget{font-size:0.75rem;color:var(--accent);cursor:pointer;flex-shrink:0;padding:0 4px;border-radius:4px;transition:background 0.15s;position:relative;}.weather-widget:hover{background:var(--tag);}.weather-widget:active{opacity:0.7;}.weather-popup{display:none;position:fixed;top:36px;right:12px;background:var(--card);border:1px solid var(--border);border-radius:10px;box-shadow:0 4px 20px rgba(0,0,0,0.15);z-index:300;min-width:200px;padding:12px 16px;text-align:center;color:var(--text);font-size:0.8rem;line-height:1.8;}.weather-popup.show{display:block;}.weather-popup a{color:var(--accent);text-decoration:none;font-size:0.75rem;display:inline-block;margin-top:6px;border-top:1px solid var(--border);padding-top:6px;width:100%;}.weather-popup a:hover{text-decoration:underline;}.weather-popup .w-city{font-size:0.9rem;font-weight:600;margin-bottom:4px;}.weather-popup .w-desc{color:var(--muted);font-size:0.75rem;}.weather-popup .w-loading{color:var(--muted);padding:8px 0;}.weather-popup .w-error{color:#dc3545;}header{text-align:center;padding:80px 24px 32px;}h1{font-family:"PingFang SC","Microsoft YaHei",serif;font-size:clamp(1.6rem,4vw,2.4rem);font-weight:500;letter-spacing:0.12em;margin-bottom:20px;}.motto{font-size:clamp(0.78rem,2vw,0.92rem);color:var(--muted);font-weight:300;line-height:1.9;max-width:520px;margin:0 auto 32px;}.engine-search{max-width:560px;margin:0 auto 5px;}.engine-tabs{display:flex;justify-content:center;gap:4px;margin-bottom:12px;}.engine-tabs button{background:transparent;border:1px solid transparent;border-radius:20px;padding:6px 16px;font-size:0.8rem;color:var(--muted);cursor:pointer;transition:background 0.15s,color 0.15s;}.engine-tabs button:hover{color:var(--text);background:var(--tag);}.engine-tabs button.active{background:var(--card);border-color:var(--border);color:var(--text);}.engine-input{position:relative;max-width:480px;margin:0 auto;}.engine-input input{width:100%;padding:14px 56px 14px 20px;border:1.5px solid var(--border);border-radius:40px;background:var(--card);color:var(--text);font-size:0.95rem;outline:none;transition:border-color 0.15s,box-shadow 0.15s;}.engine-input input:focus{border-color:var(--accent2);box-shadow:0 0 0 3px rgba(181,164,138,0.15);}.engine-input button{position:absolute;right:12px;top:50%;transform:translateY(-50%);background:var(--accent);border:none;border-radius:50%;width:36px;height:36px;cursor:pointer;color:#fff;font-size:1.1rem;display:flex;align-items:center;justify-content:center;}.quick-links{max-width:760px;margin:20px auto 0;padding:0 16px;}.quick-links.hidden{display:none;}.sq-table{width:100%;border-collapse:collapse;}.sq-table th{text-align:left;padding:4px 8px 4px 0;font-size:0.82rem;font-weight:500;color:var(--muted);white-space:nowrap;width:52px;}.sq-table td{padding:4px 6px;}.sq-table td a{display:inline-flex;align-items:center;gap:5px;text-decoration:none;color:var(--text);font-size:0.82rem;padding:4px 8px;border-radius:4px;transition:background 0.15s;}.sq-table td a:hover{background:var(--tag);color:var(--accent);}.sq-ico{width:16px;height:16px;flex-shrink:0;}.divider{display:flex;align-items:center;gap:12px;max-width:900px;margin:0 auto 2px;padding:0 24px;cursor:pointer;user-select:none;}.divider::before,.divider::after{content:'';flex:1;height:1px;background:var(--border);}.divider span{font-size:0.7rem;color:var(--muted);transition:transform 0.2s;}.divider.collapsed span{transform:rotate(180deg);}.cat-tab{padding:3px 8px;background:var(--card);border:1px solid var(--border);border-radius:3px;font-size:0.7rem;cursor:pointer;white-space:nowrap;display:flex;align-items:center;gap:3px;color:var(--text);transition:background 0.15s;user-select:none;}.cat-tab:hover{background:var(--tag);}.cat-tab.active{background:var(--accent);color:#fff;border-color:var(--accent);}#bookmarks{position:fixed;top:28px;left:0;right:0;display:none;flex-wrap:wrap;gap:4px;padding:8px 12px;background:var(--bg);border-bottom:1px solid var(--border);z-index:99;max-height:66vh;overflow-y:auto;opacity:0;transform:translateY(-8px);transition:opacity 0.2s ease,transform 0.2s ease;}#bookmarks.show{display:flex;opacity:1;transform:translateY(0);}#bookmarks .card{display:flex;width:30%;}main{padding:36px 16px 80px;}main.hidden{display:none;}main .card-grid{display:flex;flex-wrap:wrap;gap:4px;width:100%;}.card{background:transparent;border:none;border-radius:4px;padding:4px 8px;text-decoration:none;color:inherit;display:flex;align-items:center;gap:6px;transition:background 0.15s;height:24px;}.card:hover{background:rgba(0,0,0,0.06);}.card .h{display:flex;align-items:center;gap:6px;overflow:hidden;}.card .icon{width:16px;height:16px;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;}.card .icon img{width:100%;height:100%;object-fit:contain;}.card .name{font-size:0.75rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}@media (max-width:640px){h1{font-size:1.5rem;}.motto{font-size:0.8rem;}.engine-tabs{flex-wrap:wrap;}.engine-tabs button{padding:5px 12px;font-size:0.78rem;}.quick-links{padding:0 8px;}.sq-table th{width:44px;font-size:0.75rem;}.sq-table td a{font-size:0.75rem;padding:3px 5px;}.sq-table tr{display:flex;flex-wrap:wrap;}.sq-table th{display:block;width:100%;padding:8px 8px 2px 0;}.sq-table td{display:inline-block;width:33.33%;}.sq-table td a{display:flex;}main{padding:24px 8px 80px;}.top-bar{height:32px;z-index:151;padding:0 8px;gap:8px;justify-content:space-between;}.top-bar .search input{width:60px;}.top-bar .search input:focus{width:120px;}header{padding-top:76px;}.cat-wrap{position:fixed;top:32px;left:0;right:0;background:transparent;z-index:150;display:flex;align-items:stretch;height:36px;overflow:hidden;}.cat-wrap .category-bar{flex:1;align-items:center;padding:0 8px;}#bookmarks{top:68px;overscroll-behavior:contain;scroll-behavior:smooth;}.cat-tab,.sq-table td a{min-height:36px;-webkit-tap-highlight-color:transparent;}.engine-tabs button,.engine-input button{min-height:44px;min-width:44px;-webkit-tap-highlight-color:transparent;}.card{min-height:36px;}.card:active,.sq-table td a:active{background:var(--tag);opacity:0.8;}.card:hover,.sq-table td a:hover{background:var(--tag);color:var(--accent);}html{-webkit-overflow-scrolling:touch;}}footer{text-align:center;padding:16px 20px;border-top:1px solid var(--border);font-size:12px;position:sticky;bottom:0;background:var(--bg);z-index:100;}footer a{color:var(--muted);text-decoration:none;transition:color 0.2s;white-space:nowrap;}footer a:hover{color:var(--accent);text-decoration:underline;}
-.ql-icon{display:inline-block;width:16px;height:16px;vertical-align:middle;background-image:url("/js/ql-sprite.png?v=dcf629f8");background-repeat:no-repeat;background-size:auto}
-.ql-icon[data-name="数码之家"]{background-position:-0px -0px}
-.ql-icon[data-name="自由天空"]{background-position:-16px -0px}
-.ql-icon[data-name="论坛"]{background-position:-32px -0px}
-.ql-icon[data-name="论坛1"]{background-position:-48px -0px}
-.ql-icon[data-name="远景在线"]{background-position:-64px -0px}
-.ql-icon[data-name="Anywlan"]{background-position:-80px -0px}
-.ql-icon[data-name="吾爱破解"]{background-position:-96px -0px}
-.ql-icon[data-name="淘宝"]{background-position:-112px -0px}
-.ql-icon[data-name="京东"]{background-position:-128px -0px}
-.ql-icon[data-name="闲鱼"]{background-position:-144px -0px}
-.ql-icon[data-name="淘宝联盟"]{background-position:-0px -16px}
-.ql-icon[data-name="阿里云"]{background-position:-16px -16px}
-.ql-icon[data-name="易有云"]{background-position:-32px -16px}
-.ql-icon[data-name="Parsec"]{background-position:-48px -16px}
-.ql-icon[data-name="WDlinux"]{background-position:-64px -16px}
-.ql-icon[data-name="GitHub"]{background-position:-80px -16px}
-.ql-icon[data-name="向日葵"]{background-position:-96px -16px}
-.ql-icon[data-name="RustDesk"]{background-position:-112px -16px}
-.ql-icon[data-name="ZeroTier"]{background-position:-128px -16px}
-.ql-icon[data-name="斗鱼直播"]{background-position:-144px -16px}
-.ql-icon[data-name="哔哩哔哩"]{background-position:-0px -32px}
-.ql-icon[data-name="YouTube"]{background-position:-16px -32px}
-.ql-icon[data-name="Twitch"]{background-position:-32px -32px}
-.ql-icon[data-name="微软翻译"]{background-position:-48px -32px}
-.ql-icon[data-name="谷歌翻譯"]{background-position:-64px -32px}
-.ql-icon[data-name="百度翻译"]{background-position:-80px -32px}
-.ql-icon[data-name="菜鸟教程"]{background-position:-96px -32px}
-.ql-icon[data-name="英语学习"]{background-position:-112px -32px}
-.ql-icon[data-name="微信"]{background-position:-128px -32px}
-.ql-icon[data-name="ereee"]{background-position:-144px -32px}
-.ql-icon[data-name="免费短信"]{background-position:-0px -48px}
-.ql-icon[data-name="微软邮箱"]{background-position:-16px -48px}
-.ql-icon[data-name="网易邮箱"]{background-position:-32px -48px}
-.ql-icon[data-name="脚本插件"]{background-position:-48px -48px}
-.ql-icon[data-name="ToDesk"]{background-position:-64px -48px}
-.ql-icon[data-name="Steam"]{background-position:-80px -48px}
-.ql-icon[data-name="CF"]{background-position:-96px -48px}
-.ql-icon[data-name="海斗英雄梯队"]{background-position:-112px -48px}
-.ql-icon[data-name="海斗胜率出装"]{background-position:-128px -48px}
-</style>
-<!-- build:css:end -->
-</head>
-<body>
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" href="./favicon.ico" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
 
-<div class="top-bar">
-  <div class="search" role="search" aria-label="站内书签搜索">
-    <span aria-hidden="true">🔍</span>
-    <input type="text" id="search" name="q" placeholder="搜索网站..." autocomplete="off" enterkeyhint="search" aria-label="搜索网站">
-  </div>
-  <div class="cat-wrap" id="catWrap">
-    <div class="category-bar" id="categoryBar" role="navigation" aria-label="分类导航"></div>
-  </div>
-  <div class="weather-widget" id="weatherWidget" role="button" tabindex="0" aria-label="查看天气详情" title="点击查看天气详情"><span id="weatherTemp">--°</span></div>
-  <div class="quick-links-top" role="navigation" aria-label="快捷入口">
-    <a href="/music.html" target="_blank" rel="noopener noreferrer" title="音乐" aria-label="音乐"><span aria-hidden="true">🎵</span></a>
-    <a href="/y" target="_blank" rel="noopener noreferrer" title="音乐" aria-label="音乐第二站"><span aria-hidden="true">🎧</span></a>
-    <a href="/xl" target="_blank" rel="noopener noreferrer" title="健身" aria-label="健身"><span aria-hidden="true">💪</span></a>
-    <a href="https://pan.527733.xyz/" target="_blank" rel="noopener noreferrer" title="个人网盘" aria-label="个人网盘"><span aria-hidden="true">💾</span></a>
-    <a href="/z.html" target="_blank" rel="noopener noreferrer" title="Z" aria-label="Z 工具页"><span aria-hidden="true">™</span></a>
-  </div>
-  <div class="weather-popup" id="weatherPopup" role="region" aria-label="天气详情"></div>
-</div>
+    <!-- SEO 元数据 -->
+    <title>PatchPlayer</title>
+    <meta
+      name="description"
+      content="PatchPlayer 音乐播放器，支持在线播放、歌词显示、音乐下载等功能。提供海量音乐资源，让您随时随地享受音乐。"
+    />
+    <meta
+      name="keywords"
+      content="PatchPlayer, 音乐播放器, 在线音乐, 歌词显示, 音乐下载"
+    />
 
-<header>
-  <h1>个人网址导航</h1>
-  <p class="motto">我们的烦恼都是由无尽的欲望引起的，所求的越多，越会烦恼；<br>当我们无欲无求的时候，快乐会围绕在我们的身边。</p>
-  <div class="engine-search" role="search" aria-label="全网搜索">
-    <div class="engine-tabs" role="tablist" aria-label="选择搜索引擎">
-      <button type="button" class="active" data-engine="baidu" role="tab" aria-selected="true">百度</button>
-      <button type="button" data-engine="bing" role="tab" aria-selected="false">Bing</button>
-      <button type="button" data-engine="so" role="tab" aria-selected="false">360</button>
-      <button type="button" data-engine="sogou" role="tab" aria-selected="false">搜狗</button>
-      <button type="button" data-engine="google" role="tab" aria-selected="false">Google</button>
-      <button type="button" data-engine="github" role="tab" aria-selected="false">GitHub</button>
-    </div>
-    <div class="engine-input">
-      <input type="search" id="engine-input" name="q" placeholder="输入关键词搜索..." autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="search" aria-label="搜索引擎输入">
-      <button type="button" onclick="doSearch()" aria-label="执行搜索">Go</button>
-    </div>
-  </div>
-</header>
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+    <meta name="apple-mobile-web-app-title" content="PatchPlayer" />
+    <link rel="apple-touch-icon" href="./assets/man/apple-touch-icon.png" />
+    <link rel="manifest" href="./assets/man/manifest.json" />
 
-<div class="divider" role="button" tabindex="0" aria-label="展开或收起快捷书签" onclick="toggleBookmarks()"><span aria-hidden="true">✦</span></div>
+    <!-- 资源预加载 -->
 
-<!-- 快捷书签：布局型表格，显式声明为 presentational -->
-<section class="quick-links" id="quickLinks" aria-label="快捷书签">
-<table class="sq-table" role="presentation">
-<tr><th scope="row">论坛:</th>
-<td><a href="http://bbs.mydigit.cn/" target="_blank" rel="noopener noreferrer"><i data-name="数码之家" class="ql-icon" aria-hidden="true"></i>数码之家</a></td>
-<td><a href="https://www.itsk.com/" target="_blank" rel="noopener noreferrer"><i data-name="自由天空" class="ql-icon" aria-hidden="true"></i>自由天空</a></td>
-<td><a href="http://bbs.wuyou.net/forum.php" target="_blank" rel="noopener noreferrer"><i data-name="论坛" class="ql-icon" aria-hidden="true"></i>无忧启动</a></td>
-<td><a href="http://www.lucky8k.com/" target="_blank" rel="noopener noreferrer"><i data-name="论坛" class="ql-icon" aria-hidden="true"></i>Veket</a></td>
-<td><a href="http://www.pcbeta.com/" target="_blank" rel="noopener noreferrer"><i data-name="远景在线" class="ql-icon" aria-hidden="true"></i>远景在线</a></td>
-</tr>
-<tr><th scope="row"></th>
-<td><a href="http://www.anywlan.com/" target="_blank" rel="noopener noreferrer"><i data-name="Anywlan" class="ql-icon" aria-hidden="true"></i>Anywlan</a></td>
-<td><a href="https://www.52pojie.cn/forum-16-1.html" target="_blank" rel="noopener noreferrer"><i data-name="吾爱破解" class="ql-icon" aria-hidden="true"></i>吾爱破解</a></td>
-<td><a href="http://www.zygx8.com/forum.php?mod=forumdisplay&fid=102" target="_blank" rel="noopener noreferrer"><i data-name="论坛" class="ql-icon" aria-hidden="true"></i>共享资源</a></td>
-<td></td>
-</tr>
-<tr><th scope="row">购物:</th>
-<td><a href="http://www.taobao.com/" target="_blank" rel="noopener noreferrer"><i data-name="淘宝" class="ql-icon" aria-hidden="true"></i>淘宝商城</a></td>
-<td><a href="http://www.jd.com/" target="_blank" rel="noopener noreferrer"><i data-name="京东" class="ql-icon" aria-hidden="true"></i>京东商城</a></td>
-<td><a href="https://www.goofish.com/" target="_blank" rel="noopener noreferrer"><i data-name="闲鱼" class="ql-icon" aria-hidden="true"></i>闲鱼</a></td>
-<td><a href="https://pub.alimama.com/" target="_blank" rel="noopener noreferrer"><i data-name="淘宝联盟" class="ql-icon" aria-hidden="true"></i>淘宝联盟</a></td>
-<td></td>
-</tr>
-<tr><th scope="row">WEB:</th>
-<td><a href="https://dash.cloudflare.com/login" target="_blank" rel="noopener noreferrer"><i data-name="CF" class="ql-icon" aria-hidden="true"></i>CF</a></td>
-<td><a href="https://www.aliyun.com/" target="_blank" rel="noopener noreferrer"><i data-name="阿里云" class="ql-icon" aria-hidden="true"></i>阿里云</a></td>
-<td><a href="https://www.ddnsto.com/app/#/devices" target="_blank" rel="noopener noreferrer"><i data-name="易有云" class="ql-icon" aria-hidden="true"></i>易有云</a></td>
-<td><a href="https://web.parsec.app/" target="_blank" rel="noopener noreferrer"><i data-name="Parsec" class="ql-icon" aria-hidden="true"></i>Parsec</a></td>
-<td><a href="http://www.wdlinux.cn/" target="_blank" rel="noopener noreferrer"><i data-name="WDlinux" class="ql-icon" aria-hidden="true"></i>WDlinux</a></td>
-</tr>
-<tr><th scope="row"></th>
-<td><a href="https://github.com/" target="_blank" rel="noopener noreferrer"><i data-name="GitHub" class="ql-icon" aria-hidden="true"></i>GitHub</a></td>
-<td><a href="https://sunlogin.oray.com/" target="_blank" rel="noopener noreferrer"><i data-name="向日葵" class="ql-icon" aria-hidden="true"></i>向日葵</a></td>
-<td><a href="https://rustdesk.com/zh-cn/" target="_blank" rel="noopener noreferrer"><i data-name="RustDesk" class="ql-icon" aria-hidden="true"></i>RustDesk</a></td>
-<td><a href="https://my.zerotier.com/network" target="_blank" rel="noopener noreferrer"><i data-name="ZeroTier" class="ql-icon" aria-hidden="true"></i>ZeroTier</a></td>
-<td></td>
-</tr>
-<tr><th scope="row">视频:</th>
-<td><a href="https://www.douyu.com/" target="_blank" rel="noopener noreferrer"><i data-name="斗鱼直播" class="ql-icon" aria-hidden="true"></i>斗鱼直播</a></td>
-<td><a href="https://www.bilibili.com/" target="_blank" rel="noopener noreferrer"><i data-name="哔哩哔哩" class="ql-icon" aria-hidden="true"></i>哔哩哔哩</a></td>
-<td><a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer"><i data-name="YouTube" class="ql-icon" aria-hidden="true"></i>YouTube</a></td>
-<td><a href="https://www.twitch.tv/" target="_blank" rel="noopener noreferrer"><i data-name="Twitch" class="ql-icon" aria-hidden="true"></i>Twitch</a></td>
-<td></td>
-</tr>
-<tr><th scope="row">资料:</th>
-<td><a href="https://cn.bing.com/translator" target="_blank" rel="noopener noreferrer"><i data-name="微软翻译" class="ql-icon" aria-hidden="true"></i>微软翻译</a></td>
-<td><a href="https://translate.google.com.hk/?sl=auto&tl=zh-TW&op=translate" target="_blank" rel="noopener noreferrer"><i data-name="谷歌翻譯" class="ql-icon" aria-hidden="true"></i>谷歌翻譯</a></td>
-<td><a href="http://fanyi.baidu.com/" target="_blank" rel="noopener noreferrer"><i data-name="百度翻译" class="ql-icon" aria-hidden="true"></i>百度翻译</a></td>
-<td><a href="http://www.runoob.com/" target="_blank" rel="noopener noreferrer"><i data-name="菜鸟教程" class="ql-icon" aria-hidden="true"></i>菜鸟教程</a></td>
-<td><a href="http://www.languageguide.org/english/vocabulary/" target="_blank" rel="noopener noreferrer"><i data-name="英语学习" class="ql-icon" aria-hidden="true"></i>英语学习</a></td>
-</tr>
-<tr><th scope="row">其他:</th>
-<td><a href="/h/" target="_blank" rel="noopener noreferrer"><i data-name="ereee" class="ql-icon" aria-hidden="true"></i>拉黑名单</a></td>
-<td><a href="/chi/" target="_blank" rel="noopener noreferrer"><i data-name="ereee" class="ql-icon" aria-hidden="true"></i>吃什么</a></td>
-<td><a href="https://textfree.us/" target="_blank" rel="noopener noreferrer"><i data-name="免费短信" class="ql-icon" aria-hidden="true"></i>免费短信</a></td>
-<td><a href="https://outlook.live.com/mail/" target="_blank" rel="noopener noreferrer"><i data-name="微软邮箱" class="ql-icon" aria-hidden="true"></i>微软邮箱</a></td>
-<td><a href="http://mail.163.com/" target="_blank" rel="noopener noreferrer"><i data-name="网易邮箱" class="ql-icon" aria-hidden="true"></i>网易邮箱</a></td>
-</tr>
-<tr><th scope="row"></th>
-<td><a href="https://filehelper.weixin.qq.com/" target="_blank" rel="noopener noreferrer"><i data-name="微信" class="ql-icon" aria-hidden="true"></i>微信文件</a></td>
-<td><a href="https://greasyfork.org/zh-CN/scripts?filter_locale=1" target="_blank" rel="noopener noreferrer"><i data-name="脚本插件" class="ql-icon" aria-hidden="true"></i>脚本插件</a></td>
-<td><a href="https://store.steampowered.com/" target="_blank" rel="noopener noreferrer"><i data-name="Steam" class="ql-icon" aria-hidden="true"></i>Steam</a></td>
-<td><a href="https://haidou.pro/" target="_blank" rel="noopener noreferrer"><i data-name="海斗英雄梯队" class="ql-icon" aria-hidden="true"></i>海斗英雄梯队</a></td>
-<td><a href="https://arammeta.com/zh-cn/" target="_blank" rel="noopener noreferrer"><i data-name="海斗胜率出装" class="ql-icon" aria-hidden="true"></i>海斗胜率出装</a></td>
-</tr>
-</table>
-</section>
 
-<main id="bookmarks"></main>
 
-<button class="dark-toggle" id="darkToggle" type="button" aria-label="切换暗色模式" title="切换暗色模式">🌙</button>
+    <!-- 样式表 -->
 
-<footer>
-  <a href="https://beian.miit.gov.cn/" title="备案信息" rel="noopener noreferrer">湘ICP备2022008394号</a>
-</footer>
 
-<!-- 脚本内联：与 HTML 同包到达，无额外请求（源文件 js/app.js） -->
-<!-- build:js:start -->
-<!-- 由 tools/build-index.mjs 生成，请勿手改；改源文件后运行 node tools/build-index.mjs -->
-<script>
-/*
- * 个人网址导航 - 主脚本
- * 由 tools/build-index.mjs 内联进 index.html（改完本文件后运行一次 node tools/build-index.mjs）。
- *
- * 与原 js/app.min.js 功能一致，另有两处改动：
- * 1. 天气改成按需加载：页面打开时只显示上次缓存，用户点开天气才请求 wttr.in，
- *    缓存超过 30 分钟时在后台静默刷新，不再在页面加载 5 秒后自动发跨境请求。
- * 2. 引擎 tab 的 aria-selected 同步、role="button" 的键盘激活统一收进这里。
- */
-(function () {
-  'use strict';
 
-  var ENGINE_URLS = {
-    baidu: 'https://www.baidu.com/s?wd=',
-    bing: 'https://www.bing.com/search?q=',
-    so: 'https://www.so.com/s?q=',
-    sogou: 'https://www.sogou.com/web?query=',
-    google: 'https://www.google.com/search?q=',
-    github: 'https://github.com/search?q='
-  };
-
-  var WEATHER_API = 'https://wttr.in/?format=j1';
-  var WEATHER_TTL = 30 * 60 * 1000; // 30 分钟内不重复请求
-  var WEATHER_TIMEOUT = 6000;
-
-  var currentEngine = 'baidu';
-  var bookmarksLoaded = false;
-  var bookmarksPromise = null;
-  var currentCat = 'all';
-
-  var panel = document.getElementById('bookmarks');
-  var searchInput = document.getElementById('search');
-  var engineInput = document.getElementById('engine-input');
-  var catWrapEl = document.getElementById('catWrap');
-  var weatherWidget = document.getElementById('weatherWidget');
-  var weatherPopup = document.getElementById('weatherPopup');
-  var weatherTemp = document.getElementById('weatherTemp');
-  var darkToggle = document.getElementById('darkToggle');
-
-  /* ---------------- 全网搜索 ---------------- */
-
-  function doSearch() {
-    var keyword = engineInput.value.trim();
-    if (!keyword) return;
-    window.open(ENGINE_URLS[currentEngine] + encodeURIComponent(keyword), '_blank');
-  }
-
-  /* ---------------- 书签面板 ---------------- */
-
-  function loadBookmarks() {
-    if (bookmarksLoaded) return Promise.resolve();
-    if (bookmarksPromise) return bookmarksPromise;
-
-    panel.innerHTML = '<div style="padding:12px;color:var(--muted);">加载中...</div>';
-    bookmarksPromise = new Promise(function (resolve) {
-      var script = document.createElement('script');
-      script.src = 'js/bookmarks.js';
-      script.onload = function () {
-        bookmarksLoaded = true;
-        initCategoryBar();
-        resolve();
-      };
-      script.onerror = function () {
-        panel.innerHTML = '<div style="padding:12px;color:#dc3545;">加载失败</div>';
-      };
-      document.head.appendChild(script);
-    });
-    return bookmarksPromise;
-  }
-
-  function renderIcon(icon) {
-    if (!icon) return '🔗';
-    if (/^(data:|https?:|\/|\.\/)/i.test(icon) || /\.(png|jpe?g|gif|webp|svg|bmp|ico)$/i.test(icon)) {
-      return '<img src="' + icon + '" style="width:16px;height:16px;object-fit:contain;" alt="" loading="lazy">';
-    }
-    return icon;
-  }
-
-  function renderBookmarks() {
-    var items;
-    if (currentCat === 'all') {
-      items = bookmarks.flatMap(function (group) { return group.items; });
-    } else {
-      var group = bookmarks.find(function (g) { return g.cat === currentCat; });
-      items = group ? group.items : [];
-    }
-    panel.innerHTML = items.map(function (item) {
-      var name = item[0];
-      var url = item[1];
-      var icon = item[2];
-      return '<a class="card" href="' + url + '" target="_blank" rel="noopener" data-name="' + name + '" data-url="' + url + '">\n' +
-        '      <span class="icon">' + renderIcon(icon) + '</span>\n' +
-        '      <span class="name">' + name + '</span>\n' +
-        '    </a>';
-    }).join('');
-  }
-
-  function initCategoryBar() {
-    var bar = document.getElementById('categoryBar');
-    if (!bar || typeof bookmarks === 'undefined') return;
-
-    bar.innerHTML = '<div class="cat-tab active" data-cat="all">全部</div>' +
-      bookmarks.map(function (group) {
-        return '<div class="cat-tab" data-cat="' + group.cat + '">' + renderIcon(group.icon) + ' ' + group.cat + '</div>';
-      }).join('');
-
-    bar.addEventListener('click', function (event) {
-      var tab = event.target.closest('.cat-tab');
-      if (tab) filterByCat(tab.dataset.cat);
-    });
-    bar.addEventListener('keydown', function (event) {
-      var tabs = Array.prototype.slice.call(bar.querySelectorAll('.cat-tab'));
-      var index = tabs.indexOf(document.activeElement);
-      if (index === -1) return;
-      if (event.key === 'ArrowRight') {
-        tabs[(index + 1) % tabs.length].focus();
-      } else if (event.key === 'ArrowLeft') {
-        tabs[(index - 1 + tabs.length) % tabs.length].focus();
-      } else if (event.key === 'Enter') {
-        tabs[index].click();
-      } else if (event.key === 'Escape') {
-        closePanel();
+    <!-- 动画配置 -->
+    <style>
+      :root {
+        --animate-delay: 0.5s;
       }
-    });
-    initCategoryDragScroll();
-  }
+    </style>
 
-  function filterByCat(cat) {
-    loadBookmarks().then(function () {
-      // 再点一次当前分类 = 收起面板
-      if (currentCat === cat && panel.classList.contains('show')) {
-        closePanel();
-        return;
-      }
-      currentCat = cat;
-      document.querySelectorAll('.cat-tab').forEach(function (tab) {
-        tab.classList.remove('active');
-      });
-      var active = document.querySelector('.cat-tab[data-cat="' + cat + '"]');
-      if (active) active.classList.add('active');
-      panel.classList.add('show');
-      renderBookmarks();
-    });
-  }
-
-  function closePanel() {
-    panel.classList.remove('show');
-  }
-
-  function toggleBookmarks() {
-    document.getElementById('quickLinks').classList.toggle('hidden');
-    document.querySelector('.divider').classList.toggle('collapsed');
-    if (panel.classList.contains('show')) closePanel();
-  }
-
-  /* ---------------- 引擎切换 ---------------- */
-
-  document.querySelectorAll('.engine-tabs button').forEach(function (button) {
-    button.addEventListener('click', function () {
-      document.querySelectorAll('.engine-tabs button').forEach(function (btn) {
-        btn.classList.remove('active');
-        btn.setAttribute('aria-selected', 'false');
-      });
-      this.classList.add('active');
-      this.setAttribute('aria-selected', 'true');
-      currentEngine = this.dataset.engine;
-    });
-  });
-
-  engineInput.addEventListener('keydown', function (event) {
-    if (event.key === 'Enter') doSearch();
-  });
-
-  /* ---------------- 站内书签搜索 ---------------- */
-
-  searchInput.addEventListener('input', function () {
-    var keyword = this.value.toLowerCase().trim();
-    if (!keyword) {
-      document.querySelectorAll('.card').forEach(function (card) {
-        card.style.display = '';
-      });
-      return;
-    }
-    loadBookmarks().then(function () {
-      currentCat = 'all';
-      panel.classList.add('show');
-      renderBookmarks();
-      document.querySelectorAll('.card').forEach(function (card) {
-        var name = (card.dataset.name || '').toLowerCase();
-        var url = (card.dataset.url || '').toLowerCase();
-        card.style.display = name.indexOf(keyword) !== -1 || url.indexOf(keyword) !== -1 ? '' : 'none';
-      });
-    });
-  });
-
-  searchInput.addEventListener('keydown', function (event) {
-    if (event.key !== 'Escape') return;
-    this.value = '';
-    this.dispatchEvent(new Event('input'));
-    this.blur();
-  });
-
-  /* ---------------- 暗色模式 ---------------- */
-
-  function applyTheme(isDark) {
-    document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
-    darkToggle.textContent = isDark ? '☀️' : '🌙';
-    var label = isDark ? '切换亮色模式' : '切换暗色模式';
-    darkToggle.title = label;
-    darkToggle.setAttribute('aria-label', label);
-    try {
-      localStorage.setItem('theme', isDark ? 'dark' : 'light');
-    } catch (e) {}
-  }
-
-  darkToggle.addEventListener('click', function () {
-    applyTheme(document.documentElement.getAttribute('data-theme') !== 'dark');
-  });
-
-  (function initTheme() {
-    var saved = null;
-    try {
-      saved = localStorage.getItem('theme');
-    } catch (e) {}
-    var prefersDark = !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
-    applyTheme(saved ? saved === 'dark' : prefersDark);
-  })();
-
-  if (window.matchMedia) {
-    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function (event) {
-      var saved = null;
-      try {
-        saved = localStorage.getItem('theme');
-      } catch (e) {}
-      if (!saved) applyTheme(event.matches);
-    });
-  }
-
-  /* ---------------- 天气（按需加载） ---------------- */
-
-  function getWeatherEmoji(desc) {
-    var d = (desc || '').toLowerCase();
-    if (d.indexOf('sun') !== -1 || d.indexOf('clear') !== -1) return '☀️';
-    if (d.indexOf('partly') !== -1) return '⛅';
-    if (d.indexOf('overcast') !== -1) return '☁️';
-    if (d.indexOf('cloud') !== -1) return '🌥️';
-    if (d.indexOf('drizzle') !== -1) return '🌦️';
-    if (d.indexOf('rain') !== -1 || d.indexOf('shower') !== -1) return '🌧️';
-    if (d.indexOf('thunder') !== -1 || d.indexOf('storm') !== -1) return '⛈️';
-    if (d.indexOf('snow') !== -1 || d.indexOf('sleet') !== -1) return '🌨️';
-    if (d.indexOf('fog') !== -1 || d.indexOf('mist') !== -1) return '🌫️';
-    return '🌡️';
-  }
-
-  function parseWeather(json) {
-    var current = json.current_condition[0];
-    var desc = current.weatherDesc && current.weatherDesc[0] ? current.weatherDesc[0].value : '';
-    var area = json.nearest_area && json.nearest_area[0] && json.nearest_area[0].areaName && json.nearest_area[0].areaName[0];
-    var astronomy = json.weather && json.weather[0] && json.weather[0].astronomy && json.weather[0].astronomy[0];
-    return {
-      city: area ? area.value : '未知',
-      temp: current.temp_C + '°C',
-      desc: desc,
-      icon: getWeatherEmoji(desc),
-      feels: current.FeelsLikeC + '°C',
-      humidity: current.humidity + '%',
-      wind: current.windspeedKmph + ' km/h',
-      uv: current.UVIndex,
-      vis: current.visibility + ' km',
-      sunrise: astronomy ? astronomy.sunrise : '',
-      sunset: astronomy ? astronomy.sunset : ''
-    };
-  }
-
-  function loadWeatherData() {
-    try {
-      var raw = localStorage.getItem('weatherData');
-      if (!raw) return null;
-      var data = JSON.parse(raw);
-      return data && typeof data === 'object' && data.temp ? data : null;
-    } catch (e) {
-      return null;
-    }
-  }
-
-  function renderWeatherTemp(data) {
-    weatherTemp.textContent = data.icon + ' ' + data.temp;
-  }
-
-  function renderWeatherPopup(data) {
-    return '<div class="w-city">' + data.city + '</div>\n' +
-      '        <div style="font-size:2rem;margin:4px 0;">' + data.icon + '</div>\n' +
-      '        <div style="font-size:1.2rem;font-weight:600;">' + data.temp + '</div>\n' +
-      '        <div class="w-desc">' + data.desc + '</div>\n' +
-      '        <div style="margin-top:8px;line-height:1.7;text-align:left;">\n' +
-      '          体感温度&nbsp;&nbsp;' + data.feels + '<br>湿度&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;' + data.humidity + '<br>\n' +
-      '          风速&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;' + data.wind + '<br>能见度&nbsp;&nbsp;&nbsp;' + data.vis + '<br>\n' +
-      '          紫外线&nbsp;&nbsp;&nbsp;' + data.uv + '<br>日出&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;' + data.sunrise + '<br>\n' +
-      '          日落&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;' + data.sunset + '\n' +
-      '        </div>\n' +
-      '        <a href="https://wttr.in/" target="_blank" rel="noopener">查看完整天气 →</a>';
-  }
-
-  function showWeatherPopup(html) {
-    weatherPopup.innerHTML = html;
-    weatherPopup.classList.add('show');
-  }
-
-  function hideWeatherPopup() {
-    weatherPopup.classList.remove('show');
-  }
-
-  var weatherFetching = false;
-
-  function fetchWeather() {
-    if (weatherFetching) return;
-    weatherFetching = true;
-    var controller = new AbortController();
-    var timer = setTimeout(function () { controller.abort(); }, WEATHER_TIMEOUT);
-    fetch(WEATHER_API, { signal: controller.signal })
-      .then(function (res) {
-        if (!res.ok) throw new Error('HTTP ' + res.status);
-        return res.json();
-      })
-      .then(function (json) {
-        clearTimeout(timer);
-        weatherFetching = false;
-        var data = parseWeather(json);
-        data.ts = Date.now();
-        try {
-          localStorage.setItem('weatherData', JSON.stringify(data));
-        } catch (e) {}
-        renderWeatherTemp(data);
-        if (weatherPopup.classList.contains('show')) weatherPopup.innerHTML = renderWeatherPopup(data);
-      })
-      .catch(function (error) {
-        clearTimeout(timer);
-        weatherFetching = false;
-        if (!weatherPopup.classList.contains('show')) return;
-        if (error && error.name === 'AbortError') {
-          var cached = loadWeatherData();
-          weatherPopup.innerHTML = cached
-            ? '<div class="w-error">加载超时，显示上次缓存</div>' + renderWeatherPopup(cached)
-            : '<div class="w-error">加载超时，请稍后重试</div>';
-        } else {
-          weatherPopup.innerHTML = '<div class="w-error">加载失败，请重试</div>';
+    <!-- 老 WebView 兼容补丁(ES5, 缺失时才生效): naive-ui 弹层依赖 ResizeObserver, 缺失会导致"主界面正常但弹窗打不开" -->
+    <script>
+      (function () {
+        // ResizeObserver 兜底
+        if (typeof window.ResizeObserver !== 'function') {
+          var RO = function (cb) {
+            this.cb = cb;
+            this.els = [];
+          };
+          RO.prototype.observe = function (el) {
+            var self = this;
+            this.els.push(el);
+            try {
+              el.addEventListener('resize', function () {
+                self.cb(self.els, null);
+              });
+            } catch (e) {}
+          };
+          RO.prototype.unobserve = function (el) {
+            this.els = this.els.filter(function (x) { return x !== el; });
+          };
+          RO.prototype.disconnect = function () { this.els = []; };
+          window.ResizeObserver = RO;
         }
-      });
-  }
+        // IntersectionObserver 兜底(始终触发一次, 保证虚拟列表/懒加载可见)
+        if (typeof window.IntersectionObserver !== 'function') {
+          var IO = function (cb) {
+            this.cb = cb;
+          };
+          IO.prototype.observe = function (el) {
+            try {
+              this.cb([{ target: el, isIntersecting: true, intersectionRatio: 1, time: 0 }], this);
+            } catch (e) {}
+          };
+          IO.prototype.unobserve = function () {};
+          IO.prototype.disconnect = function () {};
+          IO.prototype.takeRecords = function () { return []; };
+          window.IntersectionObserver = IO;
+        }
+        // Performance.now 兜底
+        if (!window.performance || !performance.now) {
+          window.performance = window.performance || {};
+          var start = Date.now();
+          performance.now = function () { return Date.now() - start; };
+        }
+      })();
+    </script>
 
-  weatherWidget.addEventListener('click', function (event) {
-    event.stopPropagation();
-    if (weatherPopup.classList.contains('show')) {
-      hideWeatherPopup();
-      return;
-    }
-    var cached = loadWeatherData();
-    if (cached) {
-      showWeatherPopup(renderWeatherPopup(cached));
-      // 缓存过期就在后台刷新，刷新完自动替换弹窗内容
-      if (!cached.ts || Date.now() - cached.ts > WEATHER_TTL) fetchWeather();
-    } else {
-      showWeatherPopup('<div class="w-loading">加载中…</div>');
-      fetchWeather();
-    }
-  });
+    <!-- 全局错误浮条: 老设备排障用, 显示首个未捕获错误, 点击可关闭 -->
+    <script>
+      (function () {
+        var shown = false;
+        function show(msg) {
+          if (shown) return;
+          shown = true;
+          try {
+            var bar = document.createElement('div');
+            bar.setAttribute('style', 'position:fixed;top:0;left:0;right:0;z-index:99999;background:#c0392b;color:#fff;font-size:12px;padding:6px 10px;max-height:45%;overflow:auto;word-break:break-all;');
+            bar.textContent = 'JS错误: ' + msg + ' (点此关闭)';
+            bar.onclick = function () { bar.remove(); shown = false; };
+            document.body ? document.body.appendChild(bar) : window.addEventListener('DOMContentLoaded', function () { document.body.appendChild(bar); });
+          } catch (e) {}
+        }
+        window.onerror = function (msg, src, line, col) {
+          var s = String(msg);
+          // 良性噪音过滤: ResizeObserver 循环限制 / 请求被取消(切页面、快速切换时的正常 abort) / 网络瞬断(axios Network Error，业务层已有提示与回退)
+          if (s.indexOf('ResizeObserver loop') !== -1) return true;
+          if (/abort/i.test(s)) return true;
+          if (/network\s*error/i.test(s)) return true;
+          show(s + ' @' + String(src).split('/').pop() + ':' + line + ':' + col);
+        };
+        window.addEventListener('unhandledrejection', function (ev) {
+          var r = ev && ev.reason;
+          var name = (r && r.name) || '';
+          var msg = (r && (r.message || String(r))) || 'Promise异常';
+          // 良性噪音过滤: AbortError(请求被取消) / ResizeObserver 噪音 / 网络瞬断(axios Network Error)
+          if (name === 'AbortError' || /abort/i.test(msg) || /ResizeObserver loop/.test(msg)) return;
+          if (/network\s*error/i.test(msg)) return;
+          show(msg);
+        });
+        // 供 Vue errorHandler 等业务代码手动调用
+        window.__showJsError = show;
+      })();
+    </script>
+    <script type="module" crossorigin src="./assets/index-lrG0c20m.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-Bl2I1AaJ.css">
+  </head>
 
-  // 页面打开只渲染上次缓存的温度，不发请求；旧版单字符串缓存顺手清理
-  (function initWeather() {
-    try {
-      localStorage.removeItem('weatherCache');
-    } catch (e) {}
-    var cached = loadWeatherData();
-    if (cached) renderWeatherTemp(cached);
-  })();
+  <body>
+    <div id="app"></div>
 
-  /* ---------------- 全局交互 ---------------- */
-
-  document.addEventListener('keydown', function (event) {
-    if (event.key === 'Escape') {
-      if (panel.classList.contains('show')) closePanel();
-      if (weatherPopup.classList.contains('show')) hideWeatherPopup();
-      return;
-    }
-    // 这些容器是 div/表头，补上 Enter/Space 激活
-    if (event.key === 'Enter' || event.key === ' ') {
-      var target = event.target.closest ? event.target.closest('[role="button"][tabindex="0"]') : null;
-      if (target) {
-        event.preventDefault();
-        target.click();
-      }
-    }
-  });
-
-  document.addEventListener('click', function (event) {
-    if (panel.classList.contains('show') && !panel.contains(event.target) && !catWrapEl.contains(event.target)) {
-      closePanel();
-    }
-    if (weatherPopup.classList.contains('show') && !weatherPopup.contains(event.target) && !weatherWidget.contains(event.target)) {
-      hideWeatherPopup();
-    }
-  });
-
-  document.body.addEventListener('error', function (event) {
-    if (event.target.tagName === 'IMG' && event.target.classList.contains('ql-icon')) {
-      event.target.style.display = 'none';
-    }
-  }, true);
-
-  /* ---------------- 分类栏拖动/滚轮横向滚动 ---------------- */
-
-  function updateScrollFade() {
-    var bar = document.getElementById('categoryBar');
-    if (bar) catWrapEl.classList.toggle('has-overflow', bar.scrollWidth > bar.clientWidth + 2);
-  }
-
-  function initCategoryDragScroll() {
-    var bar = document.getElementById('categoryBar');
-    if (!bar) return;
-    var dragging = false;
-    var startX = 0;
-    var startScroll = 0;
-
-    bar.addEventListener('mousedown', function (event) {
-      if (event.target.closest('.cat-tab')) return;
-      dragging = true;
-      bar.classList.add('dragging');
-      startX = event.pageX - bar.offsetLeft;
-      startScroll = bar.scrollLeft;
-    });
-    bar.addEventListener('mouseleave', function () {
-      dragging = false;
-      bar.classList.remove('dragging');
-    });
-    bar.addEventListener('mouseup', function () {
-      dragging = false;
-      bar.classList.remove('dragging');
-    });
-    bar.addEventListener('mousemove', function (event) {
-      if (!dragging) return;
-      event.preventDefault();
-      bar.scrollLeft = startScroll - 1.2 * (event.pageX - bar.offsetLeft - startX);
-    });
-    bar.addEventListener('wheel', function (event) {
-      if (Math.abs(event.deltaY) > Math.abs(event.deltaX)) {
-        bar.scrollLeft += event.deltaY;
-        event.preventDefault();
-      }
-    }, { passive: false });
-    bar.addEventListener('scroll', updateScrollFade, { passive: true });
-    updateScrollFade();
-  }
-
-  // 供 HTML 内联事件 onclick="toggleBookmarks()" / onclick="doSearch()" 调用
-  window.toggleBookmarks = toggleBookmarks;
-  window.doSearch = doSearch;
-})();
-</script>
-<!-- build:js:end -->
-<script>
-  // 注册站点根作用域 Service Worker（/sw.js 同时服务音乐播放器）；
-  // 缓存命中时首页直接秒开，详见 sw.js 顶部的“首页应用壳”说明。
-  if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
-    window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
-  }
-</script>
-</body>
+  </body>
 </html>

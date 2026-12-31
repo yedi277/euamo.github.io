@@ -1,0 +1,1129 @@
+@charset "utf-8";
+/* ===================== 1. 播放器主样式 ===================== */
+/**************************************************
+ * MKOnlinePlayer v2.41
+ * 播放器样式表文件
+ * 编写：mengkun(https://mkblog.cn)
+ * 时间：2018-3-13
+ *************************************************/
+blockquote, body, button, dd, dl, dt, fieldset, form, h1, h2, h3, h4, h5, h6, hr, html, input, lengend, li, ol, p, pre, td, textarea, th, ul {
+    margin: 0;
+    padding: 0
+}
+body, button, input, select, textarea, th {
+    color: #333;
+    background-color: #fff;
+    font-size: 14px;
+    line-height: 1.5;
+    font-family: poppin, 'PingFang SC', Tahoma, Arial, \5FAE\8F6F\96C5\9ED1, sans-serif;
+    font-family: Tahoma, Arial, \5FAE\8F6F\96C5\9ED1, sans-serif/9
+}
+h1, h2, h3, h4, h5, h6 {
+    font-size: 100%
+}
+li {
+    list-style: none
+}
+img {
+    border: 0 none;
+    -ms-interpolation-mode: bicubic;
+    image-rendering: optimizeQuality
+}
+input[type=button], input[type=submit] {
+    cursor: pointer
+}
+button {
+    cursor: pointer
+}
+table {
+    border-collapse: collapse;
+    border-spacing: 0
+}
+a {
+    color: #333;
+    text-decoration: none
+}
+a:hover {
+    color: #31c27c;
+    text-decoration: none
+}
+a:focus, button:focus, input:focus {
+    outline: 0
+}
+.text-center {text-align: center;}
+.clear-fix {zoom: 1;}
+.clear-fix:before, .clear-fix:after {display: table;line-height: 0;content: "";}
+.clear-fix:after {clear: both; }
+.hidden {display: none !important;}
+/*滚动条美化*/
+.mCSB_container::-webkit-scrollbar{width:0;height:0}
+#lyric::-webkit-scrollbar{width:0;height:0}
+
+html,body{
+    height: 100%;
+    width: 100%;
+    background-color: #777970;
+    overflow: hidden;
+}
+body {
+    /* Permalink - use to edit and share this gradient: http://colorzilla.com/gradient-editor/#ba43a8+0,ea4fce+62,537bad+100&amp;0.38+0,0.17+61,0.8+100 */
+    /* IE9 SVG, needs conditional override of 'filter' to 'none' */
+    background: #000000;
+    filter: progid:DXImageTransform.Microsoft.gradient(startColorstr='#7f7280', endColorstr='#000000');
+    background-image: -webkit-linear-gradient(200deg, #7f7280, #000000);
+    background-image: -moz-linear-gradient(200deg, #7f7280, #000000);
+    background-image: -o-linear-gradient(200deg, #7f7280, #000000);
+    background-image: -ms-linear-gradient(200deg, #7f7280, #000000);
+    background-image: linear-gradient(200deg, #7f7280, #000000);
+    
+    overflow: hidden;
+}
+/* 模糊图像层 */
+#blur-img {
+    position: fixed;
+    height: 100%;
+    left: -10%;
+    width: 120%;
+    overflow: hidden;
+}
+/* 移动端使用的模糊图像层 */
+#mobile-blur {
+    -webkit-filter: blur(50px);
+    filter: blur(50px);
+    -webkit-transform: scale(1.15);
+    transform: scale(1.15);
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 1;
+    width: 100%;
+    background-size: cover;
+    background-position: bottom center;
+}
+/* 图像遮罩层 */
+.blur-mask {
+    display: none;
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-color: #000;
+    filter:alpha(opacity=30); 
+    -moz-opacity:0.3; 
+    opacity:0.3;
+    top: 0;
+    left: 0;
+    overflow: hidden;
+}
+
+.mobile-mask {
+    filter:alpha(opacity=60); 
+    -moz-opacity:0.6; 
+    opacity:0.6;
+}
+
+#mkplayer{
+    display: none;
+}
+.header {
+    height: 50px;
+    position: absolute;
+}
+.logo {
+    transition: all 0.25s ease;
+    -webkit-transition: all 0.25s ease;
+    -moz-transition: all 0.25s ease;
+    -o-transition: all 0.25s ease;
+    -ms-transition: all 0.25s ease;
+    display: inline-block;
+    font-size: 23px;
+    color: #829194;
+    cursor: pointer;
+    margin: 10px 20px;
+}
+.logo:hover {
+    color: #fff;
+}
+
+/* 宽度约束容器 */
+.container{
+    position: relative;
+    width: 100%;
+    height: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* 中部主要容器 */
+.center{
+    position: absolute;
+    width: 100%;
+    top: 50px;
+    bottom: 100px;
+}
+
+/* 顶部按钮条 */
+.btn-bar {
+    position: absolute;
+    display: inline-block;
+    left: 0;
+    right: 400px;
+    height: 55px;
+}
+
+
+/* 顶部按钮区域 */
+.btn-box {
+    position: absolute;
+    top: 10px;
+    bottom: 10px;
+    left: 10px;
+    right: 10px;
+}
+/* 常规按钮 */
+.btn {
+    transition: all 0.25s ease;
+    -webkit-transition: all 0.25s ease;
+    -moz-transition: all 0.25s ease;
+    -o-transition: all 0.25s ease;
+    -ms-transition: all 0.25s ease;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+    display: inline-block;
+    position: relative;
+    border-radius: 2px;
+    border: 1px solid #fff;
+    border: 1px solid rgba(150,150,150,.5);
+    color: #fff;
+    opacity: .8;
+    filter: alpha(opacity=80);
+    cursor: pointer;
+    font-size: 14px;
+    padding: 6px 25px;
+    margin: 0 2px;
+}
+.btn:hover {
+    border: 1px solid #fff;
+    opacity: 1;
+    filter: alpha(opacity=100);
+}
+.btn[data-action='player'] {
+    display: none;
+}
+
+/* 搜索工具样式 */
+#search-area {
+    padding: 25px 15px;
+}
+.search-group {
+    font-size: 0;
+    padding-bottom: 10px;
+}
+.search-group>input, .search-group>button {
+    -webkit-box-sizing: border-box;
+    -moz-box-sizing: border-box;
+    box-sizing: border-box;
+}
+.search-group>input {
+    padding: 5px;
+    border: 1px solid #a7a1a1;
+    height: 35px;
+    width: 80%;
+}
+.search-group>button {
+    border: 1px solid #a7a1a1;
+    background-color: #eee;
+    height: 35px;
+    margin-left: -1px;
+    width: 20%;
+    white-space: nowrap;
+    text-overflow: clip;
+    overflow: hidden;
+}
+.radio-group>label {
+    margin-right: 10px;
+    cursor: pointer;
+}
+.radio-group>label>input {
+    vertical-align: -2px;
+}
+
+/* 左侧主体数据区 */
+.data-area {
+    position: absolute;
+    left: 0;
+    right: 400px;
+    top: 60px;
+    bottom: 0;
+    overflow: hidden;
+}
+
+/* 数据区域容器 */
+.data-box {
+    position: absolute;
+    left: 10px;
+    right: 10px;
+    top: 10px;
+    bottom: 10px;
+    overflow-y: auto;
+}
+
+/*以下是播放列表 css 样式*/
+/* 列表头 */
+.list-head {
+    height: 40px;
+}
+
+/* 一项数据 */
+.list-item {
+    width: 100%;
+    height: 50px;
+    line-height: 50px;
+    color: #bdbdbe;
+    color: rgba(225,225,225,.8);
+    font-size: 14px;
+    overflow: hidden;
+    border-bottom: 1px solid rgba(150,150,150,.1);
+    cursor: default;
+    position: relative;
+}
+
+/* 正在播放的那项 */
+.list-playing {
+    color: #fff;
+}
+
+/* 列表数字 */
+.list-num {
+    display: block;
+    width: 30px;
+    text-align: center;
+    float: left;
+    overflow: hidden;
+}
+/* 正在播放的那项数字 */
+.list-playing .list-num {
+    background: url("images/wave.gif") 10px 20px no-repeat;
+    text-indent: -99px;
+}
+
+/* 音乐名字 */
+.music-name {
+    position: relative;
+    display: block;
+    width: auto;
+    margin-left: 40px;
+    margin-right: 300px;
+    height: 100%;
+    -webkit-user-select: none;
+    -moz-user-select: none; /*禁止双击选定*/
+    -ms-user-select: none;
+    -o-user-select: none;
+    user-select: none;
+}
+/* 鼠标滑过时音乐名字被截断 */
+.music-name-cult {
+    display: block;
+    word-break: keep-all;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.list-item:hover .music-name-cult {
+    padding-right: 150px;
+}
+.list-playing:hover .music-name-cult {
+    padding-right: 100px;
+}
+/* 作者名称与音乐专辑 */
+.auth-name,.music-album {
+    position: relative;
+    display: block;
+    width: 150px;
+    float: right;
+    height: 100%;
+    word-break: keep-all;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+/* 移动端的菜单图标 */
+.list-mobile-menu {
+    display: none;
+}
+
+/*列表中滑动出现的菜单*/
+.list-menu {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    overflow: hidden;
+    font-size: 0;
+    height: 36px;
+    margin-top: -18px;
+    float: right;
+    display: none;
+}
+.list-item:hover .list-menu {
+    display: block;
+}
+.list-head:hover .list-menu {
+    display: none;
+}
+
+/* 列表中滑动出现的小图标 */
+.list-icon {
+    display: block;
+    width: 36px;
+    height: 36px;
+    background-image: url("images/icon_list_menu.png");
+    float: left;
+    margin-left: 10px;
+    cursor: pointer;
+}
+.list-playing .icon-play{
+    display: none;
+}
+.icon-play {
+    background-position: -80px 0;
+}
+.icon-play:hover {
+    background-position: -120px 0;
+}
+.icon-download {
+    background-position: -80px -120px;
+}
+.icon-download:hover {
+    background-position: -120px -120px;
+}
+.icon-share {
+    background-position: -80px -40px;
+}
+.icon-share:hover {
+    background-position: -120px -40px;
+}
+
+/* 分享弹窗中的链接框 */
+.share-url {
+    width: 100%;
+    margin-top: 10px;
+    margin-bottom: 10px;
+    line-height: 30px;
+    box-sizing: border-box;
+    padding: 0 5px;
+    border: 1px solid #ccc;
+    box-shadow: 1px 1px 5px rgba(0,0,0,.1) inset;
+    color: #333;
+    height: 35px;
+}
+.share-tips {
+    font-size: 12px;
+    color: #a9a9a9;
+}
+
+/* 列表中可以被点击的横条 */
+.list-clickable {
+    cursor: pointer;
+}
+
+/* 以下是歌单 css 样式 */
+/* 歌单中的一项 */
+.sheet-item {
+    position: relative;
+    display: block;
+    width: 25%;
+    float: left;
+    text-align: center;
+}
+/* 歌单封面 */
+.sheet-cover {
+    display: block;
+    width: 100px;
+    height: 100px;
+    margin: 10px auto;
+    cursor: pointer;
+}
+/* 正在播放的列表  */
+.sheet-playing:before {
+    content: url(images/wave.gif);
+    position: absolute;
+    top: 90px;
+    left: 50%;
+    margin-left: -45px;
+}
+
+/* 歌单名字 */
+.sheet-name {
+    /*padding: 0 5px;*/
+    display: inline-block;
+    max-width: 120px;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    -o-text-overflow: ellipsis;
+    overflow: hidden;
+    margin-bottom: 10px;
+    color: #fff;
+    cursor: pointer;
+    font-size: 12px;
+}
+/* 播放列表分割标题栏 */
+.sheet-title-bar {
+    border-radius: 2px;
+    margin: 20px 0;
+    text-align: center;
+    line-height: 40px;
+    height: 40px;
+    color: #C5C5C5;
+    background-color: rgba(0, 0, 0, 0.12);
+}
+.login-btn {
+    cursor: pointer;
+}
+.login-btn:hover {
+    color: #31c27c;
+}
+
+/* 以下是界面右侧 css 样式 */
+/* 播放器主体(歌词和封面) */
+.player {
+    height: 100%;
+    width: 400px;
+    float: right;
+    position: relative;
+}
+
+/* 歌曲封面区域 */
+.cover {
+    position: relative;
+    display: block;
+    width: 186px;
+    height: 186px;
+    margin: auto;
+}
+
+.cover:after {
+    content: "";
+    position: absolute;
+    left: 9px;
+    top: 0;
+    width: 201px;
+    height: 180px;
+    background: url(images/album_cover_player.png) 0 0 no-repeat;
+    pointer-events: none;
+}
+/* 歌曲封面图片 */
+.music-cover {
+    vertical-align: middle;
+    width: 186px;
+    height: 186px;
+}
+
+/* 歌词显示区域 */
+.lyric {
+    position: absolute;
+    left: 10px;
+    right: 10px;
+    top: 195px;
+    bottom: 10px;
+    overflow: hidden;
+    text-align: center;
+    color: #bdbdbe;
+    color: rgba(225,225,225,.8);
+    line-height: 28px;
+    padding: 20px 0;
+}
+/* 歌词ul */
+#lyric {
+    position: absolute;
+    width: 100%;
+    top: 0;
+    bottom: 0;
+    overflow: hidden;
+}
+#lyric>li {
+    word-break: keep-all;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+/* 正在播放的那一句歌词 */
+#lyric .lplaying {
+    color: #31c27c;
+}
+/* 歌词显示区显示的提示语(如加载中、无歌词等) */
+.lyric-tip {
+    position: absolute;
+    width: 100%;
+    top: 50%;
+}
+
+/* 歌曲信息按钮 */
+#music-info {
+    transition: all 0.25s ease;
+    -webkit-transition: all 0.25s ease;
+    -moz-transition: all 0.25s ease;
+    -o-transition: all 0.25s ease;
+    -ms-transition: all 0.25s ease;
+    position: absolute;
+    width: 27px;
+    height: 26px;
+    border-radius: 13px;
+    right: 10px;
+    bottom: 10px;
+    cursor: pointer;
+    color: #fff;
+    text-align: center;
+    line-height: 26px;
+    font-weight: bold;
+    background-image: url(images/player.png);
+    background-position: -28px -367px;
+    background-color: #353535;
+    opacity: 0.3;
+    filter: Alpha(opacity=30);
+}
+#music-info:hover {
+    opacity: 1;
+    filter: Alpha(opacity=100);
+}
+/* 标题 */
+.info-title {
+    color: #B2AFAF
+}
+.info-btn {
+    cursor: pointer;
+    color: #31c27c;
+}
+.info-btn:hover {
+    text-decoration: underline;
+}
+/* 底部 */
+.footer {
+    height: 100px;
+    bottom: 0;
+    width: 100%;
+    position: absolute;
+}
+
+/* 带图片的按钮 */
+.player-btn {
+    background-image: url("images/player.png");
+    opacity: .8;
+    filter: alpha(opacity=80)
+}
+.player-btn:hover {
+    opacity: 1;
+    filter: alpha(opacity=100)
+}
+/* 暂停状态 */
+.btn-state-paused {
+    background-position: -30px 0;
+}
+/* 控制按钮(上一首、播放、下一首)区域 */
+.con-btn {
+    float: left;
+    width: 130px;
+    height: 100%;
+    position: relative;
+    margin: 0 10px;
+}
+.con-btn a{
+    display: inline-block;
+    position: absolute;
+    top: 50%; 
+}
+.btn-prev{
+    background-position: 0 -30px;
+    width: 19px;
+    height: 20px;
+    margin-top: -10px; 
+}
+
+.btn-play{
+    width: 19px;
+    height: 29px;
+    margin-top: -14.5px; 
+    left: 36%;
+    margin-left: -10.5px; 
+}
+.btn-next{
+    background-position: 0 -52px;
+    right: 30%;
+    width: 19px;
+    height: 20px;
+    margin-top: -10px; 
+}
+.btn-order{
+    background-position: 0 -173px;
+    background-size: 450%;
+    right: 0;
+    width: 25px;
+    height: 25px;
+    margin-top: -10px; 
+}
+.btn-order-single {
+    background-position: 0 -196px;
+}
+.btn-order-list {
+    background-position: 0 -173px;
+}
+.btn-order-random {
+    background-position: 0 -62px;
+    height: 18px;
+    margin-top: -9px;
+}
+
+/* 音乐进度条区域 */
+.progress {
+    width: auto;
+    margin-left: 150px;
+    margin-right: 200px;
+    height: 100%;
+    position: relative;
+}
+
+/* 限制进度条的盒子 */
+.progress-box {
+    position: absolute;
+    height: 20px;
+    left: 10px;
+    right: 0;
+    top: 50%;
+    margin-top: -9px;
+}
+
+/* 音量控制区域 */
+.vol {
+    float: right;
+    width: 200px;
+    height: 100%;
+    right: 0;
+    position: relative;
+}
+
+.quiet {
+    width: 60px;
+    height: 100%;
+    position: relative;
+    float: left;
+}
+.btn-quiet{
+    display: inline-block;
+    position: absolute;
+    width: 26px;
+    height: 21px;
+    top: 50%;
+    right: 0;
+    margin-top: -10px;
+    background-position: 0 -144px;
+}
+.btn-state-quiet {
+    background-position: 0 -182px;
+}
+.volume {
+    position: relative;
+    margin-left: 60px;
+    height: 100%;
+    overflow: hidden;
+}
+/* 限制声音进度条的盒子 */
+.volume-box {
+    position: absolute;
+    height: 20px;
+    left: 10px;
+    right: 10px;
+    top: 50%;
+    margin-top: -10px;
+}
+
+/* 以下是孟坤进度条控件样式区域 */
+/* 进度条可点击区域 */
+.mkpgb-area {
+    position: relative;
+    cursor: pointer;
+    height: 100%;
+}
+/* 进度条有背景区域 */
+.mkpgb-bar {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    height: 2px; 
+    margin-top: -1px; 
+    border-radius: 2px;
+    background-color: #808284;
+    overflow: hidden;
+}
+/* 进度条已完成区域 */
+.mkpgb-cur {
+    position: absolute;
+    background-color: #D8D8D8; 
+    width: 0; 
+    height: 2px; 
+    top: 50%;
+    margin-top: -1px; 
+    border-radius: 2px;
+    transition: all 0.25s ease;
+    -webkit-transition: all 0.25s ease;
+    -moz-transition: all 0.25s ease;
+    -o-transition: all 0.25s ease;
+    -ms-transition: all 0.25s ease;
+}
+/* 进度条小点 */
+.mkpgb-dot {
+    width: 10px; 
+    height: 10px; 
+    background-color: #fff; 
+    border-radius: 5px; 
+    overflow: hidden; 
+    position: absolute; 
+    left: 0px; 
+    margin-left: -5px; 
+    top: 50%; 
+    margin-top: -5px;
+    transition: all 0.25s ease;
+    -webkit-transition: all 0.25s ease;
+    -moz-transition: all 0.25s ease;
+    -o-transition: all 0.25s ease;
+    -ms-transition: all 0.25s ease;
+}
+/* 进度条禁止点击样式 */
+.mkpgb-locked {
+    cursor: default;
+}
+
+/* 闪动效果作者：qiuye */
+.dot-move {
+    -webkit-box-shadow: 0 0 20px #fff;
+    -moz-animation: dot-move 3s linear 2s infinite;
+    -webkit-animation: dot-move 3s linear 2s infinite;
+    -o-animation: dot-move 3s linear 2s infinite;
+    -ms-animation: dot-move 3s linear 2s infinite;
+}
+@-webkit-keyframes dot-move{0%{-webkit-box-shadow: 0 0 20px #fff;}25%{-webkit-box-shadow: 0 0 10px #fff;}50%{-webkit-box-shadow: 0 0 0px #fff;}75%{-webkit-box-shadow: 0 0 10px #fff;}100%{-webkit-box-shadow: 0 0 20px #fff;}}
+@keyframes dot-move{0%{-webkit-box-shadow: 0 0 10px #363333;}25%{-webkit-box-shadow: 0 0 7px #363333;}50%{-webkit-box-shadow: 0 0 0px #fff;}75%{-webkit-box-shadow: 0 0 6px #fff;}100%{-webkit-box-shadow: 0 0 10px #363333;}}
+
+/* 推荐歌单 / 歌单页：分类条与歌单网格（滚动条统一由 mCustomScrollbar 托管） */
+.pp-cat-bar {
+    border-radius: 2px;
+    margin: 10px 0 14px;
+    padding: 6px 8px 18px;
+    background-color: rgba(0, 0, 0, 0.12);
+    white-space: nowrap;
+    overflow: hidden;   /* 横向滚动条统一由 mCustomScrollbar 托管 */
+    font-size: 12px;
+}
+.pp-cat-bar .mCSB_container {
+    white-space: nowrap;
+}
+#catalog .pp-cat-bar .mCSB_scrollTools.mCSB_scrollTools_horizontal {
+    bottom: 0;
+    opacity: 0.55;
+}
+#catalog .pp-cat-bar:hover .mCSB_scrollTools.mCSB_scrollTools_horizontal {
+    opacity: 1;
+}
+/* 竖向拖动条与横向分类条统一 minimal 风格，常驻可见，悬停加亮 */
+#main-list>.mCSB_scrollTools.mCSB_scrollTools_vertical,
+#sheet>.mCSB_scrollTools.mCSB_scrollTools_vertical,
+#recommend>.mCSB_scrollTools.mCSB_scrollTools_vertical,
+#catalog>.mCSB_scrollTools.mCSB_scrollTools_vertical {
+    right: 0;
+    opacity: 0.55;
+}
+#main-list>.mCustomScrollBox.mCSB_outside>.mCSB_container,
+#sheet>.mCustomScrollBox.mCSB_outside>.mCSB_container,
+#recommend>.mCustomScrollBox.mCSB_outside>.mCSB_container,
+#catalog>.mCustomScrollBox.mCSB_outside>.mCSB_container {
+    margin-right: 16px;
+}
+#main-list:hover>.mCSB_scrollTools.mCSB_scrollTools_vertical,
+#sheet:hover>.mCSB_scrollTools.mCSB_scrollTools_vertical,
+#recommend:hover>.mCSB_scrollTools.mCSB_scrollTools_vertical,
+#catalog:hover>.mCSB_scrollTools.mCSB_scrollTools_vertical {
+    opacity: 1;
+}
+.pp-cat {
+    display: inline-block;
+    padding: 5px 11px;
+    margin: 0 3px;
+    border-radius: 2px;
+    color: #C5C5C5;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+.pp-cat:hover, .pp-cat.active {
+    color: #fff;
+    background-color: rgba(255, 255, 255, 0.16);
+}
+.pp-playlist-grid:after {
+    content: '';
+    display: block;
+    clear: both;
+}
+.pp-cat-more {
+    text-align: center;
+    color: #C5C5C5;
+    font-size: 12px;
+    padding: 12px 0 24px;
+    cursor: pointer;
+}
+.pp-cat-more:hover {
+    color: #31c27c;
+}
+
+/* ===================== 2. 小屏响应式样式 ===================== */
+/**************************************************
+ * MKOnlinePlayer v2.31
+ * 小屏幕样式修复
+ * 编写：mengkun(http://mkblog.cn)
+ * 时间：2017-9-13
+ *************************************************/
+
+/* 小于 900px 采用这个样式 */
+@media screen and (max-width: 900px) {
+    /*隐藏头部logo*/
+    .header {
+        display: none;
+    }
+    /*中部顶格*/
+    .center {
+        top: 0;
+    }
+    
+    /* 调出播放器按钮 */
+    .btn[data-action='player'] {
+        display: inline-block;
+    }
+    
+    /* 按钮工具条区域 */
+    .btn-bar {
+        height: 35px;
+        right: 0;
+        z-index: 999;
+    }
+    .btn-box {
+        background-color: #000;
+        background-color: rgba(0, 0, 0, 0.12);
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        right: 0;
+    }
+    .btn {
+        margin: 0;
+        padding: 0;
+        width: 20%;
+        height: 100%;
+        display: block;
+        float: left;
+        border: none;
+        text-align: center;
+        line-height: 35px;
+        color: #C5C5C5;
+    }
+    .btn:hover {
+        border: none;
+    }
+    .btn-box .active:after {
+        content: '';
+        display: block;
+        border-bottom: 3px solid #A2A0A0;
+        margin-top: -3px;
+    }
+    
+    /* 中部容器区域 */
+    .data-area {
+        top: 40px;
+    }
+    
+    /*数据区域占满整个屏幕*/
+    .data-area {
+        right: 0;
+    }
+    
+    
+    /*列表菜单不显示*/
+    .list-menu {
+        display: none!important;
+    }
+    .music-name-cult {
+        padding-right: 0!important;
+    }
+    
+    /* 专辑区域腾出位置 */
+    .music-album {
+        margin-right: 30px;
+    }
+    /* 小屏幕的列表菜单 */
+    .list-mobile-menu {
+        position: absolute;
+        display: block;
+        width: 30px;
+        height: 30px;
+        background-image: url(images/player.png);
+        background-position: -30px -365px;
+        right: 0;
+        top: 50%;
+        -webkit-transform: translateY(-50%);
+           -moz-transform: translateY(-50%);
+            -ms-transform: translateY(-50%);
+             -o-transform: translateY(-50%);
+                transform: translateY(-50%);
+        z-index: 2;
+        cursor: pointer;
+    }
+    
+    /*控制按钮区域缩小*/
+    .con-btn {
+        width: 120px;
+    }
+    /*进度条调整*/
+    .progress {
+        width: auto;
+        margin-left: 130px;
+        margin-right: 10px;
+        height: 100%;
+        position: relative;
+    }
+    /*音量控制区域隐藏*/
+    .vol {
+        display: none;
+    }
+    
+    /*隐藏右侧歌词及封面*/
+    .player {
+        display: none;
+        width: 100%;
+    }
+    .cover {
+        margin-top: 60px;
+    }
+    #lyric {
+        overflow-x: hidden;
+        overflow-y: auto;
+    }
+    .lyric {
+        top: 260px;
+    }
+}
+
+/* 小于 620px 采用这个样式 */
+@media screen and (max-width: 620px) {
+    /*专辑信息不显示*/
+    .music-album {
+        display: none;
+    }
+    /*歌手名字*/
+    .auth-name {
+        width: 35%;
+        padding-right: 30px;
+        box-sizing: border-box;
+    }
+    /*音乐名字拉长*/
+    .music-name {
+        margin-right: 35%;
+    }
+}
+
+/* 小于 500px 采用这个样式 */
+@media screen and (max-width: 500px) {
+    .center {
+        bottom: 60px;
+    }
+    /* 歌单封面 */
+    .sheet-item {   
+        width: 33.33%;
+    }
+    /* 歌单名字 */
+    .sheet-name {
+        max-width: 100px;
+    }
+    .cover {
+        margin-top: 50px;
+    }
+    .footer {
+        height: 60px;
+    }
+}
+
+/* 小于 350px 采用这个样式 */
+@media screen and (max-width: 350px) {
+    /* 歌单封面 */
+    .sheet-item {   
+        width: 50%;
+    }
+}
+
+/* ===================== 3. 滚动条样式（mCustomScrollbar 基础 + minimal 主题） ===================== */
+.mCustomScrollbar{-ms-touch-action:pinch-zoom;touch-action:pinch-zoom}
+.mCustomScrollbar.mCS_no_scrollbar,.mCustomScrollbar.mCS_touch_action{-ms-touch-action:auto;touch-action:auto}
+.mCustomScrollBox{position:relative;overflow:hidden;height:100%;max-width:100%;outline:0;direction:ltr}
+.mCSB_container{overflow:hidden;width:auto;height:auto}
+.mCSB_inside>.mCSB_container{margin-right:30px}
+.mCSB_container.mCS_no_scrollbar_y.mCS_y_hidden{margin-right:0}
+.mCS-dir-rtl>.mCSB_inside>.mCSB_container{margin-right:0;margin-left:30px}
+.mCS-dir-rtl>.mCSB_inside>.mCSB_container.mCS_no_scrollbar_y.mCS_y_hidden{margin-left:0}
+.mCSB_scrollTools{position:absolute;width:16px;height:auto;left:auto;top:0;right:0;bottom:0;opacity:.75;filter:"alpha(opacity=75)";-ms-filter:"alpha(opacity=75)"}
+.mCSB_outside+.mCSB_scrollTools{right:-26px}
+.mCS-dir-rtl>.mCSB_inside>.mCSB_scrollTools,.mCS-dir-rtl>.mCSB_outside+.mCSB_scrollTools{right:auto;left:0}
+.mCS-dir-rtl>.mCSB_outside+.mCSB_scrollTools{left:-26px}
+.mCSB_scrollTools .mCSB_draggerContainer{position:absolute;top:0;left:0;bottom:0;right:0;height:auto}
+.mCSB_scrollTools a+.mCSB_draggerContainer{margin:20px 0}
+.mCSB_scrollTools .mCSB_draggerRail{width:2px;height:100%;margin:0 auto;-webkit-border-radius:16px;-moz-border-radius:16px;border-radius:16px}
+.mCSB_scrollTools .mCSB_dragger{cursor:pointer;width:100%;height:30px;z-index:1}
+.mCSB_scrollTools .mCSB_dragger .mCSB_dragger_bar{position:relative;width:4px;height:100%;margin:0 auto;-webkit-border-radius:16px;-moz-border-radius:16px;border-radius:16px;text-align:center}
+.mCSB_scrollTools_vertical.mCSB_scrollTools_onDrag_expand .mCSB_dragger.mCSB_dragger_onDrag_expanded .mCSB_dragger_bar,.mCSB_scrollTools_vertical.mCSB_scrollTools_onDrag_expand .mCSB_draggerContainer:hover .mCSB_dragger .mCSB_dragger_bar{width:12px}
+.mCSB_scrollTools_vertical.mCSB_scrollTools_onDrag_expand .mCSB_dragger.mCSB_dragger_onDrag_expanded+.mCSB_draggerRail,.mCSB_scrollTools_vertical.mCSB_scrollTools_onDrag_expand .mCSB_draggerContainer:hover .mCSB_draggerRail{width:8px}
+.mCSB_scrollTools .mCSB_buttonDown,.mCSB_scrollTools .mCSB_buttonUp{display:block;position:absolute;height:20px;width:100%;overflow:hidden;margin:0 auto;cursor:pointer}
+.mCSB_scrollTools .mCSB_buttonDown{bottom:0}
+.mCSB_horizontal.mCSB_inside>.mCSB_container{margin-right:0;margin-bottom:30px}
+.mCSB_horizontal.mCSB_outside>.mCSB_container{min-height:100%}
+.mCSB_horizontal>.mCSB_container.mCS_no_scrollbar_x.mCS_x_hidden{margin-bottom:0}
+.mCSB_scrollTools.mCSB_scrollTools_horizontal{width:auto;height:16px;top:auto;right:0;bottom:0;left:0}
+.mCustomScrollBox+.mCSB_scrollTools+.mCSB_scrollTools.mCSB_scrollTools_horizontal,.mCustomScrollBox+.mCSB_scrollTools.mCSB_scrollTools_horizontal{bottom:-26px}
+.mCSB_scrollTools.mCSB_scrollTools_horizontal a+.mCSB_draggerContainer{margin:0 20px}
+.mCSB_scrollTools.mCSB_scrollTools_horizontal .mCSB_draggerRail{width:100%;height:2px;margin:7px 0}
+.mCSB_scrollTools.mCSB_scrollTools_horizontal .mCSB_dragger{width:30px;height:100%;left:0}
+.mCSB_scrollTools.mCSB_scrollTools_horizontal .mCSB_dragger .mCSB_dragger_bar{width:100%;height:4px;margin:6px auto}
+.mCSB_scrollTools_horizontal.mCSB_scrollTools_onDrag_expand .mCSB_dragger.mCSB_dragger_onDrag_expanded .mCSB_dragger_bar,.mCSB_scrollTools_horizontal.mCSB_scrollTools_onDrag_expand .mCSB_draggerContainer:hover .mCSB_dragger .mCSB_dragger_bar{height:12px;margin:2px auto}
+.mCSB_scrollTools_horizontal.mCSB_scrollTools_onDrag_expand .mCSB_dragger.mCSB_dragger_onDrag_expanded+.mCSB_draggerRail,.mCSB_scrollTools_horizontal.mCSB_scrollTools_onDrag_expand .mCSB_draggerContainer:hover .mCSB_draggerRail{height:8px;margin:4px 0}
+.mCSB_scrollTools.mCSB_scrollTools_horizontal .mCSB_buttonLeft,.mCSB_scrollTools.mCSB_scrollTools_horizontal .mCSB_buttonRight{display:block;position:absolute;width:20px;height:100%;overflow:hidden;margin:0 auto;cursor:pointer}
+.mCSB_scrollTools.mCSB_scrollTools_horizontal .mCSB_buttonLeft{left:0}
+.mCSB_scrollTools.mCSB_scrollTools_horizontal .mCSB_buttonRight{right:0}
+.mCSB_container_wrapper{position:absolute;height:auto;width:auto;overflow:hidden;top:0;left:0;right:0;bottom:0;margin-right:30px;margin-bottom:30px}
+.mCSB_container_wrapper>.mCSB_container{padding-right:30px;padding-bottom:30px;-webkit-box-sizing:border-box;-moz-box-sizing:border-box;box-sizing:border-box}
+.mCSB_vertical_horizontal>.mCSB_scrollTools.mCSB_scrollTools_vertical{bottom:20px}
+.mCSB_vertical_horizontal>.mCSB_scrollTools.mCSB_scrollTools_horizontal{right:20px}
+.mCSB_container_wrapper.mCS_no_scrollbar_x.mCS_x_hidden+.mCSB_scrollTools.mCSB_scrollTools_vertical{bottom:0}
+.mCS-dir-rtl>.mCustomScrollBox.mCSB_vertical_horizontal.mCSB_inside>.mCSB_scrollTools.mCSB_scrollTools_horizontal,.mCSB_container_wrapper.mCS_no_scrollbar_y.mCS_y_hidden+.mCSB_scrollTools~.mCSB_scrollTools.mCSB_scrollTools_horizontal{right:0}
+.mCS-dir-rtl>.mCustomScrollBox.mCSB_vertical_horizontal.mCSB_inside>.mCSB_scrollTools.mCSB_scrollTools_horizontal{left:20px}
+.mCS-dir-rtl>.mCustomScrollBox.mCSB_vertical_horizontal.mCSB_inside>.mCSB_container_wrapper.mCS_no_scrollbar_y.mCS_y_hidden+.mCSB_scrollTools~.mCSB_scrollTools.mCSB_scrollTools_horizontal{left:0}
+.mCS-dir-rtl>.mCSB_inside>.mCSB_container_wrapper{margin-right:0;margin-left:30px}
+.mCSB_container_wrapper.mCS_no_scrollbar_y.mCS_y_hidden>.mCSB_container{padding-right:0}
+.mCSB_container_wrapper.mCS_no_scrollbar_x.mCS_x_hidden>.mCSB_container{padding-bottom:0}
+.mCustomScrollBox.mCSB_vertical_horizontal.mCSB_inside>.mCSB_container_wrapper.mCS_no_scrollbar_y.mCS_y_hidden{margin-right:0;margin-left:0}
+.mCustomScrollBox.mCSB_vertical_horizontal.mCSB_inside>.mCSB_container_wrapper.mCS_no_scrollbar_x.mCS_x_hidden{margin-bottom:0}
+.mCSB_scrollTools,.mCSB_scrollTools .mCSB_buttonDown,.mCSB_scrollTools .mCSB_buttonLeft,.mCSB_scrollTools .mCSB_buttonRight,.mCSB_scrollTools .mCSB_buttonUp,.mCSB_scrollTools .mCSB_dragger .mCSB_dragger_bar{-webkit-transition:opacity .2s ease-in-out,background-color .2s ease-in-out;-moz-transition:opacity .2s ease-in-out,background-color .2s ease-in-out;-o-transition:opacity .2s ease-in-out,background-color .2s ease-in-out;transition:opacity .2s ease-in-out,background-color .2s ease-in-out}
+.mCSB_scrollTools_horizontal.mCSB_scrollTools_onDrag_expand .mCSB_draggerRail,.mCSB_scrollTools_horizontal.mCSB_scrollTools_onDrag_expand .mCSB_dragger_bar,.mCSB_scrollTools_vertical.mCSB_scrollTools_onDrag_expand .mCSB_draggerRail,.mCSB_scrollTools_vertical.mCSB_scrollTools_onDrag_expand .mCSB_dragger_bar{-webkit-transition:width .2s ease-out .2s,height .2s ease-out .2s,margin-left .2s ease-out .2s,margin-right .2s ease-out .2s,margin-top .2s ease-out .2s,margin-bottom .2s ease-out .2s,opacity .2s ease-in-out,background-color .2s ease-in-out;-moz-transition:width .2s ease-out .2s,height .2s ease-out .2s,margin-left .2s ease-out .2s,margin-right .2s ease-out .2s,margin-top .2s ease-out .2s,margin-bottom .2s ease-out .2s,opacity .2s ease-in-out,background-color .2s ease-in-out;-o-transition:width .2s ease-out .2s,height .2s ease-out .2s,margin-left .2s ease-out .2s,margin-right .2s ease-out .2s,margin-top .2s ease-out .2s,margin-bottom .2s ease-out .2s,opacity .2s ease-in-out,background-color .2s ease-in-out;transition:width .2s ease-out .2s,height .2s ease-out .2s,margin-left .2s ease-out .2s,margin-right .2s ease-out .2s,margin-top .2s ease-out .2s,margin-bottom .2s ease-out .2s,opacity .2s ease-in-out,background-color .2s ease-in-out}
+.mCS-autoHide>.mCustomScrollBox>.mCSB_scrollTools,.mCS-autoHide>.mCustomScrollBox~.mCSB_scrollTools{opacity:0;filter:"alpha(opacity=0)";-ms-filter:"alpha(opacity=0)"}
+.mCS-autoHide:hover>.mCustomScrollBox>.mCSB_scrollTools,.mCS-autoHide:hover>.mCustomScrollBox~.mCSB_scrollTools,.mCustomScrollBox:hover>.mCSB_scrollTools,.mCustomScrollBox:hover~.mCSB_scrollTools,.mCustomScrollbar>.mCustomScrollBox>.mCSB_scrollTools.mCSB_scrollTools_onDrag,.mCustomScrollbar>.mCustomScrollBox~.mCSB_scrollTools.mCSB_scrollTools_onDrag{opacity:1;filter:"alpha(opacity=100)";-ms-filter:"alpha(opacity=100)"}
+.mCSB_scrollTools .mCSB_draggerRail{background-color:#000;background-color:rgba(0,0,0,.4);filter:"alpha(opacity=40)";-ms-filter:"alpha(opacity=40)"}
+.mCSB_scrollTools .mCSB_dragger .mCSB_dragger_bar{background-color:#fff;background-color:rgba(255,255,255,.75);filter:"alpha(opacity=75)";-ms-filter:"alpha(opacity=75)"}
+.mCSB_scrollTools .mCSB_dragger:hover .mCSB_dragger_bar{background-color:#fff;background-color:rgba(255,255,255,.85);filter:"alpha(opacity=85)";-ms-filter:"alpha(opacity=85)"}
+.mCSB_scrollTools .mCSB_dragger.mCSB_dragger_onDrag .mCSB_dragger_bar,.mCSB_scrollTools .mCSB_dragger:active .mCSB_dragger_bar{background-color:#fff;background-color:rgba(255,255,255,.9);filter:"alpha(opacity=90)";-ms-filter:"alpha(opacity=90)"}
+.mCSB_scrollTools .mCSB_buttonDown,.mCSB_scrollTools .mCSB_buttonLeft,.mCSB_scrollTools .mCSB_buttonRight,.mCSB_scrollTools .mCSB_buttonUp{background-image:url(mCSB_buttons.png);background-repeat:no-repeat;opacity:.4;filter:"alpha(opacity=40)";-ms-filter:"alpha(opacity=40)"}
+.mCSB_scrollTools .mCSB_buttonUp{background-position:0 0}
+.mCSB_scrollTools .mCSB_buttonDown{background-position:0 -20px}
+.mCSB_scrollTools .mCSB_buttonLeft{background-position:0 -40px}
+.mCSB_scrollTools .mCSB_buttonRight{background-position:0 -56px}
+.mCSB_scrollTools .mCSB_buttonDown:hover,.mCSB_scrollTools .mCSB_buttonLeft:hover,.mCSB_scrollTools .mCSB_buttonRight:hover,.mCSB_scrollTools .mCSB_buttonUp:hover{opacity:.75;filter:"alpha(opacity=75)";-ms-filter:"alpha(opacity=75)"}
+.mCSB_scrollTools .mCSB_buttonDown:active,.mCSB_scrollTools .mCSB_buttonLeft:active,.mCSB_scrollTools .mCSB_buttonRight:active,.mCSB_scrollTools .mCSB_buttonUp:active{opacity:.9;filter:"alpha(opacity=90)";-ms-filter:"alpha(opacity=90)"}
+.mCS-minimal.mCSB_scrollTools .mCSB_dragger .mCSB_dragger_bar{background-color:#fff;background-color:rgba(255,255,255,.2);filter:"alpha(opacity=20)";-ms-filter:"alpha(opacity=20)"}
+.mCS-minimal.mCSB_scrollTools .mCSB_dragger.mCSB_dragger_onDrag .mCSB_dragger_bar,.mCS-minimal.mCSB_scrollTools .mCSB_dragger:active .mCSB_dragger_bar{background-color:#fff;background-color:rgba(255,255,255,.5);filter:"alpha(opacity=50)";-ms-filter:"alpha(opacity=50)"}
+
+/* layer 弹窗皮肤 */
+.layui-layer-imgbar,.layui-layer-imgtit a,.layui-layer-tab .layui-layer-title span,.layui-layer-title{text-overflow:ellipsis;white-space:nowrap}*html{background-image:url(about:blank);background-attachment:fixed}html #layuicss-skinlayercss{display:none;position:absolute;width:1989px}.layui-layer,.layui-layer-shade{position:fixed;_position:absolute;pointer-events:auto}.layui-layer-shade{top:0;left:0;width:100%;height:100%;_height:expression(document.body.offsetHeight+"px")}.layui-layer{-webkit-overflow-scrolling:touch;top:150px;left:0;margin:0;padding:0;background-color:#fff;-webkit-background-clip:content;box-shadow:1px 1px 50px rgba(0,0,0,.3)}.layui-layer-close{position:absolute}.layui-layer-content{position:relative}.layui-layer-border{border:1px solid #B2B2B2;border:1px solid rgba(0,0,0,.1);box-shadow:1px 1px 5px rgba(0,0,0,.2)}.layui-layer-load{background:url(images/loading-1.gif) center center no-repeat #eee}.layui-layer-ico{background:url(images/icon.png) no-repeat}.layui-layer-btn a,.layui-layer-dialog .layui-layer-ico,.layui-layer-setwin a{display:inline-block;*display:inline;*zoom:1;vertical-align:top}.layui-layer-move{display:none;position:fixed;*position:absolute;left:0;top:0;width:100%;height:100%;cursor:move;opacity:0;filter:alpha(opacity=0);background-color:#fff;z-index:2147483647}.layui-layer-resize{position:absolute;width:15px;height:15px;right:0;bottom:0;cursor:se-resize}.layui-layer{border-radius:2px;-webkit-animation-fill-mode:both;animation-fill-mode:both;-webkit-animation-duration:.3s;animation-duration:.3s}@-webkit-keyframes layer-bounceIn{0%{opacity:0;-webkit-transform:scale(.5);transform:scale(.5)}100%{opacity:1;-webkit-transform:scale(1);transform:scale(1)}}@keyframes layer-bounceIn{0%{opacity:0;-webkit-transform:scale(.5);-ms-transform:scale(.5);transform:scale(.5)}100%{opacity:1;-webkit-transform:scale(1);-ms-transform:scale(1);transform:scale(1)}}.layer-anim{-webkit-animation-name:layer-bounceIn;animation-name:layer-bounceIn}@-webkit-keyframes layer-zoomInDown{0%{opacity:0;-webkit-transform:scale(.1) translateY(-2000px);transform:scale(.1) translateY(-2000px);-webkit-animation-timing-function:ease-in-out;animation-timing-function:ease-in-out}60%{opacity:1;-webkit-transform:scale(.475) translateY(60px);transform:scale(.475) translateY(60px);-webkit-animation-timing-function:ease-out;animation-timing-function:ease-out}}@keyframes layer-zoomInDown{0%{opacity:0;-webkit-transform:scale(.1) translateY(-2000px);-ms-transform:scale(.1) translateY(-2000px);transform:scale(.1) translateY(-2000px);-webkit-animation-timing-function:ease-in-out;animation-timing-function:ease-in-out}60%{opacity:1;-webkit-transform:scale(.475) translateY(60px);-ms-transform:scale(.475) translateY(60px);transform:scale(.475) translateY(60px);-webkit-animation-timing-function:ease-out;animation-timing-function:ease-out}}.layer-anim-01{-webkit-animation-name:layer-zoomInDown;animation-name:layer-zoomInDown}@-webkit-keyframes layer-fadeInUpBig{0%{opacity:0;-webkit-transform:translateY(2000px);transform:translateY(2000px)}100%{opacity:1;-webkit-transform:translateY(0);transform:translateY(0)}}@keyframes layer-fadeInUpBig{0%{opacity:0;-webkit-transform:translateY(2000px);-ms-transform:translateY(2000px);transform:translateY(2000px)}100%{opacity:1;-webkit-transform:translateY(0);-ms-transform:translateY(0);transform:translateY(0)}}.layer-anim-02{-webkit-animation-name:layer-fadeInUpBig;animation-name:layer-fadeInUpBig}@-webkit-keyframes layer-zoomInLeft{0%{opacity:0;-webkit-transform:scale(.1) translateX(-2000px);transform:scale(.1) translateX(-2000px);-webkit-animation-timing-function:ease-in-out;animation-timing-function:ease-in-out}60%{opacity:1;-webkit-transform:scale(.475) translateX(48px);transform:scale(.475) translateX(48px);-webkit-animation-timing-function:ease-out;animation-timing-function:ease-out}}@keyframes layer-zoomInLeft{0%{opacity:0;-webkit-transform:scale(.1) translateX(-2000px);-ms-transform:scale(.1) translateX(-2000px);transform:scale(.1) translateX(-2000px);-webkit-animation-timing-function:ease-in-out;animation-timing-function:ease-in-out}60%{opacity:1;-webkit-transform:scale(.475) translateX(48px);-ms-transform:scale(.475) translateX(48px);transform:scale(.475) translateX(48px);-webkit-animation-timing-function:ease-out;animation-timing-function:ease-out}}.layer-anim-03{-webkit-animation-name:layer-zoomInLeft;animation-name:layer-zoomInLeft}@-webkit-keyframes layer-rollIn{0%{opacity:0;-webkit-transform:translateX(-100%) rotate(-120deg);transform:translateX(-100%) rotate(-120deg)}100%{opacity:1;-webkit-transform:translateX(0) rotate(0);transform:translateX(0) rotate(0)}}@keyframes layer-rollIn{0%{opacity:0;-webkit-transform:translateX(-100%) rotate(-120deg);-ms-transform:translateX(-100%) rotate(-120deg);transform:translateX(-100%) rotate(-120deg)}100%{opacity:1;-webkit-transform:translateX(0) rotate(0);-ms-transform:translateX(0) rotate(0);transform:translateX(0) rotate(0)}}.layer-anim-04{-webkit-animation-name:layer-rollIn;animation-name:layer-rollIn}@keyframes layer-fadeIn{0%{opacity:0}100%{opacity:1}}.layer-anim-05{-webkit-animation-name:layer-fadeIn;animation-name:layer-fadeIn}@-webkit-keyframes layer-shake{0%,100%{-webkit-transform:translateX(0);transform:translateX(0)}10%,30%,50%,70%,90%{-webkit-transform:translateX(-10px);transform:translateX(-10px)}20%,40%,60%,80%{-webkit-transform:translateX(10px);transform:translateX(10px)}}@keyframes layer-shake{0%,100%{-webkit-transform:translateX(0);-ms-transform:translateX(0);transform:translateX(0)}10%,30%,50%,70%,90%{-webkit-transform:translateX(-10px);-ms-transform:translateX(-10px);transform:translateX(-10px)}20%,40%,60%,80%{-webkit-transform:translateX(10px);-ms-transform:translateX(10px);transform:translateX(10px)}}.layer-anim-06{-webkit-animation-name:layer-shake;animation-name:layer-shake}@-webkit-keyframes fadeIn{0%{opacity:0}100%{opacity:1}}.layui-layer-title{padding:0 80px 0 20px;height:42px;line-height:42px;border-bottom:1px solid #eee;font-size:14px;color:#333;overflow:hidden;background-color:#F8F8F8;border-radius:2px 2px 0 0}.layui-layer-setwin{position:absolute;right:15px;*right:0;top:15px;font-size:0;line-height:initial}.layui-layer-setwin a{position:relative;width:16px;height:16px;margin-left:10px;font-size:12px;_overflow:hidden}.layui-layer-setwin .layui-layer-min cite{position:absolute;width:14px;height:2px;left:0;top:50%;margin-top:-1px;background-color:#2E2D3C;cursor:pointer;_overflow:hidden}.layui-layer-setwin .layui-layer-min:hover cite{background-color:#2D93CA}.layui-layer-setwin .layui-layer-max{background-position:-32px -40px}.layui-layer-setwin .layui-layer-max:hover{background-position:-16px -40px}.layui-layer-setwin .layui-layer-maxmin{background-position:-65px -40px}.layui-layer-setwin .layui-layer-maxmin:hover{background-position:-49px -40px}.layui-layer-setwin .layui-layer-close1{background-position:1px -40px;cursor:pointer}.layui-layer-setwin .layui-layer-close1:hover{opacity:.7}.layui-layer-setwin .layui-layer-close2{position:absolute;right:-28px;top:-28px;width:30px;height:30px;margin-left:0;background-position:-149px -31px;*right:-18px;_display:none}.layui-layer-setwin .layui-layer-close2:hover{background-position:-180px -31px}.layui-layer-btn{text-align:right;padding:0 10px 12px;pointer-events:auto;user-select:none;-webkit-user-select:none}.layui-layer-btn a{height:28px;line-height:28px;margin:6px 6px 0;padding:0 15px;border:1px solid #dedede;background-color:#f1f1f1;color:#333;border-radius:2px;font-weight:400;cursor:pointer;text-decoration:none}.layui-layer-btn a:hover{opacity:.9;text-decoration:none}.layui-layer-btn a:active{opacity:.8}.layui-layer-btn .layui-layer-btn0{border-color:#4898d5;background-color:#2e8ded;color:#fff}.layui-layer-btn-l{text-align:left}.layui-layer-btn-c{text-align:center}.layui-layer-dialog{min-width:260px}.layui-layer-dialog .layui-layer-content{position:relative;padding:20px;line-height:24px;word-break:break-all;overflow:hidden;font-size:14px;overflow-x:hidden;overflow-y:auto}.layui-layer-dialog .layui-layer-content .layui-layer-ico{position:absolute;top:16px;left:15px;_left:-40px;width:30px;height:30px}.layui-layer-ico1{background-position:-30px 0}.layui-layer-ico2{background-position:-60px 0}.layui-layer-ico3{background-position:-90px 0}.layui-layer-ico4{background-position:-120px 0}.layui-layer-ico5{background-position:-150px 0}.layui-layer-ico6{background-position:-180px 0}.layui-layer-rim{border:6px solid #8D8D8D;border:6px solid rgba(0,0,0,.3);border-radius:5px;box-shadow:none}.layui-layer-msg{min-width:180px;border:1px solid #D3D4D3;box-shadow:none}.layui-layer-hui{min-width:100px;background-color:#000;filter:alpha(opacity=60);background-color:rgba(0,0,0,.6);color:#fff;border:none}.layui-layer-hui .layui-layer-content{padding:12px 25px;text-align:center}.layui-layer-dialog .layui-layer-padding{padding:20px 20px 20px 55px;text-align:left}.layui-layer-page .layui-layer-content{position:relative;overflow:auto}.layui-layer-iframe .layui-layer-btn,.layui-layer-page .layui-layer-btn{padding-top:10px}.layui-layer-nobg{background:0 0}.layui-layer-iframe iframe{display:block;width:100%}.layui-layer-loading{border-radius:100%;background:0 0;box-shadow:none;border:none}.layui-layer-loading .layui-layer-content{width:60px;height:24px;background:url(images/loading-0.gif) no-repeat}.layui-layer-loading .layui-layer-loading1{width:37px;height:37px;background:url(images/loading-1.gif) no-repeat}.layui-layer-ico16,.layui-layer-loading .layui-layer-loading2{width:32px;height:32px;background:url(images/loading-2.gif) no-repeat}.layui-layer-tips{background:0 0;box-shadow:none;border:none}.layui-layer-tips .layui-layer-content{position:relative;line-height:22px;min-width:12px;padding:5px 10px;font-size:12px;_float:left;border-radius:2px;box-shadow:1px 1px 3px rgba(0,0,0,.2);background-color:#000;color:#fff}.layui-layer-tips .layui-layer-close{right:-2px;top:-1px}.layui-layer-tips i.layui-layer-TipsG{position:absolute;width:0;height:0;border-width:8px;border-color:transparent;border-style:dashed;*overflow:hidden}.layui-layer-tips i.layui-layer-TipsB,.layui-layer-tips i.layui-layer-TipsT{left:5px;border-right-style:solid;border-right-color:#000}.layui-layer-tips i.layui-layer-TipsT{bottom:-8px}.layui-layer-tips i.layui-layer-TipsB{top:-8px}.layui-layer-tips i.layui-layer-TipsL,.layui-layer-tips i.layui-layer-TipsR{top:1px;border-bottom-style:solid;border-bottom-color:#000}.layui-layer-tips i.layui-layer-TipsR{left:-8px}.layui-layer-tips i.layui-layer-TipsL{right:-8px}.layui-layer-lan[type=dialog]{min-width:280px}.layui-layer-lan .layui-layer-title{background:#4476A7;color:#fff;border:none}.layui-layer-lan .layui-layer-btn{padding:5px 10px 10px;text-align:right;border-top:1px solid #E9E7E7}.layui-layer-lan .layui-layer-btn a{background:#BBB5B5;border:none}.layui-layer-lan .layui-layer-btn .layui-layer-btn1{background:#C9C5C5}.layui-layer-molv .layui-layer-title{background:#009f95;color:#fff;border:none}.layui-layer-molv .layui-layer-btn a{background:#009f95}.layui-layer-molv .layui-layer-btn .layui-layer-btn1{background:#92B8B1}.layui-layer-iconext{background:url(images/icon-ext.png) no-repeat}.layui-layer-prompt .layui-layer-input{display:block;width:220px;height:30px;margin:0 auto;line-height:30px;padding:0 5px;border:1px solid #ccc;box-shadow:1px 1px 5px rgba(0,0,0,.1) inset;color:#333}.layui-layer-prompt textarea.layui-layer-input{width:300px;height:100px;line-height:20px}.layui-layer-prompt .layui-layer-content{padding:20px}.layui-layer-prompt .layui-layer-btn{padding-top:0}.layui-layer-tab{box-shadow:1px 1px 50px rgba(0,0,0,.4)}.layui-layer-tab .layui-layer-title{padding-left:0;border-bottom:1px solid #ccc;background-color:#eee;overflow:visible}.layui-layer-tab .layui-layer-title span{position:relative;float:left;min-width:80px;max-width:260px;padding:0 20px;text-align:center;cursor:default;overflow:hidden}.layui-layer-tab .layui-layer-title span.layui-layer-tabnow{height:43px;border-left:1px solid #ccc;border-right:1px solid #ccc;background-color:#fff;z-index:10}.layui-layer-tab .layui-layer-title span:first-child{border-left:none}.layui-layer-tabmain{line-height:24px;clear:both}.layui-layer-tabmain .layui-layer-tabli{display:none}.layui-layer-tabmain .layui-layer-tabli.xubox_tab_layer{display:block}.xubox_tabclose{position:absolute;right:10px;top:5px;cursor:pointer}.layui-layer-photos{-webkit-animation-duration:.8s;animation-duration:.8s}.layui-layer-photos .layui-layer-content{overflow:hidden;text-align:center}.layui-layer-photos .layui-layer-phimg img{position:relative;width:100%;display:inline-block;*display:inline;*zoom:1;vertical-align:top}.layui-layer-imgbar,.layui-layer-imguide{display:none}.layui-layer-imgnext,.layui-layer-imgprev{position:absolute;top:50%;width:27px;_width:44px;height:44px;margin-top:-22px;outline:0;blr:expression(this.onFocus=this.blur())}.layui-layer-imgprev{left:10px;background-position:-5px -5px;_background-position:-70px -5px}.layui-layer-imgprev:hover{background-position:-33px -5px;_background-position:-120px -5px}.layui-layer-imgnext{right:10px;_right:8px;background-position:-5px -50px;_background-position:-70px -50px}.layui-layer-imgnext:hover{background-position:-33px -50px;_background-position:-120px -50px}.layui-layer-imgbar{position:absolute;left:0;bottom:0;width:100%;height:32px;line-height:32px;background-color:rgba(0,0,0,.8);background-color:#000\9;filter:Alpha(opacity=80);color:#fff;overflow:hidden;font-size:0}.layui-layer-imgtit *{display:inline-block;*display:inline;*zoom:1;vertical-align:top;font-size:12px}.layui-layer-imgtit a{max-width:65%;overflow:hidden;color:#fff}.layui-layer-imgtit a:hover{color:#fff;text-decoration:underline}.layui-layer-imgtit em{padding-left:10px;font-style:normal}@-webkit-keyframes layer-bounceOut{100%{opacity:0;-webkit-transform:scale(.7);transform:scale(.7)}30%{-webkit-transform:scale(1.05);transform:scale(1.05)}0%{-webkit-transform:scale(1);transform:scale(1)}}@keyframes layer-bounceOut{100%{opacity:0;-webkit-transform:scale(.7);-ms-transform:scale(.7);transform:scale(.7)}30%{-webkit-transform:scale(1.05);-ms-transform:scale(1.05);transform:scale(1.05)}0%{-webkit-transform:scale(1);-ms-transform:scale(1);transform:scale(1)}}.layer-anim-close{-webkit-animation-name:layer-bounceOut;animation-name:layer-bounceOut;-webkit-animation-duration:.2s;animation-duration:.2s}@media screen and (max-width:1100px){.layui-layer-iframe{overflow-y:auto;-webkit-overflow-scrolling:touch}}
