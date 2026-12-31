@@ -33,7 +33,7 @@ const INDEX_VERSION = '2026-12-30-1';
 const INDEX_SHELL_CACHE = `idx-shell-${INDEX_VERSION}`;
 const INDEX_DATA_CACHE = `idx-data-${INDEX_VERSION}`;
 const INDEX_NAV_PATHS = ['/', '/index.html']; // 首页导航请求
-const INDEX_SWR_PATHS = ['/js/bookmarks.js', '/js/ql-sprite.png']; // 会变但文件名不带 hash：SWR
+const INDEX_SWR_PATHS = ['/js/bookmarks.js', '/js/ql-sprite.webp', '/js/ql-sprite.png']; // 会变但文件名不带 hash：SWR
 const INDEX_ICON_PREFIX = '/js/icons/'; // 文件名带 hash：cache-first
 
 /** 缓存条目上限（activate 清空重建后重新累计） */

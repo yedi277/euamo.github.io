@@ -4,7 +4,7 @@
  * 内联进 index.html，让首页首屏只需 1 个 HTML 请求。
  *
  * 用法：node tools/build-index.mjs
- * 改完 js/style.min.css、js/ql-sprite.css、js/app.js 或 js/ql-sprite.png 后运行一次即可。
+ * 改完 js/style.min.css、js/ql-sprite.css、js/app.js 或 js/ql-sprite.webp 后运行一次即可。
  * 脚本只替换 index.html 里两对标记之间的内容，标记之外的 HTML 可以随便手改。
  */
 import { readFileSync, writeFileSync, statSync } from 'node:fs';
@@ -22,14 +22,14 @@ let html = original;
 
 // 雪碧图加内容哈希：换图后 URL 变化，绕开 GitHub Pages 的 10 分钟强缓存
 const spriteHash = createHash('sha1')
-  .update(readFileSync(path.join(root, 'js/ql-sprite.png')))
+  .update(readFileSync(path.join(root, 'js/ql-sprite.webp')))
   .digest('hex')
   .slice(0, 8);
 
 const css = [read('js/style.min.css').trim(), read('js/ql-sprite.css').trim()]
   .join('\n')
-  // 内联后相对路径基准从 /js/ 变成站点根目录，必须改成 /js/ql-sprite.png
-  .replace(/url\((['"]?)ql-sprite\.png\1\)/g, `url("/js/ql-sprite.png?v=${spriteHash}")`);
+  // 内联后相对路径基准从 /js/ 变成站点根目录，必须改成 /js/ql-sprite.webp
+  .replace(/url\((['"]?)ql-sprite\.webp\1\)/g, `url("/js/ql-sprite.webp?v=${spriteHash}")`);
 
 const js = read('js/app.js').trim();
 
@@ -65,4 +65,4 @@ const kb = (n) => (n / 1024).toFixed(1) + ' KB';
 console.log(`已生成 index.html（${kb(statSync(htmlPath).size)}）`);
 console.log(`  内联 CSS ${kb(Buffer.byteLength(css))}（原始）`);
 console.log(`  内联 JS  ${kb(Buffer.byteLength(js))}（原始）`);
-console.log(`  雪碧图   js/ql-sprite.png?v=${spriteHash}`);
+console.log(`  雪碧图   js/ql-sprite.webp?v=${spriteHash}`);
