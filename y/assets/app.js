@@ -1117,11 +1117,10 @@ $(function(){
     if(rem.isMobile) {  // 加了滚动条插件和没加滚动条插件所操作的对象是不一样的
         rem.sheetList = $("#sheet");
         rem.mainList = $("#main-list");
-        rem.recommendList = $("#recommend");
         rem.catalogList = $("#catalog");
     } else {
         // 滚动条初始化(只在非移动端启用滚动条控件)：所有数据区统一同款滚动条
-        $("#main-list,#sheet,#recommend,#catalog").mCustomScrollbar({
+        $("#main-list,#sheet,#catalog").mCustomScrollbar({
             theme:"minimal",
             scrollbarPosition:"inside",
             advanced:{
@@ -1131,7 +1130,6 @@ $(function(){
         
         rem.sheetList = $("#sheet .mCSB_container");
         rem.mainList = $("#main-list .mCSB_container");
-        rem.recommendList = $("#recommend .mCSB_container");
         rem.catalogList = $("#catalog .mCSB_container");
     }
     
@@ -1141,7 +1139,7 @@ $(function(){
     // 顶部按钮点击处理
     $(".btn").click(function(){
         var action = $(this).data("action");
-        rem.playlistSourceTab = (action === 'recommend' || action === 'catalog') ? action : 'playing';
+        rem.playlistSourceTab = action === 'catalog' ? 'catalog' : 'playing';
         switch(action) {
             case "player":    // 播放器
                 dataBox("player");
@@ -1153,11 +1151,7 @@ $(function(){
                 searchBox();
             break;
             
-            case "recommend": // 推荐歌单（本周最热音乐）
-                showRecommend();
-            break;
-
-            case "catalog": // 歌单（首页-歌单分类浏览）
+            case "catalog": // 歌单（本周最热 + 首页-歌单分类浏览）
                 showCatalog();
             break;
             
@@ -1172,22 +1166,27 @@ $(function(){
         }
     });
 
-    // 点击推荐歌单 / 歌单卡片封面或名称，加载并播放该歌单
-    $("#recommend,#catalog").on("click", ".pp-playlist-card .sheet-cover, .pp-playlist-card .sheet-name", function() {
+    // 点击推荐 / 歌单卡片封面或名称，加载并播放该歌单
+    $("#catalog").on("click", ".pp-playlist-card .sheet-cover, .pp-playlist-card .sheet-name", function() {
         var pid = parseInt($(this).parent().data("pid"), 10);
         if(isNaN(pid)) return false;
         openPlaylistCard(pid);
         return false;
     });
 
-    // 切换歌单分类
+    // 切换歌单分类（「本周最热」为项目首页推荐歌单，其余为首页-歌单分类）
     $("#catalog").on("click", ".pp-cat", function() {
         var cat = $(this).data("cat");
         if(cat === rem.catalogCat) return false;
         rem.catalogCat = cat;
-        rem.catalogOffset = 0;
-        rem.catalogMore = true;
-        loadCatalogList(true);
+        if(cat === '本周最热') {
+            refreshRecommend();
+            renderCatalogHtml();
+        } else {
+            rem.catalogOffset = 0;
+            rem.catalogMore = true;
+            loadCatalogList(true);
+        }
         return false;
     });
 
@@ -1839,37 +1838,31 @@ function openPlaylistCard(pid) {
     }
 }
 
-function showRecommend(refresh) {
-    dataBox("recommend");
-    var list = typeof PP_RECOMMEND_PLAYLISTS === 'object' && PP_RECOMMEND_PLAYLISTS ? PP_RECOMMEND_PLAYLISTS : [];
-    rem.recommendList.html('<div class="sheet-title-bar">本周最热音乐</div>' + renderPlaylistCards(list));
-    updateDataScroll('#recommend');
-
-    // 默认静态文件模式：直接读取外部 API 刷新最新「本周最热音乐」，失败时回退内置快照
-    if(!refresh && !rem.recommendLoaded) {
-        rem.recommendLoaded = true;
-        ppAjax({
-            type: mkPlayer.method,
-            url: mkPlayer.api,
-            data: 'types=recommend&limit=18',
-            dataType: 'jsonp',
-            success: function(data) {
-                if(data && data.length) {
-                    PP_RECOMMEND_PLAYLISTS = data;
-                    showRecommend(true);
-                }
+// 刷新「本周最热音乐」推荐快照（内置快照兜底，只请求一次）
+function refreshRecommend() {
+    if(rem.recommendLoaded) return;
+    rem.recommendLoaded = true;
+    ppAjax({
+        type: mkPlayer.method,
+        url: mkPlayer.api,
+        data: 'types=recommend&limit=18',
+        dataType: 'jsonp',
+        success: function(data) {
+            if(data && data.length) {
+                PP_RECOMMEND_PLAYLISTS = data;
+                if(rem.catalogCat === '本周最热') renderCatalogHtml();
             }
-        });
-    }
+        }
+    });
 }
 
-// 歌单页（对应项目「首页-歌单」：分类 + 分类歌单列表）
+// 歌单页（「本周最热」推荐歌单 + 项目「首页-歌单」分类浏览）
 function showCatalog(refresh) {
     dataBox("catalog");
     if(!rem.catalogCats) {
         var snap = typeof PP_CATALOG_SNAPSHOT === 'object' && PP_CATALOG_SNAPSHOT ? PP_CATALOG_SNAPSHOT : {};
         rem.catalogCats = snap.cats || ['每日推荐'];
-        rem.catalogCat = snap.defaultCat || '每日推荐';
+        rem.catalogCat = '本周最热';
         rem.catalogItems = snap.playlists || [];
         rem.catalogOffset = rem.catalogItems.length;
         rem.catalogMore = true;
@@ -1878,6 +1871,7 @@ function showCatalog(refresh) {
 
     if(!refresh && !rem.catalogLoaded) {
         rem.catalogLoaded = true;
+        refreshRecommend();
         ppAjax({
             type: mkPlayer.method,
             url: mkPlayer.api,
@@ -1886,22 +1880,29 @@ function showCatalog(refresh) {
             success: function(data) {
                 if(data && data.sub && data.sub.length) {
                     rem.catalogCats = ['每日推荐'].concat($.map(data.sub, function(x) { return x.name; }));
+                    renderCatalogHtml();
                 }
-                loadCatalogList(true);
             }
         });
     }
 }
 
 function renderCatalogHtml() {
+    var cats = ['本周最热'].concat(rem.catalogCats || []);
     var bar = '<div class="pp-cat-bar">';
-    for(var i=0; i<rem.catalogCats.length; i++) {
-        bar += '<span class="pp-cat' + (rem.catalogCats[i] === rem.catalogCat ? ' active' : '') + '" data-cat="' + rem.catalogCats[i] + '">' + rem.catalogCats[i] + '</span>';
+    for(var i=0; i<cats.length; i++) {
+        bar += '<span class="pp-cat' + (cats[i] === rem.catalogCat ? ' active' : '') + '" data-cat="' + cats[i] + '">' + cats[i] + '</span>';
     }
     bar += '</div>';
-    var html = bar + renderPlaylistCards(rem.catalogItems || []);
-    if(rem.catalogMore && rem.catalogItems && rem.catalogItems.length) {
-        html += '<div class="pp-cat-more">' + (rem.catalogLoading ? '读取中...' : '加载更多') + '</div>';
+    var html = bar;
+    if(rem.catalogCat === '本周最热') {
+        var list = typeof PP_RECOMMEND_PLAYLISTS === 'object' && PP_RECOMMEND_PLAYLISTS ? PP_RECOMMEND_PLAYLISTS : [];
+        html += '<div class="sheet-title-bar">本周最热音乐</div>' + renderPlaylistCards(list);
+    } else {
+        html += renderPlaylistCards(rem.catalogItems || []);
+        if(rem.catalogMore && rem.catalogItems && rem.catalogItems.length) {
+            html += '<div class="pp-cat-more">' + (rem.catalogLoading ? '读取中...' : '加载更多') + '</div>';
+        }
     }
     rem.catalogList.html(html);
     updateDataScroll('#catalog');
@@ -1988,10 +1989,9 @@ function dataBox(choose) {
             }
             $("#main-list").fadeIn();
             $("#sheet").fadeOut();
-            $("#recommend").fadeOut();
             $("#catalog").fadeOut();
-            if(rem.playlistSourceTab === 'recommend' || rem.playlistSourceTab === 'catalog') {
-                $(".btn[data-action='" + rem.playlistSourceTab + "']").addClass('active');
+            if(rem.playlistSourceTab === 'catalog') {
+                $(".btn[data-action='catalog']").addClass('active');
             } else if(rem.dislist == 1 || rem.dislist == rem.playlist) {  // 正在播放
                 $(".btn[data-action='playing']").addClass('active');
             } else if(rem.dislist == 0) {  // 搜索
@@ -2009,25 +2009,11 @@ function dataBox(choose) {
             }
             $("#sheet").fadeIn();
             $("#main-list").fadeOut();
-            $("#recommend").fadeOut();
             $("#catalog").fadeOut();
             $(".btn[data-action='sheet']").addClass('active');
         break;
 
-        case "recommend":   // 显示本周最热音乐推荐歌单
-            if($(".btn[data-action='player']").css('display') !== 'none') {
-                $("#player").hide();
-            } else if ($("#player").css('display') == 'none') {
-                $("#player").fadeIn();
-            }
-            $("#recommend").fadeIn();
-            $("#main-list").fadeOut();
-            $("#sheet").fadeOut();
-            $("#catalog").fadeOut();
-            $(".btn[data-action='recommend']").addClass('active');
-        break;
-
-        case "catalog":   // 显示首页-歌单分类浏览
+        case "catalog":   // 显示本周最热 + 首页-歌单分类浏览
             if($(".btn[data-action='player']").css('display') !== 'none') {
                 $("#player").hide();
             } else if ($("#player").css('display') == 'none') {
@@ -2036,14 +2022,12 @@ function dataBox(choose) {
             $("#catalog").fadeIn();
             $("#main-list").fadeOut();
             $("#sheet").fadeOut();
-            $("#recommend").fadeOut();
             $(".btn[data-action='catalog']").addClass('active');
         break;
         
         case "player":  // 显示播放器
             $("#player").fadeIn();
             $("#sheet").fadeOut();
-            $("#recommend").fadeOut();
             $("#catalog").fadeOut();
             $("#main-list").fadeOut();
             $(".btn[data-action='player']").addClass('active');

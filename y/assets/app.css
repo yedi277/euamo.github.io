@@ -828,20 +828,17 @@ body {
 /* 竖向拖动条与横向分类条统一 minimal 风格，常驻可见，悬停加亮 */
 #main-list>.mCSB_scrollTools.mCSB_scrollTools_vertical,
 #sheet>.mCSB_scrollTools.mCSB_scrollTools_vertical,
-#recommend>.mCSB_scrollTools.mCSB_scrollTools_vertical,
 #catalog>.mCSB_scrollTools.mCSB_scrollTools_vertical {
     right: 0;
     opacity: 0.55;
 }
 #main-list>.mCustomScrollBox.mCSB_outside>.mCSB_container,
 #sheet>.mCustomScrollBox.mCSB_outside>.mCSB_container,
-#recommend>.mCustomScrollBox.mCSB_outside>.mCSB_container,
 #catalog>.mCustomScrollBox.mCSB_outside>.mCSB_container {
     margin-right: 16px;
 }
 #main-list:hover>.mCSB_scrollTools.mCSB_scrollTools_vertical,
 #sheet:hover>.mCSB_scrollTools.mCSB_scrollTools_vertical,
-#recommend:hover>.mCSB_scrollTools.mCSB_scrollTools_vertical,
 #catalog:hover>.mCSB_scrollTools.mCSB_scrollTools_vertical {
     opacity: 1;
 }
