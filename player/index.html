@@ -1,0 +1,132 @@
+<!doctype html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=0">
+    <meta name="renderer" content="webkit">
+    <meta name="author" content="mengkun">
+    <meta name="generator" content="KodCloud">
+    <meta http-equiv="Cache-Control" content="no-siteapp">
+    
+    <!-- 强制移动设备以app模式打开页面(即在移动设备下全屏，仅支持部分浏览器) -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-touch-fullscreen" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+    <meta name="full-screen" content="yes"><!--UC强制全屏-->
+    <meta name="browsermode" content="application"><!--UC应用模式-->
+    <meta name="x5-fullscreen" content="true"><!--QQ强制全屏-->
+    <meta name="x5-page-mode" content="app"><!--QQ应用模式-->
+    
+    <title>PatchPlayer</title>
+    <meta name="description" content="一款开源的基于网易云音乐api的在线音乐播放器。具有音乐搜索、播放、下载、歌词同步显示、个人音乐播放列表同步等功能。"/>
+    <meta name="keywords" content="在线音乐播放器,MKOnlinePlayer,网易云音乐,音乐api,音乐播放器源代码"/>
+    
+    <!-- favicon图标 -->
+    <link rel="shortcut icon" href="light/favicon.ico">
+    
+    <!-- 合并样式：播放器主样式 + 小屏响应式 + 滚动条 minimal 主题 + layer 弹窗皮肤 -->
+    <link rel="stylesheet" type="text/css" href="light/app.css" id="layuicss-skinlayercss">
+    
+    <!-- 音源插件加载器：默认不加载音源脚本，仅播放失败时按需初始化并换源 -->
+    <script src="shared/lx-source.js"></script>
+</head>
+<body>
+
+<div id="blur-img"></div>
+
+<!-- 头部logo -->
+<div class="header">
+    <div class="logo" title="Version 2.4; Based on Meting; Powered by Mengkun">
+	
+    <a href="./full.html" title="切换到完整版">♫音乐播放器</a>
+        
+    </div>
+</div>  <!--class="header"-->
+
+<!-- 中间主体区域 -->
+<div class="center">
+    <div class="container">
+        <div class="btn-bar">
+            <!-- tab按钮区 -->
+            <div class="btn-box" id="btn-area">
+                <span class="btn" data-action="player" hidden>播放器</span>
+                <span class="btn" data-action="catalog" title="本周最热与全部歌单">歌单</span>
+                <span class="btn" data-action="sheet" title="音乐播放列表">列表</span>
+                <span class="btn" data-action="playing" title="正在播放列表">播放中</span>
+                <span class="btn" data-action="search" title="点击搜索音乐">搜索</span>
+            </div>
+        </div>  <!--class="btn-bar"-->
+        
+        <div class="data-area">
+            <!--歌单（本周最热 + 首页-歌单分类浏览）-->
+            <div id="catalog" class="data-box" hidden></div>
+
+            <!--歌曲歌单-->
+            <div id="sheet" class="data-box" hidden></div>
+            
+            <!--音乐播放列表-->
+            <div id="main-list" class="music-list data-box"></div>
+        </div>  <!--class="data-area"-->
+        
+        <!-- 右侧封面及歌词展示 -->
+        <div class="player" id="player">
+            <!--歌曲封面-->
+            <div class="cover">
+                <img src="light/cover-default.png" class="music-cover" id="music-cover">
+            </div>
+            <!--滚动歌词-->
+            <div class="lyric">
+                <ul id="lyric"></ul>
+            </div>
+            <div id="music-info" title="点击查看歌曲信息"></div>
+        </div>
+    </div>  <!--class="container"-->
+</div>  <!--class="center"-->
+
+<!-- 播放器底部区域 -->
+<div class="footer">
+    <div class="container">
+        <div class="con-btn">
+            <a href="javascript:;" class="player-btn btn-prev" title="上一首"></a>
+            <a href="javascript:;" class="player-btn btn-play" title="暂停/继续"></a>
+            <a href="javascript:;" class="player-btn btn-next" title="下一首"></a>
+			<a href="javascript:;" class="player-btn btn-order" title="循环控制"></a>
+        </div>  <!--class="con-btn"-->
+        
+        <div class="vol">
+            <div class="quiet">
+                <a href="javascript:;" class="player-btn btn-quiet" title="静音"></a>
+            </div>
+            <div class="volume">
+                <div class="volume-box">  
+                    <div id="volume-progress" class="mkpgb-area"></div>
+                </div>
+            </div>
+        </div>  <!--class="footer"-->
+        
+        <div class="progress">
+            <div class="progress-box">  
+                <div id="music-progress" class="mkpgb-area"></div>
+            </div>
+        </div>  <!--class="progress"-->
+    </div>  <!--class="container"-->
+</div>  <!--class="footer"-->
+
+<!-- 基础兼容层：DOM/事件/动画/AJAX（替代 jQuery）+ 滚动条（替代 mCustomScrollbar）+ 弹窗/背景模糊（替代 layer、background-blur）+ 内置数据快照 -->
+<script src="light/pp-core.js"></script>
+
+<!-- 可修改配置文件：播放列表（设置在前，手动文件夹在尾） -->
+<script src="light/music-list.js"></script>
+
+<!-- 二合一桥接：轻量版 ↔ 完整版 切换时传递播放状态 -->
+<script src="light/pp-bridge.js"></script>
+
+<!-- 业务模块：接口请求层 → 歌词 → 界面通用层 → 播放核心（加载顺序即执行顺序，勿调换） -->
+<script src="light/api.js"></script>
+<script src="light/lyric.js"></script>
+<script src="light/ui.js"></script>
+<script src="light/player.js"></script>
+
+</body>
+</html>
